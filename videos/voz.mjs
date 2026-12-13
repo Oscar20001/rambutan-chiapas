@@ -47,11 +47,21 @@ for (const archivo of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   form.append('file', new Blob([audio], { type: 'audio/mpeg' }), 'toma.mp3');
   const { words } = await pedir('/speech-to-text', { method: 'POST', body: form }).then((r) => r.json());
   const dichas = words.filter((w) => w.type === 'word');
+  // Cada línea empieza donde la transcripción dice su primera palabra (buscando cerca de
+  // donde debería ir, porque los números se transcriben con otra cantidad de palabras).
+  const norma = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   const inicios = [];
   let n = 0;
+  let desde = 0;
   for (const linea of guion.lineas) {
-    inicios.push(+dichas[Math.min(n, dichas.length - 1)].start.toFixed(2));
-    n += palabras(linea).length;
+    const primera = norma(palabras(linea)[0] ?? '');
+    let j = -1;
+    for (let d = 0; d <= 8 && j < 0; d++)
+      for (const c of [n - d, n + d]) if (c >= desde && c < dichas.length && norma(dichas[c].text) === primera) { j = c; break; }
+    if (j < 0) j = Math.min(Math.max(n, desde), dichas.length - 1);
+    inicios.push(+dichas[j].start.toFixed(2));
+    desde = j + 1;
+    n = j + palabras(linea).length;
   }
   const fin = +dichas.at(-1).end.toFixed(2);
   const lista = dichas.map((w) => ({ t: +w.start.toFixed(2), w: w.text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '') }));

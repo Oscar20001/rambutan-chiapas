@@ -12,6 +12,7 @@ import { selvaTex } from './TierraVolcan';
 import { TACANA_DEM } from './tacanaDem';
 import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
+import { Izapa3D } from './Modelos';
 
 // "Tacaná, la casa de fuego". Voz de Antonio, sin música, subtítulos palabra por palabra.
 // Todo lo que dice la voz se ve: Chiapas en relieve (alturas reales), la placa de Cocos hundiéndose,
@@ -1321,7 +1322,17 @@ const BotonesFinal: React.FC<{ t: number; desde: number; u: number; w: number; h
 
 // Episodios de la serie: qué escena del mundo 3D va con cada línea de la voz y qué rótulos salen.
 type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number };
-export type Episodio = { orden: number[]; rotulos: Rotulo[]; brasa?: boolean };
+export type Episodio = { orden: number[]; rotulos: Rotulo[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
+// vuelo de dron sobre Chiapas en relieve (escena 15): a qué punto va la cámara en cada línea de la voz
+const VUELO = {
+  arriba: { uv: [0.45, 0.5], off: [0.0, 9.5, 6.5], etiqueta: 'chiapas' },
+  palenque: { uv: [0.57, 0.19], off: [-1.2, 2.4, 3.2], etiqueta: 'palenque' },
+  sumidero: { uv: [0.325, 0.36], off: [-1.1, 1.5, 2.2], etiqueta: 'sumidero' },
+  sierra: { uv: [0.4, 0.62], off: [-2.6, 1.6, 2.6], etiqueta: 'sierra' },
+  tacana: { uv: [0.5398, 0.7868], off: [-0.8, 1.2, 2.1], etiqueta: 'tacana' },
+  soconusco: { uv: [0.49, 0.86], off: [-1.6, 1.6, 2.4], etiqueta: 'soconusco' },
+  izapa: { uv: [0.5227, 0.8403], off: [-1.3, 2.1, 2.8], etiqueta: 'izapa' },
+} as const;
 const FIN = (n: number) => ({ w: 'continuará', texto: `CONTINUARÁ… PARTE ${n} DE 15`, fondo: '#111', fila: 2 });
 export const EPISODIOS: Episodio[] = [
   {
@@ -1390,6 +1401,85 @@ export const EPISODIOS: Episodio[] = [
       { l: 8, ...FIN(4) },
     ],
   },
+  {
+    orden: [15, 15, 15, 15, 15, 15, 11, 15, 11],
+    vuelo: ['arriba', 'palenque', 'sumidero', 'sierra', 'tacana', 'soconusco', null, 'izapa', null],
+    rotulos: [
+      { l: 0, w: 'sabías', texto: '¿DEL MAR A 4,000 M?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'km', texto: 'EN MENOS DE 100 KM 🤯', fondo: '#9b1c23', fila: 2, giro: 2 },
+      { l: 0, w: 'despegamos', texto: '🚁 ¡DESPEGAMOS!', big: true, color: '#ffd84d' },
+      { l: 0, w: 'reales', texto: 'CHIAPAS EN 3D · ALTURAS REALES', fondo: '#133621', fila: 2 },
+      { l: 1, w: 'palenque', texto: '🗿 PALENQUE', fondo: '#3a2a20', big: true },
+      { l: 1, w: 'mayas', texto: 'CIUDAD MAYA FAMOSA EN TODO EL MUNDO', fondo: '#133621', fila: 1 },
+      { l: 2, w: 'sumidero', texto: 'CAÑÓN DEL SUMIDERO', fondo: '#2a3a4a' },
+      { l: 2, w: 'paredes', texto: 'PAREDES DE MÁS DE 1,000 M', fondo: '#3a2a20', fila: 1 },
+      { l: 2, w: 'grijalva', texto: '🌊 RÍO GRIJALVA', fondo: '#1d6a9a', fila: 1, giro: 2 },
+      { l: 3, w: 'sierra', texto: '⛰️ SIERRA MADRE DE CHIAPAS', fondo: '#133621' },
+      { l: 3, w: 'espina', texto: 'LA ESPINA DORSAL DEL ESTADO', fondo: '#3a2a20', fila: 1 },
+      { l: 4, w: 'tacaná', texto: '🌋 TACANÁ', fondo: '#7a1c0c', big: true },
+      { l: 4, w: '060', texto: '4,060 M · EL TECHO DE CHIAPAS', fondo: '#3a2a20', fila: 1 },
+      { l: 5, w: 'soconusco', texto: '🌱 EL SOCONUSCO', fondo: '#133621' },
+      { l: 5, w: 'costa', texto: '❄️ DEL FRÍO… AL CALOR 🌴', fondo: '#2a3a4a', fila: 1 },
+      { l: 6, w: 'rambután', texto: '¡Y NUESTRO RAMBUTÁN!', color: '#ff6b74', big: true },
+      { l: 7, w: 'primeros', texto: '¿QUIÉNES FUERON LOS PRIMEROS? 👇', fondo: '#133621' },
+      { l: 7, ...FIN(5) },
+    ],
+  },
+  // parte 6: Izapa, contada desde el final (mediodía cenital) y de regreso al principio
+  {
+    orden: [16, 16, 16, 16, 16, 16, 11, 16, 11],
+    rebobinar: true,
+    rotulos: [
+      { l: 0, w: 'mediodía', texto: '☀️ MEDIODÍA', big: true, color: '#ffd84d' },
+      { l: 0, w: 'desaparece', texto: '¡LA SOMBRA DESAPARECE! 😱', fondo: '#9b1c23', fila: 2, giro: 2 },
+      { l: 0, w: '260', texto: '🌞 CALENDARIO DE 260 DÍAS', fondo: '#133621', fila: 2 },
+      { l: 1, w: 'principio', texto: '⏪ VAMOS AL PRINCIPIO', big: true, color: '#fff' },
+      { l: 2, w: '500', texto: 'HACE 3,500 AÑOS', fondo: '#3a2a20', big: true },
+      { l: 2, w: 'izapa', texto: '🗿 IZAPA · TUXTLA CHICO', fondo: '#133621', fila: 2 },
+      { l: 3, w: '100', texto: '+100 MONTÍCULOS', fondo: '#3a2a20', big: true },
+      { l: 3, w: 'río', texto: 'TIERRA Y PIEDRA DE RÍO', fondo: '#2a3a4a', fila: 2 },
+      { l: 4, w: '80', texto: '+80 ESTELAS TALLADAS', fondo: '#3a2a20' },
+      { l: 4, w: 'vida', texto: '🌳 EL ÁRBOL DE LA VIDA', fondo: '#133621', fila: 1, giro: 2 },
+      { l: 5, w: 'abril', texto: '☀️ FINALES DE ABRIL', fondo: '#7a1c0c' },
+      { l: 5, w: 'agosto', texto: '☀️ MEDIADOS DE AGOSTO', fondo: '#7a1c0c', fila: 1 },
+      { l: 5, w: '260', texto: '= 260 DÍAS 🤯', big: true, color: '#ffd84d', fila: 2 },
+      { l: 6, w: 'olmecas', texto: 'OLMECAS ➜ IZAPA ➜ MAYAS', fondo: '#3a2a20' },
+      { l: 6, w: 'rambután', texto: '¡A MINUTOS DE NUESTRO RAMBUTÁN!', color: '#ff6b74', fila: 1 },
+      { l: 7, w: 'mokaya', texto: '¿QUIÉNES ERAN LOS MOKAYA? 👇', fondo: '#133621' },
+      { l: 7, ...FIN(6) },
+    ],
+  },
+  // corto 1 (18:00): pregunta rápida con cuenta regresiva
+  {
+    orden: [6, 6, 7, 11, 11],
+    rotulos: [
+      { l: 0, w: 'países', texto: '¿EN QUÉ 2 PAÍSES ESTÁ? 🤔', big: true, color: '#ffd84d', fila: 2 },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 4, giro: 2 },
+      { l: 1, w: 'tres', texto: '3…', big: true, color: '#fff', fila: 2 },
+      { l: 1, w: 'dos', texto: '2…', big: true, color: '#fff', fila: 2 },
+      { l: 1, w: 'uno', texto: '1…', big: true, color: '#ffb070', fila: 2 },
+      { l: 2, w: 'méxico', texto: '🇲🇽 MÉXICO', fondo: '#006847', big: true },
+      { l: 2, w: 'guatemala', texto: 'GUATEMALA 🇬🇹', fondo: '#4997d0', fila: 1, big: true, giro: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true },
+    ],
+  },
+  // corto 2 (18:00): el calendario de Izapa, con cuenta regresiva
+  {
+    orden: [16, 16, 16, 11, 11],
+    rotulos: [
+      { l: 0, w: 'días', texto: '¿CUÁNTOS DÍAS TENÍA? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'izapa', texto: '📜 EL CALENDARIO SAGRADO', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 4, giro: 2 },
+      { l: 1, w: 'tres', texto: '3…', big: true, color: '#fff', fila: 2 },
+      { l: 1, w: 'dos', texto: '2…', big: true, color: '#fff', fila: 2 },
+      { l: 1, w: 'uno', texto: '1…', big: true, color: '#ffb070', fila: 2 },
+      { l: 2, w: '260', texto: '¡260 DÍAS! 🤯', big: true, color: '#ffd84d' },
+      { l: 2, w: 'sol', texto: '☀️ EL SOL JUSTO ENCIMA', fondo: '#7a1c0c', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
@@ -1416,7 +1506,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
     const finVoz = palabras.length ? palabras[palabras.length - 1].t + 0.8 : 60;
     // la tarjeta sale cuando la voz dice la marca en la última línea (no la del correo)
     const ultima = inicios[inicios.length - 1] ?? 0;
-    tCard = W('ixchel', ultima - 0.3, finVoz) - 0.2;
+    tCard = W('ixchel', ultima - 0.3, W('ixel', ultima - 0.3, ultima)) - 0.2;
     const ini = inicios.map((x, i) => (i === 0 ? 0 : x));
     ep.orden.forEach((e, i) => {
       const a = ini[i] ?? finVoz;
@@ -1437,6 +1527,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
     if (esc === 12) s[12] = tr.a;
   }
   const k = (a: number, b: number) => suave(t, a, b);
+  // línea de la voz que suena ahora (para el vuelo de la escena 15)
+  const li = Math.max(0, inicios.map((x, i) => (i === 0 ? 0 : x)).filter((x) => t >= x).length - 1);
   const lerp = (a: THREE.Vector3, b: THREE.Vector3, x: number) => a.clone().lerp(b, x);
 
   const etiquetas = useMemo(
@@ -1454,6 +1546,10 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       magma: etiqueta('MAGMA', '#ffd08a', 'rgba(60,12,0,0.8)', FUEGO),
       tacana: etiqueta('VOLCÁN TACANÁ', '#ffd08a', 'rgba(60,12,0,0.8)', FUEGO),
       chiapas: etiqueta('CHIAPAS'),
+      palenque: etiqueta('PALENQUE', '#ffe7b0', 'rgba(40,24,10,0.85)', ORO),
+      sumidero: etiqueta('CAÑÓN DEL SUMIDERO', '#cfeaff', 'rgba(10,30,50,0.85)', '#7ac8ff'),
+      sierra: etiqueta('SIERRA MADRE DE CHIAPAS', '#c8ffb8', 'rgba(10,40,12,0.8)', '#8dff7a'),
+      izapa: etiqueta('IZAPA', '#ffe7b0', 'rgba(40,24,10,0.85)', ORO),
       soconusco: etiqueta('SOCONUSCO', '#c8ffb8', 'rgba(10,40,12,0.8)', '#8dff7a'),
       especies: ESPECIES.map((e) => etiqueta(e.nombre, CREMA, 'rgba(10,30,12,0.8)', e.fruto)),
     }),
@@ -1462,10 +1558,15 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
 
   // ¿qué mundo se ve?
   const tTacana = W('tacaná', 0, 3.2);
-  const mapa = (esc === 0 && t < tTacana + 0.2 && (!ep || ep.orden[0] === 0)) || esc === 11 || esc === 12;
+  const mapa = (esc === 0 && t < tTacana + 0.2 && (!ep || ep.orden[0] === 0)) || esc === 11 || esc === 12 || esc === 15;
   const diorama = esc >= 2 && esc <= 5;
   const real = !mapa && !diorama && esc <= 10;
   const reg = esc === 14;
+  const izapa = esc === 16;
+  const t0li = li === 0 ? 0 : inicios[li] ?? 0;
+  // sol de Izapa: en las líneas del mediodía sube hasta quedar justo encima
+  const cenit = izapa ? (li === 0 ? k(t0li + 1, (inicios[1] ?? 12) - 2) : li === 5 ? k(W('cabeza', t0li, t0li + 9) - 1, W('cabeza', t0li, t0li + 9) + 1.5) : 0) : 0;
+  const rebobina = izapa && ep?.rebobinar && li === 1 ? 1 - k((inicios[2] ?? 0) - 0.4, inicios[2] ?? 0) : 0;
 
   // cielo
   let cielo = cieloEntre('atardecer', 'atardecer', 0);
@@ -1482,6 +1583,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   if (esc === 9) cielo = cieloEntre('amanecer', 'dia', k(s[9], s[10]));
   const lluviaF = esc === 10 ? k(s[10], s[10] + 1.5) * (1 - k(W('vida', s[10], s[10] + 3), W('vida', s[10], s[10] + 3) + 1.5) * 0.6) : 0;
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
+  if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
+  if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
 
@@ -1520,6 +1623,28 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       const lejos = P(Math.sin(g) * 3, 11, 9 + Math.cos(g) * 2);
       pos = lerp(lejos, tac.clone().add(P(-0.8, 1.3, 2.2)), x);
       mira = lerp(P(0, 0, 0.3), tac, x);
+    } else if (esc === 15 && ep?.vuelo) {
+      // dron: de la parada anterior a la de esta línea, y luego se queda flotando y girando poquito
+      const ini = inicios.map((x, i) => (i === 0 ? 0 : x));
+      const parada = (i: number) => {
+        let j = i;
+        while (j > 0 && !ep.vuelo![j]) j--;
+        const v = VUELO[ep.vuelo![j] ?? 'arriba'];
+        const c = chiapas.punto(v.uv as unknown as number[]);
+        return { c, p: c.clone().add(P(v.off[0], v.off[1], v.off[2])) };
+      };
+      const a = parada(Math.max(0, li - 1));
+      const b = parada(li);
+      const t0 = ini[li] ?? 0;
+      const dur = Math.max(1.2, Math.min(3, ((ini[li + 1] ?? t0 + 5) - t0) * 0.45));
+      const x = li === 0 ? Easing.inOut(Easing.cubic)(k(0, 2.5)) : Easing.inOut(Easing.cubic)(k(t0 - 0.15, t0 + dur));
+      // al despegar: desde muy cerca del suelo sube hasta ver todo el estado
+      const desde = li === 0 ? b.c.clone().add(P(-2, 0.8, 3.5)) : a.p;
+      const arco = Math.sin(Math.PI * x) * (li === 0 ? 0 : 1.6);
+      pos = lerp(desde, b.p, x).add(P(0, arco, 0));
+      const deriva = (t - t0) * 0.06;
+      pos.add(P(Math.sin(deriva) * 0.5, 0, -Math.sin(deriva) * 0.2));
+      mira = lerp(li === 0 ? b.c : a.c, b.c, x);
     } else if (esc === 11) {
       const x = k(s[11], s[12]);
       pos = lerp(soc.clone().add(P(-0.8, 4.6, 5.2)), soc.clone().add(P(0.4, 3.0, 3.6)), x);
@@ -1529,6 +1654,22 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       pos = P(Math.sin(g) * 9, 7.5, Math.cos(g) * 9).add(P(0, 0, 0.5));
       mira = P(0.6, 0, 0.6);
     }
+  } else if (izapa) {
+    const t1 = inicios[li + 1] ?? t0li + 8;
+    const x = Easing.inOut(Easing.sin)(k(t0li, t1));
+    const tomas: Record<number, [number[], number[], number[], number[]]> = {
+      0: [[5.5, 4.5, 11.5], [3.2, 3.4, 8.6], [0, 0.4, 2.6], [0, 0.3, 3.0]],
+      1: [[3.2, 3.4, 8.6], [0, 16, 24], [0, 0.4, 3.2], [0, 0, -2]],
+      2: [[-14, 8, 20], [-4, 5, 16], [0, 1, -3], [0, 1.5, -4]],
+      3: [[-7, 2.4, 7], [5, 2.8, 6], [-1, 1.4, -4], [1, 1.6, -4]],
+      4: [[-4, 1.8, 8.5], [0.8, 1.6, 7.2], [-1.6, 0.8, 2.5], [0, 0.8, 3.0]],
+      5: [[4, 2, 8.5], [2, 9, 7.5], [0, 0.6, 2.8], [0, 0.3, 2.5]],
+      7: [[0, 3.2, 15], [0, 2.4, 9.5], [0, 1.5, -4], [0, 1.6, -4]],
+    };
+    const [pa, pb, ma, mb] = (li === 1 && !ep?.rebobinar ? tomas[5] : tomas[li]) ?? tomas[2];
+    const xr = li === 1 && ep?.rebobinar ? Easing.in(Easing.cubic)(k(t0li + 0.2, t1 - 0.1)) : x;
+    pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), xr);
+    mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), xr);
   } else if (diorama) {
     const l = t - s[esc];
     if (esc === 2) {
@@ -1621,7 +1762,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   // árboles del Soconusco
   const arboles = useMemo(() => zonaSoconusco.slice(0, 90).map((p, i) => ({ p, esp: ESPECIES[i % 4], sem: rnd(i * 7), orden: i / 90 })), []);
   const tEspecie = ESPECIES.map((e, i) => W(['cacao', 'café', 'mango', 'rambután'][i], s[11], s[11] + 1 + i * 1.2));
-  const brotan = (i: number, orden: number) => (esc >= 11 ? suave(t, tEspecie[i] - 0.3 + orden * 0.8, tEspecie[i] + 0.4 + orden * 0.8) : 0);
+  const brotan = (i: number, orden: number) => (esc === 15 ? (ep?.vuelo && li >= 7 ? 1 : 0) : esc >= 11 ? suave(t, tEspecie[i] - 0.3 + orden * 0.8, tEspecie[i] + 0.4 + orden * 0.8) : 0);
 
   const big = (hor ? 110 : vert ? 150 : 120) * u;
   const med = (hor ? 70 : vert ? 86 : 76) * u;
@@ -1641,17 +1782,36 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
         <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : 1.1]} />
-        <directionalLight position={[-12, 14, 10]} intensity={diorama ? 2.2 : 2.6} color={diorama ? '#fff1dd' : cielo.luz} castShadow shadow-mapSize={[2048, 2048]} />
+        <directionalLight
+          position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
+          intensity={diorama ? 2.2 : izapa ? 2.6 + cenit * 0.8 : 2.6}
+          color={diorama ? '#fff1dd' : cielo.luz}
+          castShadow
+          shadow-mapSize={[2048, 2048]}
+          shadow-camera-left={izapa ? -18 : -5}
+          shadow-camera-right={izapa ? 18 : 5}
+          shadow-camera-top={izapa ? 18 : 5}
+          shadow-camera-bottom={izapa ? -18 : -5}
+          shadow-camera-far={izapa ? 80 : 500}
+        />
         <directionalLight position={[15, 6, -12]} intensity={0.9} color="#ffb08a" />
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
           <group>
-            <ChiapasRelieve t={t} brilloSoconusco={esc >= 11 ? k(s[11], s[11] + 1.5) : 0} />
+            <ChiapasRelieve t={t} brilloSoconusco={esc === 15 ? (li === 5 ? k((inicios[5] ?? 0) + 0.5, (inicios[5] ?? 0) + 2) : li > 5 ? 1 : 0) : esc >= 11 ? k(s[11], s[11] + 1.5) : 0} />
             {chiapas && (
               <>
                 <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : 0.45} o={esc === 0 ? k(0.6, 1.4) : 1} />
+                {esc === 15 && ep?.vuelo && (() => {
+                  const clave = ep.vuelo[li];
+                  if (!clave || clave === 'tacana') return null;
+                  const v = VUELO[clave];
+                  const t0 = li === 0 ? 0 : inicios[li] ?? 0;
+                  const tex = (etiquetas as unknown as Record<string, THREE.Texture | null>)[v.etiqueta];
+                  return <Etiqueta tex={tex} position={clave === 'arriba' ? P(0, 2.2, -1.2) : chiapas.punto(v.uv as unknown as number[], 0.55)} alto={clave === 'arriba' ? 0.8 : 0.3} o={k(t0 + 1, t0 + 1.8)} />;
+                })()}
                 {esc === 0 && <Etiqueta tex={etiquetas.chiapas} position={P(0, 2.2, -1.2)} alto={0.8} o={k(0.1, 0.6) * (1 - k(1.6, 2.4))} />}
-                {esc >= 11 && <Etiqueta tex={etiquetas.soconusco} position={chiapas.punto(CHIAPAS.puntos.tapachula, 0.6).add(P(-0.2, 0, 0.3))} alto={0.3} o={k(s[11] + 0.5, s[11] + 1.5)} />}
+                {esc >= 11 && esc !== 15 && <Etiqueta tex={etiquetas.soconusco} position={chiapas.punto(CHIAPAS.puntos.tapachula, 0.6).add(P(-0.2, 0, 0.3))} alto={0.3} o={k(s[11] + 0.5, s[11] + 1.5)} />}
                 {arboles.map((a, i) => (
                   <Arbolito key={i} p={a.p} e={brotan(i % 4, a.orden)} esp={a.esp} sem={a.sem} />
                 ))}
@@ -1679,6 +1839,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <Nubes t={t} n={6} altura={12} dist={40} ancho={120} opacidad={0.6} tam={0.5} />
           </group>
         )}
+        {izapa && (
+          <group>
+            <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 30, 110]} />
+            <Izapa3D t={t} />
+          </group>
+        )}
         {real && (
           <group>
             <VolcanReal t={t} brasa={brasa} frontera={esc === 7 ? frontera : 0} nube={nube} flujos={flujos} vapor={vapor} fumarolas={fumarolas} lodo={lodo} texMx={etiquetas.mxCorto} texGt={etiquetas.gtCorto} />
@@ -1690,6 +1856,14 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       </ThreeCanvas>
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
+      {rebobina > 0 && (
+        <AbsoluteFill style={{ opacity: rebobina, pointerEvents: 'none' }}>
+          <div style={{ position: 'absolute', inset: 0, backdropFilter: 'sepia(0.6) contrast(1.2) saturate(0.6)', background: 'rgba(40,20,0,.12)' }} />
+          <div style={{ position: 'absolute', inset: 0, background: `repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 ${2 * u}px, transparent ${2 * u}px ${6 * u}px)`, transform: `translateY(${(frame * 9) % (6 * u)}px)` }} />
+          <div style={{ position: 'absolute', left: 0, right: 0, top: ((frame * 23) % 100) / 100 * h, height: 18 * u, background: 'rgba(255,255,255,.18)', filter: `blur(${4 * u}px)` }} />
+          <div style={{ position: 'absolute', left: 40 * u, bottom: h * 0.36, color: '#fff', fontFamily: TITULO, fontSize: 96 * u, textShadow: '0 0 12px #000', background: 'rgba(0,0,0,.45)', padding: `${6 * u}px ${18 * u}px`, opacity: frame % 20 < 12 ? 1 : 0.2 }}>⏪ REBOBINANDO</div>
+        </AbsoluteFill>
+      )}
 
       {/* rótulos */}
       {ep

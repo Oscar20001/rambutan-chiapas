@@ -24,9 +24,16 @@ import secreto1 from './guiones/secreto1.json';
 import secreto2 from './guiones/secreto2.json';
 import secreto3 from './guiones/secreto3.json';
 import secreto4 from './guiones/secreto4.json';
-const SECRETOS = [secreto1, secreto2, secreto3, secreto4];
+import secreto5 from './guiones/secreto5.json';
+import secreto6 from './guiones/secreto6.json';
+import cortoTacana1 from './guiones/cortoTacana1.json';
+import cortoTacana2 from './guiones/cortoTacana2.json';
+const SECRETOS = [secreto1, secreto2, secreto3, secreto4, secreto5, secreto6];
 const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPISODIOS[i]} />;
 const SECRETO_COMP = SECRETOS.map((_, i) => Secreto(i));
+// cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
+const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 6], [cortoTacana2, 7]];
+const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';
 import tacana from './guiones/tacana.json';
@@ -119,6 +126,13 @@ export const Root: React.FC = () => (
         <Composition id={`Secreto${i + 1}V`} component={SECRETO_COMP[i]} {...vertical} calculateMetadata={tiemposDe(g, 2.5)} />
         <Composition id={`Secreto${i + 1}C`} component={SECRETO_COMP[i]} {...vertical} width={1080} height={1080} calculateMetadata={tiemposDe(g, 2.5)} />
         <Composition id={`Secreto${i + 1}H`} component={SECRETO_COMP[i]} {...vertical} width={1920} height={1080} calculateMetadata={tiemposDe(g, 2.5)} />
+      </React.Fragment>
+    ))}
+    {CORTOS_TACANA.map(([g], i) => (
+      <React.Fragment key={`ct${i}`}>
+        <Composition id={`CortoTacana${i + 1}V`} component={CORTO_COMP[i]} {...vertical} calculateMetadata={tiemposDe(g, 2.5)} />
+        <Composition id={`CortoTacana${i + 1}C`} component={CORTO_COMP[i]} {...vertical} width={1080} height={1080} calculateMetadata={tiemposDe(g, 2.5)} />
+        <Composition id={`CortoTacana${i + 1}H`} component={CORTO_COMP[i]} {...vertical} width={1920} height={1080} calculateMetadata={tiemposDe(g, 2.5)} />
       </React.Fragment>
     ))}
     <Composition id="TacanaV" component={Tacana} {...vertical} calculateMetadata={tiemposDe(tacana, 5)} />
