@@ -7,7 +7,7 @@ import { CierreSerie, useFormato } from './marca';
 import { Estudio } from './RambutanAbre';
 import { ALTO_TACANA } from './Croquis';
 import { CamaraSerie, FondoCielo, cieloEntre, rnd, suave, AUREO } from './Naturaleza';
-import { Lluvia, Nubes, nublar } from './Realismo';
+import { Destello, Lluvia, LuzSol, Nubes, Sombras, nublar } from './Realismo';
 import { selvaTex } from './TierraVolcan';
 import { TACANA_DEM } from './tacanaDem';
 import { CHIAPAS } from './chiapasDatos';
@@ -1781,13 +1781,15 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0 }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
-        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : 1.1]} />
+        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa ? 0.45 : 1.1]} />
         <directionalLight
           position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
-          intensity={diorama ? 2.2 : izapa ? 2.6 + cenit * 0.8 : 2.6}
+          intensity={diorama ? 2.2 : izapa ? 0.25 : 2.6}
           color={diorama ? '#fff1dd' : cielo.luz}
-          castShadow
-          shadow-mapSize={[2048, 2048]}
+          castShadow={!izapa}
+          shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
+          shadow-bias={izapa ? -0.0004 : 0}
+          shadow-normalBias={izapa ? 0.03 : 0}
           shadow-camera-left={izapa ? -18 : -5}
           shadow-camera-right={izapa ? 18 : 5}
           shadow-camera-top={izapa ? 18 : 5}
@@ -1842,7 +1844,9 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         {izapa && (
           <group>
             <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 30, 110]} />
-            <Izapa3D t={t} />
+            <Izapa3D t={t} plaza aves={li === 7 ? 0 : 3} />
+            <LuzSol position={[-16 * (1 - cenit) + 0.3, 7 + 23 * cenit, 10 * (1 - cenit) + 0.3]} mira={[0, 0, 1]} color={cielo.luz} intensity={3.2 + cenit * 0.6} caja={12} mapa={4096} />
+            <Sombras />
           </group>
         )}
         {real && (
@@ -1856,6 +1860,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       </ThreeCanvas>
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
+      {izapa && (
+        <>
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: li === 7 ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
+          <Destello x={w * 0.62} y={h * 0.04} w={w} h={h} fuerza={0.25 + cenit * 0.6} />
+        </>
+      )}
       {rebobina > 0 && (
         <AbsoluteFill style={{ opacity: rebobina, pointerEvents: 'none' }}>
           <div style={{ position: 'absolute', inset: 0, backdropFilter: 'sepia(0.6) contrast(1.2) saturate(0.6)', background: 'rgba(40,20,0,.12)' }} />

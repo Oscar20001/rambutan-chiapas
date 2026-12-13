@@ -10,7 +10,21 @@ meta = {x['id']: x for x in json.load(open(f'{KIT}/sounds.json'))['sounds']}
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', base], capture_output=True, text=True).stdout)
 SR = 48000
 bed = np.zeros((int((dur + 1) * SR), 2))
-for name, t, g in json.load(open(cues)):
+HERE = os.path.dirname(os.path.abspath(__file__))
+for cue in json.load(open(cues)):
+    name, t, g = cue[:3]
+    if name.startswith('amb:'):
+        # ambiente en loop (earshot) de t a cue[3], con entrada y salida suaves de 1.5 s
+        x, sr = sf.read(f'{HERE}/sfx/amb/{name[4:]}.flac', always_2d=True)
+        if sr != SR: x = soxr.resample(x, sr, SR)
+        if x.shape[1] == 1: x = np.repeat(x, 2, 1)
+        st, en = int(t * SR), min(len(bed), int(cue[3] * SR))
+        n = max(0, en - st)
+        y = np.tile(x, (n // len(x) + 1, 1))[:n]
+        f = min(int(1.5 * SR), n // 2)
+        env = np.ones(n); env[:f] = np.linspace(0, 1, f); env[n - f:] = np.linspace(1, 0, f)
+        bed[st:en] += y * env[:, None] * 10 ** (g / 20)
+        continue
     x, sr = sf.read(glob.glob(f'{KIT}/sounds/*/{name}.wav')[0], always_2d=True)
     if sr != SR: x = soxr.resample(x, sr, SR)
     if x.shape[1] == 1: x = np.repeat(x, 2, 1)

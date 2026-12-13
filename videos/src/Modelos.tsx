@@ -77,66 +77,251 @@ const pastoTex = lienzo(512, 512, (g) => {
     g.stroke();
   }
 });
-// estela tallada: losa con relieve de figura y glifos (inspirada en el estilo izapeño, no copia de una estela en particular)
+// estela tallada: relieve con banda del cielo, árbol de la vida con raíces y aves, personaje con tocado de plumas
+// y greca abajo (inspirada en el estilo izapeño, no copia de una estela en particular)
 const estelaTex = lienzo(512, 1024, (g) => {
-  g.fillStyle = '#7a7466';
+  // piedra
+  const base = g.createLinearGradient(0, 0, 512, 1024);
+  base.addColorStop(0, '#8a8270');
+  base.addColorStop(1, '#6c6556');
+  g.fillStyle = base;
   g.fillRect(0, 0, 512, 1024);
-  for (let i = 0; i < 3000; i++) {
-    g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,255,255' : '0,0,0'},${0.04 + rnd(i * 2) * 0.06})`;
-    g.fillRect(rnd(i * 3) * 512, rnd(i * 4) * 1024, 3 + rnd(i * 5) * 8, 3 + rnd(i * 6) * 8);
+  for (let i = 0; i < 9000; i++) {
+    g.fillStyle = `rgba(${rnd(i) > 0.5 ? '255,250,235' : '20,16,10'},${0.03 + rnd(i * 2) * 0.07})`;
+    g.fillRect(rnd(i * 3) * 512, rnd(i * 4) * 1024, 1 + rnd(i * 5) * 5, 1 + rnd(i * 6) * 5);
   }
-  // relieve: trazo claro con sombra a un lado, como piedra tallada y gastada
-  g.strokeStyle = '#9a927e';
-  g.shadowColor = 'rgba(25,22,16,.85)';
-  g.shadowOffsetX = 5;
-  g.shadowOffsetY = 6;
-  g.shadowBlur = 4;
-  g.lineWidth = 16;
-  g.lineCap = 'round';
-  // banda del cielo arriba
-  g.beginPath();
-  g.moveTo(40, 150);
-  g.bezierCurveTo(150, 90, 360, 90, 472, 150);
-  g.stroke();
-  g.beginPath();
-  g.arc(256, 110, 30, 0, Math.PI * 2);
-  g.stroke();
-  // personaje de perfil con tocado
-  g.beginPath();
-  g.ellipse(230, 380, 60, 70, 0, 0, Math.PI * 2);
-  g.stroke();
-  g.beginPath();
-  g.moveTo(180, 320);
-  g.quadraticCurveTo(250, 220, 340, 260);
-  g.quadraticCurveTo(300, 300, 290, 330);
-  g.stroke();
-  g.beginPath();
-  g.moveTo(230, 450);
-  g.lineTo(220, 640);
-  g.lineTo(150, 800);
-  g.moveTo(220, 640);
-  g.lineTo(300, 800);
-  g.moveTo(225, 520);
-  g.lineTo(330, 470);
-  g.lineTo(380, 520);
-  g.stroke();
-  // árbol de la vida a la derecha
-  g.beginPath();
-  g.moveTo(400, 860);
-  g.lineTo(400, 560);
-  for (let k = 0; k < 4; k++) {
-    g.moveTo(400, 600 + k * 60);
-    g.quadraticCurveTo(440, 580 + k * 60, 460, 560 + k * 60);
-  }
-  g.stroke();
-  // banda de tierra abajo
-  g.strokeRect(40, 880, 432, 90);
-  for (let k = 0; k < 6; k++) {
+  const ALTO = '#a89f88';
+  const relieve = (pinta: () => void, lleno = true, ancho = 0) => {
+    g.save();
+    g.shadowColor = 'rgba(20,16,10,.9)';
+    g.shadowOffsetX = 5;
+    g.shadowOffsetY = 7;
+    g.shadowBlur = 5;
+    g.fillStyle = ALTO;
+    g.strokeStyle = ALTO;
+    g.lineWidth = ancho;
+    g.lineCap = 'round';
+    g.lineJoin = 'round';
     g.beginPath();
-    g.arc(80 + k * 70, 925, 18, 0, Math.PI * 2);
+    pinta();
+    if (lleno) g.fill();
+    else g.stroke();
+    g.restore();
+    // luz rasante arriba-izquierda del relieve
+    g.save();
+    g.globalCompositeOperation = 'source-atop';
+    g.restore();
+  };
+  const inciso = (pinta: () => void, ancho = 4) => {
+    g.save();
+    g.strokeStyle = 'rgba(55,48,38,.85)';
+    g.lineWidth = ancho;
+    g.lineCap = 'round';
+    g.beginPath();
+    pinta();
+    g.stroke();
+    g.restore();
+  };
+  const espiral = (cx: number, cy: number, r: number, vueltas: number, dir = 1) => {
+    for (let i = 0; i <= 60; i++) {
+      const a = (i / 60) * vueltas * Math.PI * 2 * dir;
+      const rr = r * (1 - i / 66);
+      const x = cx + Math.cos(a) * rr;
+      const y = cy + Math.sin(a) * rr;
+      if (i === 0) g.moveTo(x, y);
+      else g.lineTo(x, y);
+    }
+  };
+  // marco
+  relieve(() => {
+    g.rect(18, 18, 476, 988);
+    g.rect(40, 40, 432, 944);
+  }, false, 14);
+  // banda del cielo con remates de volutas (fauces estilizadas)
+  relieve(() => {
+    g.moveTo(52, 150);
+    g.bezierCurveTo(140, 78, 372, 78, 460, 150);
+    g.lineTo(460, 182);
+    g.bezierCurveTo(372, 112, 140, 112, 52, 182);
+    g.closePath();
+  });
+  relieve(() => espiral(84, 196, 34, 1.6, 1), false, 11);
+  relieve(() => espiral(428, 196, 34, 1.6, -1), false, 11);
+  inciso(() => {
+    for (let k = 0; k < 7; k++) {
+      g.moveTo(120 + k * 46, 112 - Math.sin((k / 6) * Math.PI) * 18);
+      g.lineTo(130 + k * 46, 136 - Math.sin((k / 6) * Math.PI) * 18);
+    }
+  }, 5);
+  // árbol de la vida: tronco, raíces y ramas con volutas
+  relieve(() => {
+    g.moveTo(300, 860);
+    g.bezierCurveTo(296, 760, 312, 560, 306, 420);
+    g.lineTo(346, 420);
+    g.bezierCurveTo(340, 560, 356, 760, 352, 860);
+    g.closePath();
+  });
+  relieve(() => {
+    g.moveTo(300, 850);
+    g.bezierCurveTo(270, 880, 230, 880, 214, 912);
+    g.moveTo(326, 852);
+    g.lineTo(326, 916);
+    g.moveTo(352, 850);
+    g.bezierCurveTo(382, 880, 422, 880, 438, 912);
+  }, false, 20);
+  relieve(() => {
+    g.moveTo(322, 470);
+    g.bezierCurveTo(300, 420, 250, 400, 236, 340);
+    g.moveTo(330, 470);
+    g.bezierCurveTo(356, 420, 410, 400, 420, 340);
+    g.moveTo(326, 430);
+    g.lineTo(326, 300);
+  }, false, 18);
+  relieve(() => espiral(236, 318, 26, 1.3, -1), false, 10);
+  relieve(() => espiral(420, 318, 26, 1.3, 1), false, 10);
+  // hojas (gotas) en la copa
+  for (let k = 0; k < 9; k++) {
+    const a = -Math.PI / 2 + (k - 4) * 0.32;
+    const cx = 326 + Math.cos(a) * 92;
+    const cy = 372 + Math.sin(a) * 92;
+    relieve(() => g.ellipse(cx, cy, 11, 22, a + Math.PI / 2, 0, Math.PI * 2));
+  }
+  // ave con alas abiertas en lo alto del árbol
+  relieve(() => {
+    g.moveTo(326, 236);
+    g.bezierCurveTo(290, 214, 262, 230, 238, 214);
+    g.bezierCurveTo(268, 252, 300, 254, 318, 262);
+    g.lineTo(310, 292);
+    g.lineTo(342, 292);
+    g.lineTo(334, 262);
+    g.bezierCurveTo(352, 254, 384, 252, 414, 214);
+    g.bezierCurveTo(390, 230, 362, 214, 326, 236);
+    g.closePath();
+  });
+  relieve(() => g.arc(326, 224, 15, 0, Math.PI * 2));
+  inciso(() => {
+    g.moveTo(326, 224);
+    g.lineTo(346, 230);
+    for (let k = 0; k < 4; k++) {
+      g.moveTo(276 - k * 9, 236 + k * 3);
+      g.lineTo(290 - k * 9, 248 + k * 3);
+      g.moveTo(376 + k * 9, 236 + k * 3);
+      g.lineTo(362 + k * 9, 248 + k * 3);
+    }
+  }, 4);
+  inciso(() => {
+    for (let k = 0; k < 6; k++) {
+      g.moveTo(312, 520 + k * 52);
+      g.quadraticCurveTo(326, 532 + k * 52, 340, 520 + k * 52);
+    }
+  }, 4);
+  // personaje sentado de perfil con tocado de plumas, ofrenda hacia el árbol
+  relieve(() => {
+    // tocado
+    for (let k = 0; k < 6; k++) {
+      const a = -2.5 + k * 0.28;
+      g.moveTo(150, 520);
+      g.ellipse(150 + Math.cos(a) * 70, 520 + Math.sin(a) * 70, 12, 40, a + Math.PI / 2, 0, Math.PI * 2);
+    }
+  });
+  relieve(() => {
+    // cabeza con nariz y mentón
+    g.moveTo(118, 540);
+    g.bezierCurveTo(116, 500, 186, 494, 196, 536);
+    g.lineTo(214, 556);
+    g.lineTo(196, 566);
+    g.bezierCurveTo(198, 590, 176, 600, 150, 598);
+    g.bezierCurveTo(124, 596, 118, 570, 118, 540);
+    g.closePath();
+    // cuerpo sentado
+    g.moveTo(112, 606);
+    g.bezierCurveTo(120, 600, 180, 600, 190, 612);
+    g.lineTo(200, 720);
+    g.bezierCurveTo(230, 724, 250, 740, 252, 770);
+    g.lineTo(104, 770);
+    g.bezierCurveTo(96, 720, 100, 650, 112, 606);
+    g.closePath();
+  });
+  relieve(() => {
+    // brazo extendido con vasija
+    g.moveTo(178, 640);
+    g.bezierCurveTo(210, 640, 236, 626, 262, 612);
+  }, false, 18);
+  relieve(() => g.ellipse(274, 600, 22, 18, 0, 0, Math.PI * 2));
+  inciso(() => {
+    g.moveTo(170, 540);
+    g.arc(166, 540, 5, 0, Math.PI * 2);
+    g.moveTo(180, 576);
+    g.lineTo(194, 574);
+    g.moveTo(130, 650);
+    g.lineTo(176, 650);
+    g.moveTo(126, 690);
+    g.lineTo(184, 690);
+    g.moveTo(254, 600);
+    g.lineTo(294, 600);
+  }, 4);
+  // voluta de palabra saliendo de la boca
+  relieve(() => espiral(236, 520, 18, 1.2, 1), false, 8);
+  // greca escalonada abajo
+  relieve(() => g.rect(52, 930, 408, 44));
+  inciso(() => {
+    for (let k = 0; k < 6; k++) {
+      const x = 62 + k * 68;
+      g.moveTo(x, 966);
+      g.lineTo(x, 948);
+      g.lineTo(x + 20, 948);
+      g.lineTo(x + 20, 938);
+      g.lineTo(x + 44, 938);
+      g.lineTo(x + 44, 958);
+      g.lineTo(x + 30, 958);
+    }
+  }, 5);
+  // desgaste: líquenes, grietas y erosión
+  for (let i = 0; i < 70; i++) {
+    const x = rnd(i * 11) * 512;
+    const y = rnd(i * 13) * 1024;
+    const r = 6 + rnd(i * 17) * 26;
+    g.fillStyle = rnd(i * 19) > 0.5 ? `rgba(200,205,170,${0.12 + rnd(i) * 0.15})` : `rgba(70,90,50,${0.12 + rnd(i * 2) * 0.18})`;
+    g.beginPath();
+    g.ellipse(x, y, r, r * 0.7, rnd(i * 3), 0, Math.PI * 2);
+    g.fill();
+  }
+  g.strokeStyle = 'rgba(30,24,18,.7)';
+  g.lineWidth = 2;
+  for (let i = 0; i < 5; i++) {
+    let x = rnd(i * 23) * 512;
+    let y = rnd(i * 29) * 1024;
+    g.beginPath();
+    g.moveTo(x, y);
+    for (let j = 0; j < 8; j++) {
+      x += (rnd(i * 31 + j) - 0.5) * 50;
+      y += 15 + rnd(i * 37 + j) * 25;
+      g.lineTo(x, y);
+    }
     g.stroke();
   }
+  // borde de abajo húmedo y oscuro (tierra)
+  const pie = g.createLinearGradient(0, 900, 0, 1024);
+  pie.addColorStop(0, 'rgba(40,30,18,0)');
+  pie.addColorStop(1, 'rgba(40,30,18,.55)');
+  g.fillStyle = pie;
+  g.fillRect(0, 900, 512, 124);
 });
+// tierra apisonada de la plaza, con piedritas y hojas secas
+const plazaTex = lienzo(1024, 1024, (g) => {
+  g.fillStyle = '#6e5a40';
+  g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 22000; i++) {
+    const x = rnd(i * 1.7) * 1024;
+    const y = rnd(i * 2.9) * 1024;
+    const r = 1 + rnd(i * 3.3) * 4;
+    const k = rnd(i * 4.1);
+    g.fillStyle = k < 0.1 ? 'rgba(200,185,150,.6)' : k < 0.16 ? 'rgba(90,110,50,.5)' : k < 0.2 ? 'rgba(130,80,40,.5)' : `hsla(${28 + rnd(i * 5) * 12},${25 + rnd(i * 6) * 15}%,${28 + rnd(i * 7) * 22}%,.5)`;
+    g.beginPath();
+    g.ellipse(x, y, r, r * 0.7, rnd(i * 8) * 3, 0, Math.PI * 2);
+    g.fill();
+  }
+}, [6, 6]);
 const piedraMat = (rep: [number, number], oscura = 0) => {
   const t = piedraBola(oscura);
   if (t) t.repeat.set(rep[0], rep[1]);
@@ -199,13 +384,24 @@ export const Estela: React.FC<{ position: [number, number, number]; giro?: numbe
   </group>
 );
 
-export const Izapa3D: React.FC<{ t: number; volcan?: boolean }> = ({ t, volcan = true }) => (
+export const Izapa3D: React.FC<{ t: number; volcan?: boolean; plaza?: boolean; aves?: number }> = ({ t, volcan = true, plaza = false, aves = 0 }) => (
   <group>
+    {plaza && (
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0.5]} receiveShadow>
+        <circleGeometry args={[7.2, 64]} />
+        <meshStandardMaterial map={plazaTex} roughness={1} bumpMap={plazaTex ?? undefined} bumpScale={0.4} />
+      </mesh>
+    )}
+    {Array.from({ length: aves }, (_, i) => {
+      const a = t * (0.18 + i * 0.03) + i * 2.1;
+      const r = 9 + i * 2.5;
+      return <PajaroReal key={`ave${i}`} t={t} fase={i * 1.7} escala={1.6} position={P(Math.cos(a) * r, 5 + i * 0.8 + Math.sin(t * 0.7 + i) * 0.4, Math.sin(a) * r - 2)} rumbo={P(-Math.sin(a), 0, Math.cos(a))} />;
+    })}
     <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
       <circleGeometry args={[60, 64]} />
       <meshStandardMaterial map={(() => { const x = pastoTex?.clone(); if (x) { x.repeat.set(40, 40); x.needsUpdate = true; } return x ?? null; })()} color="#8a9a68" roughness={0.95} />
     </mesh>
-    <Pasto n={30000} radio={16} alto={0.3} ancho={1} centro={[0, 0, 0]} hueco={0} />
+    <Pasto n={30000} radio={16} alto={0.3} ancho={1} centro={[0, 0, 0]} hueco={plaza ? 7.4 : 0} />
     <Plataforma ancho={7} fondo={7} alto={2.4} cuerpos={3} position={[0, 0, -4]} />
     <Plataforma ancho={4} fondo={9} alto={1.0} cuerpos={2} position={[-8, 0, 1]} giro={Math.PI / 2} />
     <Plataforma ancho={4} fondo={9} alto={1.0} cuerpos={2} position={[8, 0, 1]} giro={-Math.PI / 2} />
