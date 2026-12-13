@@ -13,6 +13,7 @@ import { TACANA_DEM } from './tacanaDem';
 import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
+import { Costa3D, TOMAS_COSTA } from './Costa';
 
 // "Tacaná, la casa de fuego". Voz de Antonio, sin música, subtítulos palabra por palabra.
 // Todo lo que dice la voz se ve: Chiapas en relieve (alturas reales), la placa de Cocos hundiéndose,
@@ -1449,6 +1450,28 @@ export const EPISODIOS: Episodio[] = [
       { l: 7, ...FIN(6) },
     ],
   },
+  // parte 7: los mokaya, la costa y el juego de pelota de Paso de la Amada
+  {
+    orden: [17, 17, 17, 17, 17, 17, 11, 17, 11],
+    rotulos: [
+      { l: 0, w: 'canchas', texto: '🏟️ JUEGO DE PELOTA', big: true, color: '#ffd84d' },
+      { l: 0, w: 'cuatrocientos', texto: 'HACE 3,400 AÑOS 🤯', fondo: '#9b1c23', fila: 2, giro: 2 },
+      { l: 1, w: 'mokaya', texto: '🌽 LOS MOKAYA', fondo: '#3a2a20', big: true },
+      { l: 1, w: 'gente', texto: '“LA GENTE DEL MAÍZ”', fondo: '#133621', fila: 2 },
+      { l: 2, w: 'manglar', texto: '🦐 ESTEROS Y MANGLAR', fondo: '#1d6a9a' },
+      { l: 2, w: 'sembraban', texto: '🌽 Y SU MILPA', fondo: '#133621', fila: 1, giro: 2 },
+      { l: 3, w: 'barro', texto: '🏺 DE LAS PRIMERAS OLLAS', fondo: '#7a1c0c' },
+      { l: 3, w: 'pulidas', texto: 'PULIDAS Y PINTADAS', fondo: '#3a2a20', fila: 1 },
+      { l: 4, w: 'cacao', texto: '🍫 ¡RESTOS DE CACAO!', big: true, color: '#ffd84d' },
+      { l: 4, w: 'antiguos', texto: 'DE LOS MÁS ANTIGUOS', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'amada', texto: 'PASO DE LA AMADA', fondo: '#3a2a20' },
+      { l: 5, w: 'ochenta', texto: '📏 ~80 M DE LARGO', fondo: '#133621', fila: 1 },
+      { l: 5, w: 'hule', texto: '⚫ PELOTA DE HULE', fondo: '#111', fila: 2, giro: 2 },
+      { l: 6, w: 'rambután', texto: '¡Y NUESTRO RAMBUTÁN!', color: '#ff6b74', big: true },
+      { l: 7, w: 'mexicas', texto: '¿QUÉ PRECIO LE PUSIERON? 👇', fondo: '#133621' },
+      { l: 7, ...FIN(7) },
+    ],
+  },
   // corto 1 (18:00): pregunta rápida con cuenta regresiva
   {
     orden: [6, 6, 7, 11, 11],
@@ -1563,6 +1586,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const real = !mapa && !diorama && esc <= 10;
   const reg = esc === 14;
   const izapa = esc === 16;
+  const costa = esc === 17;
   const t0li = li === 0 ? 0 : inicios[li] ?? 0;
   // sol de Izapa: en las líneas del mediodía sube hasta quedar justo encima
   const cenit = izapa ? (li === 0 ? k(t0li + 1, (inicios[1] ?? 12) - 2) : li === 5 ? k(W('cabeza', t0li, t0li + 9) - 1, W('cabeza', t0li, t0li + 9) + 1.5) : 0) : 0;
@@ -1584,6 +1608,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const lluviaF = esc === 10 ? k(s[10], s[10] + 1.5) * (1 - k(W('vida', s[10], s[10] + 3), W('vida', s[10], s[10] + 3) + 1.5) * 0.6) : 0;
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
   if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
+  if (costa) cielo = li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : li === 1 || li === 2 ? cieloEntre('amanecer', 'dia', li === 1 ? 0.2 : 0.6) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -1670,6 +1695,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
     const xr = li === 1 && ep?.rebobinar ? Easing.in(Easing.cubic)(k(t0li + 0.2, t1 - 0.1)) : x;
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), xr);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), xr);
+  } else if (costa) {
+    const t1 = inicios[li + 1] ?? t0li + 8;
+    const x = Easing.inOut(Easing.sin)(k(t0li, t1));
+    const [pa, pb, ma, mb] = TOMAS_COSTA[li] ?? TOMAS_COSTA[1];
+    pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), x);
+    mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), x);
   } else if (diorama) {
     const l = t - s[esc];
     if (esc === 2) {
@@ -1781,12 +1812,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0 }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
-        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa ? 0.45 : 1.1]} />
+        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa ? 0.45 : 1.1]} />
         <directionalLight
           position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
-          intensity={diorama ? 2.2 : izapa ? 0.25 : 2.6}
+          intensity={diorama ? 2.2 : izapa || costa ? 0.25 : 2.6}
           color={diorama ? '#fff1dd' : cielo.luz}
-          castShadow={!izapa}
+          castShadow={!izapa && !costa}
           shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
           shadow-bias={izapa ? -0.0004 : 0}
           shadow-normalBias={izapa ? 0.03 : 0}
@@ -1803,7 +1834,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <ChiapasRelieve t={t} brilloSoconusco={esc === 15 ? (li === 5 ? k((inicios[5] ?? 0) + 0.5, (inicios[5] ?? 0) + 2) : li > 5 ? 1 : 0) : esc >= 11 ? k(s[11], s[11] + 1.5) : 0} />
             {chiapas && (
               <>
-                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : 0.45} o={esc === 0 ? k(0.6, 1.4) : 1} />
+                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : esc === 15 ? (li === 4 ? 0.14 : 0.3) : 0.45} o={esc === 0 ? k(0.6, 1.4) : 1} />
                 {esc === 15 && ep?.vuelo && (() => {
                   const clave = ep.vuelo[li];
                   if (!clave || clave === 'tacana') return null;
@@ -1841,6 +1872,14 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <Nubes t={t} n={6} altura={12} dist={40} ancho={120} opacidad={0.6} tam={0.5} />
           </group>
         )}
+        {costa && (
+          <group>
+            <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#cfd8d0', 40, 170]} />
+            <Costa3D t={t} aves={li === 7 ? 0 : 3} />
+            <LuzSol position={li === 7 ? [18, 6, -10] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li === 3 || li === 4 ? 4 : 30} mapa={4096} />
+            <Sombras />
+          </group>
+        )}
         {izapa && (
           <group>
             <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 30, 110]} />
@@ -1860,7 +1899,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       </ThreeCanvas>
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
-      {izapa && (
+      {(izapa || costa) && (
         <>
           <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: li === 7 ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
           <Destello x={w * 0.62} y={h * 0.04} w={w} h={h} fuerza={0.25 + cenit * 0.6} />

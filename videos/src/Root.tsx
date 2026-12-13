@@ -26,13 +26,14 @@ import secreto3 from './guiones/secreto3.json';
 import secreto4 from './guiones/secreto4.json';
 import secreto5 from './guiones/secreto5.json';
 import secreto6 from './guiones/secreto6.json';
+import secreto7 from './guiones/secreto7.json';
 import cortoTacana1 from './guiones/cortoTacana1.json';
 import cortoTacana2 from './guiones/cortoTacana2.json';
-const SECRETOS = [secreto1, secreto2, secreto3, secreto4, secreto5, secreto6];
+const SECRETOS = [secreto1, secreto2, secreto3, secreto4, secreto5, secreto6, secreto7];
 const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPISODIOS[i]} />;
 const SECRETO_COMP = SECRETOS.map((_, i) => Secreto(i));
 // cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
-const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 6], [cortoTacana2, 7]];
+const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8]];
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';
