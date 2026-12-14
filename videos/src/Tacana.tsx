@@ -1578,7 +1578,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   };
   // en el vuelo (escena 15) las etiquetas 3D se apagan mientras hay un rótulo o la tarjeta final, para que no se encimen
   const libre =
-    ep && esc === 15
+    ep && (esc === 15 || esc === 11)
       ? (1 - Math.max(0, ...ep.rotulos.map((_, i) => { const [a, b] = ventana(i); return k(a - 0.3, a) * (1 - k(b, b + 0.3)); }))) * (1 - k(tCard - 0.4, tCard))
       : 1;
 
@@ -1862,23 +1862,23 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <ChiapasRelieve t={t} brilloSoconusco={esc === 15 ? (li === 5 ? k((inicios[5] ?? 0) + 0.5, (inicios[5] ?? 0) + 2) : li > 5 ? 1 : 0) : esc >= 11 ? k(s[11], s[11] + 1.5) : 0} />
             {chiapas && (
               <>
-                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : esc === 15 ? (li === 4 ? 0.14 : 0.3) : 0.45} o={esc === 0 ? k(0.6, 1.4) : libre} />
+                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : esc === 15 ? (li === 4 ? 0.14 : 0.3) : 0.45} o={esc === 0 ? k(0.6, 1.4) : esc === 15 && ep?.vuelo?.[li] === 'izapa' ? libre * (1 - k(inicios[li] ?? 0, (inicios[li] ?? 0) + 0.6)) : libre} />
                 {esc === 15 && ep?.vuelo && (() => {
                   const clave = ep.vuelo[li];
                   if (!clave || clave === 'tacana') return null;
                   const v = VUELO[clave];
                   const t0 = li === 0 ? 0 : inicios[li] ?? 0;
                   const tex = (etiquetas as unknown as Record<string, THREE.Texture | null>)[v.etiqueta];
-                  return <Etiqueta tex={tex} position={clave === 'arriba' ? P(0, 2.2, -1.2) : chiapas.punto(v.uv as unknown as number[], 0.55)} alto={clave === 'arriba' ? 0.8 : 0.3} o={k(t0 + 1, t0 + 1.8) * libre} />;
+                  return <Etiqueta tex={tex} position={clave === 'arriba' ? P(0, 2.2, -1.2) : chiapas.punto(v.uv as unknown as number[], 0.55)} alto={clave === 'arriba' ? 0.8 : clave === 'sumidero' ? 0.17 : 0.3} o={k(t0 + 1, t0 + 1.8) * libre} />;
                 })()}
                 {esc === 0 && <Etiqueta tex={etiquetas.chiapas} position={P(0, 2.2, -1.2)} alto={0.8} o={k(0.1, 0.6) * (1 - k(1.6, 2.4))} />}
-                {esc >= 11 && esc !== 15 && <Etiqueta tex={etiquetas.soconusco} position={chiapas.punto(CHIAPAS.puntos.tapachula, 0.6).add(P(-0.2, 0, 0.3))} alto={0.3} o={k(s[11] + 0.5, s[11] + 1.5)} />}
+                {esc >= 11 && esc !== 15 && <Etiqueta tex={etiquetas.soconusco} position={chiapas.punto(CHIAPAS.puntos.tapachula, 0.6).add(vert ? P(0.2, 0, 0.75) : P(-0.2, 0, 0.3))} alto={vert ? 0.26 : 0.3} o={k(s[11] + 0.5, s[11] + 1.5) * (ep ? 1 - k(tCard - 0.4, tCard) : 1)} />}
                 {arboles.map((a, i) => (
                   <Arbolito key={i} p={a.p} e={brotan(i % 4, a.orden)} esp={a.esp} sem={a.sem} />
                 ))}
                 {esc === 11 &&
                   ESPECIES.map((e, i) => (
-                    <Etiqueta key={i} tex={etiquetas.especies[i]} position={chiapas!.punto(CHIAPAS.puntos.tuxtlaChico, 0.5 + i * 0.16).add(P(-0.9 + i * 0.6, 0, 0.2))} alto={0.16} o={k(tEspecie[i], tEspecie[i] + 0.4)} />
+                    <Etiqueta key={i} tex={etiquetas.especies[i]} position={chiapas!.punto(CHIAPAS.puntos.tuxtlaChico, 0.5 + i * 0.16).add(vert ? P(-0.55 + i * 0.36, 0, 0.2) : P(-0.9 + i * 0.6, 0, 0.2))} alto={vert ? 0.13 : 0.16} o={k(tEspecie[i], tEspecie[i] + 0.4) * (ep ? 1 - k(tCard - 0.4, tCard) : 1)} />
                   ))}
               </>
             )}
