@@ -1553,6 +1553,34 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   // línea de la voz que suena ahora (para el vuelo de la escena 15)
   const li = Math.max(0, inicios.map((x, i) => (i === 0 ? 0 : x)).filter((x) => t >= x).length - 1);
   const lerp = (a: THREE.Vector3, b: THREE.Vector3, x: number) => a.clone().lerp(b, x);
+  // ventana [desde, hasta] de cada rótulo del episodio
+  const ventana = (i: number): [number, number] => {
+    const todos = ep!.rotulos;
+    const r = todos[i];
+    const tr = tramos.find((x) => r.l >= x.l0 && r.l <= x.l1);
+    const inicio = (x: Rotulo) => {
+      const a0 = (inicios[x.l] ?? 0) * (x.l === 0 ? 0 : 1);
+      return x.w ? W(x.w, a0, a0 + 0.3) - 0.1 : a0 + 0.3;
+    };
+    const filas = (x: Rotulo) => [x.fila ?? 0, (x.fila ?? 0) + (x.big ? 1 : 0)];
+    const [f0, f1] = filas(r);
+    const desde = inicio(r);
+    // se quita cuando termina su escena o cuando otro rótulo ocupa su lugar
+    const choca = todos.slice(i + 1).filter((x) => {
+      const [g0, g1] = filas(x);
+      return g0 <= f1 && g1 >= f0;
+    });
+    const siguiente = choca.length ? Math.min(...choca.map(inicio)) : Infinity;
+    // cada rótulo dura lo que dura su línea (los de fin de episodio, hasta la tarjeta)
+    const finLinea = r.texto.startsWith('CONTINUARÁ') ? Infinity : inicios[r.l + 1] ?? Infinity;
+    const hasta = Math.min(tr ? tr.b : desde + 4, tCard, siguiente, finLinea) - 0.2;
+    return [desde, hasta];
+  };
+  // en el vuelo (escena 15) las etiquetas 3D se apagan mientras hay un rótulo o la tarjeta final, para que no se encimen
+  const libre =
+    ep && esc === 15
+      ? (1 - Math.max(0, ...ep.rotulos.map((_, i) => { const [a, b] = ventana(i); return k(a - 0.3, a) * (1 - k(b, b + 0.3)); }))) * (1 - k(tCard - 0.4, tCard))
+      : 1;
 
   const etiquetas = useMemo(
     () => ({
@@ -1834,14 +1862,14 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <ChiapasRelieve t={t} brilloSoconusco={esc === 15 ? (li === 5 ? k((inicios[5] ?? 0) + 0.5, (inicios[5] ?? 0) + 2) : li > 5 ? 1 : 0) : esc >= 11 ? k(s[11], s[11] + 1.5) : 0} />
             {chiapas && (
               <>
-                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : esc === 15 ? (li === 4 ? 0.14 : 0.3) : 0.45} o={esc === 0 ? k(0.6, 1.4) : 1} />
+                <Etiqueta tex={etiquetas.tacana} position={chiapas.punto(CHIAPAS.puntos.tacana, 0.75)} alto={esc === 0 ? 0.32 : esc === 15 ? (li === 4 ? 0.14 : 0.3) : 0.45} o={esc === 0 ? k(0.6, 1.4) : libre} />
                 {esc === 15 && ep?.vuelo && (() => {
                   const clave = ep.vuelo[li];
                   if (!clave || clave === 'tacana') return null;
                   const v = VUELO[clave];
                   const t0 = li === 0 ? 0 : inicios[li] ?? 0;
                   const tex = (etiquetas as unknown as Record<string, THREE.Texture | null>)[v.etiqueta];
-                  return <Etiqueta tex={tex} position={clave === 'arriba' ? P(0, 2.2, -1.2) : chiapas.punto(v.uv as unknown as number[], 0.55)} alto={clave === 'arriba' ? 0.8 : 0.3} o={k(t0 + 1, t0 + 1.8)} />;
+                  return <Etiqueta tex={tex} position={clave === 'arriba' ? P(0, 2.2, -1.2) : chiapas.punto(v.uv as unknown as number[], 0.55)} alto={clave === 'arriba' ? 0.8 : 0.3} o={k(t0 + 1, t0 + 1.8) * libre} />;
                 })()}
                 {esc === 0 && <Etiqueta tex={etiquetas.chiapas} position={P(0, 2.2, -1.2)} alto={0.8} o={k(0.1, 0.6) * (1 - k(1.6, 2.4))} />}
                 {esc >= 11 && esc !== 15 && <Etiqueta tex={etiquetas.soconusco} position={chiapas.punto(CHIAPAS.puntos.tapachula, 0.6).add(P(-0.2, 0, 0.3))} alto={0.3} o={k(s[11] + 0.5, s[11] + 1.5)} />}
@@ -1916,24 +1944,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
 
       {/* rótulos */}
       {ep
-        ? ep.rotulos.map((r, i, todos) => {
-            const tr = tramos.find((x) => r.l >= x.l0 && r.l <= x.l1);
-            const inicio = (x: Rotulo) => {
-              const a0 = (inicios[x.l] ?? 0) * (x.l === 0 ? 0 : 1);
-              return x.w ? W(x.w, a0, a0 + 0.3) - 0.1 : a0 + 0.3;
-            };
-            const filas = (x: Rotulo) => [x.fila ?? 0, (x.fila ?? 0) + (x.big ? 1 : 0)];
-            const [f0, f1] = filas(r);
-            const desde = inicio(r);
-            // se quita cuando termina su escena o cuando otro rótulo ocupa su lugar
-            const choca = todos.slice(i + 1).filter((x) => {
-              const [g0, g1] = filas(x);
-              return g0 <= f1 && g1 >= f0;
-            });
-            const siguiente = choca.length ? Math.min(...choca.map(inicio)) : Infinity;
-            // cada rótulo dura lo que dura su línea (los de fin de episodio, hasta la tarjeta)
-            const finLinea = r.texto.startsWith('CONTINUARÁ') ? Infinity : inicios[r.l + 1] ?? Infinity;
-            const hasta = Math.min(tr ? tr.b : desde + 4, tCard, siguiente, finLinea) - 0.2;
+        ? ep.rotulos.map((r, i) => {
+            const [desde, hasta] = ventana(i);
             const size = r.big ? big : med * (r.texto.length > 28 ? 0.8 : 1);
             return (
               <Sello key={i} t={t} desde={desde} hasta={hasta} top={tituloTop + (r.fila ?? 0) * big * 1.08} size={size} fondo={r.fondo} color={r.color} giro={r.giro}>
@@ -2002,7 +2014,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <Regla valor={`${metros.toLocaleString('en-US')} M`} sub="SOBRE EL NIVEL DEL MAR" o={esc === 6 ? k(s[6], s[6] + 0.4) : 0} u={u} top={tituloTop - 10 * u} />
 
       <Subtitulos t={t} palabras={palabras} hasta={s[13]} top={subTop} size={(hor ? 62 : 74) * u} />
-      <CierreSerie t={t} desde={s[13]} fondo="radial-gradient(circle at 50% 40%, #4a1a0c, #0a0503 75%)" />
+      <CierreSerie t={t} desde={s[13]} velo={ep ? 0.95 : 0.86} fondo="radial-gradient(circle at 50% 40%, #4a1a0c, #0a0503 75%)" />
       {ep && <BotonesFinal t={t} desde={W('continuará', 0, tCard - 4) - 0.3} u={u} w={w} h={h} hor={hor} />}
       <div style={{ position: 'absolute', bottom: 0, height: 0, fontFamily: TEXTO }} />
     </AbsoluteFill>
