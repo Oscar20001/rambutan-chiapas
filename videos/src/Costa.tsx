@@ -260,7 +260,7 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
   const by = 0.16 + Math.abs(Math.sin(fase * Math.PI * 9)) * 1.1 * (1 - fase * 0.5);
   const bote = Math.floor(fase * 9) / 9;
   const edadBote = (fase - bote) * 12;
-  const arbolesCancha = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ x: -42 + (i % 15) * 6 + rnd(i * 9) * 3, z: CANCHA_Z + (i < 15 ? -15 - rnd(i) * 5 : 15 + rnd(i) * 5), s: 1.1 + rnd(i * 4) * 0.8, sem: rnd(i * 6) })), []);
+  const arbolesCancha = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ x: -42 + (i % 15) * 6 + rnd(i * 9) * 3, z: CANCHA_Z + (i < 15 ? -9 - rnd(i) * 2 : 15 + rnd(i) * 5), s: 1.1 + rnd(i * 4) * 0.8, sem: rnd(i * 6) })), []);
   return (
     <group>
       {/* suelo y estero */}
@@ -338,7 +338,7 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
 
 // tomas de cámara por línea de voz: [desde, hasta, mira desde, mira hasta]
 export const TOMAS_COSTA: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[-22, 0.35, CANCHA_Z + 1.4], [-38, 2.6, CANCHA_Z + 2.4], [-4, 0.5, CANCHA_Z], [6, 0.4, CANCHA_Z]],
+  0: [[-20, 1.4, CANCHA_Z + 3.4], [-34, 3.4, CANCHA_Z + 4.4], [-4, 0.2, CANCHA_Z - 0.6], [6, 0.2, CANCHA_Z - 0.4]],
   1: [[-12, 6, 8], [6, 4.5, 6], [-4, 0.5, -16], [2, 0.5, -16]],
   2: [[-9, 1.7, -0.5], [1, 1.3, -2.2], [-5, 0.3, -6], [3, 0.3, -7]],
   3: [[OLLA[0] - 1.4, 0.9, OLLA[2] + 1.6], [OLLA[0] + 0.6, 0.7, OLLA[2] + 1.4], [OLLA[0], 0.3, OLLA[2]], [OLLA[0], 0.3, OLLA[2]]],
