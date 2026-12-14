@@ -36,6 +36,31 @@ const arenaTex = lienzo(1024, 1024, (g) => {
   }
 }, [30, 30]);
 
+// tierra apisonada en capas (taludes de la cancha) y barro del callejón
+const tierraTex = lienzo(512, 512, (g) => {
+  g.fillStyle = '#8a5f3c';
+  g.fillRect(0, 0, 512, 512);
+  for (let y = 0; y < 512; y += 6 + rnd(y) * 14) {
+    g.fillStyle = `hsla(${22 + rnd(y * 3) * 14},${30 + rnd(y * 5) * 20}%,${28 + rnd(y * 7) * 22}%,.55)`;
+    g.fillRect(0, y, 512, 3 + rnd(y * 2) * 8);
+  }
+  for (let i = 0; i < 9000; i++) {
+    const k = rnd(i * 2.3);
+    g.fillStyle = k < 0.15 ? 'rgba(210,190,150,.6)' : k < 0.25 ? 'rgba(40,30,20,.5)' : `hsla(${20 + rnd(i * 5) * 15},30%,${30 + rnd(i * 7) * 25}%,.5)`;
+    g.beginPath();
+    g.ellipse(rnd(i * 1.1) * 512, rnd(i * 1.9) * 512, 1 + rnd(i * 3) * 3, 1 + rnd(i * 4) * 2, 0, 0, Math.PI * 2);
+    g.fill();
+  }
+}, [0.35, 0.6]);
+const barroTex = lienzo(512, 512, (g) => {
+  g.fillStyle = '#b48455';
+  g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 12000; i++) {
+    g.fillStyle = `hsla(${25 + rnd(i * 5) * 12},${28 + rnd(i * 6) * 15}%,${45 + rnd(i * 7) * 20}%,.45)`;
+    g.fillRect(rnd(i * 1.3) * 512, rnd(i * 2.7) * 512, 1 + rnd(i * 3) * 3, 1 + rnd(i * 4) * 3);
+  }
+}, [20, 2]);
+
 // barro rojo pulido con bandas pintadas (estilo de las ollas tempranas de la costa)
 const ollaTex = lienzo(1024, 512, (g) => {
   const gr = g.createLinearGradient(0, 0, 0, 512);
@@ -160,35 +185,64 @@ const Milpa: React.FC<{ t: number; centro: [number, number, number]; n?: number 
   </group>
 );
 
-const taludMat = (() => {
-  const t = arenaTex?.clone();
-  if (t) {
-    t.repeat.set(0.25, 0.25);
-    t.needsUpdate = true;
-  }
-  return new THREE.MeshStandardMaterial({ color: '#b09070', roughness: 1, map: t ?? null });
-})();
-// cancha de juego de pelota: dos montículos alargados de tierra, con un callejón en medio (~80 x 8 m)
-const Monticulo: React.FC<{ z: number }> = ({ z }) => {
+const taludMat = new THREE.MeshStandardMaterial({ color: '#d8b48c', roughness: 1, map: tierraTex });
+// cancha de juego de pelota: dos montículos alargados de tierra, con banqueta hacia el callejón (~80 x 8 m)
+const banquetaMat = new THREE.MeshStandardMaterial({ color: '#e6cfa6', roughness: 0.9, map: barroTex });
+const Monticulo: React.FC<{ z: number; lado: 1 | -1 }> = ({ z, lado }) => {
   const geo = useMemo(() => {
+    // perfil: talud exterior, corona, talud interior y una banqueta baja junto al callejón
     const s = new THREE.Shape();
-    s.moveTo(-2.6, 0);
-    s.lineTo(-1.2, 2.0);
-    s.lineTo(1.2, 2.0);
-    s.lineTo(2.6, 0);
+    s.moveTo(-2.8, 0);
+    s.lineTo(-1.3, 2.1);
+    s.lineTo(1.0, 2.1);
+    s.lineTo(1.9, 0.75);
+    s.lineTo(2.7, 0.7);
+    s.lineTo(2.8, 0);
     s.closePath();
     const g = new THREE.ExtrudeGeometry(s, { depth: 80, bevelEnabled: false });
     g.translate(0, 0, -40);
     g.rotateY(Math.PI / 2);
     return g;
   }, []);
+  const piedras = useMemo(() => Array.from({ length: 70 }, (_, i) => ({ x: -39 + rnd(i * 7 + z) * 78, d: 2.9 + rnd(i * 3 + z) * 0.5, s: 0.08 + rnd(i * 5 + z) * 0.14, r: rnd(i * 11) * 3 })), [z]);
   return (
-    <group position={[0, 0, z]}>
+    <group position={[0, 0, z]} scale={[1, 1, -lado]}>
       <mesh geometry={geo} castShadow receiveShadow material={taludMat} />
-      <mesh position={[0, 2.01, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
-        <planeGeometry args={[80, 2.4]} />
-        <meshStandardMaterial color="#7d9a4e" roughness={1} map={arenaTex ?? undefined} />
+      {/* banqueta enlucida junto al callejón */}
+      <mesh position={[0, 0.715, -2.3]} receiveShadow castShadow material={banquetaMat}>
+        <boxGeometry args={[80, 0.06, 0.82]} />
       </mesh>
+      <mesh position={[0, 2.11, 0.15]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[80, 2.3]} />
+        <meshStandardMaterial color="#6f8f45" roughness={1} map={arenaTex ?? undefined} />
+      </mesh>
+      {/* piedras de río sueltas al pie del talud */}
+      {piedras.map((p, i) => (
+        <mesh key={i} position={[p.x, p.s * 0.4, -p.d]} rotation={[p.r, p.r * 2, 0]} scale={[1, 0.6, 0.8]} castShadow receiveShadow>
+          <icosahedronGeometry args={[p.s, 0]} />
+          <meshStandardMaterial color={`hsl(30, 8%, ${42 + rnd(i * 13) * 20}%)`} roughness={0.9} flatShading />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+
+// polvo que levanta la pelota en cada bote
+const Polvo: React.FC<{ x: number; z: number; edad: number }> = ({ x, z, edad }) => {
+  if (edad < 0 || edad > 0.9) return null;
+  const v = edad / 0.9;
+  return (
+    <group position={[x, 0.05, z]}>
+      {Array.from({ length: 7 }, (_, i) => {
+        const a = (i / 7) * Math.PI * 2 + i;
+        const r = 0.12 + v * (0.35 + rnd(i) * 0.3);
+        return (
+          <mesh key={i} position={[Math.cos(a) * r, 0.05 + v * 0.25 * (0.5 + rnd(i * 2)), Math.sin(a) * r]}>
+            <sphereGeometry args={[0.09 + v * 0.22, 8, 6]} />
+            <meshStandardMaterial color="#d9c4a0" transparent opacity={0.45 * (1 - v)} depthWrite={false} roughness={1} />
+          </mesh>
+        );
+      })}
     </group>
   );
 };
@@ -199,9 +253,14 @@ export const OLLA: [number, number, number] = [-14, 0.32, 4];
 export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 }) => {
   const mangles = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: -40 + i * 3.2 + (rnd(i) - 0.5) * 2, z: -9 - rnd(i * 2) * 4, s: 0.9 + rnd(i * 3) * 0.7, sem: rnd(i * 5) })), []);
   // pelota de hule que rebota por el callejón
-  const fase = ((t * 5) % 60) / 60;
-  const bx = -30 + fase * 60;
-  const by = 0.15 + Math.abs(Math.sin(fase * Math.PI * 9)) * 0.9 * (1 - fase * 0.5);
+  // viene hacia la cámara de la primera toma (x de +30 a -30, 5 m/s)
+  const fase = ((t * 5 + 22) % 60) / 60;
+  const bxDe = (f: number) => 30 - f * 60;
+  const bx = bxDe(fase);
+  const by = 0.16 + Math.abs(Math.sin(fase * Math.PI * 9)) * 1.1 * (1 - fase * 0.5);
+  const bote = Math.floor(fase * 9) / 9;
+  const edadBote = (fase - bote) * 12;
+  const arbolesCancha = useMemo(() => Array.from({ length: 30 }, (_, i) => ({ x: -42 + (i % 15) * 6 + rnd(i * 9) * 3, z: CANCHA_Z + (i < 15 ? -15 - rnd(i) * 5 : 15 + rnd(i) * 5), s: 1.1 + rnd(i * 4) * 0.8, sem: rnd(i * 6) })), []);
   return (
     <group>
       {/* suelo y estero */}
@@ -250,12 +309,24 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
         </mesh>
       ))}
       {/* cancha de Paso de la Amada */}
-      <Monticulo z={CANCHA_Z - 6.6} />
-      <Monticulo z={CANCHA_Z + 6.6} />
-      <mesh position={[bx, by, CANCHA_Z]} castShadow>
+      {/* piso del callejón: barro apisonado */}
+      <mesh position={[0, 0.012, CANCHA_Z]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+        <planeGeometry args={[80, 8]} />
+        <meshStandardMaterial map={barroTex} color="#f0d8b0" roughness={0.95} />
+      </mesh>
+      <Monticulo z={CANCHA_Z - 6.6} lado={-1} />
+      <Monticulo z={CANCHA_Z + 6.6} lado={1} />
+      {[-34, -22, -10, 2, 14, 26].flatMap((x, i) => [-11, 11].map((dz) => (
+        <Pasto key={`pc${i}${dz}`} n={900} radio={3.2} alto={0.3} ancho={1} centro={[x + rnd(i) * 3, 0, CANCHA_Z + dz]} hueco={0} />
+      )))}
+      {arbolesCancha.map((m, i) => (
+        <Mangle key={`ac${i}`} position={[m.x, 0, m.z]} s={m.s} sem={m.sem} />
+      ))}
+      <mesh position={[bx, by, CANCHA_Z]} rotation={[0, 0, t * 6]} castShadow>
         <sphereGeometry args={[0.16, 24, 16]} />
         <meshStandardMaterial color="#1e1a16" roughness={0.45} />
       </mesh>
+      <Polvo x={bxDe(bote)} z={CANCHA_Z} edad={edadBote} />
       {Array.from({ length: aves }, (_, i) => {
         const a = t * (0.15 + i * 0.03) + i * 2.1;
         const r = 14 + i * 3;
@@ -267,11 +338,11 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
 
 // tomas de cámara por línea de voz: [desde, hasta, mira desde, mira hasta]
 export const TOMAS_COSTA: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[-38, 1.0, CANCHA_Z + 1], [-12, 1.8, CANCHA_Z], [-20, 0.5, CANCHA_Z], [8, 0.6, CANCHA_Z]],
+  0: [[-22, 0.35, CANCHA_Z + 1.4], [-38, 2.6, CANCHA_Z + 2.4], [-4, 0.5, CANCHA_Z], [6, 0.4, CANCHA_Z]],
   1: [[-12, 6, 8], [6, 4.5, 6], [-4, 0.5, -16], [2, 0.5, -16]],
   2: [[-9, 1.7, -0.5], [1, 1.3, -2.2], [-5, 0.3, -6], [3, 0.3, -7]],
   3: [[OLLA[0] - 1.4, 0.9, OLLA[2] + 1.6], [OLLA[0] + 0.6, 0.7, OLLA[2] + 1.4], [OLLA[0], 0.3, OLLA[2]], [OLLA[0], 0.3, OLLA[2]]],
   4: [[OLLA[0] + 0.9, 0.7, OLLA[2] + 0.9], [OLLA[0] + 0.45, 0.5, OLLA[2] + 0.55], [OLLA[0], 0.28, OLLA[2]], [OLLA[0] + 0.1, 0.2, OLLA[2]]],
-  5: [[-46, 2.5, CANCHA_Z + 1.5], [-34, 15, CANCHA_Z + 26], [0, 0.5, CANCHA_Z], [4, 0, CANCHA_Z]],
+  5: [[-24, 3.0, CANCHA_Z - 6.4], [-36, 13, CANCHA_Z + 16], [6, 0.5, CANCHA_Z], [2, 0, CANCHA_Z]],
   7: [[8, 3.2, 8], [0, 2.4, 1], [0, 1, -20], [0, 1, -22]],
 };

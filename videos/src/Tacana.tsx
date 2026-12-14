@@ -1636,7 +1636,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const lluviaF = esc === 10 ? k(s[10], s[10] + 1.5) * (1 - k(W('vida', s[10], s[10] + 3), W('vida', s[10], s[10] + 3) + 1.5) * 0.6) : 0;
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
   if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
-  if (costa) cielo = li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : li === 1 || li === 2 ? cieloEntre('amanecer', 'dia', li === 1 ? 0.2 : 0.6) : cieloEntre('dia', 'dia', 0);
+  if (costa) cielo = li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : li === 1 || li === 2 ? cieloEntre('amanecer', 'dia', li === 1 ? 0.2 : 0.6) : li === 0 || li === 5 ? cieloEntre('atardecer', 'dia', 0.55) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -1902,9 +1902,9 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
         {costa && (
           <group>
-            <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#cfd8d0', 40, 170]} />
+            <fog attach="fog" args={[li === 7 ? '#3a2a30' : li === 0 || li === 5 ? '#e8cfa8' : '#cfd8d0', li === 0 || li === 5 ? 60 : 40, li === 0 || li === 5 ? 240 : 170]} />
             <Costa3D t={t} aves={li === 7 ? 0 : 3} />
-            <LuzSol position={li === 7 ? [18, 6, -10] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li === 3 || li === 4 ? 4 : 30} mapa={4096} />
+            <LuzSol position={li === 7 ? [18, 6, -10] : li === 0 || li === 5 ? [5, 7, -16] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li === 3 || li === 4 ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
         )}
