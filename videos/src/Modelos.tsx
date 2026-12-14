@@ -438,6 +438,7 @@ export const Izapa3D: React.FC<{ t: number; volcan?: boolean; plaza?: boolean; a
         </mesh>
       </group>
     )}
+    <SelvaIzapa />
     <Nubes t={t} n={7} altura={22} dist={80} ancho={160} opacidad={0.7} tam={0.7} />
   </group>
 );
@@ -804,3 +805,92 @@ export const Vitrina: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+// ---------- selva alrededor: ceibas, copas de varios verdes y palmas, todo en una sola geometría ----------
+const juntar = (partes: { g: THREE.BufferGeometry; c: THREE.Color }[]) => {
+  const total = partes.reduce((n, p) => n + p.g.attributes.position.count, 0);
+  const pos = new Float32Array(total * 3);
+  const nor = new Float32Array(total * 3);
+  const col = new Float32Array(total * 3);
+  const idx: number[] = [];
+  let o = 0;
+  partes.forEach(({ g, c }) => {
+    const q = g.index ? g : g;
+    pos.set(q.attributes.position.array as Float32Array, o * 3);
+    nor.set(q.attributes.normal.array as Float32Array, o * 3);
+    for (let i = 0; i < q.attributes.position.count; i++) col.set([c.r, c.g, c.b], (o + i) * 3);
+    if (q.index) for (let i = 0; i < q.index.count; i++) idx.push(q.index.array[i] + o);
+    else for (let i = 0; i < q.attributes.position.count; i++) idx.push(o + i);
+    o += q.attributes.position.count;
+  });
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+  out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  out.setIndex(idx);
+  return out;
+};
+const VERDES_SELVA = ['#1f4a1c', '#2a5c22', '#356b28', '#24521e', '#3f7a2c', '#2d5f2a', '#4a7d30'].map((c) => new THREE.Color(c));
+export const selvaGeo = (o: { centro?: [number, number]; rMin: number; rMax: number; n: number; semilla?: number; bajoHacia?: number; libre?: (x: number, z: number) => boolean }) => {
+  const [cx, cz] = o.centro ?? [0, 0];
+  const sem = o.semilla ?? 1;
+  const partes: { g: THREE.BufferGeometry; c: THREE.Color }[] = [];
+  const tronco = new THREE.CylinderGeometry(0.12, 0.22, 1, 6, 1);
+  tronco.translate(0, 0.5, 0);
+  const copa = new THREE.IcosahedronGeometry(1, 1);
+  const hoja = new THREE.ConeGeometry(0.35, 2.2, 4, 1);
+  hoja.rotateZ(Math.PI / 2);
+  hoja.translate(1.1, 0, 0);
+  hoja.scale(1, 0.18, 1);
+  for (let i = 0; i < o.n; i++) {
+    const a = rnd(i * 3.1 + sem) * Math.PI * 2;
+    const r = o.rMin + Math.sqrt(rnd(i * 5.7 + sem)) * (o.rMax - o.rMin);
+    const x = cx + Math.cos(a) * r;
+    const z = cz + Math.sin(a) * r;
+    if (o.libre && o.libre(x, z)) continue;
+    // hacia el volcán (o lo que haya que ver) los árboles son más bajitos
+    const bajo = o.bajoHacia === undefined ? 1 : 0.55 + 0.45 * Math.min(1, Math.abs(Math.atan2(Math.sin(a - o.bajoHacia), Math.cos(a - o.bajoHacia))) / 0.9);
+    const tipo = rnd(i * 7.3 + sem);
+    const verde = VERDES_SELVA[Math.floor(rnd(i * 2.2 + sem) * VERDES_SELVA.length)].clone().multiplyScalar(0.85 + rnd(i * 4.1) * 0.3);
+    if (tipo < 0.18) {
+      // palma
+      const h = (3 + rnd(i * 9.1) * 3) * bajo;
+      const tr = tronco.clone();
+      tr.scale(0.6, h, 0.6);
+      tr.translate(x, 0, z);
+      partes.push({ g: tr, c: new THREE.Color('#6b5a44') });
+      for (let j = 0; j < 7; j++) {
+        const hj = hoja.clone();
+        hj.rotateZ(-0.35 - rnd(i * 3 + j) * 0.35);
+        hj.rotateY(j * 0.9 + rnd(i) * 2);
+        hj.translate(x, h, z);
+        partes.push({ g: hj, c: verde.clone().lerp(new THREE.Color('#5a8a2c'), 0.35) });
+      }
+    } else {
+      // árbol de copa ancha (las ceibas son las más altas)
+      const ceiba = tipo > 0.9;
+      const h = (ceiba ? 7 + rnd(i) * 3 : 3 + rnd(i * 6.6) * 3.5) * bajo;
+      const tr = tronco.clone();
+      tr.scale(ceiba ? 1.6 : 1, h, ceiba ? 1.6 : 1);
+      tr.translate(x, 0, z);
+      partes.push({ g: tr, c: new THREE.Color(ceiba ? '#8a8270' : '#5a4632') });
+      const nb = ceiba ? 6 : 3 + Math.floor(rnd(i * 8.8) * 3);
+      const rc = (ceiba ? 2.6 : 1.3 + rnd(i * 1.9) * 0.9) * bajo;
+      for (let j = 0; j < nb; j++) {
+        const c = copa.clone();
+        const s = rc * (0.6 + rnd(i * 11 + j) * 0.5);
+        c.scale(s, s * (ceiba ? 0.45 : 0.75), s);
+        c.translate(x + Math.cos(j * 2.3 + i) * rc * 0.7, h + rnd(i * 13 + j) * rc * 0.4, z + Math.sin(j * 2.3 + i) * rc * 0.7);
+        partes.push({ g: c, c: verde.clone().multiplyScalar(0.9 + rnd(i * 17 + j) * 0.25) });
+      }
+    }
+  }
+  return juntar(partes);
+};
+// sin árboles donde pasan las cámaras (frente a la plaza)
+const selvaIzapa = selvaGeo({ rMin: 15, rMax: 42, n: 600, semilla: 3, bajoHacia: Math.atan2(-70, 18), libre: (x, z) => z > 3 && z < 34 && x > -26 && x < 16 });
+export const SelvaIzapa: React.FC = () => (
+  <mesh geometry={selvaIzapa} castShadow receiveShadow>
+    <meshStandardMaterial vertexColors roughness={0.9} flatShading />
+  </mesh>
+);

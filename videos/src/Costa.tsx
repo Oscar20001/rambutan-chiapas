@@ -5,7 +5,7 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { rnd } from './Naturaleza';
 import { Pasto } from './Realismo';
-import { Agua, PajaroReal } from './Modelos';
+import { Agua, PajaroReal, selvaGeo } from './Modelos';
 
 const P = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 
@@ -250,6 +250,8 @@ const Polvo: React.FC<{ x: number; z: number; edad: number }> = ({ x, z, edad })
 export const CANCHA_Z = 20;
 export const OLLA: [number, number, number] = [-14, 0.32, 4];
 
+// selva baja de la costa al fondo (no en el estero ni donde pasan las cámaras)
+const selvaCosta = selvaGeo({ centro: [0, 12], rMin: 48, rMax: 90, n: 700, semilla: 7, libre: (x, z) => z < -6 })
 export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 }) => {
   const mangles = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: -40 + i * 3.2 + (rnd(i) - 0.5) * 2, z: -9 - rnd(i * 2) * 4, s: 0.9 + rnd(i * 3) * 0.7, sem: rnd(i * 5) })), []);
   // pelota de hule que rebota por el callejón
@@ -266,11 +268,15 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
       {/* suelo y estero */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
         <circleGeometry args={[120, 64]} />
-        <meshStandardMaterial map={arenaTex} roughness={1} />
+        <meshStandardMaterial map={arenaTex} color="#8fa860" roughness={1} />
       </mesh>
       <Agua t={t} tam={120} position={[0, 0.05, -70]} color="#2f6a68" />
+      <mesh geometry={selvaCosta} castShadow receiveShadow>
+        <meshStandardMaterial vertexColors roughness={0.9} flatShading />
+      </mesh>
       <Pasto n={16000} radio={18} alto={0.35} ancho={1} centro={[24, 0, 4]} hueco={0} />
       <Pasto n={9000} radio={14} alto={0.3} ancho={1} centro={[-26, 0, 6]} hueco={0} />
+      <Pasto n={9000} radio={8} alto={0.32} ancho={1} centro={[17, 0, 8]} hueco={0} />
       {mangles.map((m, i) => (
         <Mangle key={i} position={[m.x, 0, m.z]} s={m.s} sem={m.sem} />
       ))}
@@ -340,7 +346,7 @@ export const Costa3D: React.FC<{ t: number; aves?: number }> = ({ t, aves = 3 })
 export const TOMAS_COSTA: Record<number, [number[], number[], number[], number[]]> = {
   0: [[-20, 1.4, CANCHA_Z + 3.4], [-34, 3.4, CANCHA_Z + 4.4], [-4, 0.2, CANCHA_Z - 0.6], [6, 0.2, CANCHA_Z - 0.4]],
   1: [[-12, 6, 8], [6, 4.5, 6], [-4, 0.5, -16], [2, 0.5, -16]],
-  2: [[-9, 1.7, -0.5], [1, 1.3, -2.2], [-5, 0.3, -6], [3, 0.3, -7]],
+  2: [[-9, 1.7, -0.5], [2, 1.7, -3.2], [-5, 0.3, -6], [10, 0.9, 2]],
   3: [[OLLA[0] - 1.4, 0.9, OLLA[2] + 1.6], [OLLA[0] + 0.6, 0.7, OLLA[2] + 1.4], [OLLA[0], 0.3, OLLA[2]], [OLLA[0], 0.3, OLLA[2]]],
   4: [[OLLA[0] + 0.9, 0.7, OLLA[2] + 0.9], [OLLA[0] + 0.45, 0.5, OLLA[2] + 0.55], [OLLA[0], 0.28, OLLA[2]], [OLLA[0] + 0.1, 0.2, OLLA[2]]],
   5: [[-24, 3.0, CANCHA_Z - 6.4], [-36, 13, CANCHA_Z + 16], [6, 0.5, CANCHA_Z], [2, 0, CANCHA_Z]],

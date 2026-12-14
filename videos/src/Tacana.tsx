@@ -200,12 +200,12 @@ const chiapas = (() => {
   const col: number[] = [];
   const idx: number[] = [];
   const tintes: [number, string][] = [
-    [0, '#2f6a34'],
-    [300, '#3f7d38'],
-    [800, '#6f9443'],
-    [1400, '#a9a457'],
-    [2100, '#9b7b4c'],
-    [3000, '#7a685a'],
+    [0, '#5f8a3c'],
+    [120, '#3f7432'],
+    [700, '#2f6429'],
+    [1400, '#3c6a30'],
+    [2200, '#4d6436'],
+    [3000, '#6b6852'],
     [3800, '#d9d3c9'],
   ];
   const tinte = (a: number) => {
@@ -259,6 +259,9 @@ const chiapas = (() => {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  const uvs: number[] = [];
+  for (let r = 0; r < m; r++) for (let c = 0; c < n; c++) uvs.push((c / (n - 1)) * 1.5, (r / (m - 1)) * 1.45);
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   // base de la maqueta (el grosor que se ve en los costados)
@@ -273,7 +276,198 @@ const chiapas = (() => {
   };
   const punto = (uv: number[], sobre = 0) => P((uv[0] - 0.5) * MAPA_W, altura(uv[0], uv[1]) + sobre, (uv[1] - 0.5) * D);
   const dentroUV = (u: number, v: number) => dentro(Math.round(v * (m - 1)) * n + Math.round(u * (n - 1)));
-  return { g, base, punto, D, dentroUV };
+  return { g, base, punto, D, dentroUV, alt, n, m, dentro };
+})();
+
+// ---------- ríos reales: salen del relieve (inundación por prioridad + acumulación de flujo) ----------
+const ALTO_MAPA = (a: number) => (a / 4200) * MAPA_EXAG;
+const chiapasVida = (() => {
+  if (!chiapas) return null;
+  const { alt, n, m, dentro, D } = chiapas;
+  const N = n * m;
+  const lleno = new Float32Array(N);
+  const rec = new Int32Array(N).fill(-1);
+  const visto = new Uint8Array(N);
+  const orden: number[] = [];
+  // montículo mínimo
+  const heap: number[] = [];
+  const push = (i: number) => {
+    heap.push(i);
+    let c = heap.length - 1;
+    while (c > 0) {
+      const pp = (c - 1) >> 1;
+      if (lleno[heap[pp]] <= lleno[heap[c]]) break;
+      [heap[pp], heap[c]] = [heap[c], heap[pp]];
+      c = pp;
+    }
+  };
+  const pop = () => {
+    const top = heap[0];
+    const last = heap.pop()!;
+    if (heap.length) {
+      heap[0] = last;
+      let c = 0;
+      for (;;) {
+        const l = c * 2 + 1;
+        const r = l + 1;
+        let mn = c;
+        if (l < heap.length && lleno[heap[l]] < lleno[heap[mn]]) mn = l;
+        if (r < heap.length && lleno[heap[r]] < lleno[heap[mn]]) mn = r;
+        if (mn === c) break;
+        [heap[mn], heap[c]] = [heap[c], heap[mn]];
+        c = mn;
+      }
+    }
+    return top;
+  };
+  const vec = [-1, 1, -n, n, -n - 1, -n + 1, n - 1, n + 1];
+  const vecino = (i: number, k: number) => {
+    const c = i % n;
+    const r = (i / n) | 0;
+    const dc = [-1, 1, 0, 0, -1, 1, -1, 1][k];
+    const dr = [0, 0, -1, 1, -1, -1, 1, 1][k];
+    if (c + dc < 0 || c + dc >= n || r + dr < 0 || r + dr >= m) return -1;
+    return i + vec[k];
+  };
+  // las salidas: celdas dentro del estado que tocan el mar o la orilla
+  for (let i = 0; i < N; i++) {
+    if (!dentro(i)) continue;
+    let orilla = false;
+    for (let k = 0; k < 8; k++) {
+      const j = vecino(i, k);
+      if (j < 0 || !dentro(j)) orilla = true;
+    }
+    if (orilla) {
+      lleno[i] = alt[i];
+      visto[i] = 1;
+      push(i);
+    }
+  }
+  while (heap.length) {
+    const i = pop();
+    orden.push(i);
+    for (let k = 0; k < 8; k++) {
+      const j = vecino(i, k);
+      if (j < 0 || visto[j] || !dentro(j)) continue;
+      visto[j] = 1;
+      lleno[j] = Math.max(alt[j], lleno[i] + 0.01);
+      rec[j] = i;
+      push(j);
+    }
+  }
+  const acc = new Float32Array(N).fill(1);
+  for (let q = orden.length - 1; q >= 0; q--) {
+    const i = orden[q];
+    if (rec[i] >= 0) acc[rec[i]] += acc[i];
+  }
+  const xz = (i: number) => [((i % n) / (n - 1) - 0.5) * MAPA_W, (((i / n) | 0) / (m - 1) - 0.5) * D];
+  // cinta del río: un tramo por celda hacia la que le sigue
+  const pos: number[] = [];
+  const idx: number[] = [];
+  const UMBRAL = 220;
+  let maxAcc = 1;
+  for (let i = 0; i < N; i++) if (acc[i] > maxAcc) maxAcc = acc[i];
+  const rio = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    if (acc[i] < UMBRAL || rec[i] < 0) continue;
+    rio[i] = 1;
+    const j = rec[i];
+    const [x0, z0] = xz(i);
+    const [x1, z1] = xz(j);
+    const dx = x1 - x0;
+    const dz = z1 - z0;
+    const l = Math.hypot(dx, dz) || 1;
+    const w = 0.006 + 0.03 * Math.sqrt(acc[i] / maxAcc);
+    const px = (-dz / l) * w;
+    const pz = (dx / l) * w;
+    // se alarga un poquito para que los tramos se unan sin huecos
+    const ex = (dx / l) * w * 0.5;
+    const ez = (dz / l) * w * 0.5;
+    const y0 = ALTO_MAPA(alt[i]) + 0.004;
+    const y1 = ALTO_MAPA(alt[j]) + 0.004;
+    const b = pos.length / 3;
+    pos.push(x0 - ex + px, y0, z0 - ez + pz, x0 - ex - px, y0, z0 - ez - pz, x1 + ex + px, y1, z1 + ez + pz, x1 + ex - px, y1, z1 + ez - pz);
+    idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
+  }
+  const rios = new THREE.BufferGeometry();
+  rios.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  rios.setIndex(idx);
+  rios.computeVertexNormals();
+
+  // bosque: selva abajo (copas redondas), pinos y bosque de niebla en la sierra y los Altos
+  const libreDe = [CHIAPAS.puntos.tuxtlaChico, CHIAPAS.puntos.izapa, CHIAPAS.puntos.tapachula];
+  const copa = new THREE.IcosahedronGeometry(1, 0);
+  copa.scale(1, 0.8, 1);
+  copa.translate(0, 0.9, 0);
+  const pino = new THREE.ConeGeometry(0.55, 1.6, 6, 1);
+  pino.translate(0, 0.8, 0);
+  const selvas = ['#24521f', '#2c5e24', '#1f481c', '#36682a', '#2a5a26'].map((c) => new THREE.Color(c));
+  const pinos = ['#1c3a1d', '#234423', '#2a4a26'].map((c) => new THREE.Color(c));
+  const bp: number[] = [];
+  const bn: number[] = [];
+  const bc: number[] = [];
+  const bi: number[] = [];
+  const mancha = (u: number, v: number) => 0.5 + 0.25 * Math.sin(u * 37 + Math.sin(v * 23) * 2) + 0.25 * Math.sin(v * 41 + Math.cos(u * 29) * 2);
+  let cuantos = 0;
+  for (let i = 0; i < N && cuantos < 26000; i++) {
+    if (!dentro(i) || rio[i]) continue;
+    const c = i % n;
+    const r = (i / n) | 0;
+    const u = c / (n - 1);
+    const v = r / (m - 1);
+    if (libreDe.some(([a, b]) => Math.hypot(a - u, b - v) < 0.045)) continue;
+    const a = alt[i];
+    // pendiente y si toca la orilla
+    let orilla = false;
+    for (let k = 0; k < 4; k++) {
+      const j = vecino(i, k);
+      if (j < 0 || !dentro(j)) orilla = true;
+    }
+    if (orilla) continue;
+    const prob = a < 40 ? 0.18 : a < 900 ? 0.62 : a < 3200 ? 0.7 : 0.08;
+    for (let t = 0; t < 2; t++) {
+      const h = rnd(i * 3.17 + t * 91.3);
+      if (h > prob * (0.45 + mancha(u, v) * 0.9) * 0.62) continue;
+      const jx = (rnd(i * 7.1 + t) - 0.5) * 0.04;
+      const jz = (rnd(i * 5.3 + t) - 0.5) * 0.04;
+      const [x, z] = xz(i);
+      const y = ALTO_MAPA(a);
+      const esPino = a > 1500 && rnd(i * 2.3 + t) < Math.min(0.9, (a - 1500) / 900);
+      const base = esPino ? pino : copa;
+      const s = (esPino ? 0.016 : 0.014) * (0.75 + rnd(i * 4.4 + t) * 0.6);
+      const col = (esPino ? pinos : selvas)[Math.floor(rnd(i * 9.9 + t) * (esPino ? 3 : 5))].clone().multiplyScalar(a < 40 ? 1.15 : 1);
+      const o = bp.length / 3;
+      const P0 = base.attributes.position.array as Float32Array;
+      const N0 = base.attributes.normal.array as Float32Array;
+      for (let q = 0; q < P0.length; q += 3) {
+        bp.push(x + jx + P0[q] * s, y - 0.003 + P0[q + 1] * s, z + jz + P0[q + 2] * s);
+        bn.push(N0[q], N0[q + 1], N0[q + 2]);
+        bc.push(col.r, col.g, col.b);
+      }
+      if (base.index) {
+        const I0 = base.index.array;
+        for (let q = 0; q < I0.length; q++) bi.push(I0[q] + o);
+      } else for (let q = 0; q < P0.length / 3; q++) bi.push(o + q);
+      cuantos++;
+    }
+  }
+  const bosque = new THREE.BufferGeometry();
+  bosque.setAttribute('position', new THREE.Float32BufferAttribute(bp, 3));
+  bosque.setAttribute('normal', new THREE.Float32BufferAttribute(bn, 3));
+  bosque.setAttribute('color', new THREE.Float32BufferAttribute(bc, 3));
+  bosque.setIndex(bi);
+
+  // nubes de la sierra y los Altos: en el cinturón del bosque de niebla
+  const nubes: [number, number, number, number][] = [];
+  for (let q = 0; nubes.length < 46 && q < 40000; q++) {
+    const i = Math.floor(rnd(q * 13.7 + 5) * N);
+    if (!dentro(i)) continue;
+    const a = alt[i];
+    if (a < 1500 || a > 2900) continue;
+    const [x, z] = xz(i);
+    nubes.push([x, ALTO_MAPA(a) + 0.12 + rnd(q) * 0.12, z, 0.35 + rnd(q * 3.3) * 0.35]);
+  }
+  return { rios, bosque, nubes, cuantos };
 })();
 
 const zonaSoconusco = (() => {
@@ -302,15 +496,31 @@ const ChiapasRelieve: React.FC<{ t: number; brilloSoconusco?: number }> = ({ t, 
   return (
     <group>
       <mesh geometry={chiapas.g} castShadow receiveShadow>
-        <meshStandardMaterial vertexColors roughness={0.9} flatShading={false} />
+        <meshStandardMaterial vertexColors map={detalleTex} roughness={0.95} flatShading={false} />
       </mesh>
+      {chiapasVida && (
+        <>
+          <mesh geometry={chiapasVida.bosque} receiveShadow>
+            <meshStandardMaterial vertexColors roughness={0.9} flatShading />
+          </mesh>
+          <mesh geometry={chiapasVida.rios}>
+            <meshStandardMaterial color="#3d8fc4" emissive="#123a5a" emissiveIntensity={0.6} roughness={0.25} metalness={0.15} side={THREE.DoubleSide} />
+          </mesh>
+          {humoTex &&
+            chiapasVida.nubes.map(([x, y, z, s], i) => (
+              <sprite key={i} position={[x + Math.sin(t * 0.05 + i) * 0.05, y, z]} scale={[s * 1.8, s * 0.6, 1]}>
+                <spriteMaterial map={humoTex} color="#ffffff" transparent opacity={0.5 + rnd(i * 2.2) * 0.25} depthWrite={false} />
+              </sprite>
+            ))}
+        </>
+      )}
       <mesh geometry={chiapas.base}>
         <meshStandardMaterial color="#3a2a1e" roughness={0.95} />
       </mesh>
       {/* el Pacífico alrededor */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.36, 0]}>
-        <planeGeometry args={[60, 60]} />
-        <meshStandardMaterial color="#123a5a" roughness={0.35} metalness={0.1} />
+        <planeGeometry args={[400, 400]} />
+        <meshStandardMaterial color="#1d5f86" roughness={0.22} metalness={0.15} />
       </mesh>
       {/* pin del Tacaná, late como brasa */}
       <mesh position={tac.clone().add(P(0, 0.22, 0))} rotation={[Math.PI, 0, 0]}>
@@ -1856,6 +2066,10 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
           shadow-camera-far={izapa ? 80 : 500}
         />
         <directionalLight position={[15, 6, -12]} intensity={0.9} color="#ffb08a" />
+        {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
+        {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
+        {costa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : li === 0 || li === 5 ? '#e8cfa8' : '#cfd8d0', li === 0 || li === 5 ? 50 : 35, li === 0 || li === 5 ? 200 : 150]} />}
+        {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
           <group>
@@ -1895,14 +2109,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
         {reg && (
           <group>
-            <fog attach="fog" args={['#cfdbe6', 28, 95]} />
             <RegionTacana t={t} trazo={trazo} pueblosO={pueblosO} paisesO={paisesO} nubes={nubesReg} cimasO={cimasO} soloTajumulco={regN > 0} tex={etiquetas as unknown as Record<string, THREE.Texture | null>} />
             <Nubes t={t} n={6} altura={12} dist={40} ancho={120} opacidad={0.6} tam={0.5} />
           </group>
         )}
         {costa && (
           <group>
-            <fog attach="fog" args={[li === 7 ? '#3a2a30' : li === 0 || li === 5 ? '#e8cfa8' : '#cfd8d0', li === 0 || li === 5 ? 60 : 40, li === 0 || li === 5 ? 240 : 170]} />
             <Costa3D t={t} aves={li === 7 ? 0 : 3} />
             <LuzSol position={li === 7 ? [18, 6, -10] : li === 0 || li === 5 ? [5, 7, -16] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li === 3 || li === 4 ? 4 : 30} mapa={4096} />
             <Sombras />
@@ -1910,7 +2122,6 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
         {izapa && (
           <group>
-            <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 30, 110]} />
             <Izapa3D t={t} plaza aves={li === 7 ? 0 : 3} />
             <LuzSol position={[-16 * (1 - cenit) + 0.3, 7 + 23 * cenit, 10 * (1 - cenit) + 0.3]} mira={[0, 0, 1]} color={cielo.luz} intensity={3.2 + cenit * 0.6} caja={12} mapa={4096} />
             <Sombras />
