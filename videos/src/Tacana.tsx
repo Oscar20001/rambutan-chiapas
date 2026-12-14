@@ -1322,7 +1322,7 @@ const BotonesFinal: React.FC<{ t: number; desde: number; u: number; w: number; h
 };
 
 // Episodios de la serie: qué escena del mundo 3D va con cada línea de la voz y qué rótulos salen.
-type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number };
+type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number; gigante?: boolean };
 export type Episodio = { orden: number[]; rotulos: Rotulo[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
 // vuelo de dron sobre Chiapas en relieve (escena 15): a qué punto va la cámara en cada línea de la voz
 const VUELO = {
@@ -1478,9 +1478,9 @@ export const EPISODIOS: Episodio[] = [
     rotulos: [
       { l: 0, w: 'países', texto: '¿EN QUÉ 2 PAÍSES ESTÁ? 🤔', big: true, color: '#ffd84d', fila: 2 },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 4, giro: 2 },
-      { l: 1, w: 'tres', texto: '3…', big: true, color: '#fff', fila: 2 },
-      { l: 1, w: 'dos', texto: '2…', big: true, color: '#fff', fila: 2 },
-      { l: 1, w: 'uno', texto: '1…', big: true, color: '#ffb070', fila: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
       { l: 2, w: 'méxico', texto: '🇲🇽 MÉXICO', fondo: '#006847', big: true },
       { l: 2, w: 'guatemala', texto: 'GUATEMALA 🇬🇹', fondo: '#4997d0', fila: 1, big: true, giro: 2 },
       { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
@@ -1494,9 +1494,9 @@ export const EPISODIOS: Episodio[] = [
       { l: 0, w: 'días', texto: '¿CUÁNTOS DÍAS TENÍA? 🤔', big: true, color: '#ffd84d' },
       { l: 0, w: 'izapa', texto: '📜 EL CALENDARIO SAGRADO', fondo: '#3a2a20', fila: 2 },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 4, giro: 2 },
-      { l: 1, w: 'tres', texto: '3…', big: true, color: '#fff', fila: 2 },
-      { l: 1, w: 'dos', texto: '2…', big: true, color: '#fff', fila: 2 },
-      { l: 1, w: 'uno', texto: '1…', big: true, color: '#ffb070', fila: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
       { l: 2, w: '260', texto: '¡260 DÍAS! 🤯', big: true, color: '#ffd84d' },
       { l: 2, w: 'sol', texto: '☀️ EL SOL JUSTO ENCIMA', fondo: '#7a1c0c', fila: 2 },
       { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
@@ -1946,9 +1946,9 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       {ep
         ? ep.rotulos.map((r, i) => {
             const [desde, hasta] = ventana(i);
-            const size = r.big ? big : med * (r.texto.length > 28 ? 0.8 : 1);
+            const size = r.gigante ? big * 3.4 : r.big ? big : med * (r.texto.length > 28 ? 0.8 : 1);
             return (
-              <Sello key={i} t={t} desde={desde} hasta={hasta} top={tituloTop + (r.fila ?? 0) * big * 1.08} size={size} fondo={r.fondo} color={r.color} giro={r.giro}>
+              <Sello key={i} t={t} desde={desde} hasta={hasta} top={r.gigante ? h * 0.3 : tituloTop + (r.fila ?? 0) * big * 1.08} size={size} fondo={r.fondo} color={r.color} giro={r.giro}>
                 {r.texto}
               </Sello>
             );
