@@ -37,6 +37,7 @@ const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cort
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';
+import { MercadoMaya, DURA_MERCADO, PruebaGente } from './Mercado';
 import tacana from './guiones/tacana.json';
 import { CierreAlfa } from './CierreAlfa';
 
@@ -139,6 +140,8 @@ export const Root: React.FC = () => (
     <Composition id="TacanaV" component={Tacana} {...vertical} calculateMetadata={tiemposDe(tacana, 5)} />
     <Composition id="TacanaC" component={Tacana} {...vertical} width={1080} height={1080} calculateMetadata={tiemposDe(tacana, 5)} />
     <Composition id="TacanaH" component={Tacana} {...vertical} width={1920} height={1080} calculateMetadata={tiemposDe(tacana, 5)} />
+    <Composition id="MercadoMayaV" component={MercadoMaya} fps={FPS} width={1080} height={1920} durationInFrames={DURA_MERCADO * FPS} />
+    <Composition id="PruebaGente" component={PruebaGente} fps={FPS} width={1080} height={1080} durationInFrames={20 * FPS} />
     <Composition id="IzapaVidaV" component={IzapaVida} fps={FPS} width={1080} height={1920} durationInFrames={DURA_IZAPA * FPS} />
     <Composition id="IzapaVidaH" component={IzapaVida} fps={FPS} width={1920} height={1080} durationInFrames={DURA_IZAPA * FPS} />
     <Composition id="Vitrina" component={Vitrina} fps={FPS} width={1080} height={1920} durationInFrames={DURA_VITRINA * 5 * FPS} />
