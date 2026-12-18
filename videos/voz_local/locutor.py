@@ -83,7 +83,7 @@ def main():
             mejor = None
             for intento in range(4):
                 torch.manual_seed(a.seed + 97 * intento + li * 7 + fi)
-                kw = dict(text=fr, language="es", num_step=a.steps, duration=dur * (1 + 0.08 * intento))
+                kw = dict(text=limpio, language="es", num_step=a.steps, duration=dur * (1 + 0.08 * intento))
                 if clon is None:
                     kw["instruct"] = a.instruct
                 else:

@@ -14,6 +14,7 @@ import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
 import { Costa3D, TOMAS_COSTA } from './Costa';
+import { Tributo3D, TOMAS_TRIBUTO } from './Tributo';
 
 // "Tacaná, la casa de fuego". Voz de Antonio, sin música, subtítulos palabra por palabra.
 // Todo lo que dice la voz se ve: Chiapas en relieve (alturas reales), la placa de Cocos hundiéndose,
@@ -1713,6 +1714,34 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true },
     ],
   },
+  // parte 8: el tributo del Soconusco a Tenochtitlan (sin personas: objetos, huellas y paisajes)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    rotulos: [
+      { l: 0, w: 'cacao', texto: '🍫 MONTAÑAS DE CACAO', big: true, color: '#ffd84d' },
+      { l: 0, w: 'ochocientos', texto: '➜ A MÁS DE 800 KM', fondo: '#3a2a20', fila: 2, giro: 2 },
+      { l: 0, w: 'quién', texto: '¿QUIÉN SE LO LLEVABA? 🤔', fondo: '#9b1c23', fila: 4 },
+      { l: 1, w: 'ochenta', texto: '1486 · AHUÍZOTL', big: true, color: '#ffd84d' },
+      { l: 1, w: 'conquistó', texto: '⚔️ CONQUISTA MEXICA', fondo: '#9b1c23', fila: 2 },
+      { l: 2, w: 'tenochtitlan', texto: 'TRIBUTO A TENOCHTITLAN', fondo: '#3a2a20' },
+      { l: 2, w: 'mendoza', texto: '📜 CÓDICE MENDOZA', fondo: '#7a1c0c', fila: 1 },
+      { l: 2, w: 'doscientas', texto: '200 CARGAS DE CACAO', big: true, color: '#ffd84d', fila: 2 },
+      { l: 3, w: 'veinticuatro', texto: '1 CARGA ≈ 24,000 GRANOS', fondo: '#3a2a20' },
+      { l: 3, w: 'millones', texto: '≈ 4,800,000 GRANOS 🤯', big: true, color: '#ffd84d', fila: 2 },
+      { l: 4, w: 'quetzal', texto: '🪶 800 MANOJOS DE PLUMAS', fondo: '#0f5a3a' },
+      { l: 4, w: 'jaguar', texto: '🐆 40 PIELES DE JAGUAR', fondo: '#7a4a10', fila: 1 },
+      { l: 4, w: 'jícaras', texto: '🥣 800 JÍCARAS', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'dinero', texto: '💰 EL CACAO ERA DINERO', big: true, color: '#ffd84d' },
+      { l: 6, w: 'pie', texto: '👣 TODO A PIE', fondo: '#3a2a20', big: true },
+      { l: 6, w: 'cargadores', texto: 'EN LA ESPALDA DE LOS CARGADORES', fondo: '#133621', fila: 2 },
+      { l: 7, w: 'xoconochco', texto: 'XOCONOCHCO', big: true, color: '#ffd84d' },
+      { l: 7, w: 'agrias', texto: '🌵 “LUGAR DE TUNAS AGRIAS”', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '¡Y HOY, NUESTRO RAMBUTÁN!', color: '#ff6b74', fila: 4 },
+      { l: 8, w: 'veinticuatro', texto: '⛵ 1524', big: true, color: '#ffd84d' },
+      { l: 8, w: 'otros', texto: '¿QUIÉNES LLEGARON? 👇', fondo: '#133621', fila: 2 },
+      { l: 8, ...FIN(8) },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
@@ -1825,6 +1854,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const reg = esc === 14;
   const izapa = esc === 16;
   const costa = esc === 17;
+  const tributo = esc === 18;
   const t0li = li === 0 ? 0 : inicios[li] ?? 0;
   // sol de Izapa: en las líneas del mediodía sube hasta quedar justo encima
   const cenit = izapa ? (li === 0 ? k(t0li + 1, (inicios[1] ?? 12) - 2) : li === 5 ? k(W('cabeza', t0li, t0li + 9) - 1, W('cabeza', t0li, t0li + 9) + 1.5) : 0) : 0;
@@ -1847,6 +1877,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
   if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
   if (costa) cielo = li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : li === 1 || li === 2 ? cieloEntre('amanecer', 'dia', li === 1 ? 0.2 : 0.6) : li === 0 || li === 5 ? cieloEntre('atardecer', 'dia', 0.55) : cieloEntre('dia', 'dia', 0);
+  if (tributo) cielo = li === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : li === 1 ? cieloEntre('atardecer', 'atardecer', 0) : li === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : li === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -1933,6 +1964,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
     const xr = li === 1 && ep?.rebobinar ? Easing.in(Easing.cubic)(k(t0li + 0.2, t1 - 0.1)) : x;
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), xr);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), xr);
+  } else if (tributo) {
+    const t1 = inicios[li + 1] ?? t0li + 8;
+    const x = Easing.inOut(Easing.sin)(k(t0li, t1));
+    const [pa, pb, ma, mb] = TOMAS_TRIBUTO[li] ?? TOMAS_TRIBUTO[0];
+    pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), x);
+    mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), x);
   } else if (costa) {
     const t1 = inicios[li + 1] ?? t0li + 8;
     const x = Easing.inOut(Easing.sin)(k(t0li, t1));
@@ -2050,12 +2087,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0 }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
-        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa ? 0.45 : 1.1]} />
+        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : 1.1]} />
         <directionalLight
           position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
-          intensity={diorama ? 2.2 : izapa || costa ? 0.25 : 2.6}
+          intensity={diorama ? 2.2 : izapa || costa || tributo ? 0.25 : 2.6}
           color={diorama ? '#fff1dd' : cielo.luz}
-          castShadow={!izapa && !costa}
+          castShadow={!izapa && !costa && !tributo}
           shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
           shadow-bias={izapa ? -0.0004 : 0}
           shadow-normalBias={izapa ? 0.03 : 0}
@@ -2069,6 +2106,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : li === 0 || li === 5 ? '#e8cfa8' : '#cfd8d0', li === 0 || li === 5 ? 50 : 35, li === 0 || li === 5 ? 200 : 150]} />}
+        {tributo && <fog attach="fog" args={[li === 8 ? '#3a2a30' : li === 6 ? '#b8c8d0' : li === 1 ? '#e0b890' : '#d8d0b8', li >= 2 && li <= 5 ? 6 : li === 6 ? 60 : 30, li >= 2 && li <= 5 ? 40 : li === 8 ? 220 : li === 6 ? 700 : 160]} />}
         {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
@@ -2120,6 +2158,13 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             <Sombras />
           </group>
         )}
+        {tributo && (
+          <group>
+            <Tributo3D t={t} li={li} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} />
+            <LuzSol position={li === 8 ? [10, 6, 60] : li === 1 ? [4, 5, -16] : li >= 2 && li <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li >= 2 && li <= 5 ? 4 : 30} mapa={4096} />
+            <Sombras />
+          </group>
+        )}
         {izapa && (
           <group>
             <Izapa3D t={t} plaza aves={li === 7 ? 0 : 3} />
@@ -2138,9 +2183,9 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       </ThreeCanvas>
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
-      {(izapa || costa) && (
+      {(izapa || costa || tributo) && (
         <>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: li === 7 ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: (tributo ? li === 8 : li === 7) ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
           <Destello x={w * 0.62} y={h * 0.04} w={w} h={h} fuerza={0.25 + cenit * 0.6} />
         </>
       )}
