@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana6",
+ "voz": "IKne3meq5aSn9XLyUdCD",
+ "modelo": "eleven_v3",
+ "fuentes": [
+  "Penn Museum, Expedition: Iximche (mil hojas de oro de 15 pesos)"
+ ],
+ "lineas": [
+  "[curious] En mil quinientos veinticuatro, Pedro de Alvarado le exigió algo enorme a sus propios aliados, los kaqchikeles. [pause] ¿Qué crees que era? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Oro! [amazed] Mil hojas de oro, de quince pesos cada una. [sad] No pagaron… y abandonaron su propia capital, Iximché.",
+  "[warm] Y no muy lejos de ahí, aquí en el Soconusco, crece nuestro rambután. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}

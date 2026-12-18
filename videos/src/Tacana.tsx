@@ -1951,6 +1951,79 @@ export const EPISODIOS: Episodio[] = [
       { l: 9, ...FIN(14) },
     ],
   },
+  // corto 6 (18:00): ¿qué le exigió Alvarado a sus aliados? (Iximché)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [1, 4, 0, 8],
+    capital: true,
+    iximche: true,
+    rotulos: [
+      { l: 0, w: 'veinticuatro', texto: '1524', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'aliados', texto: '¿QUÉ LES EXIGIÓ? 🤔', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 2, w: 'oro', texto: '🪙 ¡ORO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'pesos', texto: '1,000 HOJAS DE 15 PESOS', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 7 (18:00): ¿cómo escaparon de la isla? (Atitlán)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [3, 1, 5, 8],
+    lago: true,
+    rotulos: [
+      { l: 0, w: 'atitlán', texto: 'LAGO DE ATITLÁN, 1524', fondo: '#1d4f8a', fila: 2 },
+      { l: 0, w: 'escaparon', texto: '¿CÓMO ESCAPARON? 🤔', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 2, w: 'nadando', texto: '🌊 ¡NADANDO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'tarde', texto: '🛶 300 CANOAS… TARDE', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 8 (18:00): ¿de qué era la armadura? (pipiles)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [5, 1, 3, 8],
+    pipil: true,
+    rotulos: [
+      { l: 0, w: 'levantar', texto: '¡NO SE PODÍAN LEVANTAR!', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'era', texto: '¿DE QUÉ ERA? 🤔', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 2, w: 'algodón', texto: '¡DE ALGODÓN!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'grueso', texto: '3 DEDOS DE GRUESO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 9 (18:00): ¿cuándo empieza la venta? (anuncio de temporada, mundo del tributo)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [7, 6, 7, 0],
+    rotulos: [
+      { l: 0, w: 'negocio', texto: '🏪 ¿TIENES NEGOCIO DE FRUTA?', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'mes', texto: '¿EN QUÉ MES EMPIEZA LA VENTA? 🤔', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 2, w: 'abril', texto: '🗓️ ¡EN ABRIL!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'toneladas', texto: 'DESDE 5 TONELADAS', fondo: '#9b1c23', fila: 2 },
+      { l: 2, w: 'tráiler', texto: '🚚 TRAE TU TRÁILER', fondo: '#3a2a20', fila: 3 },
+      { l: 3, w: 'apartar', texto: '📲 APARTA DESDE AHORA', big: true, color: '#ffd84d' },
+      { l: 3, w: 'comentarios', texto: '¿LO SABÍAS? 👇', fondo: '#133621', fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
