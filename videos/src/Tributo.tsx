@@ -1140,19 +1140,44 @@ const pinosRuina: [number, number, number, number][] = Array.from({ length: 22 }
   return [CAPITAL.x + Math.cos(a) * d, 9, CAPITAL.z + Math.sin(a) * d, 0.7 + rnd(i) * 0.5] as [number, number, number, number];
 });
 
-const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
+const oroMat = new THREE.MeshStandardMaterial({ color: '#ffc838', roughness: 0.3, metalness: 0.45, emissive: '#5a3a00', emissiveIntensity: 0.35 });
+/** hojas de oro apiladas sobre un petate (aparecen una a una) */
+const HojasOro: React.FC<{ position: [number, number, number]; n: number }> = ({ position, n }) => (
+  <group position={position}>
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow>
+      <planeGeometry args={[2.2, 1.6]} />
+      <meshStandardMaterial map={petateTex} roughness={1} />
+    </mesh>
+    {Array.from({ length: Math.floor(n) }, (_, i) => {
+      const pila = i % 5;
+      return (
+        <mesh key={i} material={oroMat} position={[(pila - 2) * 0.38 + (rnd(i) - 0.5) * 0.04, 0.02 + Math.floor(i / 5) * 0.012, (rnd(i * 3) - 0.5) * 0.06]} rotation={[0, (rnd(i * 7) - 0.5) * 0.3, 0]} castShadow>
+          <boxGeometry args={[0.3, 0.008, 0.3]} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
+const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche?: boolean }> = ({ t, li, t0, t1, iximche = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const X = CAPITAL.x;
   const Z = CAPITAL.z;
   const ruina = li === 8;
-  const arde = li === 0 || li === 6 ? (li === 0 ? 1 : k(t0 + 6.5, t1 - 0.5)) : 0;
+  const arde = iximche ? (li === 7 ? k(t0 + 3.5, t0 + 6) : 0) : li === 0 || li === 6 ? (li === 0 ? 1 : k(t0 + 6.5, t1 - 0.5)) : 0;
   const H = 9; // altura de la meseta
-  const templos: [number, number, number, number, boolean][] = [
-    [0, -6, 9, 0, false], // templo de Tohil
-    [-11, 2, 6, 0.4, true], // templo redondo de Q'ukumatz
-    [10, -1, 5.5, -0.3, false],
-    [5, 9, 4.5, 0.2, false],
-  ];
+  const templos: [number, number, number, number, boolean][] = iximche
+    ? [
+        [-6, -8, 6.5, 0, false], // templos 2 y 3 de la plaza A
+        [6, -8, 6.5, 0, false],
+        [12, 8, 5, -0.4, false],
+      ]
+    : [
+        [0, -6, 9, 0, false], // templo de Tohil
+        [-11, 2, 6, 0.4, true], // templo redondo de Q'ukumatz
+        [10, -1, 5.5, -0.3, false],
+        [5, 9, 4.5, 0.2, false],
+      ];
   return (
     <group>
       <mesh geometry={mesetaGeo} position={[X, H / 2 - 0.05, Z]} castShadow receiveShadow>
@@ -1178,6 +1203,19 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
           <boxGeometry args={[1.6, ruina ? 0.6 : 1.2, 9]} />
         </mesh>
       ))}
+      {iximche &&
+        [-1, 1].map((s) => (
+          <mesh key={`j2${s}`} position={[X + 8 + s * 2.2, H + (ruina ? 0.3 : 0.6), Z - 14]} rotation={[0, Math.PI / 2, 0]} material={ruina ? ruinaMat : estucoMat} castShadow receiveShadow>
+            <boxGeometry args={[1.6, ruina ? 0.6 : 1.2, 8]} />
+          </mesh>
+        ))}
+      {iximche && (
+        <mesh position={[X, H - 0.4, Z + 12]} rotation={[0, 0.1, 0]}>
+          <boxGeometry args={[46, 1, 2.2]} />
+          <meshStandardMaterial color="#2a2018" roughness={1} />
+        </mesh>
+      )}
+      {iximche && <ArbolSombra position={[X - 16, H, Z + 6]} semilla={7.7} escala={1.6} />}
       {[[-10, -10, 7], [12, 10, 6], [-14, 12, 5], [14, -12, 6]].map(([x, z, w], i) => (
         <mesh key={i} position={[X + x, H + (ruina ? 0.25 : 0.7), Z + z]} material={ruina ? ruinaMat : estucoMat} castShadow receiveShadow>
           <boxGeometry args={[w, ruina ? 0.5 : 1.4, 3]} />
@@ -1202,7 +1240,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
       )}
 
       {/* los dos señores (sin personas): dos penachos sobre pieles de jaguar, frente al fuego */}
-      {(li === 0 || li === 6) && (
+      {!iximche && (li === 0 || li === 6) && (
         <group position={[X + 3, 0, Z + 68]}>
           <Piel position={[-0.7, 0.03, 0]} giro={0.15} escala={1.2} />
           <Piel position={[0.9, 0.03, 0.1]} giro={-0.2} escala={1.2} />
@@ -1214,9 +1252,27 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         </group>
       )}
       {/* los mensajeros: huellas de caites que bajan por la calzada */}
-      {li === 2 && <Caites centro={[X + 0.2, 0, Z + 69]} />}
+      {!iximche && li === 2 && <Caites centro={[X + 0.2, 0, Z + 69]} />}
+      {iximche && (li === 0 || li === 6) && <HojasOro position={[X + 3, 0, Z + 68]} n={li === 0 ? Math.min(60, (t - t0) * 14) : 60} />}
+      {iximche && li === 6 && <Caites centro={[X - 0.5, 0, Z + 64]} />}
+      {iximche && li === 4 && (
+        <group position={[X - 9, 0, Z + 70]}>
+          <Bandera t={t} position={[0, 1.6, 0]} alza={1} tex={borgonaTex} penacho={false} />
+          <Bandera t={t + 1} position={[2.2, 1.75, 0.3]} alza={Math.max(0.02, k(t0 + 1, t0 + 3))} />
+          {[[3.5, 1.5, 0.3], [4.6, 0.6, -0.4], [1.2, 2.2, 0.8]].map(([x, z, g], i) => (
+            <Chimalli key={i} position={[x, 0.12, z]} giro={g} />
+          ))}
+        </group>
+      )}
+      {iximche && li === 5 && <Bandera t={t} position={[X, H + 1.6, Z + 4]} alza={Math.max(0.02, k(t0 + 1, t0 + 3.5))} tex={borgonaTex} penacho={false} />}
+      {iximche && li === 9 &&
+        [[-40, 0, 1], [5, 25, 1.1], [50, 5, 0.9]].map(([x, z, e], i) => (
+          <mesh key={i} geometry={volcanGeo} position={[X + x, -1, Z + 230 + z]} scale={e}>
+            <meshStandardMaterial vertexColors roughness={1} />
+          </mesh>
+        ))}
       {/* el campamento de Alvarado en el llano */}
-      {(li === 4 || li === 5 || li === 9) && (
+      {!iximche && (li === 4 || li === 5 || li === 9) && (
         <group position={[X - 9, 0, Z + 70]}>
           <Bandera t={t} position={[0, 1.6, 0]} alza={li === 4 ? Math.max(0.02, k(t0 + 2.5, t0 + 4.5)) : 1} tex={borgonaTex} penacho={false} />
           <Canon position={[2.5, 0, 1.5]} giro={-0.5} />
@@ -1231,7 +1287,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         </group>
       )}
       {/* la trampa que denunció: leña apilada en la entrada */}
-      {li === 5 &&
+      {!iximche && li === 5 &&
         Array.from({ length: 6 }, (_, j) => (
           <group key={j} position={[X + (j % 2 ? 1.9 : -1.9), H, Z + 22 - Math.floor(j / 2) * 2.2]}>
             {Array.from({ length: 9 }, (_, i) => (
@@ -1242,7 +1298,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
           </group>
         ))}
       {/* la carta de fray Bartolomé de las Casas */}
-      {li === 7 && (
+      {!iximche && li === 7 && (
         <group position={[X + 20, 0, Z + 62]}>
           <mesh position={[0, 0.4, 0]} material={maderaMat} castShadow receiveShadow>
             <boxGeometry args={[2.4, 0.8, 1.4]} />
@@ -1273,7 +1329,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
           <Pasto n={4000} radio={7} alto={0.3} centro={[0, 0, 0]} hueco={0} />
         </group>
       )}
-      <Pasto n={12000} radio={24} alto={0.3} centro={[X, 0, Z + 68]} hueco={0} />
+      <Pasto n={12000} radio={24} alto={0.3} centro={[X + 3, 0, Z + 68]} hueco={2.6} />
     </group>
   );
 };
@@ -1292,6 +1348,18 @@ export const TOMAS_CAPITAL: Record<number, [number[], number[], number[], number
   8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
   9: [[CX - 6, 1.6, CZ + 78], [CX - 2, 2.4, CZ + 82], [CX - 9, 1.6, CZ + 70], [CX - 30, 4, CZ + 80]],
 };
+export const TOMAS_IXIMCHE: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[CX + 3.9, 1.3, CZ + 70.2], [CX + 3.4, 0.9, CZ + 69.6], [CX + 3, 0.05, CZ + 68], [CX + 3, 0.1, CZ + 67.8]],
+  1: [[CX + 50, 34, CZ + 80], [CX + 24, 24, CZ + 52], [CX, 9, CZ], [CX, 11, CZ - 4]],
+  2: [[CX - 30, H_(3), CZ + 26], [CX - 35, H_(7), CZ + 30], [CX - 16, H_(4), CZ + 6], [CX - 10, H_(3), CZ - 2]],
+  3: [[CX + 26, H_(24), CZ + 30], [CX - 22, H_(22), CZ + 28], [CX, H_(0), CZ + 2], [CX - 2, H_(0), CZ - 6]],
+  4: [[CX - 4, 1.8, CZ + 80], [CX - 6, 2.6, CZ + 83], [CX - 7, 2, CZ + 70], [CX - 4, 6, CZ + 40]],
+  5: [[CX + 3, H_(1.6), CZ + 12], [CX + 2, H_(1.4), CZ + 9], [CX, H_(2.2), CZ + 4], [CX, H_(2.6), CZ + 4]],
+  6: [[CX + 4.2, 1.6, CZ + 71.5], [CX + 3, 2.6, CZ + 73], [CX + 3, 0.05, CZ + 68], [CX - 0.5, 0.2, CZ + 62]],
+  7: [[CX + 30, 6, CZ + 85], [CX + 14, 8, CZ + 70], [CX, 10, CZ], [CX, 12, CZ]],
+  8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
+  9: [[CX, 4, CZ + 115], [CX + 4, 6, CZ + 125], [CX, 3, CZ + 230], [CX + 5, 12, CZ + 240]],
+};
 function H_(y: number) {
   return 9 + y;
 }
@@ -1309,7 +1377,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -1344,7 +1412,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
-      {capital && <Capital t={t} li={li} t0={t0} t1={t1} />}
+      {capital && <Capital t={t} li={li} t0={t0} t1={t1} iximche={iximche} />}
       {leyenda && (() => {
         const Lx = ZONAS.llano.x;
         const Lz = ZONAS.llano.z;
