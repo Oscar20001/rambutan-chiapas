@@ -2011,7 +2011,7 @@ export const EPISODIOS: Episodio[] = [
     orden: [18, 18, 18, 18, 11],
     tomas: [7, 6, 7, 0],
     rotulos: [
-      { l: 0, w: 'negocio', texto: '🏪 ¿TIENES NEGOCIO DE FRUTA?', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'negocio', texto: '🏪 ¿TIENES NEGOCIO DE FRUTA?', fondo: '#133621', fila: 0 },
       { l: 0, w: 'mes', texto: '¿EN QUÉ MES EMPIEZA LA VENTA? 🤔', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
       { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
