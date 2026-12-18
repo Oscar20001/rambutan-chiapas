@@ -10,6 +10,7 @@ export const TEL = '(962) 170 7553';
 export const TEL2 = '(962) 269 9611';
 export const AVISO_ID = 'Identifícate: nombre, negocio y ciudad';
 export const CORREO = 'ventasixchelfrutas@gmail.com';
+export const TEMPORADA = '🗓️ VENTA A PARTIR DE ABRIL';
 
 // Formato del video: vertical (celular), cuadrado (tableta/feed) u horizontal (computadora).
 export const useFormato = () => {
@@ -109,7 +110,7 @@ const Sticker: React.FC<{ u: number; l: number; k: number; giro: number; icono: 
 };
 
 // Cierre común: logo, marca, llamada a la acción, teléfono y correo. Responsivo a los tres formatos.
-export const CierreSerie: React.FC<{ t: number; desde: number; fondo?: string; minimo?: boolean; velo?: number; fondo3d?: React.ReactNode }> = ({ t, desde, fondo = 'radial-gradient(circle at 50% 40%, #1f4a2a, #0a1a0f 75%)', minimo = false, velo = 0.86, fondo3d }) => {
+export const CierreSerie: React.FC<{ t: number; desde: number; fondo?: string; minimo?: boolean; velo?: number; fondo3d?: React.ReactNode }> = ({ t, desde, fondo = 'radial-gradient(circle at 50% 40%, #1f4a2a, #0a1a0f 75%)', minimo = true, velo = 0.86, fondo3d }) => {
   const { u: u0, tipo, w, h } = useFormato();
   // en cuadrado no cabe la columna completa a tamaño vertical
   const u = tipo === 'cuadrado' ? u0 * 0.72 : u0;
@@ -141,6 +142,7 @@ export const CierreSerie: React.FC<{ t: number; desde: number; fondo?: string; m
           TE VENDEMOS POR TONELADA
         </div>
         {minimo && <div style={{ ...it(1.5), fontFamily: TITULO, fontSize: 52 * u, letterSpacing: 3 * u, color: '#1a0f04', background: '#ffd84d', padding: `${6 * u}px ${30 * u}px 0`, borderRadius: 12 * u }}>DESDE 5 TONELADAS</div>}
+        <div style={{ ...it(1.8), fontFamily: TITULO, fontSize: 46 * u, letterSpacing: 2 * u, color: '#fff', background: '#9b1c23', padding: `${6 * u}px ${26 * u}px 0`, borderRadius: 12 * u, transform: 'rotate(-1.5deg)' }}>{TEMPORADA}</div>
         <div style={{ ...it(2), fontFamily: TEXTO, fontSize: 36 * u, opacity: 0.9 }}>Rambután de Tuxtla Chico, Chiapas</div>
         <div style={{ ...it(3), fontFamily: TITULO, fontSize: 40 * u, letterSpacing: 4 * u, opacity: 0.85 }}>WHATSAPP Y LLAMADAS · LOS DOS NÚMEROS</div>
         <Sticker u={u} l={l} k={3.4} giro={-2.5} icono="wa" fondo="#25d366" size={84} late>{TEL}</Sticker>

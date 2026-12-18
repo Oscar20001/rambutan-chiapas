@@ -4,6 +4,7 @@ import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra } from './Antiguos';
 import { Arbol } from './Racimo';
+import { CamionReal } from './Camion3D';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
 // el cacao amontonado, los cacaxtles (armazones de carga) listos, la bandera mexica en la loma,
@@ -172,7 +173,29 @@ const banderaTex = lienzo(256, 384, (g) => {
     g.fill();
   }
 });
-const Bandera: React.FC<{ t: number; position: [number, number, number]; alza: number }> = ({ t, position, alza }) => {
+// bandera española de la época (cruz de Borgoña: aspa roja sobre blanco)
+const borgonaTex = lienzo(256, 384, (g) => {
+  g.fillStyle = '#efe9dc';
+  g.fillRect(0, 0, 256, 384);
+  g.strokeStyle = '#b0182a';
+  g.lineWidth = 34;
+  g.lineCap = 'round';
+  for (const [a, b, c, d] of [[20, 30, 236, 354], [236, 30, 20, 354]]) {
+    g.beginPath();
+    g.moveTo(a, b);
+    g.lineTo(c, d);
+    g.stroke();
+  }
+  g.fillStyle = '#efe9dc';
+  for (let i = 0; i < 12; i++) {
+    const u = (i + 0.5) / 12;
+    g.beginPath();
+    g.arc(20 + 216 * u + (i % 2 ? 14 : -14), 30 + 324 * u, 7, 0, Math.PI * 2);
+    g.arc(236 - 216 * u + (i % 2 ? 14 : -14), 30 + 324 * u, 7, 0, Math.PI * 2);
+    g.fill();
+  }
+});
+const Bandera: React.FC<{ t: number; position: [number, number, number]; alza: number; tex?: THREE.Texture | null; cae?: number; penacho?: boolean }> = ({ t, position, alza, tex = banderaTex, cae = 0, penacho = true }) => {
   const geo = useMemo(() => new THREE.PlaneGeometry(0.9, 1.3, 12, 8), []);
   const pos = geo.getAttribute('position') as THREE.BufferAttribute;
   const base = useMemo(() => Float32Array.from(pos.array as Float32Array), [geo]);
@@ -183,15 +206,15 @@ const Bandera: React.FC<{ t: number; position: [number, number, number]; alza: n
   pos.needsUpdate = true;
   geo.computeVertexNormals();
   return (
-    <group position={position} scale={[1, alza, 1]}>
+    <group position={position} scale={[1, alza, 1]} rotation={[0, 0, -cae * 1.1]}>
       <mesh position={[0, 1.6, 0]} material={maderaMat} castShadow>
         <cylinderGeometry args={[0.035, 0.045, 3.2, 8]} />
       </mesh>
       <mesh geometry={geo} position={[0.47, 2.5, 0]} castShadow>
-        <meshStandardMaterial map={banderaTex} roughness={0.9} side={THREE.DoubleSide} />
+        <meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} />
       </mesh>
       {/* penacho de plumas en la punta */}
-      {[0, 1, 2, 3, 4].map((i) => (
+      {penacho && [0, 1, 2, 3, 4].map((i) => (
         <mesh key={i} position={[0, 3.3, 0]} rotation={[0, i * 1.25, 0.35]}>
           <coneGeometry args={[0.03, 0.55, 5]} />
           <meshStandardMaterial color={i % 2 ? '#1f8a5a' : '#2fb070'} roughness={0.4} />
@@ -589,8 +612,170 @@ const Nao: React.FC<{ position: [number, number, number]; t: number; escala?: nu
   </group>
 );
 
+
+// ---------- parte 9: la ruta de Alvarado (sin personas) ----------
+// huellas de herradura al galope por el camino
+const herraduraGeo = (() => {
+  const g = new THREE.RingGeometry(0.045, 0.07, 16, 1, -0.6, Math.PI + 1.2);
+  g.rotateX(-Math.PI / 2);
+  return g;
+})();
+const Herraduras: React.FC<{ avance: number }> = ({ avance }) => {
+  const n = 360;
+  const m = useMemo(() => {
+    const im = new THREE.InstancedMesh(herraduraGeo, new THREE.MeshStandardMaterial({ color: '#2a1a0e', roughness: 1, side: THREE.DoubleSide }), n);
+    im.frustumCulled = false;
+    return im;
+  }, []);
+  const o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const u = i / n;
+    // al galope: grupos de 4 cascos y un salto
+    const zancada = Math.floor(i / 4);
+    const uu = Math.min(1, (zancada * 4 + (i % 4) * 0.35) / n) * 0.6;
+    const p = CAMINO.getPointAt(uu);
+    const tg = CAMINO.getTangentAt(uu);
+    const lado = (i % 2 ? 1 : -1) * 0.16 + ((zancada % 3) - 1) * 0.5;
+    o.position.set(p.x - tg.z * lado, 0.021, p.z + tg.x * lado);
+    o.rotation.set(0, Math.atan2(tg.x, tg.z) + Math.PI, 0);
+    o.scale.setScalar(u < avance ? 1 : 0);
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  m.instanceMatrix.needsUpdate = true;
+  return <primitive object={m} />;
+};
+
+const bronce = new THREE.MeshStandardMaterial({ color: '#8a6a3a', roughness: 0.35, metalness: 0.85 });
+const hierro = new THREE.MeshStandardMaterial({ color: '#2a2622', roughness: 0.6, metalness: 0.6 });
+/** cañón de bronce (tipo falconete) sobre su cureña de madera */
+const Canon: React.FC<{ position: [number, number, number]; giro?: number }> = ({ position, giro = 0 }) => (
+  <group position={position} rotation={[0, giro, 0]}>
+    <mesh position={[0, 0.5, 0.1]} rotation={[Math.PI / 2 - 0.08, 0, 0]} material={bronce} castShadow>
+      <cylinderGeometry args={[0.07, 0.11, 1.5, 18]} />
+    </mesh>
+    {[-0.55, 0.05, 0.62].map((z) => (
+      <mesh key={z} position={[0, 0.5 + z * 0.08, z + 0.1]} rotation={[Math.PI / 2, 0, 0]} material={bronce}>
+        <torusGeometry args={[0.1 - z * 0.02, 0.018, 8, 18]} />
+      </mesh>
+    ))}
+    <mesh position={[0, 0.32, -0.1]} material={maderaMat} castShadow>
+      <boxGeometry args={[0.32, 0.18, 1.3]} />
+    </mesh>
+    {[-0.24, 0.24].map((x) => (
+      <group key={x} position={[x, 0.32, 0.25]}>
+        <mesh rotation={[0, 0, Math.PI / 2]} material={maderaMat} castShadow>
+          <cylinderGeometry args={[0.32, 0.32, 0.07, 18]} />
+        </mesh>
+        <mesh rotation={[0, 0, Math.PI / 2]} material={hierro}>
+          <torusGeometry args={[0.32, 0.02, 6, 24]} />
+        </mesh>
+      </group>
+    ))}
+  </group>
+);
+
+/** chimalli: escudo redondo con plumas, caído en el pasto */
+const chimalliTex = lienzo(256, 256, (g) => {
+  g.fillStyle = '#d9c38a';
+  g.beginPath();
+  g.arc(128, 128, 126, 0, Math.PI * 2);
+  g.fill();
+  g.fillStyle = '#1d4f8a';
+  g.beginPath();
+  g.arc(128, 128, 80, 0, Math.PI * 2);
+  g.fill();
+  g.strokeStyle = '#e8e0c8';
+  g.lineWidth = 10;
+  for (let i = 0; i < 4; i++) {
+    g.beginPath();
+    g.arc(128, 128, 40 + i * 12, 0.3 + i, 2.2 + i);
+    g.stroke();
+  }
+});
+const Chimalli: React.FC<{ position: [number, number, number]; giro?: number }> = ({ position, giro = 0 }) => (
+  <group position={position} rotation={[-Math.PI / 2 + 0.25, 0, giro]}>
+    <mesh castShadow>
+      <circleGeometry args={[0.38, 32]} />
+      <meshStandardMaterial map={chimalliTex} roughness={0.8} side={THREE.DoubleSide} />
+    </mesh>
+    {Array.from({ length: 14 }, (_, i) => (
+      <mesh key={i} position={[Math.cos(-0.4 - i * 0.17) * 0.4, Math.sin(-0.4 - i * 0.17) * 0.4, 0]} rotation={[0, 0, -0.4 - i * 0.17 - Math.PI / 2]}>
+        <coneGeometry args={[0.035, 0.22, 4]} />
+        <meshStandardMaterial color={i % 2 ? '#1f8a5a' : '#c33'} roughness={0.5} />
+      </mesh>
+    ))}
+  </group>
+);
+
+/** humo que sube, en capas suaves */
+const humoTex = lienzo(128, 128, (g) => {
+  const r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  r.addColorStop(0, 'rgba(255,255,255,.55)');
+  r.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = r;
+  g.fillRect(0, 0, 128, 128);
+});
+const Humo: React.FC<{ t: number; position: [number, number, number]; n?: number; color?: string }> = ({ t, position, n = 18, color = '#4a423c' }) => (
+  <group position={position}>
+    {Array.from({ length: n }, (_, i) => {
+      const f = ((t * 0.12 + i / n) % 1);
+      return (
+        <sprite key={i} position={[Math.sin(i * 2.3 + t * 0.3) * 0.6 + f * 1.5, f * 7, Math.cos(i * 1.7) * 0.6]} scale={1.5 + f * 4}>
+          <spriteMaterial map={humoTex} color={color} transparent opacity={0.85 * Math.sin(f * Math.PI)} depthWrite={false} fog={false} />
+        </sprite>
+      );
+    })}
+  </group>
+);
+
+/** antorchas lejanas en el llano (el ejército quiché de noche) y el volcán de cono perfecto */
+const Antorchas: React.FC<{ t: number; centro: [number, number, number] }> = ({ t, centro }) => (
+  <group position={centro}>
+    {Array.from({ length: 140 }, (_, i) => {
+      const x = (rnd(i * 1.3) - 0.5) * 90;
+      const z = -(20 + rnd(i * 2.9) * 50);
+      const fl = 0.75 + Math.sin(t * 9 + i * 3.1) * 0.25;
+      return (
+        <mesh key={i} position={[x, 1.5 + rnd(i) * 0.4, z]} scale={fl}>
+          <sphereGeometry args={[0.22, 8, 6]} />
+          <meshBasicMaterial color={i % 3 ? '#ffb347' : '#ff7a2a'} toneMapped={false} />
+        </mesh>
+      );
+    })}
+    <pointLight position={[0, 4, -40]} color="#ff9a40" intensity={60} distance={70} />
+    <mesh position={[8, 18, -120]}>
+      <coneGeometry args={[34, 40, 48]} />
+      <meshStandardMaterial color="#1a1620" roughness={1} />
+    </mesh>
+  </group>
+);
+
+/** puesto de vigilancia mexica: plataforma de troncos con techo de palma y su bandera */
+const Puesto: React.FC<{ t: number; position: [number, number, number] }> = ({ t, position }) => (
+  <group position={position}>
+    {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z], i) => (
+      <mesh key={i} position={[x, 1.6, z]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.1, 0.12, 3.2, 8]} />
+      </mesh>
+    ))}
+    <mesh position={[0, 2.2, 0]} material={maderaMat} castShadow receiveShadow>
+      <boxGeometry args={[2.5, 0.15, 2.5]} />
+    </mesh>
+    <mesh position={[0, 3.6, 0]} castShadow>
+      <coneGeometry args={[2.1, 1.3, 4]} />
+      <meshStandardMaterial color="#b89a5e" roughness={1} />
+    </mesh>
+    <Bandera t={t} position={[1.1, 2.3, 1.1]} alza={0.7} />
+  </group>
+);
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
+  canones: P(14, 0, -12),
+  puesto: P(3, 0, -6),
+  batalla: P(26, 0, -26),
+  llano: P(90, 0, 0),
   monton: P(0, 0, 0),
   bandera: P(7, 0, -7),
   mesa: P(40, 0, 0),
@@ -598,9 +783,10 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean }> = ({ t, li, t0, t1, ruta = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
+  const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
   return (
     <group>
       <SueloReal radio={220} rep={60} color="#c8c0a0" />
@@ -632,7 +818,42 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
-      <Bandera t={t} position={[ZONAS.bandera.x, 1.75, ZONAS.bandera.z]} alza={li === 1 ? Math.max(0.02, k(t0 + 0.3, t0 + 1.6)) : 1} />
+      {ruta ? (
+        <>
+          <Bandera t={t} position={[ZONAS.bandera.x + 1.3, 1.6, ZONAS.bandera.z + 0.4]} alza={li === 1 ? Math.max(0.02, k(t0 + 0.6, t0 + 2.2)) : 1} tex={borgonaTex} penacho={false} />
+          <Herraduras avance={li === 0 ? k(W0(t0), t1 - 0.3) : li === 2 ? 1 : li > 2 ? 1 : 0} />
+          {[0, 1, 2, 3].map((i) => (
+            <Canon key={i} position={[ZONAS.canones.x + i * 1.6, 0, ZONAS.canones.z + (i % 2) * 0.4]} giro={0.15 * (i - 1.5)} />
+          ))}
+          {Array.from({ length: 9 }, (_, i) => {
+            const p = CAMINO.getPointAt(0.1 + i * 0.05);
+            return <Bandera key={`a${i}`} t={t + i} position={[p.x + (i % 2 ? 2.2 : -2.2), 1.75, p.z]} alza={li === 3 ? Math.max(0.02, k(t0 + 0.4 + i * 0.35, t0 + 1.2 + i * 0.35)) : li > 3 ? 1 : 0.02} />;
+          })}
+          <Puesto t={t} position={[ZONAS.puesto.x, 0, ZONAS.puesto.z]} />
+          {li === 6 && (
+            <>
+              <Humo t={t} position={[ZONAS.batalla.x - 2, 0, ZONAS.batalla.z - 12]} />
+              <Humo t={t + 3} position={[ZONAS.batalla.x + 4, 0, ZONAS.batalla.z - 16]} n={12} />
+              <Pasto n={7000} radio={12} alto={0.25} centro={[ZONAS.batalla.x, 0, ZONAS.batalla.z - 4]} hueco={0} />
+              {[[0, 0, 0.4], [-1.6, -2.5, 1.8], [1.4, -4.2, -0.7], [-0.6, -6.5, 2.6]].map(([x, z, g], i) => (
+                <Chimalli key={i} position={[ZONAS.batalla.x + x, 0.12, ZONAS.batalla.z + z]} giro={g} />
+              ))}
+              {Array.from({ length: 9 }, (_, i) => (
+                <mesh key={i} position={[ZONAS.batalla.x + (rnd(i * 3) - 0.5) * 4, 0.04, ZONAS.batalla.z - 1 - i * 0.8]} rotation={[Math.PI / 2, 0, rnd(i * 7) * 3]} material={maderaMat} castShadow>
+                  <cylinderGeometry args={[0.02, 0.02, 2, 6]} />
+                </mesh>
+              ))}
+            </>
+          )}
+          <group position={[ZONAS.nopal.x + 1.5, 0, ZONAS.nopal.z + 6]} rotation={[0, 0.35, 0]}>
+            <CamionReal cajas={72} giroRuedas={li === 7 ? (t - t0) * 2 : 0} luces={false} />
+          </group>
+          {li === 8 && <Antorchas t={t} centro={[ZONAS.llano.x, 0, ZONAS.llano.z]} />}
+        </>
+      ) : (
+        <Bandera t={t} position={[ZONAS.bandera.x, 1.75, ZONAS.bandera.z]} alza={li === 1 ? Math.max(0.02, k(t0 + 0.3, t0 + 1.6)) : 1} cae={li === 8 ? k(t0 + 2.5, t0 + 5) * 0.55 : 0} />
+      )}
+      {!ruta && li === 8 && <Bandera t={t + 1.3} position={[ZONAS.bandera.x + 1.3, 1.6, ZONAS.bandera.z + 0.4]} alza={Math.max(0.02, k(t0 + 1.2, t0 + 3.2))} tex={borgonaTex} penacho={false} />}
 
       {/* la mesa del tributo: petate grande con el códice y lo que se pagaba */}
       <group position={[M.x, 0, M.z]}>
@@ -672,7 +893,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         const lado = i % 2 ? 1 : -1;
         return <ArbolSombra key={`c${i}`} position={[p.x + lado * (7 + rnd(i * 3) * 5), 0, p.z + (rnd(i * 5) - 0.5) * 3]} semilla={i * 2.3 + 1} escala={0.9 + rnd(i) * 0.5} />;
       })}
-      {[0.08, 0.2, 0.33].map((u, i) => {
+      {!ruta && [0.08, 0.2, 0.33].map((u, i) => {
         const p = CAMINO.getPointAt(u);
         return <Cacaxtle key={i} position={[p.x + 1.8, 0, p.z]} giro={1.2 + i} inclina={0.5} />;
       })}
@@ -695,13 +916,6 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <planeGeometry args={[400, 8]} />
         <meshStandardMaterial color="#c8b48a" roughness={1} />
       </mesh>
-      {li === 8 && (
-        <>
-          <Nao t={t} position={[-14 + (t - t0) * 0.4, 0, ZONAS.mar.z + 60]} escala={2} />
-          <Nao t={t + 2} position={[6 + (t - t0) * 0.35, 0, ZONAS.mar.z + 75]} escala={1.6} />
-          <Nao t={t + 4} position={[22 + (t - t0) * 0.3, 0, ZONAS.mar.z + 90]} escala={1.3} />
-        </>
-      )}
       <Nubes t={t} n={8} altura={30} dist={120} ancho={260} opacidad={0.7} tam={0.9} />
     </group>
   );
@@ -713,6 +927,18 @@ const caminoP = (u: number, y: number, lado = 0) => {
   const p = CAMINO.getPointAt(u);
   return [p.x + lado, y, p.z];
 };
+const C = ZONAS.canones;
+const B = ZONAS.bandera;
+export const TOMAS_RUTA: Record<number, [number[], number[], number[], number[]]> = {
+  0: [caminoP(0.0, 0.45, 0.5), caminoP(0.1, 0.8, 0.8), caminoP(0.04, 0, 0), caminoP(0.3, 0.4, 0)],
+  1: [[6.0, 1.2, -1.0], [7.0, 1.7, -3.2], [8.3, 2.6, -6.6], [8.3, 2.9, -6.6]],
+  2: [[C.x - 1.5, 2.0, C.z + 3.4], [C.x + 6.2, 2.0, C.z + 3.4], [C.x - 0.5, 0.3, C.z], [C.x + 5.3, 0.3, C.z]],
+  3: [caminoP(0.1, 1.6, 2.6), caminoP(0.3, 2.4, 2.6), caminoP(0.18, 1.2, 0), caminoP(0.5, 1.6, 0)],
+  4: [[ZONAS.puesto.x - 3.5, 1.8, ZONAS.puesto.z + 7.5], [ZONAS.puesto.x - 2.5, 3.0, ZONAS.puesto.z + 6.8], [ZONAS.puesto.x, 2.2, ZONAS.puesto.z], [ZONAS.puesto.x, 3, ZONAS.puesto.z]],
+  6: [[ZONAS.batalla.x + 0.4, 1.1, ZONAS.batalla.z + 2.4], [ZONAS.batalla.x + 0.2, 1.3, ZONAS.batalla.z - 1.5], [ZONAS.batalla.x, 0.0, ZONAS.batalla.z - 3], [ZONAS.batalla.x, 0.8, ZONAS.batalla.z - 12]],
+  7: [[ZONAS.nopal.x + 15, 2.0, ZONAS.nopal.z + 17], [ZONAS.nopal.x + 12, 2.8, ZONAS.nopal.z + 14], [ZONAS.nopal.x + 2, 1.5, ZONAS.nopal.z + 5], [ZONAS.nopal.x + 4, 2.4, ZONAS.nopal.z + 1]],
+  8: [[ZONAS.llano.x, 3, ZONAS.llano.z + 6], [ZONAS.llano.x, 3.6, ZONAS.llano.z], [ZONAS.llano.x, 3, ZONAS.llano.z - 60], [ZONAS.llano.x + 4, 6, ZONAS.llano.z - 80]],
+};
 export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number[]]> = {
   0: [[1.2, 0.7, 3.6], [2.2, 2.6, 6.5], [0, 0.6, 0], [-4, 1.8, -12]],
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
@@ -722,5 +948,5 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   5: [[M.x - 0.45, 0.55, 0.55], [M.x - 0.45, 0.42, 0.42], [M.x - 0.46, 0.0, 0.05], [M.x - 0.46, 0.0, 0.05]],
   6: [caminoP(0.0, 0.9, 0.8), caminoP(0.2, 1.8, 1.2), caminoP(0.05, 0, 0), caminoP(0.55, 3, 0)],
   7: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
-  8: [[0, 1.6, ZONAS.mar.z - 8], [0, 2.2, ZONAS.mar.z - 5], [0, 3, ZONAS.mar.z + 60], [4, 3, ZONAS.mar.z + 60]],
+  8: [[4.0, 1.0, 0.8], [5.2, 1.3, -0.6], [7.4, 2.3, -7], [7.8, 2.4, -7]],
 };

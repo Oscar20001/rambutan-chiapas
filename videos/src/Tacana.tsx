@@ -14,7 +14,7 @@ import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
 import { Costa3D, TOMAS_COSTA } from './Costa';
-import { Tributo3D, TOMAS_TRIBUTO } from './Tributo';
+import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA } from './Tributo';
 
 // "Tacaná, la casa de fuego". Voz de Antonio, sin música, subtítulos palabra por palabra.
 // Todo lo que dice la voz se ve: Chiapas en relieve (alturas reales), la placa de Cocos hundiéndose,
@@ -1534,7 +1534,7 @@ const BotonesFinal: React.FC<{ t: number; desde: number; u: number; w: number; h
 
 // Episodios de la serie: qué escena del mundo 3D va con cada línea de la voz y qué rótulos salen.
 type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number; gigante?: boolean };
-export type Episodio = { orden: number[]; rotulos: Rotulo[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
+export type Episodio = { orden: number[]; rotulos: Rotulo[]; tomas?: number[]; ruta?: boolean; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
 // vuelo de dron sobre Chiapas en relieve (escena 15): a qué punto va la cámara en cada línea de la voz
 const VUELO = {
   arriba: { uv: [0.45, 0.5], off: [0.0, 9.5, 6.5], etiqueta: 'chiapas' },
@@ -1737,9 +1737,52 @@ export const EPISODIOS: Episodio[] = [
       { l: 7, w: 'xoconochco', texto: 'XOCONOCHCO', big: true, color: '#ffd84d' },
       { l: 7, w: 'agrias', texto: '🌵 “LUGAR DE TUNAS AGRIAS”', fondo: '#3a2a20', fila: 2 },
       { l: 7, w: 'rambután', texto: '¡Y HOY, NUESTRO RAMBUTÁN!', color: '#ff6b74', fila: 4 },
-      { l: 8, w: 'veinticuatro', texto: '⛵ 1524', big: true, color: '#ffd84d' },
+      { l: 8, w: 'veinticuatro', texto: '⚔️ 1524', big: true, color: '#ffd84d' },
       { l: 8, w: 'otros', texto: '¿QUIÉNES LLEGARON? 👇', fondo: '#133621', fila: 2 },
       { l: 8, ...FIN(8) },
+    ],
+  },
+  // parte 9: Pedro de Alvarado cruza el Soconusco (1524), sin personas: huellas, cañones, banderas
+  {
+    orden: [18, 18, 18, 18, 18, 17, 18, 18, 18, 11],
+    tomas: [0, 1, 2, 3, 4, 2, 6, 7, 8],
+    ruta: true,
+    rotulos: [
+      { l: 0, w: 'veinticuatro', texto: 'INICIOS DE 1524', fondo: '#3a2a20' },
+      { l: 0, w: 'galope', texto: '🐎 EL GALOPE DE UN CABALLO', big: true, color: '#ffd84d', fila: 2 },
+      { l: 1, w: 'alvarado', texto: '⚔️ PEDRO DE ALVARADO', big: true, color: '#ffd84d' },
+      { l: 1, w: 'cortés', texto: 'ENVIADO POR HERNÁN CORTÉS', fondo: '#9b1c23', fila: 2 },
+      { l: 2, w: 'ochenta', texto: '🐎 ~180 JINETES', fondo: '#3a2a20' },
+      { l: 2, w: 'trescientos', texto: '🛡️ 300 SOLDADOS A PIE', fondo: '#133621', fila: 1 },
+      { l: 2, w: 'cañones', texto: '💥 4 CAÑONES', big: true, color: '#ffd84d', fila: 2 },
+      { l: 3, w: 'miles', texto: 'MILES DE GUERREROS ALIADOS', big: true, color: '#ffd84d' },
+      { l: 3, w: 'tlaxcaltecas', texto: 'TLAXCALTECAS · CHOLULTECAS · MEXICAS', fondo: '#3a2a20', fila: 2 },
+      { l: 4, w: 'guarnición', texto: '🏹 GUARNICIÓN MEXICA DEL SOCONUSCO', fondo: '#7a1c0c' },
+      { l: 5, w: 'costa', texto: '🌊 POR LA COSTA', fondo: '#1d6a9a' },
+      { l: 5, w: 'quichés', texto: '➜ TIERRAS QUICHÉS', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'ocho', texto: '8 DE FEBRERO DE 1524', big: true, color: '#ffd84d' },
+      { l: 6, w: 'zapotitlán', texto: '⚔️ BATALLA DE ZAPOTITLÁN', fondo: '#9b1c23', fila: 2 },
+      { l: 7, w: 'tráileres', texto: '🚛 HOY PASAN LOS TRÁILERES', fondo: '#133621' },
+      { l: 7, w: 'rambután', texto: '…CON NUESTRO RAMBUTÁN', color: '#ff6b74', fila: 2 },
+      { l: 8, w: 'quetzaltenango', texto: 'LLANOS DE QUETZALTENANGO', fondo: '#3a2a20' },
+      { l: 8, w: 'leyenda', texto: '¿QUIÉN ERA ESE GUERRERO? 👇', fondo: '#133621', fila: 2 },
+      { l: 8, ...FIN(9) },
+    ],
+  },
+  // corto 3 (18:00): ¿con qué pagaba el Soconusco a Tenochtitlan? (mundo del tributo)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [0, 2, 3, 7],
+    rotulos: [
+      { l: 0, w: 'dinero', texto: '¿CON QUÉ LE PAGABAN? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 4, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cacao', texto: '🍫 ¡CACAO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'millones', texto: '≈ 4,800,000 GRANOS 🤯', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
 ];
@@ -1791,6 +1834,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const k = (a: number, b: number) => suave(t, a, b);
   // línea de la voz que suena ahora (para el vuelo de la escena 15)
   const li = Math.max(0, inicios.map((x, i) => (i === 0 ? 0 : x)).filter((x) => t >= x).length - 1);
+  // toma del mundo 3D para esta línea (los cortos reusan tomas de la parte larga)
+  const lt = ep?.tomas?.[li] ?? li;
   const lerp = (a: THREE.Vector3, b: THREE.Vector3, x: number) => a.clone().lerp(b, x);
   // ventana [desde, hasta] de cada rótulo del episodio
   const ventana = (i: number): [number, number] => {
@@ -1876,8 +1921,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const lluviaF = esc === 10 ? k(s[10], s[10] + 1.5) * (1 - k(W('vida', s[10], s[10] + 3), W('vida', s[10], s[10] + 3) + 1.5) * 0.6) : 0;
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
   if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
-  if (costa) cielo = li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : li === 1 || li === 2 ? cieloEntre('amanecer', 'dia', li === 1 ? 0.2 : 0.6) : li === 0 || li === 5 ? cieloEntre('atardecer', 'dia', 0.55) : cieloEntre('dia', 'dia', 0);
-  if (tributo) cielo = li === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : li === 1 ? cieloEntre('atardecer', 'atardecer', 0) : li === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : li === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
+  if (costa) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : lt === 1 || lt === 2 ? cieloEntre('amanecer', 'dia', lt === 1 ? 0.2 : 0.6) : lt === 0 || lt === 5 ? cieloEntre('atardecer', 'dia', 0.55) : cieloEntre('dia', 'dia', 0);
+  if (tributo) cielo = ep?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -1967,13 +2012,13 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   } else if (tributo) {
     const t1 = inicios[li + 1] ?? t0li + 8;
     const x = Easing.inOut(Easing.sin)(k(t0li, t1));
-    const [pa, pb, ma, mb] = TOMAS_TRIBUTO[li] ?? TOMAS_TRIBUTO[0];
+    const [pa, pb, ma, mb] = (ep?.ruta ? TOMAS_RUTA[lt] : TOMAS_TRIBUTO[lt]) ?? TOMAS_TRIBUTO[0];
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), x);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), x);
   } else if (costa) {
     const t1 = inicios[li + 1] ?? t0li + 8;
     const x = Easing.inOut(Easing.sin)(k(t0li, t1));
-    const [pa, pb, ma, mb] = TOMAS_COSTA[li] ?? TOMAS_COSTA[1];
+    const [pa, pb, ma, mb] = TOMAS_COSTA[lt] ?? TOMAS_COSTA[1];
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), x);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), x);
   } else if (diorama) {
@@ -2105,8 +2150,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         <directionalLight position={[15, 6, -12]} intensity={0.9} color="#ffb08a" />
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
-        {costa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : li === 0 || li === 5 ? '#e8cfa8' : '#cfd8d0', li === 0 || li === 5 ? 50 : 35, li === 0 || li === 5 ? 200 : 150]} />}
-        {tributo && <fog attach="fog" args={[li === 8 ? '#3a2a30' : li === 6 ? '#b8c8d0' : li === 1 ? '#e0b890' : '#d8d0b8', li >= 2 && li <= 5 ? 6 : li === 6 ? 60 : 30, li >= 2 && li <= 5 ? 40 : li === 8 ? 220 : li === 6 ? 700 : 160]} />}
+        {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}
+        {tributo && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
         {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
@@ -2153,15 +2198,15 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
         {costa && (
           <group>
-            <Costa3D t={t} aves={li === 7 ? 0 : 3} />
-            <LuzSol position={li === 7 ? [18, 6, -10] : li === 0 || li === 5 ? [5, 7, -16] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li === 3 || li === 4 ? 4 : 30} mapa={4096} />
+            <Costa3D t={t} aves={lt === 7 ? 0 : 3} />
+            <LuzSol position={lt === 7 ? [18, 6, -10] : lt === 0 || lt === 5 ? [5, 7, -16] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt === 3 || lt === 4 ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
         )}
         {tributo && (
           <group>
-            <Tributo3D t={t} li={li} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} />
-            <LuzSol position={li === 8 ? [10, 6, 60] : li === 1 ? [4, 5, -16] : li >= 2 && li <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={li >= 2 && li <= 5 ? 4 : 30} mapa={4096} />
+            <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!ep?.ruta} />
+            <LuzSol position={lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt >= 2 && lt <= 5 ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
         )}
@@ -2185,7 +2230,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
       {(izapa || costa || tributo) && (
         <>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: (tributo ? li === 8 : li === 7) ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: (tributo ? lt === 8 : lt === 7) ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
           <Destello x={w * 0.62} y={h * 0.04} w={w} h={h} fuerza={0.25 + cenit * 0.6} />
         </>
       )}

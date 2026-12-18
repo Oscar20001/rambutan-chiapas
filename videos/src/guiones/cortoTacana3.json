@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana3",
+ "voz": "IKne3meq5aSn9XLyUdCD",
+ "modelo": "eleven_v3",
+ "fuentes": [
+  "Códice Mendoza / Matrícula de Tributos (De Rojas, 'El Xoconochco: ¿una provincia aislada del imperio?')"
+ ],
+ "lineas": [
+  "[curious] Hace más de quinientos años, esta tierra le pagaba a Tenochtitlan con algo que valía como dinero. [pause] ¿Qué era? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Cacao! [amazed] Doscientas cargas… casi cinco millones de granos.",
+  "[warm] Y aquí mismo, hoy, crece nuestro rambután. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}
