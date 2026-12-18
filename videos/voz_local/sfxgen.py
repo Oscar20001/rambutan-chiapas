@@ -72,6 +72,23 @@ S["secreto14"] = lambda: [
     ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
     ["sting-warm-long", L(N), -9],
 ]
+S["secreto15"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -23, L(1)], ["amb:grillos", 0, -24, L(1)],
+    ["shimmer-medium-soft", w("soconusco", 0, -0.1), -15],
+    ["cinematic-drum-big", w("iximché", 1, -0.05), -11], ["amb:viento", L(1), -22, L(3)], ["shimmer-medium-soft", w("capital", 1, -0.1), -14],
+    ["impact-medium-firm", w("almolonga", 2, -0.05), -16],
+    ["amb:aves", L(3), -21, L(4)], ["boom-hit-soft", w("provincia", 3, -0.05), -14],
+    ["amb:viento", L(4), -20, L(5)], ["boom-drop-soft", w("enfermedades", 4, -0.05), -13],
+    ["amb:suspenso", L(5), -21, L(8)], ["amb:galope", w("nochistlán", 5, -1.0), -16, w("espantado", 6, 0.6)],
+    ["fx:relincho", w("espantado", 6, -0.4), -12], ["cinematic-slam-big", w("encima", 6, -0.05), -12],
+    ["impact-heavy-soft", w("murió", 6, -0.05), -14],
+    ["boom-drop-soft", w("caballo", 7, -0.05), -12],
+    ["amb:grillos", L(8), -22, L(10)], ["shimmer-medium-soft", w("cervantes", 8, -0.1), -14],
+    ["impact-medium-firm", w("no", 9, -0.05), -16], ["shimmer-medium-soft", w("quijote", 9, -0.1), -14],
+    ["amb:aves", L(10), -18, L(11)], ["shimmer-medium-soft", w("rambután", 10, -0.1), -14],
+    ["amb:tambores", L(11), -24, L(N)], ["cinematic-drum-massive", w("termina", 11, -0.05), -13],
+    ["sting-warm-long", L(N), -9],
+]
 def corto(intro_amb, revela, palabra_rev, linea_rev, extra):
     return [
         ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -21, L(N)], [intro_amb, 0, -21, L(N)],

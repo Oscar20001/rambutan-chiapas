@@ -34,6 +34,14 @@ for cue in lista:
         env = np.ones(n); env[:f] = np.linspace(0, 1, f); env[n - f:] = np.linspace(1, 0, f)
         bed[st:en] += y * env[:, None] * 10 ** ((g + 12) / 20)
         continue
+    if name.startswith('fx:'):
+        # efecto suelto propio (sfx/fx, normalizado a -20 LUFS) que empieza en t
+        x, sr = sf.read(f'{HERE}/sfx/fx/{name[3:]}.flac', always_2d=True)
+        if sr != SR: x = soxr.resample(x, sr, SR)
+        if x.shape[1] == 1: x = np.repeat(x, 2, 1)
+        st = int(t * SR); n = max(0, min(len(x), len(bed) - st))
+        bed[st:st + n] += x[:n] * 10 ** ((g + 12) / 20)
+        continue
     x, sr = sf.read(glob.glob(f'{KIT}/sounds/*/{name}.wav')[0], always_2d=True)
     if sr != SR: x = soxr.resample(x, sr, SR)
     if x.shape[1] == 1: x = np.repeat(x, 2, 1)
