@@ -30,13 +30,14 @@ import secreto7 from './guiones/secreto7.json';
 import secreto8 from './guiones/secreto8.json';
 import secreto9 from './guiones/secreto9.json';
 import secreto10 from './guiones/secreto10.json';
+import secreto11 from './guiones/secreto11.json';
 import cortoTacana1 from './guiones/cortoTacana1.json';
 import cortoTacana2 from './guiones/cortoTacana2.json';
 import cortoTacana3 from './guiones/cortoTacana3.json';
-const SECRETOS = [secreto1, secreto2, secreto3, secreto4, secreto5, secreto6, secreto7, secreto8, secreto9, secreto10];
+const SECRETOS = [secreto1, secreto2, secreto3, secreto4, secreto5, secreto6, secreto7, secreto8, secreto9, secreto10, secreto11];
 const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPISODIOS[i]} />;
 // los cortos ocupan los lugares 7 y 8 de EPISODIOS; la parte 8 va después
-const SECRETO_COMP = SECRETOS.map((_, i) => Secreto(i < 7 ? i : i + 2));
+const SECRETO_COMP = SECRETOS.map((_, i) => Secreto([0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 13][i]));
 // cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
 const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12]];
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));

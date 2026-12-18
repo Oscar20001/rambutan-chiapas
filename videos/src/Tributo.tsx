@@ -957,6 +957,345 @@ const Caites: React.FC<{ centro: [number, number, number] }> = ({ centro }) => (
   </group>
 );
 
+// ---------- parte 11: Q'umarkaj, la capital quiché sobre su meseta (sin personas) ----------
+const mesetaGeo = (() => {
+  // meseta de roca con bordes irregulares y barrancos que la cortan; la cima es plana (plaza)
+  const g = new THREE.CylinderGeometry(24, 31, 9, 96, 6, false);
+  const p = g.getAttribute('position') as THREE.BufferAttribute;
+  const col: number[] = [];
+  const c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const y = p.getY(i);
+    const z = p.getZ(i);
+    const a = Math.atan2(z, x);
+    const r = Math.hypot(x, z);
+    const corte = Math.pow(Math.max(0, Math.sin(a * 5 + 0.7)), 8) * 5; // barrancos
+    const s = r > 0.1 ? (r - corte * (0.5 - y / 18) + Math.sin(a * 13) * 0.8 + Math.sin(a * 31 + y) * 0.35) / r : 1;
+    p.setX(i, x * s);
+    p.setZ(i, z * s);
+    const roca = 0.5 - y / 9;
+    const verde = rnd(i * 7) < 0.55 && y < 3.5;
+    if (verde) c.setHSL(0.27 + rnd(i) * 0.04, 0.38, 0.1 + rnd(i * 3) * 0.04);
+    else c.setHSL(0.06 + rnd(i) * 0.02, 0.3, 0.12 + roca * 0.06 + rnd(i * 3) * 0.04);
+    col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+})();
+
+/** bosque de pinos (instanciado): tronco + dos conos */
+const Pinos: React.FC<{ puntos: [number, number, number, number][] }> = ({ puntos }) => {
+  const refs = [React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null)];
+  const geos = useMemo(() => [new THREE.CylinderGeometry(0.12, 0.18, 2, 6).translate(0, 1, 0), new THREE.ConeGeometry(1.3, 3.2, 9).translate(0, 3.2, 0), new THREE.ConeGeometry(0.9, 2.6, 9).translate(0, 4.8, 0)], []);
+  const mats = useMemo(() => [maderaMat, new THREE.MeshStandardMaterial({ color: '#1f3a24', roughness: 1 }), new THREE.MeshStandardMaterial({ color: '#2a4a2c', roughness: 1 })], []);
+  React.useLayoutEffect(() => {
+    const o = new THREE.Object3D();
+    refs.forEach((r) => {
+      if (!r.current) return;
+      puntos.forEach(([x, y, z, s], i) => {
+        o.position.set(x, y, z);
+        o.rotation.set(0, rnd(i) * 6, (rnd(i * 2) - 0.5) * 0.08);
+        o.scale.setScalar(s);
+        o.updateMatrix();
+        r.current!.setMatrixAt(i, o.matrix);
+      });
+      r.current.instanceMatrix.needsUpdate = true;
+    });
+  }, [puntos]);
+  return (
+    <group>
+      {geos.map((g, j) => (
+        <instancedMesh key={j} ref={refs[j]} args={[g, mats[j], puntos.length]} castShadow frustumCulled={false} />
+      ))}
+    </group>
+  );
+};
+
+const estucoMat = new THREE.MeshStandardMaterial({ color: '#e8dccb', roughness: 0.85 });
+const rojoMat = new THREE.MeshStandardMaterial({ color: '#a8321e', roughness: 0.8 });
+const ruinaMat = new THREE.MeshStandardMaterial({ color: '#8a8476', roughness: 1 });
+const musgoMat = new THREE.MeshStandardMaterial({ color: '#5a6a3a', roughness: 1 });
+const quemadoMat = new THREE.MeshStandardMaterial({ color: '#2a2420', roughness: 1 });
+
+/** pirámide escalonada con escalinata y templo arriba (ruina: más baja, gris, con musgo) */
+const Templo: React.FC<{ position: [number, number, number]; base?: number; pisos?: number; giro?: number; redondo?: boolean; ruina?: boolean; quemado?: number }> = ({ position, base = 8, pisos = 4, giro = 0, redondo = false, ruina = false, quemado = 0 }) => {
+  const alto = ruina ? 0.55 : 1.4;
+  const m = ruina ? ruinaMat : quemado > 0.5 ? quemadoMat : estucoMat;
+  const n = ruina ? Math.max(2, pisos - 2) : pisos;
+  return (
+    <group position={position} rotation={[0, giro, 0]}>
+      {Array.from({ length: n }, (_, i) => {
+        const s = base * (1 - i * 0.18);
+        return redondo ? (
+          <mesh key={i} position={[0, alto * (i + 0.5), 0]} material={i === n - 1 && ruina ? musgoMat : m} castShadow receiveShadow>
+            <cylinderGeometry args={[s / 2 - 0.3, s / 2, alto, 28]} />
+          </mesh>
+        ) : (
+          <mesh key={i} position={[0, alto * (i + 0.5), 0]} material={i === n - 1 && ruina ? musgoMat : m} castShadow receiveShadow>
+            <boxGeometry args={[s, alto, s]} />
+          </mesh>
+        );
+      })}
+      {/* escalinata */}
+      <mesh position={[0, (alto * n) / 2, base / 2 - 0.2]} rotation={[Math.atan2(alto * n, base * 0.45), 0, 0]} material={ruina ? ruinaMat : quemado > 0.5 ? quemadoMat : rojoMat} castShadow>
+        <boxGeometry args={[base * 0.22, 0.25, Math.hypot(alto * n, base * 0.45)]} />
+      </mesh>
+      {!ruina && (
+        <group position={[0, alto * n, 0]}>
+          <mesh position={[0, 0.9, 0]} material={quemado > 0.5 ? quemadoMat : rojoMat} castShadow>
+            <boxGeometry args={[base * 0.32, 1.8, base * 0.28]} />
+          </mesh>
+          <mesh position={[0, 0.7, base * 0.141]}>
+            <planeGeometry args={[0.6, 1.1]} />
+            <meshBasicMaterial color="#120a06" />
+          </mesh>
+          {quemado < 0.5 && (
+            <mesh position={[0, 2.25, 0]} castShadow>
+              <coneGeometry args={[base * 0.24, 1.2, 4]} />
+              <meshStandardMaterial color="#8a7044" roughness={1} />
+            </mesh>
+          )}
+        </group>
+      )}
+    </group>
+  );
+};
+
+const llamaTex = lienzo(64, 128, (g) => {
+  const gr = g.createRadialGradient(32, 92, 2, 32, 80, 50);
+  gr.addColorStop(0, 'rgba(255,250,210,1)');
+  gr.addColorStop(0.3, 'rgba(255,190,70,0.95)');
+  gr.addColorStop(0.65, 'rgba(240,90,20,0.6)');
+  gr.addColorStop(1, 'rgba(120,20,0,0)');
+  g.fillStyle = gr;
+  g.beginPath();
+  g.moveTo(32, 2);
+  g.bezierCurveTo(60, 50, 64, 100, 32, 126);
+  g.bezierCurveTo(0, 100, 4, 50, 32, 2);
+  g.fill();
+});
+/** fuego: llamas que suben y parpadean, con su luz */
+const Fuego: React.FC<{ t: number; position: [number, number, number]; escala?: number; n?: number; luz?: number }> = ({ t, position, escala = 1, n = 9, luz = 25 }) => (
+  <group position={position} scale={escala}>
+    {Array.from({ length: n }, (_, i) => {
+      const f = (t * 1.6 + i / n) % 1;
+      const x = Math.sin(i * 2.4) * 0.5;
+      const z = Math.cos(i * 1.9) * 0.5;
+      return (
+        <sprite key={i} position={[x * (1 - f * 0.5), 0.6 + f * 1.4, z * (1 - f * 0.5)]} scale={[0.9 * (1 - f * 0.6), 1.8 * (1 - f * 0.4), 1]}>
+          <spriteMaterial map={llamaTex} transparent opacity={Math.sin(f * Math.PI) * 0.95} depthWrite={false} blending={THREE.AdditiveBlending} toneMapped={false} fog={false} />
+        </sprite>
+      );
+    })}
+    <pointLight position={[0, 1.4, 0]} color="#ff8a30" intensity={luz * (0.85 + Math.sin(t * 13) * 0.15)} distance={18 * escala} />
+  </group>
+);
+
+const cartaTex = lienzo(512, 680, (g) => {
+  g.fillStyle = '#e9dcb8';
+  g.fillRect(0, 0, 512, 680);
+  for (let i = 0; i < 400; i++) {
+    g.fillStyle = `rgba(120,90,40,${rnd(i) * 0.06})`;
+    g.fillRect(rnd(i * 2) * 512, rnd(i * 3) * 680, 30, 30);
+  }
+  g.strokeStyle = '#3a2410';
+  g.lineWidth = 2.2;
+  for (let l = 0; l < 22; l++) {
+    const y = 70 + l * 26;
+    g.beginPath();
+    let x = 50 + (l === 0 ? 60 : 0);
+    g.moveTo(x, y);
+    while (x < 460 - rnd(l) * 60) {
+      const w = 8 + rnd(x * 0.3 + l) * 26;
+      for (let s = 0; s < w; s += 3) g.lineTo(x + s, y + Math.sin((x + s) * 0.9 + l) * 3.5);
+      x += w + 7;
+      g.moveTo(x, y);
+    }
+    g.stroke();
+  }
+  g.font = 'italic 34px serif';
+  g.fillStyle = '#3a2410';
+  g.fillText('1524', 380, 640);
+});
+
+export const CAPITAL = P(-110, 0, -70);
+const pinosCapital: [number, number, number, number][] = (() => {
+  const r: [number, number, number, number][] = [];
+  for (let i = 0; i < 260; i++) {
+    const a = rnd(i * 1.7) * Math.PI * 2;
+    const d = 33 + rnd(i * 2.3) * 40;
+    const x = Math.cos(a) * d;
+    const z = Math.sin(a) * d;
+    if (z > 20 && Math.abs(x) < 9) continue; // la calzada y el llano del campamento
+    if (z > 38 && z < 90 && Math.abs(x) < 32) continue;
+    r.push([CAPITAL.x + x, 0, CAPITAL.z + z, 0.9 + rnd(i * 5) * 0.8]);
+  }
+  return r;
+})();
+const pinosRuina: [number, number, number, number][] = Array.from({ length: 22 }, (_, i) => {
+  const a = rnd(i * 4.1) * Math.PI * 2;
+  const d = 6 + rnd(i * 6.7) * 15;
+  return [CAPITAL.x + Math.cos(a) * d, 9, CAPITAL.z + Math.sin(a) * d, 0.7 + rnd(i) * 0.5] as [number, number, number, number];
+});
+
+const Capital: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
+  const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const X = CAPITAL.x;
+  const Z = CAPITAL.z;
+  const ruina = li === 8;
+  const arde = li === 0 || li === 6 ? (li === 0 ? 1 : k(t0 + 6.5, t1 - 0.5)) : 0;
+  const H = 9; // altura de la meseta
+  const templos: [number, number, number, number, boolean][] = [
+    [0, -6, 9, 0, false], // templo de Tohil
+    [-11, 2, 6, 0.4, true], // templo redondo de Q'ukumatz
+    [10, -1, 5.5, -0.3, false],
+    [5, 9, 4.5, 0.2, false],
+  ];
+  return (
+    <group>
+      <mesh geometry={mesetaGeo} position={[X, H / 2 - 0.05, Z]} castShadow receiveShadow>
+        <meshStandardMaterial vertexColors roughness={1} />
+      </mesh>
+      {/* la plaza encalada en la cima */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, H + 0.02, Z]} receiveShadow>
+        <circleGeometry args={[23, 64]} />
+        <meshStandardMaterial color={ruina ? '#7a8a50' : '#b4a88e'} roughness={1} />
+      </mesh>
+      {ruina && <Pasto n={9000} radio={22} alto={0.35} centro={[X, H, Z]} hueco={0} />}
+      {/* la única entrada: una calzada angosta que sube desde el llano */}
+      <mesh position={[X, H / 2 - 0.2, Z + 32.5]} rotation={[Math.atan2(H, 14), 0, 0]} receiveShadow castShadow>
+        <boxGeometry args={[3.4, 0.6, Math.hypot(H, 14) + 1]} />
+        <meshStandardMaterial color="#6e5a44" roughness={1} />
+      </mesh>
+      {templos.map(([x, z, b, g, red], i) => (
+        <Templo key={i} position={[X + x, H, Z + z]} base={b} pisos={i === 0 ? 5 : 4} giro={g} redondo={red} ruina={ruina} quemado={li === 6 ? arde : li === 0 ? 0.2 : 0} />
+      ))}
+      {/* juego de pelota y palacios bajos */}
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[X - 3 + s * 2.2, H + (ruina ? 0.3 : 0.6), Z + 5]} material={ruina ? ruinaMat : estucoMat} castShadow receiveShadow>
+          <boxGeometry args={[1.6, ruina ? 0.6 : 1.2, 9]} />
+        </mesh>
+      ))}
+      {[[-10, -10, 7], [12, 10, 6], [-14, 12, 5], [14, -12, 6]].map(([x, z, w], i) => (
+        <mesh key={i} position={[X + x, H + (ruina ? 0.25 : 0.7), Z + z]} material={ruina ? ruinaMat : estucoMat} castShadow receiveShadow>
+          <boxGeometry args={[w, ruina ? 0.5 : 1.4, 3]} />
+        </mesh>
+      ))}
+      <Pinos puntos={pinosCapital} />
+      {ruina && <Pinos puntos={pinosRuina} />}
+
+      {/* la ciudad en llamas */}
+      {arde > 0 && (
+        <group>
+          {templos.map(([x, z, b], i) => (
+            <group key={i}>
+              <Fuego t={t + i} position={[X + x, H + 1.4 * 4.5, Z + z]} escala={(1.6 + b * 0.12) * arde} luz={li === 0 ? 30 : 40} />
+              <Humo t={t + i * 2} position={[X + x, H + 7, Z + z]} n={14} color="#2a2420" />
+            </group>
+          ))}
+          {[[-10, -10], [12, 10], [-14, 12], [14, -12], [-3, 5]].map(([x, z], i) => (
+            <Fuego key={`p${i}`} t={t + i * 0.7} position={[X + x, H + 1.2, Z + z]} escala={1.4 * arde} n={7} luz={14} />
+          ))}
+        </group>
+      )}
+
+      {/* los dos señores (sin personas): dos penachos sobre pieles de jaguar, frente al fuego */}
+      {(li === 0 || li === 6) && (
+        <group position={[X + 3, 0, Z + 68]}>
+          <Piel position={[-0.7, 0.03, 0]} giro={0.15} escala={1.2} />
+          <Piel position={[0.9, 0.03, 0.1]} giro={-0.2} escala={1.2} />
+          <Penacho t={t} position={[-0.7, 0, -0.3]} giro={0.1} />
+          <Penacho t={t + 0.5} position={[0.9, 0, -0.2]} giro={-0.15} />
+          {li === 6 && <Jicaras position={[0.1, 0, 0.9]} n={6} />}
+          {li === 6 && <Fuego t={t} position={[0.1, 0, 2.6]} escala={0.6 * k(t0 + 3.5, t0 + 5)} n={6} luz={10} />}
+          {li === 0 && <Fuego t={t} position={[0.1, 0, 2.6]} escala={0.6} n={6} luz={10} />}
+        </group>
+      )}
+      {/* los mensajeros: huellas de caites que bajan por la calzada */}
+      {li === 2 && <Caites centro={[X + 0.2, 0, Z + 69]} />}
+      {/* el campamento de Alvarado en el llano */}
+      {(li === 4 || li === 5 || li === 9) && (
+        <group position={[X - 9, 0, Z + 70]}>
+          <Bandera t={t} position={[0, 1.6, 0]} alza={li === 4 ? Math.max(0.02, k(t0 + 2.5, t0 + 4.5)) : 1} tex={borgonaTex} penacho={false} />
+          <Canon position={[2.5, 0, 1.5]} giro={-0.5} />
+          <Canon position={[4.2, 0, 0.6]} giro={-0.3} />
+          <Humo t={t} position={[-2, 0, 2]} n={10} color="#8a8070" />
+          <Fuego t={t} position={[-2, 0, 2]} escala={0.5} n={6} luz={8} />
+          {Array.from({ length: 24 }, (_, i) => (
+            <mesh key={i} geometry={herraduraGeo} position={[9 - i * 0.42, 0.022, 2.5 + Math.sin(i * 0.5) * 0.3 + (i % 2) * 0.18]} rotation={[0, -Math.PI / 2, 0]}>
+              <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
+            </mesh>
+          ))}
+        </group>
+      )}
+      {/* la trampa que denunció: leña apilada en la entrada */}
+      {li === 5 &&
+        Array.from({ length: 6 }, (_, j) => (
+          <group key={j} position={[X + (j % 2 ? 1.9 : -1.9), H, Z + 22 - Math.floor(j / 2) * 2.2]}>
+            {Array.from({ length: 9 }, (_, i) => (
+              <mesh key={i} position={[(i % 3 - 1) * 0.22, 0.12 + Math.floor(i / 3) * 0.2, 0]} rotation={[Math.PI / 2, 0, 0]} material={maderaMat} castShadow>
+                <cylinderGeometry args={[0.1, 0.1, 1.4, 6]} />
+              </mesh>
+            ))}
+          </group>
+        ))}
+      {/* la carta de fray Bartolomé de las Casas */}
+      {li === 7 && (
+        <group position={[X + 20, 0, Z + 62]}>
+          <mesh position={[0, 0.4, 0]} material={maderaMat} castShadow receiveShadow>
+            <boxGeometry args={[2.4, 0.8, 1.4]} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0.08]} position={[-0.2, 0.81, 0]} receiveShadow>
+            <planeGeometry args={[0.75, 1.0]} />
+            <meshStandardMaterial map={cartaTex} roughness={0.95} />
+          </mesh>
+          <mesh position={[0.6, 0.88, -0.3]}>
+            <cylinderGeometry args={[0.07, 0.08, 0.14, 16]} />
+            <meshStandardMaterial color="#1a1a22" roughness={0.3} metalness={0.4} />
+          </mesh>
+          <mesh position={[0.45, 0.95, -0.15]} rotation={[0.2, 0, 0.9]}>
+            <coneGeometry args={[0.035, 0.5, 6]} />
+            <meshStandardMaterial color="#f2efe6" roughness={0.8} />
+          </mesh>
+          <mesh position={[-0.9, 0.95, -0.4]}>
+            <cylinderGeometry args={[0.04, 0.04, 0.3, 10]} />
+            <meshStandardMaterial color="#efe6cc" roughness={0.7} />
+          </mesh>
+          <Fuego t={t} position={[-0.9, 0.85, -0.4]} escala={0.12} n={4} luz={4} />
+        </group>
+      )}
+      {/* hoy: las ruinas entre pinos y, de este lado de la sierra, nuestro rambután */}
+      {li === 8 && (
+        <group position={[X + 6, 0, Z + 74]}>
+          <Arbol position={[0, 0, 0]} escala={0.8} racimos={8} />
+          <Pasto n={4000} radio={7} alto={0.3} centro={[0, 0, 0]} hueco={0} />
+        </group>
+      )}
+      <Pasto n={12000} radio={24} alto={0.3} centro={[X, 0, Z + 68]} hueco={0} />
+    </group>
+  );
+};
+
+const CX = CAPITAL.x;
+const CZ = CAPITAL.z;
+export const TOMAS_CAPITAL: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[CX + 4.5, 1.3, CZ + 77], [CX + 3.5, 1.9, CZ + 75], [CX + 3, 1.2, CZ + 68], [CX, 11, CZ]],
+  1: [[CX + 50, 34, CZ + 80], [CX + 24, 24, CZ + 52], [CX, 9, CZ], [CX, 11, CZ - 4]],
+  2: [[CX + 1.5, 1.4, CZ + 76], [CX + 1, 2.8, CZ + 72], [CX, 0, CZ + 66], [CX, 10, CZ + 20]],
+  3: [[CX - 55, 34, CZ + 35], [CX - 34, 38, CZ + 62], [CX, 4, CZ], [CX, 6, CZ + 20]],
+  4: [[CX - 4, 1.8, CZ + 80], [CX - 6, 2.6, CZ + 83], [CX - 9, 2, CZ + 70], [CX - 2, 8, CZ + 30]],
+  5: [[CX, H_(1.8), CZ + 27], [CX, H_(1.8), CZ + 23], [CX, H_(1.2), CZ + 12], [CX, H_(2), CZ - 6]],
+  6: [[CX + 5.5, 1.4, CZ + 74], [CX + 2, 4, CZ + 84], [CX + 1.5, 1.2, CZ + 68], [CX, 11, CZ]],
+  7: [[CX + 20.3, 2.0, CZ + 63.2], [CX + 20.1, 1.5, CZ + 62.6], [CX + 19.9, 0.8, CZ + 62], [CX + 19.8, 0.8, CZ + 62]],
+  8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
+  9: [[CX - 6, 1.6, CZ + 78], [CX - 2, 2.4, CZ + 82], [CX - 9, 1.6, CZ + 70], [CX - 30, 4, CZ + 80]],
+};
+function H_(y: number) {
+  return 9 + y;
+}
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
   canones: P(14, 0, -12),
@@ -970,7 +1309,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -1005,6 +1344,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
+      {capital && <Capital t={t} li={li} t0={t0} t1={t1} />}
       {leyenda && (() => {
         const Lx = ZONAS.llano.x;
         const Lz = ZONAS.llano.z;
