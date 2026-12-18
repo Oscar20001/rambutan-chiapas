@@ -1860,7 +1860,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 5 (18:00): ¿trampa o pretexto? (mundo de Q'umarkaj)
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [3, 5, 6, 8],
+    tomas: [3, 5, 10, 8],
     capital: true,
     rotulos: [
       { l: 0, w: 'entrada', texto: '⚠️ UNA SOLA ENTRADA', big: true, color: '#ffd84d' },
@@ -2164,7 +2164,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   if (tributo && ep?.pipil) cielo = lt === 9 ? cieloEntre('dia', 'atardecer', 0.85) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.4) : cieloEntre('dia', 'dia', 0);
   else if (tributo && ep?.lago) cielo = lt === 0 ? cieloEntre('amanecer', 'dia', 0.3) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 7 ? cieloEntre('amanecer', 'dia', 0.5) : cieloEntre('dia', 'dia', 0);
   else if (tributo && ep?.iximche) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', 0.4) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
-  else if (tributo && ep?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && ep?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
   else if (tributo && ep?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
   else if (tributo) cielo = ep?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
@@ -2397,7 +2397,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}
         {tributo && ep?.pipil && <fog attach="fog" args={['#d8dcd0', 50, 360]} />}
         {tributo && ep?.lago && <fog attach="fog" args={[lt === 0 ? '#e0c8b0' : '#c8d8e0', 60, 420]} />}
-        {tributo && ep?.capital && <fog attach="fog" args={[ep?.iximche ? (lt === 7 ? '#4a3030' : '#c8d4dc') : lt === 9 ? '#2a2030' : lt === 0 || lt === 6 ? '#4a3030' : lt === 5 ? '#e0b890' : '#c8d4dc', 50, 380]} />}
+        {tributo && ep?.capital && <fog attach="fog" args={[ep?.iximche ? (lt === 7 ? '#4a3030' : '#c8d4dc') : lt === 9 ? '#2a2030' : lt === 0 || lt === 6 || lt === 10 ? '#4a3030' : lt === 5 ? '#e0b890' : '#c8d4dc', 50, 380]} />}
         {tributo && ep?.leyenda && <fog attach="fog" args={[lt === 9 ? '#2a2030' : lt === 6 || lt === 7 ? '#e0b890' : '#c8d4dc', 40, 420]} />}
         {tributo && !ep?.leyenda && !ep?.capital && !ep?.lago && !ep?.pipil && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
         {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}

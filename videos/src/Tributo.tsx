@@ -1164,7 +1164,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
   const X = CAPITAL.x;
   const Z = CAPITAL.z;
   const ruina = li === 8;
-  const arde = iximche ? (li === 7 ? k(t0 + 3.5, t0 + 6) : 0) : li === 0 || li === 6 ? (li === 0 ? 1 : k(t0 + 6.5, t1 - 0.5)) : 0;
+  const arde = iximche ? (li === 7 ? k(t0 + 3.5, t0 + 6) : 0) : li === 10 ? k(t0 + 0.6, t0 + 2.6) : li === 0 || li === 6 ? (li === 0 ? 1 : k(t0 + 6.5, t1 - 0.5)) : 0;
   const H = 9; // altura de la meseta
   const templos: [number, number, number, number, boolean][] = iximche
     ? [
@@ -1195,7 +1195,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
         <meshStandardMaterial color="#6e5a44" roughness={1} />
       </mesh>
       {templos.map(([x, z, b, g, red], i) => (
-        <Templo key={i} position={[X + x, H, Z + z]} base={b} pisos={i === 0 ? 5 : 4} giro={g} redondo={red} ruina={ruina} quemado={li === 6 ? arde : li === 0 ? 0.2 : 0} />
+        <Templo key={i} position={[X + x, H, Z + z]} base={b} pisos={i === 0 ? 5 : 4} giro={g} redondo={red} ruina={ruina} quemado={li === 6 || li === 10 ? arde : li === 0 ? 0.2 : 0} />
       ))}
       {/* juego de pelota y palacios bajos */}
       {[-1, 1].map((s) => (
@@ -1344,6 +1344,7 @@ export const TOMAS_CAPITAL: Record<number, [number[], number[], number[], number
   4: [[CX - 4, 1.8, CZ + 80], [CX - 6, 2.6, CZ + 83], [CX - 9, 2, CZ + 70], [CX - 2, 8, CZ + 30]],
   5: [[CX, H_(1.8), CZ + 27], [CX, H_(1.8), CZ + 23], [CX, H_(1.2), CZ + 12], [CX, H_(2), CZ - 6]],
   6: [[CX + 5.5, 1.4, CZ + 74], [CX + 2, 4, CZ + 84], [CX + 1.5, 1.2, CZ + 68], [CX, 11, CZ]],
+  10: [[CX + 8, 3, CZ + 70], [CX + 3, 5, CZ + 80], [CX, 9, CZ + 10], [CX, 11, CZ]],
   7: [[CX + 20.3, 2.0, CZ + 63.2], [CX + 20.1, 1.5, CZ + 62.6], [CX + 19.9, 0.8, CZ + 62], [CX + 19.8, 0.8, CZ + 62]],
   8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
   9: [[CX - 4, 1.8, CZ + 80], [CX - 2, 3, CZ + 84], [CX - 9, 1.8, CZ + 70], [CX - 4, 8, CZ + 10]],
