@@ -84,9 +84,9 @@ def main():
     t = 0.0
     # cada emoción del guion cambia el ritmo, el tono y la fuerza de la misma voz
     ESTILO = {  # (ritmo: >1 más rápido, semitonos, dB)
-        "excited": (1.14, 1.2, 2.0), "amazed": (1.06, 1.0, 1.5), "curious": (1.04, 0.6, 0.5),
-        "dramatic": (0.96, -0.3, 1.0), "mysterious": (0.92, -0.8, -1.0), "whispers": (0.9, -0.6, -2.5),
-        "sad": (0.9, -1.0, -1.0), "warm": (1.02, 0.3, 0.5), "serious": (0.97, -0.4, 0.0),
+        "excited": (1.16, 1.6, 2.5), "amazed": (1.08, 1.4, 2.0), "curious": (1.04, 0.8, 0.5),
+        "dramatic": (0.95, -0.5, 1.5), "mysterious": (0.9, -1.1, -1.5), "whispers": (0.88, -0.9, -3.0),
+        "sad": (0.88, -1.4, -1.5), "warm": (1.02, 0.5, 0.5), "serious": (0.96, -0.6, 0.0),
     }
     tag = "warm"
     for li, linea in enumerate(lineas):
