@@ -72,6 +72,8 @@ def main():
     os.makedirs(a.salida, exist_ok=True)
 
     clon = None
+    if os.path.exists(f"{a.salida}/ref.wav"):  # reanudar: la voz ya quedó definida
+        clon = m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=json.load(open(f"{a.salida}/ref.json"))["texto"])
     pista, info = [], []
     t = 0.0
     for li, linea in enumerate(lineas):
@@ -81,7 +83,11 @@ def main():
             limpio = TAGS.sub("", fr).strip()
             dur = max(1.4, len(norm(fr)) * a.ritmo + fr.count("…") * 0.35 + len(TAGS.findall(fr)) * 0.6)
             mejor = None
-            for intento in range(4):
+            cache = f"{a.salida}/f_{li}_{fi}"
+            if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
+                c = json.load(open(cache + ".json"))
+                mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"])
+            for intento in range(0 if mejor else 4):
                 torch.manual_seed(a.seed + 97 * intento + li * 7 + fi)
                 kw = dict(text=limpio, language="es", num_step=a.steps, duration=dur * (1 + 0.08 * intento))
                 if clon is None:
@@ -97,8 +103,11 @@ def main():
                 if sim >= 0.86:
                     break
             sim, x, oido = mejor
+            sf.write(cache + ".wav", x, SR)
+            json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
             if clon is None:  # la primera frase buena define la voz de todo el guion
                 sf.write(f"{a.salida}/ref.wav", x, SR)
+                json.dump({"texto": limpio}, open(f"{a.salida}/ref.json", "w"), ensure_ascii=False)
                 clon = m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=limpio)
             pista.append(x)
             hueco = 0.42 if fr.rstrip().endswith("…") else 0.26

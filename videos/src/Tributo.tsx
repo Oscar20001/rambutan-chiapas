@@ -341,44 +341,55 @@ const Piel: React.FC<{ position: [number, number, number]; giro?: number; escala
 );
 
 const plumaTex = lienzo(64, 512, (g) => {
+  // pluma de la cola del quetzal: cinta larga verde esmeralda brillante, más azulada en la punta
   g.clearRect(0, 0, 64, 512);
-  for (let y = 20; y < 505; y += 2) {
-    const anc = Math.sin(((y - 20) / 490) * Math.PI) * 28 + 3;
-    const v = (y / 512) * 60;
-    g.strokeStyle = `hsl(${150 - v * 0.6}, ${70}%, ${22 + (y % 6) + v * 0.25}%)`;
-    g.lineWidth = 1.6;
+  const grd = g.createLinearGradient(0, 0, 0, 512);
+  grd.addColorStop(0, '#1d9a7a');
+  grd.addColorStop(0.5, '#0f8a4a');
+  grd.addColorStop(1, '#0a5a3a');
+  g.fillStyle = grd;
+  g.beginPath();
+  g.moveTo(32, 2);
+  g.bezierCurveTo(58, 60, 54, 420, 36, 510);
+  g.lineTo(28, 510);
+  g.bezierCurveTo(10, 420, 6, 60, 32, 2);
+  g.fill();
+  for (let y = 10; y < 500; y += 3) {
+    g.strokeStyle = `rgba(${y % 2 ? '120,255,200' : '0,40,20'},0.18)`;
+    g.lineWidth = 1;
     g.beginPath();
     g.moveTo(32, y);
-    g.lineTo(32 - anc, y - 10);
+    g.lineTo(10, y - 8);
     g.moveTo(32, y);
-    g.lineTo(32 + anc, y - 10);
+    g.lineTo(54, y - 8);
     g.stroke();
   }
-  g.strokeStyle = '#e8e0c0';
-  g.lineWidth = 2;
+  g.strokeStyle = '#0a3020';
+  g.lineWidth = 1.5;
   g.beginPath();
   g.moveTo(32, 0);
   g.lineTo(32, 512);
   g.stroke();
 });
 const plumaGeo = (() => {
-  const g = new THREE.PlaneGeometry(0.1, 0.8, 1, 10);
+  const g = new THREE.PlaneGeometry(0.055, 0.9, 1, 12);
   const p = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i) + 0.45;
-    p.setZ(i, -y * y * 0.35);
+    p.setZ(i, y * y * 0.12);
   }
   g.computeVertexNormals();
   return g;
 })();
-const plumaMats = ['#ffffff', '#d8ffe8', '#c8f0ff', '#f0fff0'].map((c) => new THREE.MeshStandardMaterial({ color: c, map: plumaTex, alphaTest: 0.35, roughness: 0.35, metalness: 0.3, side: THREE.DoubleSide }));
+const plumaMats = ['#ffffff', '#d8ffe8', '#c8f0ff', '#f0fff0'].map((c) => new THREE.MeshStandardMaterial({ color: c, map: plumaTex, alphaTest: 0.35, roughness: 0.25, metalness: 0.45, side: THREE.DoubleSide }));
 const Manojo: React.FC<{ position: [number, number, number]; giro?: number; t: number }> = ({ position, giro = 0, t }) => (
   <group position={position} rotation={[0, giro, 0]}>
     {Array.from({ length: 9 }, (_, i) => (
-      <mesh key={i} geometry={plumaGeo} material={plumaMats[i % 4]} position={[(i - 4) * 0.008, 0.4, 0]} rotation={[-1.25 + Math.sin(t * 1.3 + i) * 0.03, (i - 4) * 0.05, (i - 4) * 0.12]} castShadow />
+      <mesh key={i} geometry={plumaGeo} material={plumaMats[i % 4]} position={[(i - 4) * 0.012, 0.035, -0.42]} rotation={[-1.5 + Math.sin(t * 1.3 + i) * 0.02, 0, -(i - 4) * 0.03]} castShadow />
     ))}
-    <mesh position={[0, 0.03, 0]} material={mecateMat}>
-      <cylinderGeometry args={[0.035, 0.03, 0.08, 8]} />
+    <mesh position={[0, 0.03, 0.02]} rotation={[-Math.PI / 2, 0, 0]}>
+      <cylinderGeometry args={[0.022, 0.022, 0.07, 8]} />
+      <meshStandardMaterial color="#9b1c23" roughness={0.9} />
     </mesh>
   </group>
 );
@@ -606,6 +617,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       {Array.from({ length: 12 }, (_, i) => {
         const a = (i / 12) * Math.PI * 2 + 0.2;
         const d = 22 + rnd(i * 7) * 10;
+        if (Math.cos(a) * d < -10 && Math.sin(a) * d < 4) return null; // deja libre el camino
         return <ArbolSombra key={i} position={[Math.cos(a) * d, 0, Math.sin(a) * d]} semilla={i * 3.1} escala={1.1 + rnd(i) * 0.4} />;
       })}
       {/* las montañas de cacao y las cargas listas */}
@@ -635,14 +647,14 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <Monton position={[1.2, 0, -1.1]} r={0.35} alto={0.26} sueltos={90} semilla={11} />
         <LluviaGranos t={li === 3 ? t - t0 : li > 3 ? 20 : 0} centro={[1.2, 0, -1.1]} />
         {[0, 1, 2, 3, 4, 5].map((i) => (
-          <Manojo key={i} t={t} position={[-1.3 + i * 0.16, 0.02, 1.3 + (i % 2) * 0.08]} giro={(rnd(i) - 0.5) * 0.4} />
+          <Manojo key={i} t={t} position={[-0.45 + (i % 2) * 0.12, 0.02 + i * 0.012, 0.95 + i * 0.11]} giro={Math.PI / 2 + (rnd(i) - 0.5) * 0.25} />
         ))}
-        <Piel position={[0.3, 0.025, 1.2]} giro={0.2} />
-        <Piel position={[0.5, 0.045, 1.35]} giro={-0.3} escala={0.95} />
-        <Piel position={[0.2, 0.065, 1.05]} giro={0.6} escala={0.9} />
-        <Jicaras position={[1.3, 0, 1.2]} n={6} />
-        <Jicaras position={[1.6, 0, 1.35]} n={4} />
-        <Jicaras position={[1.5, 0, 0.95]} n={5} />
+        <Piel position={[0.75, 0.025, 1.2]} giro={0.2} />
+        <Piel position={[0.95, 0.045, 1.35]} giro={-0.3} escala={0.95} />
+        <Piel position={[0.65, 0.065, 1.05]} giro={0.6} escala={0.9} />
+        <Jicaras position={[1.9, 0, 1.2]} n={6} />
+        <Jicaras position={[2.2, 0, 1.35]} n={4} />
+        <Jicaras position={[2.1, 0, 0.95]} n={5} />
         {/* granos como monedas (el cacao era dinero) */}
         {Array.from({ length: 40 }, (_, i) => {
           const sale = li === 5 ? Math.min(1, Math.max(0, (t - t0 - 0.4 - i * 0.12) / 0.25)) : li > 5 ? 1 : 0;
@@ -656,9 +668,9 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       </mesh>
       <Huellas t={t} avance={li === 6 ? k(t0, t1 - 0.5) : li > 6 ? 1 : 0} />
       {Array.from({ length: 16 }, (_, i) => {
-        const p = CAMINO.getPointAt(0.04 + i * 0.045);
+        const p = CAMINO.getPointAt(0.1 + i * 0.05);
         const lado = i % 2 ? 1 : -1;
-        return <ArbolSombra key={`c${i}`} position={[p.x + lado * (4.5 + rnd(i * 3) * 4), 0, p.z + (rnd(i * 5) - 0.5) * 3]} semilla={i * 2.3 + 1} escala={0.9 + rnd(i) * 0.5} />;
+        return <ArbolSombra key={`c${i}`} position={[p.x + lado * (7 + rnd(i * 3) * 5), 0, p.z + (rnd(i * 5) - 0.5) * 3]} semilla={i * 2.3 + 1} escala={0.9 + rnd(i) * 0.5} />;
       })}
       {[0.08, 0.2, 0.33].map((u, i) => {
         const p = CAMINO.getPointAt(u);
@@ -706,9 +718,9 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
   2: [[M.x - 2, 1.5, -0.3], [M.x - 2, 1.05, -0.55], [M.x - 2, 0, -1.05], [M.x - 2, 0, -1.0]],
   3: [[M.x + 2.3, 0.75, 0.2], [M.x + 1.9, 0.6, -0.1], [M.x + 1.2, 0.2, -1.1], [M.x + 1.2, 0.15, -1.1]],
-  4: [[M.x - 1.1, 0.9, 2.9], [M.x + 1.4, 0.9, 2.9], [M.x - 0.9, 0.25, 1.25], [M.x + 1.4, 0.15, 1.15]],
+  4: [[M.x - 2.7, 0.9, 2.9], [M.x + 2.4, 0.9, 2.9], [M.x - 2.6, 0.2, 1.25], [M.x + 2.4, 0.15, 1.15]],
   5: [[M.x - 0.45, 0.55, 0.55], [M.x - 0.45, 0.42, 0.42], [M.x - 0.46, 0.0, 0.05], [M.x - 0.46, 0.0, 0.05]],
   6: [caminoP(0.0, 0.9, 0.8), caminoP(0.2, 1.8, 1.2), caminoP(0.05, 0, 0), caminoP(0.55, 3, 0)],
-  7: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.0, 2.4, ZONAS.nopal.z + 4.4], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
+  7: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
   8: [[0, 1.6, ZONAS.mar.z - 8], [0, 2.2, ZONAS.mar.z - 5], [0, 3, ZONAS.mar.z + 60], [4, 3, ZONAS.mar.z + 60]],
 };
