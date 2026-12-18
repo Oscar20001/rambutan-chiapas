@@ -120,10 +120,7 @@ def main():
                 if sim >= 0.86:
                     break
             sim, x, oido = mejor
-            if a.emocion and (semi or gdb) and not os.path.exists(cache + ".wav"):
-                import librosa
-                x = librosa.effects.pitch_shift(x, sr=SR, n_steps=semi) if semi else x
-                x = (x * 10 ** (gdb / 20)).astype(np.float32)
+            # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
             if clon is None:  # la primera frase buena define la voz de todo el guion
