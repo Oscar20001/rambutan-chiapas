@@ -1364,6 +1364,147 @@ function H_(y: number) {
   return 9 + y;
 }
 
+// ---------- parte 13: el lago de Atitlán (sin personas: canoas, islas, calzada, huellas) ----------
+export const LAGO = P(150, 0, -40);
+const canoaGeo = (() => {
+  const g = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
+  g.scale(1.7, 0.42, 0.34);
+  g.translate(0, 0.3, 0);
+  return g;
+})();
+const canoaMat = new THREE.MeshStandardMaterial({ color: '#5a3a22', roughness: 0.9, side: THREE.DoubleSide });
+/** las 300 canoas kaqchikeles (instanciadas), avanzan sobre el lago */
+const Canoas: React.FC<{ t: number; avance: number; n?: number }> = ({ t, avance, n = 300 }) => {
+  const ref = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    if (!ref.current) return;
+    const o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) {
+      const fila = Math.floor(i / 20);
+      const col = i % 20;
+      o.position.set(LAGO.x - 66 + avance * 40 + fila * 3.6 + rnd(i) * 1.5, 0.12 + Math.sin(t * 2 + i) * 0.03, LAGO.z - 18 + col * 1.9 + rnd(i * 3) * 0.8);
+      o.rotation.set(Math.sin(t * 1.5 + i) * 0.04, (rnd(i * 5) - 0.5) * 0.12, 0);
+      o.scale.setScalar(1);
+      o.updateMatrix();
+      ref.current.setMatrixAt(i, o.matrix);
+    }
+    ref.current.instanceMatrix.needsUpdate = true;
+  }, [t, avance, n]);
+  return <instancedMesh ref={ref} args={[canoaGeo, canoaMat, n]} castShadow frustumCulled={false} />;
+};
+const aguaMat = new THREE.MeshStandardMaterial({ color: '#2c5f6e', roughness: 0.12, metalness: 0.35 });
+/** ondas en el agua (los que se lanzaron a nadar) */
+const Ondas: React.FC<{ t: number; centro: [number, number, number]; n?: number }> = ({ t, centro, n = 8 }) => (
+  <group position={centro}>
+    {Array.from({ length: n }, (_, i) => {
+      const f = (t * 0.5 + i / n) % 1;
+      return (
+        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[(rnd(i) - 0.5) * 6, 0.1, (rnd(i * 3) - 0.5) * 4]} scale={0.3 + f * 2.2}>
+          <ringGeometry args={[0.9, 1, 32]} />
+          <meshBasicMaterial color="#e8f4f4" transparent opacity={(1 - f) * 0.7} depthWrite={false} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+const Isla: React.FC<{ position: [number, number, number]; r: number; casas?: number }> = ({ position, r, casas = 0 }) => (
+  <group position={position}>
+    <mesh position={[0, -r * 0.55, 0]} receiveShadow castShadow>
+      <sphereGeometry args={[r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      <meshStandardMaterial color="#5a6a3a" roughness={1} />
+    </mesh>
+    {Array.from({ length: casas }, (_, i) => {
+      const a = (i / casas) * Math.PI * 2;
+      return <Templo key={i} position={[Math.cos(a) * r * 0.5, r * 0.3, Math.sin(a) * r * 0.5]} base={2} pisos={2} giro={-a + Math.PI / 2} />;
+    })}
+  </group>
+);
+
+const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
+  const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const X = LAGO.x;
+  const Z = LAGO.z;
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.08, Z]} material={aguaMat} receiveShadow>
+        <circleGeometry args={[42, 96]} />
+      </mesh>
+      {/* los tres volcanes */}
+      {[[-30, -70, 0.9], [8, -82, 1.1], [42, -66, 0.8]].map(([x, z, e], i) => (
+        <mesh key={i} geometry={volcanGeo} position={[X + x, -1, Z + z]} scale={[e, e * 0.95, e]}>
+          <meshStandardMaterial vertexColors roughness={1} />
+        </mesh>
+      ))}
+      <Isla position={[X, 0, Z + 16]} r={5.5} casas={3} />
+      <Isla position={[X - 16, 0, Z + 4]} r={4} />
+      {/* la calzada angosta */}
+      <mesh position={[X, 0.18, Z + 30]} receiveShadow castShadow>
+        <boxGeometry args={[1.1, 0.25, 20]} />
+        <meshStandardMaterial color="#7a6a52" roughness={1} />
+      </mesh>
+      {/* Tecpan Atitlan en la orilla */}
+      {[[24, 20], [28, 14], [21, 26]].map(([x, z], i) => (
+        <Templo key={i} position={[X + x, 0, Z + z]} base={3.2} pisos={3} giro={-0.9} />
+      ))}
+      <Pinos puntos={pinosLago} />
+      <Pasto n={9000} radio={14} alto={0.3} centro={[X, 0, Z + 50]} hueco={0} />
+      {(li === 0 || li === 6) && <Canoas t={t} avance={li === 0 ? k(t0, t1) : k(t0 + 2, t1) * 0.6} />}
+      {(li === 2 || li === 3 || li === 4 || li === 9) && (
+        <group position={[X - 3, 0, Z + 46]}>
+          <Bandera t={t} position={[0, 1.6, 0]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />
+          {Array.from({ length: 26 }, (_, i) => (
+            <mesh key={i} geometry={herraduraGeo} position={[3 + (i % 2) * 0.18, 0.022, 14 - i * 0.5]} rotation={[0, Math.PI, 0]}>
+              <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
+            </mesh>
+          ))}
+        </group>
+      )}
+      {(li === 3 || li === 5) &&
+        [[-1.6, 0.3, 0.4], [1.2, -0.6, 2], [0.4, 1.4, -0.8]].map(([x, z, g], i) => <Chimalli key={i} position={[X + x, 0.5, Z + 20.5 + z]} giro={g} />)}
+      {li === 4 && <Caites centro={[X + 0.1, 0.3, Z + 37]} />}
+      {li === 5 && <Ondas t={t} centro={[X - 8, 0, Z + 10]} />}
+      {li === 7 && <Humo t={t} position={[X + 25, 0, Z + 20]} n={10} color="#a09a90" />}
+      {(li === 1 || li === 8) &&
+        [0, 1, 2].map((i) => {
+          const a = t * 0.25 + i * 2.1;
+          return <Quetzal key={i} t={t + i} position={[X + Math.cos(a) * (10 + i * 3), 6 + i, Z + 30 + Math.sin(a) * 6]} giro={-a} aleteo={1} rojo={1} escala={1.4} />;
+        })}
+      {li === 8 && (
+        <group position={[X + 6, 0, Z + 52]}>
+          <Arbol position={[0, 0, 0]} escala={0.8} racimos={8} />
+        </group>
+      )}
+      <Nubes t={t} n={6} altura={34} dist={90} ancho={140} opacidad={0.75} tam={0.9} />
+    </group>
+  );
+};
+const pinosLago: [number, number, number, number][] = (() => {
+  const r: [number, number, number, number][] = [];
+  for (let i = 0; i < 180; i++) {
+    const a = rnd(i * 2.9) * Math.PI * 2;
+    const d = 45 + rnd(i * 1.3) * 25;
+    const x = Math.cos(a) * d;
+    const z = Math.sin(a) * d;
+    if (z > 35 && Math.abs(x) < 22) continue;
+    r.push([LAGO.x + x, 0, LAGO.z + z, 0.9 + rnd(i * 5) * 0.7]);
+  }
+  return r;
+})();
+const LX = LAGO.x;
+const LZ = LAGO.z;
+export const TOMAS_LAGO: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[LX - 30, 3, LZ + 30], [LX - 20, 4, LZ + 26], [LX - 40, 0, LZ - 4], [LX - 10, 0, LZ - 4]],
+  1: [[LX + 10, 26, LZ + 75], [LX - 6, 14, LZ + 58], [LX, 6, LZ - 40], [LX, 10, LZ - 60]],
+  2: [[LX + 2, 1.6, LZ + 64], [LX, 2.2, LZ + 58], [LX - 2, 1.4, LZ + 46], [LX, 2, LZ + 20]],
+  3: [[LX + 6, 3, LZ + 44], [LX + 3, 2.4, LZ + 38], [LX, 1, LZ + 20], [LX, 1.2, LZ + 18]],
+  4: [[LX + 1.2, 1.3, LZ + 41.5], [LX + 0.8, 1.5, LZ + 38], [LX, 0.3, LZ + 37], [LX, 1, LZ + 22]],
+  5: [[LX + 10, 7, LZ + 36], [LX + 4, 8, LZ + 33], [LX, 1, LZ + 16], [LX - 8, 0, LZ + 10]],
+  6: [[LX - 4, 5, LZ + 34], [LX - 10, 6, LZ + 30], [LX - 30, 0, LZ + 2], [LX - 20, 0, LZ + 0]],
+  7: [[LX + 8, 4, LZ + 46], [LX + 12, 5, LZ + 42], [LX + 25, 1.5, LZ + 20], [LX + 25, 2.5, LZ + 18]],
+  8: [[LX + 30, 30, LZ + 70], [LX + 9, 2.2, LZ + 58], [LX, 4, LZ - 30], [LX + 6, 2.4, LZ + 52]],
+  9: [[LX - 2, 3.2, LZ + 58], [LX + 1, 3.6, LZ + 56], [LX, 0.2, LZ + 52], [LX - 3, 2, LZ + 46]],
+};
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
   canones: P(14, 0, -12),
@@ -1377,7 +1518,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -1412,6 +1553,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
+      {lago && <Lago t={t} li={li} t0={t0} t1={t1} />}
       {capital && <Capital t={t} li={li} t0={t0} t1={t1} iximche={iximche} />}
       {leyenda && (() => {
         const Lx = ZONAS.llano.x;
