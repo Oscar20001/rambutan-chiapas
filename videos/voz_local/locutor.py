@@ -60,6 +60,8 @@ def main():
     ap.add_argument("--ritmo", type=float, default=0.078, help="segundos por letra")
     ap.add_argument("--steps", type=int, default=16)
     ap.add_argument("--hilos", type=int, default=4)
+    ap.add_argument("--emocion", action="store_true", help="cambia ritmo, tono y fuerza según la etiqueta [excited], [sad]… de cada frase")
+    ap.add_argument("--ref", default=None, help="voz de referencia (wav) a clonar; su texto en el .json del mismo nombre")
     a = ap.parse_args()
     torch.set_num_threads(a.hilos)
     from omnivoice.models.omnivoice import OmniVoice
@@ -72,16 +74,31 @@ def main():
     os.makedirs(a.salida, exist_ok=True)
 
     clon = None
+    if a.ref and not os.path.exists(f"{a.salida}/ref.wav"):
+        import shutil
+        shutil.copy(a.ref, f"{a.salida}/ref.wav")
+        shutil.copy(a.ref[:-4] + ".json", f"{a.salida}/ref.json")
     if os.path.exists(f"{a.salida}/ref.wav"):  # reanudar: la voz ya quedó definida
         clon = m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=json.load(open(f"{a.salida}/ref.json"))["texto"])
     pista, info = [], []
     t = 0.0
+    # cada emoción del guion cambia el ritmo, el tono y la fuerza de la misma voz
+    ESTILO = {  # (ritmo: >1 más rápido, semitonos, dB)
+        "excited": (1.14, 1.2, 2.0), "amazed": (1.06, 1.0, 1.5), "curious": (1.04, 0.6, 0.5),
+        "dramatic": (0.96, -0.3, 1.0), "mysterious": (0.92, -0.8, -1.0), "whispers": (0.9, -0.6, -2.5),
+        "sad": (0.9, -1.0, -1.0), "warm": (1.02, 0.3, 0.5), "serious": (0.97, -0.4, 0.0),
+    }
+    tag = "warm"
     for li, linea in enumerate(lineas):
         inicio = t
         revis = []
         for fi, fr in enumerate(frases(linea)):
             limpio = TAGS.sub("", fr).strip()
-            dur = max(1.4, len(norm(fr)) * a.ritmo + fr.count("…") * 0.35 + len(TAGS.findall(fr)) * 0.6)
+            for tg in TAGS.findall(fr):
+                if tg[1:-1] in ESTILO:
+                    tag = tg[1:-1]
+            rit, semi, gdb = ESTILO[tag] if a.emocion else (1.0, 0.0, 0.0)
+            dur = max(1.4, len(norm(fr)) * a.ritmo + fr.count("…") * 0.35) / rit
             mejor = None
             cache = f"{a.salida}/f_{li}_{fi}"
             if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
@@ -103,6 +120,10 @@ def main():
                 if sim >= 0.86:
                     break
             sim, x, oido = mejor
+            if a.emocion and (semi or gdb) and not os.path.exists(cache + ".wav"):
+                import librosa
+                x = librosa.effects.pitch_shift(x, sr=SR, n_steps=semi) if semi else x
+                x = (x * 10 ** (gdb / 20)).astype(np.float32)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
             if clon is None:  # la primera frase buena define la voz de todo el guion

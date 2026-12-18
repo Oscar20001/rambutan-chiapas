@@ -2365,6 +2365,22 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const subTop = hor ? h * 0.82 : vert ? h * 0.72 : h * 0.8;
   const destello = esc === 4 ? Math.max(0, 1 - Math.abs(t - tRevienta) * 3) : esc === 8 ? Math.max(0, 1 - Math.abs(t - s[8] - 0.7) * 2.5) * 0.7 : 0;
 
+  // transiciones entre escenas (episodios): destello + golpe de zoom en las pares, barrido oscuro con raya de luz en las impares
+  const cortes = ep ? inicios.slice(1).filter((x) => x > 0.5 && x < tCard - 0.3) : [];
+  let flashT = 0, oscuroT = 0, zoomT = 0, barridoT = -1;
+  cortes.forEach((c, i) => {
+    const d = t - c;
+    if (d < -0.3 || d > 0.5) return;
+    if (i % 2 === 0) {
+      flashT = Math.max(flashT, d < 0 ? k(c - 0.12, c) : 1 - k(c, c + 0.32));
+      zoomT = Math.max(zoomT, d >= 0 ? 1 - k(c, c + 0.45) : 0);
+    } else {
+      oscuroT = Math.max(oscuroT, d < 0 ? k(c - 0.22, c) : 1 - k(c, c + 0.22));
+      barridoT = k(c - 0.25, c + 0.4);
+    }
+  });
+  const zoomPunch = 1 + 0.07 * zoomT * zoomT;
+
   return (
     <AbsoluteFill style={{ background: '#05060a', overflow: 'hidden' }}>
       {voz && <Audio src={staticFile(`voz/${voz}/toma.mp3`)} />}
@@ -2373,7 +2389,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       ) : (
         <FondoCielo c={cielo} t={t} w={w} h={h} sol={[0.25, 0.55]} bokeh={0} estrellas={estrellas} />
       )}
-      <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0 }} gl={{ alpha: true, antialias: true }} shadows="soft">
+      <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0, transform: `scale(${zoomPunch})` }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
         <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : 1.1]} />
@@ -2475,6 +2491,11 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
       </ThreeCanvas>
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
+      {flashT > 0 && <div style={{ position: 'absolute', inset: 0, background: '#fff6e6', opacity: flashT * 0.7, mixBlendMode: 'screen' }} />}
+      {oscuroT > 0 && <div style={{ position: 'absolute', inset: 0, background: '#05060a', opacity: oscuroT * 0.85 }} />}
+      {barridoT > 0 && barridoT < 1 && (
+        <div style={{ position: 'absolute', top: 0, bottom: 0, width: w * 0.5, left: -w * 0.6 + barridoT * w * 1.7, background: 'linear-gradient(100deg, transparent, rgba(255,236,200,.55), transparent)', filter: `blur(${18 * u}px)`, mixBlendMode: 'screen' }} />
+      )}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
       {(izapa || costa || tributo) && (
         <>

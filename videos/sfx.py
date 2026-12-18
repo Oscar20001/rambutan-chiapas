@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
 # Arma la pista de efectos (sfx-kit, CC0) y la mezcla bajita debajo de la voz del video.
-# Uso: python sfx.py cues.json base.mp4 salida.mp4
+# Uso: python sfx.py cues.json base.mp4 salida.mp4 [tiempos.json]
+# Cada golpe queda en (g - 8) LUFS (la voz va a -18); los ambientes en (nivel del loop + g + 12).
+# Con tiempos.json agrega un whoosh en cada cambio de escena (las transiciones del video).
 # cues.json: [["whoosh-slow-soft", 10.5, -12], ...]  (nombre, segundo del golpe, ganancia dB)
 import sys, json, glob, subprocess, tempfile, os
 import numpy as np, soundfile as sf, soxr
 KIT = os.environ.get('SFX_KIT', '/home/user/wyzowl/sfx-kit')
 cues, base, out = sys.argv[1:4]
+tiempos = sys.argv[4] if len(sys.argv) > 4 else None
 meta = {x['id']: x for x in json.load(open(f'{KIT}/sounds.json'))['sounds']}
 dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', base], capture_output=True, text=True).stdout)
 SR = 48000
 bed = np.zeros((int((dur + 1) * SR), 2))
 HERE = os.path.dirname(os.path.abspath(__file__))
-for cue in json.load(open(cues)):
+lista = json.load(open(cues))
+if tiempos:
+    ini = json.load(open(tiempos))['inicios']
+    for i, c in enumerate([x for x in ini[1:] if x > 0.5]):
+        lista.append(['reverse-whoosh-short-strong', c, -13] if i % 2 == 0 else ['whoosh-slow-medium', c, -14])
+        if i % 2 == 0: lista.append(['impact-medium-firm', c + 0.02, -16])
+for cue in lista:
     name, t, g = cue[:3]
     if name.startswith('amb:'):
         # ambiente en loop (earshot) de t a cue[3], con entrada y salida suaves de 1.5 s
@@ -23,13 +32,14 @@ for cue in json.load(open(cues)):
         y = np.tile(x, (n // len(x) + 1, 1))[:n]
         f = min(int(1.5 * SR), n // 2)
         env = np.ones(n); env[:f] = np.linspace(0, 1, f); env[n - f:] = np.linspace(1, 0, f)
-        bed[st:en] += y * env[:, None] * 10 ** (g / 20)
+        bed[st:en] += y * env[:, None] * 10 ** ((g + 12) / 20)
         continue
     x, sr = sf.read(glob.glob(f'{KIT}/sounds/*/{name}.wav')[0], always_2d=True)
     if sr != SR: x = soxr.resample(x, sr, SR)
     if x.shape[1] == 1: x = np.repeat(x, 2, 1)
     st = int((t - meta[name]['sync']['at']) * SR)
     if st < 0: x = x[-st:]; st = 0
+    g = g - 8 - meta[name]['level']['lufs']  # queda en (g - 8) LUFS; la voz va a -18
     e = min(len(bed), st + len(x)); bed[st:e] += x[:e - st] * 10 ** (g / 20)
 tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
 sf.write(tmp, bed, SR)

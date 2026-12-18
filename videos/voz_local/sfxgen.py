@@ -1,0 +1,107 @@
+"""Cue sheets (partes 11-14, cortos 4-5) a partir de tiempos.json. Uso: sfxgen.py id tiempos.json salida.json"""
+import json, sys
+
+ID = sys.argv[1]
+T = json.load(open(sys.argv[2]))
+ini = T["inicios"]
+pal = T["palabras"]
+
+
+def w(word, linea, extra=0.0):
+    a = ini[linea]
+    b = ini[linea + 1] if linea + 1 < len(ini) else 1e9
+    for p in pal:
+        if a - 0.05 <= p["t"] < b and p["w"] == word:
+            return round(p["t"] + extra, 2)
+    print(f"AVISO: no encuentro '{word}' en la línea {linea}; uso el inicio de la línea", file=sys.stderr)
+    return round(a + 1.0 + extra, 2)
+
+
+L = lambda i: round(ini[i], 2)
+N = len(ini) - 1  # línea del cierre
+S = {}
+S["secreto11"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:fuego", 0, -19, L(1)], ["amb:suspenso", 0, -22, L(1)],
+    ["boom-hit-soft", w("reyes", 0, -0.05), -14],
+    ["cinematic-drum-big", w("capital", 1, -0.05), -11], ["amb:viento", L(1), -22, L(4)],
+    ["amb:tambores", L(2), -26, L(4)], ["impact-medium-firm", w("barrancos", 3, -0.05), -16],
+    ["boom-drop-soft", w("entrada", 3, -0.05), -14],
+    ["amb:suspenso", L(4), -20, L(6)], ["riser-4s-soft", w("trampa", 5, -4.0), -17], ["cinematic-slam-big", w("trampa", 5, -0.05), -12],
+    ["amb:fuego", L(6), -20, L(7)], ["impact-heavy-soft", w("vivos", 6, -0.05), -14], ["boom-hit-soft", w("ciudad", 6, -0.05), -13],
+    ["shimmer-medium-soft", w("mentira", 7, -0.1), -14],
+    ["amb:aves", L(8), -17, L(9)], ["shimmer-medium-soft", w("rambután", 8, -0.1), -14],
+    ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["secreto12"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["shimmer-medium-soft", w("oro", 0, -0.1), -14],
+    ["boom-hit-soft", w("aliados", 0, -0.05), -14],
+    ["cinematic-drum-big", w("iximché", 1, -0.05), -11], ["amb:viento", L(1), -22, L(4)], ["amb:aves", L(2), -21, L(4)],
+    ["impact-medium-firm", w("foso", 3, -0.05), -16],
+    ["amb:tambores", L(4), -26, L(6)], ["cinematic-slam-big", w("capital", 5, -0.05), -12],
+    ["amb:suspenso", L(6), -20, L(8)], ["boom-drop-soft", w("abandonaron", 6, -0.05), -13],
+    ["amb:fuego", w("quemaron", 7, -0.5), -19, L(8)], ["impact-heavy-soft", w("quemaron", 7, -0.05), -13],
+    ["amb:aves", L(8), -17, L(9)], ["shimmer-medium-soft", w("rambután", 8, -0.1), -14],
+    ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["secreto13"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:agua", 0, -19, L(N)], ["amb:suspenso", 0, -23, L(1)],
+    ["boom-hit-soft", w("tarde", 0, -0.05), -14],
+    ["cinematic-drum-big", w("atitlán", 1, -0.05), -11], ["amb:aves", L(1), -22, L(3)],
+    ["amb:tambores", L(2), -26, L(4)], ["impact-medium-firm", w("calzada", 3, -0.05), -16],
+    ["boom-drop-soft", w("caballos", 4, -0.05), -14],
+    ["cinematic-slam-big", w("dieciocho", 5, -0.05), -12], ["amb:suspenso", L(5), -21, L(7)],
+    ["riser-4s-soft", w("canoas", 6, -4.0), -17], ["boom-hit-soft", w("canoas", 6, -0.05), -13],
+    ["impact-heavy-soft", w("vacía", 7, -0.05), -14],
+    ["amb:aves", L(8), -18, L(9)], ["shimmer-medium-soft", w("rambután", 8, -0.1), -14],
+    ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["secreto14"] = lambda: [
+    ["whoosh-slow-soft", w("flecha", 0, -0.3), -15], ["amb:olas", 0, -21, L(N)], ["amb:suspenso", 0, -23, L(1)],
+    ["boom-hit-soft", w("cojeó", 0, -0.05), -14],
+    ["cinematic-drum-big", w("junio", 1, -0.05), -11], ["amb:aves", L(1), -22, L(3)],
+    ["shimmer-medium-soft", w("cacao", 2, -0.1), -14],
+    ["impact-medium-firm", w("algodón", 3, -0.05), -16], ["amb:tambores", L(3), -26, L(6)],
+    ["riser-4s-soft", w("vuelta", 4, -4.0), -17], ["cinematic-slam-big", w("vuelta", 4, -0.05), -12],
+    ["impact-heavy-soft", w("levantarse", 5, -0.05), -14],
+    ["whoosh-slow-soft", L(6) + 0.2, -14], ["boom-drop-soft", w("muslo", 6, -0.05), -12], ["amb:suspenso", L(6), -20, L(8)],
+    ["shimmer-medium-soft", w("atonal", 7, -0.1), -14],
+    ["amb:aves", L(8), -18, L(9)], ["shimmer-medium-soft", w("rambután", 8, -0.1), -14],
+    ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+def corto(intro_amb, revela, palabra_rev, linea_rev, extra):
+    return [
+        ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -21, L(N)], [intro_amb, 0, -21, L(N)],
+        *extra,
+        ["cinematic-drum-big", w(palabra_rev, linea_rev, -0.05), -9], ["bass-sub-drop-medium", w(palabra_rev, linea_rev, -0.05), -15],
+        ["shimmer-medium-soft", w("rambután", N - 1, -0.1), -14],
+        ["sting-warm-short", L(N), -9],
+    ]
+S["cortoTacana4"] = lambda: corto("amb:aves", None, "leyenda", 2, [
+    ["time-clock", w("segundos", 0, -0.2), -18], ["tone-step-1", w("tres", 1, 0), -12], ["tone-step-2", w("dos", 1, 0), -12], ["tone-step-3", w("uno", 1, 0), -12],
+    ["sting-warm-short", w("rojo", 2, -0.1), -13]])
+S["cortoTacana5"] = lambda: corto("amb:viento", None, "trampa", 1, [
+    ["impact-medium-firm", w("entrada", 0, -0.05), -15],
+    ["amb:fuego", L(2), -19, L(3)], ["boom-hit-soft", w("primero", 2, -0.05), -12], ["shimmer-medium-soft", w("mentira", 2, -0.1), -14],
+    ["boom-drop-soft", w("pretexto", 3, -0.05), -14]])
+CUENTA = lambda: [["time-clock", w("segundos", 0, -0.2), -18], ["tone-step-1", w("tres", 1, 0), -12], ["tone-step-2", w("dos", 1, 0), -12], ["tone-step-3", w("uno", 1, 0), -12]]
+S["cortoTacana6"] = lambda: corto("amb:viento", None, "oro", 2, [*CUENTA(),
+    ["shimmer-medium-soft", w("hojas", 2, -0.1), -13], ["boom-drop-soft", w("abandonaron", 2, -0.05), -14]])
+S["cortoTacana7"] = lambda: corto("amb:agua", None, "nadando", 2, [*CUENTA(),
+    ["impact-medium-firm", w("canoas", 0, -0.05), -16], ["boom-hit-soft", w("tarde", 2, -0.05), -13]])
+S["cortoTacana8"] = lambda: corto("amb:olas", None, "algodón", 2, [*CUENTA(),
+    ["impact-medium-firm", w("levantar", 0, -0.05), -16], ["impact-heavy-soft", w("flechas", 2, -0.05), -14]])
+def corto9():
+    c = corto("amb:aves", None, "abril", 2, [*CUENTA(),
+        ["shimmer-medium-soft", w("tonelada", 2, -0.1), -14], ["boom-hit-soft", w("tráiler", 2, -0.05), -13],
+        ["shimmer-medium-soft", w("apartar", 3, -0.1), -14]])
+    return [x for x in c if not (x[0] == "shimmer-medium-soft" and x[1] == w("rambután", N - 1, -0.1))]
+S["cortoTacana9"] = corto9
+S["cortoTacana3"] = lambda: corto("amb:aves", None, "cacao", 2, [*CUENTA(),
+    ["impact-medium-firm", w("cargas", 2, -0.05), -14], ["amb:tambores", L(2), -25, L(N)]])
+c = S[ID]()
+json.dump(c, open(sys.argv[3], "w"))
+print(len(c), "cues")
