@@ -1560,7 +1560,7 @@ const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number }> = ({ a
   const giro = Math.atan2(dir.x, dir.z);
   const caida = -Math.cos(u * Math.PI) * 0.35;
   return (
-    <group position={p} rotation={[caida, giro, 0]} scale={2.2}>
+    <group position={p} rotation={[caida, giro, 0]} scale={3.2}>
       <mesh rotation={[Math.PI / 2, 0, 0]} material={maderaMat}>
         <cylinderGeometry args={[0.012, 0.012, 0.9, 5]} />
       </mesh>
@@ -1614,7 +1614,13 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         <meshStandardMaterial color="#5f7a38" roughness={1} />
       </mesh>
       <Pasto n={9000} radio={12} alto={0.35} centro={[X - 12, 4, Z - 16]} hueco={0} />
-      <Pasto n={14000} radio={22} alto={0.3} centro={[X, 0, Z]} hueco={0} />
+      {/* pasto a los dos lados de una vereda de arena: ahí caen la flecha y quedan las huellas */}
+      <Pasto n={7000} radio={12} alto={0.3} centro={[X - 11.7, 0, Z]} hueco={0} />
+      <Pasto n={7000} radio={12} alto={0.3} centro={[X + 14.9, 0, Z]} hueco={0} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X + 1.6, 0.012, Z - 1]} receiveShadow>
+        <planeGeometry args={[2.6, 26]} />
+        <meshStandardMaterial color="#a8916a" roughness={1} />
+      </mesh>
       {/* el mar de Acajutla, con su espuma */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.07, Z + 90]} material={aguaMat} receiveShadow>
         <planeGeometry args={[260, 130]} />
@@ -1654,6 +1660,7 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         ))}
       {(li === 1 || li === 4 || li === 9) && <Bandera t={t} position={[X + 6, 1.6, Z + 14]} alza={li === 1 ? Math.max(0.02, k(t0 + 1.5, t0 + 3.5)) : 1} tex={borgonaTex} penacho={false} />}
       {vuela >= 0 && vuela < 1 && <Flecha a={cerro} b={blanco} u={vuela} />}
+      {li === 0 && vuela >= 1 && <Flecha a={cerro} b={new THREE.Vector3(X + 1.5, 0.6, Z + 6)} u={1} />}
       {(li === 6 || li === 7) && (
         <group>
           <mesh position={[blanco.x, 0.05, blanco.z]} rotation={[0, 0.4, 0.9]} material={maderaMat}>
@@ -1675,7 +1682,7 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
 const PX = COSTA_P.x;
 const PZ = COSTA_P.z;
 export const TOMAS_PIPIL: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[PX + 3, 1.4, PZ + 9], [PX + 2.6, 1.2, PZ + 8.2], [PX - 12, 4, PZ - 14], [PX + 1.5, 1, PZ + 6]],
+  0: [[PX - 11, 8.6, PZ - 17], [PX + 7, 2.8, PZ + 2.2], [PX - 4, 3, PZ - 3], [PX + 1.2, 0.6, PZ + 5.6]],
   1: [[PX - 8, 7, PZ - 2], [PX - 2, 5, PZ + 4], [PX + 6, 1, PZ + 16], [PX + 6, 0.5, PZ + 34]],
   2: [[PX + 6, 1.6, PZ - 2], [PX + 9, 1.8, PZ - 4], [PX + 12, 1.2, PZ - 9], [PX + 14, 1.4, PZ - 10]],
   3: [[PX - 9, 6.5, PZ - 5], [PX - 11, 6.2, PZ - 6.5], [PX - 14, 5, PZ - 10], [PX - 14, 5.2, PZ - 10]],
