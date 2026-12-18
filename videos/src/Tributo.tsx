@@ -1750,7 +1750,13 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         const chimalliCae = li === 5 ? k(t0 + 1.5, t0 + 2.3) : li >= 6 || li === 0 ? 1 : 0;
         return (
           <group>
-            <Pasto n={14000} radio={18} alto={0.3} centro={[Lx, 0, Lz - 6]} hueco={0} />
+            <Pasto n={7000} radio={9} alto={0.3} centro={[Lx - 10.2, 0, Lz - 6]} hueco={0} />
+            <Pasto n={7000} radio={9} alto={0.3} centro={[Lx + 10.2, 0, Lz - 6]} hueco={0} />
+            {/* la vereda de tierra donde quedan las huellas */}
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[Lx, 0.012, Lz - 7]} receiveShadow>
+              <planeGeometry args={[2.6, 22]} />
+              <meshStandardMaterial color="#9a7a56" roughness={1} />
+            </mesh>
             <mesh geometry={volcanGeo} position={[Lx + 8, -1, Lz - 120]}>
               <meshStandardMaterial vertexColors roughness={1} />
             </mesh>
@@ -1772,7 +1778,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
                 ))}
               </>
             )}
-            {li === 4 && <Humo t={t} position={[Lx, 0, Lz - 12]} color="#a08a68" />}
+            {li === 4 && <Humo t={t} position={[Lx + 3, 0, Lz - 22]} n={8} color="#a08a68" />}
             {li === 5 && (
               <mesh position={[Lx + 0.4, 0.9, Lz - 3.4]} rotation={[0.35, 0, -0.25]} material={maderaMat} castShadow>
                 <cylinderGeometry args={[0.025, 0.025, 2.2, 6]} />
