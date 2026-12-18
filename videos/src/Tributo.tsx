@@ -1346,7 +1346,7 @@ export const TOMAS_CAPITAL: Record<number, [number[], number[], number[], number
   6: [[CX + 5.5, 1.4, CZ + 74], [CX + 2, 4, CZ + 84], [CX + 1.5, 1.2, CZ + 68], [CX, 11, CZ]],
   7: [[CX + 20.3, 2.0, CZ + 63.2], [CX + 20.1, 1.5, CZ + 62.6], [CX + 19.9, 0.8, CZ + 62], [CX + 19.8, 0.8, CZ + 62]],
   8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
-  9: [[CX - 6, 1.6, CZ + 78], [CX - 2, 2.4, CZ + 82], [CX - 9, 1.6, CZ + 70], [CX - 30, 4, CZ + 80]],
+  9: [[CX - 4, 1.8, CZ + 80], [CX - 2, 3, CZ + 84], [CX - 9, 1.8, CZ + 70], [CX - 4, 8, CZ + 10]],
 };
 export const TOMAS_IXIMCHE: Record<number, [number[], number[], number[], number[]]> = {
   0: [[CX + 3.9, 1.3, CZ + 70.2], [CX + 3.4, 0.9, CZ + 69.6], [CX + 3, 0.05, CZ + 68], [CX + 3, 0.1, CZ + 67.8]],
@@ -1505,6 +1505,187 @@ export const TOMAS_LAGO: Record<number, [number[], number[], number[], number[]]
   9: [[LX - 2, 3.2, LZ + 58], [LX + 1, 3.6, LZ + 56], [LX, 0.2, LZ + 52], [LX - 3, 2, LZ + 46]],
 };
 
+// ---------- parte 14: los pipiles en la costa de Acajutla (sin personas) ----------
+export const COSTA_P = P(-100, 0, 46);
+const algodonTex = lienzo(256, 256, (g) => {
+  g.fillStyle = '#efe8d8';
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = 'rgba(120,100,70,0.55)';
+  g.lineWidth = 3;
+  for (let i = 0; i <= 256; i += 32) {
+    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
+    g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+  }
+  for (let i = 0; i < 900; i++) {
+    g.fillStyle = `rgba(160,140,110,${rnd(i) * 0.12})`;
+    g.fillRect(rnd(i * 2) * 256, rnd(i * 3) * 256, 3, 3);
+  }
+});
+/** armadura de algodón acolchado (ichcahuipilli) en su soporte de palos, con su lanza larga */
+const Armadura: React.FC<{ position: [number, number, number]; giro?: number; caida?: number }> = ({ position, giro = 0, caida = 0 }) => (
+  <group position={position} rotation={[0, giro, 0]}>
+    <group rotation={[-caida * 1.45, 0, 0]} position={[0, 0, caida * 0.2]}>
+      <mesh position={[0, 0.7, 0]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.04, 0.05, 1.4, 6]} />
+      </mesh>
+      <mesh position={[0, 1.15, 0]} rotation={[0, 0, Math.PI / 2]} material={maderaMat}>
+        <cylinderGeometry args={[0.03, 0.03, 0.8, 6]} />
+      </mesh>
+      <mesh position={[0, 0.96, 0]} scale={[1, 1, 0.55]} castShadow>
+        <cylinderGeometry args={[0.3, 0.34, 0.74, 20]} />
+        <meshStandardMaterial map={algodonTex} roughness={1} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <mesh key={s} position={[s * 0.33, 1.22, 0]} rotation={[0, 0, s * -0.5]} scale={[1, 1, 0.6]} castShadow>
+          <sphereGeometry args={[0.13, 12, 8]} />
+          <meshStandardMaterial map={algodonTex} roughness={1} />
+        </mesh>
+      ))}
+      <mesh position={[0.55, 1.2, 0.1]} rotation={[0.05, 0, -0.08]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.022, 0.022, 3.6, 6]} />
+      </mesh>
+      <mesh position={[0.55 - 0.14, 3.05, 0.19]} rotation={[0.05, 0, -0.08]}>
+        <coneGeometry args={[0.05, 0.3, 4]} />
+        <meshStandardMaterial color="#1a1a1e" roughness={0.3} metalness={0.3} />
+      </mesh>
+    </group>
+  </group>
+);
+/** una flecha que vuela de a hacia b mientras u va de 0 a 1 */
+const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number }> = ({ a, b, u }) => {
+  const p = a.clone().lerp(b, u);
+  p.y += Math.sin(u * Math.PI) * 1.2;
+  const dir = b.clone().sub(a).normalize();
+  const giro = Math.atan2(dir.x, dir.z);
+  const caida = -Math.cos(u * Math.PI) * 0.35;
+  return (
+    <group position={p} rotation={[caida, giro, 0]} scale={2.2}>
+      <mesh rotation={[Math.PI / 2, 0, 0]} material={maderaMat}>
+        <cylinderGeometry args={[0.012, 0.012, 0.9, 5]} />
+      </mesh>
+      <mesh position={[0, 0, 0.5]} rotation={[Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.03, 0.12, 4]} />
+        <meshStandardMaterial color="#202024" roughness={0.4} />
+      </mesh>
+      {[0, 1, 2].map((i) => (
+        <mesh key={i} position={[0, 0, -0.4]} rotation={[0, 0, (i * Math.PI * 2) / 3]}>
+          <planeGeometry args={[0.07, 0.16]} />
+          <meshStandardMaterial color={i ? '#2a6a4a' : '#c8302a'} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+/** huellas de bota de un hombre que cojea: un paso largo y uno corto, y la marca arrastrada */
+const HuellasCojo: React.FC<{ centro: [number, number, number]; n: number }> = ({ centro, n }) => (
+  <group position={centro}>
+    {Array.from({ length: Math.floor(n) }, (_, i) => {
+      const z = -Math.floor(i / 2) * 1.05 - (i % 2) * 0.32;
+      return (
+        <group key={i} position={[(i % 2 ? 0.16 : -0.16), 0.021, z]}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[0.11, 0.27, 1]}>
+            <circleGeometry args={[1, 14]} />
+            <meshStandardMaterial color="#5a4a36" roughness={1} />
+          </mesh>
+          {i % 2 === 1 && (
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.001, 0.32]} scale={[0.05, 0.22, 1]}>
+              <circleGeometry args={[1, 10]} />
+              <meshStandardMaterial color="#6a5a44" roughness={1} />
+            </mesh>
+          )}
+        </group>
+      );
+    })}
+  </group>
+);
+
+const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
+  const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const X = COSTA_P.x;
+  const Z = COSTA_P.z;
+  const cerro = new THREE.Vector3(X - 12, 4, Z - 14);
+  const blanco = new THREE.Vector3(X + 1.5, 1.0, Z + 6);
+  const vuela = li === 0 ? k(t0 + 0.8, t0 + 3.2) : li === 6 ? k(t0 + 0.4, t0 + 2.6) : -1;
+  return (
+    <group>
+      <mesh position={[X - 12, -5, Z - 16]} receiveShadow castShadow>
+        <sphereGeometry args={[12, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
+        <meshStandardMaterial color="#5f7a38" roughness={1} />
+      </mesh>
+      <Pasto n={9000} radio={12} alto={0.35} centro={[X - 12, 4, Z - 16]} hueco={0} />
+      <Pasto n={14000} radio={22} alto={0.3} centro={[X, 0, Z]} hueco={0} />
+      {/* el mar de Acajutla, con su espuma */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.07, Z + 90]} material={aguaMat} receiveShadow>
+        <planeGeometry args={[260, 130]} />
+      </mesh>
+      {[0, 1, 2].map((i) => {
+        const f = (t * 0.18 + i / 3) % 1;
+        return (
+          <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.09, Z + 26.5 + f * 2]}>
+            <planeGeometry args={[260, 0.5 + (1 - f) * 0.6]} />
+            <meshBasicMaterial color="#f4f8f6" transparent opacity={(1 - f) * 0.8} depthWrite={false} />
+          </mesh>
+        );
+      })}
+      {/* cacaotal */}
+      {Array.from({ length: 18 }, (_, i) => (
+        <ArbolCacao key={i} position={[X + 10 + (i % 6) * 2.6 + rnd(i) * 0.8, 0, Z - 12 + Math.floor(i / 6) * 2.8 + rnd(i * 2) * 0.8]} semilla={i * 2.1} escala={0.95 + rnd(i * 5) * 0.3} />
+      ))}
+      {Array.from({ length: 10 }, (_, i) => (
+        <ArbolSombra key={`s${i}`} position={[X - 30 + i * 7, 0, Z - 30 - rnd(i) * 8]} semilla={i * 1.9} escala={1.2 + rnd(i) * 0.4} />
+      ))}
+      {/* las armaduras de algodón: en el cerro (3), bajando (4) y caídas (5) */}
+      {Array.from({ length: 9 }, (_, i) => {
+        const baja = li === 4 ? k(t0 + 3, t1 - 0.5) : li >= 5 && li !== 8 ? 1 : 0;
+        const px = X - 16 + (i % 3) * 2.2 + rnd(i) * 0.6;
+        const pz = Z - 12 + Math.floor(i / 3) * 1.6;
+        const y = 4.8 - Math.hypot(px - (X - 12), pz - (Z - 16)) * 0.08;
+        return (
+          <Armadura key={i} position={[px + baja * 8, Math.max(0, y * (1 - baja)), pz + baja * 9]} giro={0.5} caida={li === 5 ? k(t0 + 0.8 + i * 0.25, t0 + 1.6 + i * 0.25) : li > 5 && li !== 8 ? 1 : 0} />
+        );
+      })}
+      {/* la retirada fingida: herraduras que se alejan y regresan */}
+      {(li === 4 || li === 1) &&
+        Array.from({ length: 36 }, (_, i) => (
+          <mesh key={i} geometry={herraduraGeo} position={[X + 3 + (i < 18 ? 0 : 1.4) + (i % 2) * 0.18, 0.022, Z + 12 - (i < 18 ? i : 35 - i) * 0.5]} rotation={[0, i < 18 ? Math.PI : 0, 0]}>
+            <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
+          </mesh>
+        ))}
+      {(li === 1 || li === 4 || li === 9) && <Bandera t={t} position={[X + 6, 1.6, Z + 14]} alza={li === 1 ? Math.max(0.02, k(t0 + 1.5, t0 + 3.5)) : 1} tex={borgonaTex} penacho={false} />}
+      {vuela >= 0 && vuela < 1 && <Flecha a={cerro} b={blanco} u={vuela} />}
+      {(li === 6 || li === 7) && (
+        <group>
+          <mesh position={[blanco.x, 0.05, blanco.z]} rotation={[0, 0.4, 0.9]} material={maderaMat}>
+            <cylinderGeometry args={[0.012, 0.012, 0.9, 5]} />
+          </mesh>
+          <HuellasCojo centro={[X + 1.6, 0, Z + 5.4]} n={li === 6 ? k(t0 + 3.5, t1) * 22 : 22} />
+        </group>
+      )}
+      {li === 2 && <Jicaras position={[X + 9, 0, Z - 6]} n={6} />}
+      {li === 8 && <Arbol position={[X + 6, 0, Z - 4]} escala={0.8} racimos={8} />}
+      {(li === 1 || li === 8) &&
+        [0, 1, 2].map((i) => {
+          const a = t * 0.3 + i * 2.1;
+          return <Quetzal key={i} t={t + i} position={[X + Math.cos(a) * (8 + i * 3), 7 + i, Z + Math.sin(a) * 6]} giro={-a} aleteo={1} rojo={1} escala={1.3} />;
+        })}
+    </group>
+  );
+};
+const PX = COSTA_P.x;
+const PZ = COSTA_P.z;
+export const TOMAS_PIPIL: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[PX + 3, 1.4, PZ + 9], [PX + 2.6, 1.2, PZ + 8.2], [PX - 12, 4, PZ - 14], [PX + 1.5, 1, PZ + 6]],
+  1: [[PX - 8, 7, PZ - 2], [PX - 2, 5, PZ + 4], [PX + 6, 1, PZ + 16], [PX + 6, 0.5, PZ + 34]],
+  2: [[PX + 6, 1.6, PZ - 2], [PX + 9, 1.8, PZ - 4], [PX + 12, 1.2, PZ - 9], [PX + 14, 1.4, PZ - 10]],
+  3: [[PX - 9, 6.5, PZ - 5], [PX - 11, 6.2, PZ - 6.5], [PX - 14, 5, PZ - 10], [PX - 14, 5.2, PZ - 10]],
+  4: [[PX + 8, 2.2, PZ + 16], [PX + 4, 3, PZ + 14], [PX + 3, 0.5, PZ + 6], [PX - 8, 3, PZ - 6]],
+  5: [[PX - 1, 1.8, PZ + 4], [PX - 3, 2.2, PZ + 3], [PX - 6, 0.4, PZ - 2], [PX - 7, 0.3, PZ - 3]],
+  6: [[PX + 3.4, 1.2, PZ + 8.6], [PX + 3, 1.6, PZ + 9.4], [PX + 1.5, 0.6, PZ + 6], [PX + 1.7, 0, PZ + 1]],
+  7: [[PX + 2.6, 1.2, PZ + 7], [PX + 2.2, 2, PZ + 8], [PX + 1.7, 0, PZ + 2], [PX + 1.7, 0, PZ - 2]],
+  8: [[PX + 4, 3, PZ + 6], [PX + 9, 2.2, PZ + 1], [PX + 12, 1, PZ - 8], [PX + 6, 2.4, PZ - 4]],
+  9: [[PX + 10, 2.4, PZ + 20], [PX + 8, 2.8, PZ + 22], [PX + 6, 2, PZ + 14], [PX - 12, 6, PZ - 16]],
+};
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
   canones: P(14, 0, -12),
@@ -1518,7 +1699,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false, pipil = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -1553,6 +1734,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
+      {pipil && <Pipiles t={t} li={li} t0={t0} t1={t1} />}
       {lago && <Lago t={t} li={li} t0={t0} t1={t1} />}
       {capital && <Capital t={t} li={li} t0={t0} t1={t1} iximche={iximche} />}
       {leyenda && (() => {
