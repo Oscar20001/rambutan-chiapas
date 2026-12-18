@@ -1694,6 +1694,303 @@ export const TOMAS_PIPIL: Record<number, [number[], number[], number[], number[]
   9: [[PX + 10, 2.4, PZ + 20], [PX + 8, 2.8, PZ + 22], [PX + 6, 2, PZ + 14], [PX - 12, 6, PZ - 16]],
 };
 
+// ---------- parte 15: el final (sin personas: el camino de Nochistlán, el casco caído, el escritorio de Cervantes) ----------
+export const FINAL = P(70, 0, -90);
+const papelMat = (tex: THREE.Texture | null) => new THREE.MeshStandardMaterial({ map: tex, color: tex ? '#ffffff' : '#e9dcc0', roughness: 0.95, side: THREE.DoubleSide });
+// la petición de 1590 y la respuesta al margen
+const peticionTex = lienzo(900, 1200, (g) => {
+  g.fillStyle = '#e8d9b8';
+  g.fillRect(0, 0, 900, 1200);
+  for (let i = 0; i < 2500; i++) {
+    g.fillStyle = `rgba(120,90,50,${Math.random() * 0.06})`;
+    g.fillRect(Math.random() * 900, Math.random() * 1200, 3 + Math.random() * 10, 2 + Math.random() * 6);
+  }
+  g.fillStyle = '#2a1c10';
+  g.font = 'italic 46px Georgia, serif';
+  g.fillText('Señor:', 90, 150);
+  g.font = 'italic 36px Georgia, serif';
+  const l = ['Miguel de Cervantes Saavedra', 'pide y suplica a Vuestra Majestad', 'le haga merced de un oficio', 'en las Indias…', '', '…o la gobernación de la', 'provincia de Soconusco', 'en Guatemala…', '', 'Madrid, 1590'];
+  l.forEach((s, i) => g.fillText(s, 110, 240 + i * 62));
+  g.strokeStyle = '#8a1c14';
+  g.lineWidth = 5;
+  g.beginPath();
+  g.moveTo(100, 590);
+  g.lineTo(640, 590);
+  g.moveTo(100, 650);
+  g.lineTo(560, 650);
+  g.stroke();
+  g.save();
+  g.translate(560, 1010);
+  g.rotate(-0.12);
+  g.fillStyle = '#8a1c14';
+  g.font = 'italic 34px Georgia, serif';
+  g.fillText('Busque por acá en qué', -200, 0);
+  g.fillText('se le haga merced.', -170, 44);
+  g.restore();
+});
+const tapaTex = lienzo(700, 1000, (g) => {
+  g.fillStyle = '#5a2e18';
+  g.fillRect(0, 0, 700, 1000);
+  for (let i = 0; i < 1800; i++) {
+    g.fillStyle = `rgba(0,0,0,${Math.random() * 0.12})`;
+    g.fillRect(Math.random() * 700, Math.random() * 1000, 2 + Math.random() * 8, 1 + Math.random() * 4);
+  }
+  g.strokeStyle = '#c9a050';
+  g.lineWidth = 8;
+  g.strokeRect(40, 40, 620, 920);
+  g.fillStyle = '#e6c36a';
+  g.textAlign = 'center';
+  g.font = 'bold 50px Georgia, serif';
+  g.fillText('EL INGENIOSO', 350, 300);
+  g.fillText('HIDALGO', 350, 370);
+  g.font = 'bold 74px Georgia, serif';
+  g.fillText('DON', 350, 500);
+  g.fillText('QUIXOTE', 350, 590);
+  g.font = 'bold 44px Georgia, serif';
+  g.fillText('DE LA MANCHA', 350, 690);
+  g.font = 'italic 36px Georgia, serif';
+  g.fillText('1605', 350, 860);
+});
+const paginaTex = lienzo(600, 860, (g) => {
+  g.fillStyle = '#efe3c6';
+  g.fillRect(0, 0, 600, 860);
+  g.fillStyle = '#3a2a1a';
+  g.font = 'bold 44px Georgia, serif';
+  g.fillText('En un lugar de la Mancha,', 40, 120);
+  g.font = '28px Georgia, serif';
+  for (let i = 0; i < 18; i++) {
+    g.fillStyle = 'rgba(58,42,26,0.55)';
+    g.fillRect(40, 180 + i * 36, 480 - (i % 5) * 30, 12);
+  }
+});
+const madera = new THREE.MeshStandardMaterial({ color: '#4a2c18', roughness: 0.7 });
+const adobe = new THREE.MeshStandardMaterial({ color: '#b89a74', roughness: 1 });
+const acero = new THREE.MeshStandardMaterial({ color: '#9aa0a6', roughness: 0.3, metalness: 0.9 });
+
+/** escritorio con vela, tintero, pluma, la carta y el libro (que se abre en la línea 9) */
+const Escritorio: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0 }) => {
+  const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  const abre = li === 9 ? k(t0 + 2.5, t0 + 4.5) : li > 9 ? 1 : 0;
+  const llama = 1 + Math.sin(t * 13) * 0.06 + Math.sin(t * 7.3) * 0.05;
+  return (
+    <group>
+      {/* el cuarto: piso, dos muros y una ventana con luz de luna */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow>
+        <planeGeometry args={[8, 8]} />
+        <meshStandardMaterial color="#6a4a30" roughness={1} />
+      </mesh>
+      <mesh position={[0, 1.6, -1.4]} material={adobe} receiveShadow>
+        <boxGeometry args={[8, 3.2, 0.2]} />
+      </mesh>
+      <mesh position={[-2.2, 1.6, 0]} rotation={[0, Math.PI / 2, 0]} material={adobe} receiveShadow>
+        <boxGeometry args={[8, 3.2, 0.2]} />
+      </mesh>
+      <mesh position={[0.9, 1.9, -1.29]}>
+        <planeGeometry args={[0.8, 1.0]} />
+        <meshBasicMaterial color="#1c2a48" />
+      </mesh>
+      {/* la mesa */}
+      <mesh position={[0, 0.78, -0.4]} material={madera} castShadow receiveShadow>
+        <boxGeometry args={[1.8, 0.06, 1.0]} />
+      </mesh>
+      {[[-0.82, -0.85], [0.82, -0.85], [-0.82, 0.05], [0.82, 0.05]].map(([x, z], i) => (
+        <mesh key={i} position={[x, 0.38, z]} material={madera} castShadow>
+          <boxGeometry args={[0.07, 0.76, 0.07]} />
+        </mesh>
+      ))}
+      {/* la carta */}
+      <mesh rotation={[-Math.PI / 2, 0, 0.12]} position={[-0.25, 0.815, -0.3]} material={papelMat(peticionTex)} receiveShadow castShadow>
+        <planeGeometry args={[0.42, 0.56]} />
+      </mesh>
+      {/* sello de lacre */}
+      <mesh position={[-0.12, 0.818, -0.08]} castShadow>
+        <cylinderGeometry args={[0.035, 0.035, 0.008, 20]} />
+        <meshStandardMaterial color="#9b1c14" roughness={0.4} />
+      </mesh>
+      {/* el libro: tapa que gira sobre el lomo */}
+      <group position={[0.35, 0.812, -0.35]} rotation={[0, -0.25, 0]}>
+        <mesh position={[0.17, 0.02, 0]} castShadow>
+          <boxGeometry args={[0.34, 0.04, 0.48]} />
+          <meshStandardMaterial color="#efe3c6" roughness={0.9} />
+        </mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.17, 0.0415, 0]}>
+          <planeGeometry args={[0.32, 0.46]} />
+          <meshStandardMaterial map={paginaTex} roughness={0.9} />
+        </mesh>
+        <group position={[0, 0.045, 0]} rotation={[0, 0, abre * Math.PI * 0.97]}>
+          <mesh position={[0.175, 0.004, 0]} castShadow>
+            <boxGeometry args={[0.35, 0.008, 0.49]} />
+            <meshStandardMaterial color="#5a2e18" roughness={0.8} />
+          </mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.175, 0.0085, 0]}>
+            <planeGeometry args={[0.34, 0.48]} />
+            <meshStandardMaterial map={tapaTex} roughness={0.8} />
+          </mesh>
+        </group>
+      </group>
+      {/* tintero y pluma */}
+      <mesh position={[0.05, 0.84, -0.72]} castShadow>
+        <cylinderGeometry args={[0.04, 0.05, 0.07, 16]} />
+        <meshStandardMaterial color="#14161c" roughness={0.2} metalness={0.3} />
+      </mesh>
+      <group position={[0.06, 0.88, -0.72]} rotation={[0.35, 0.4, -0.5]}>
+        <mesh position={[0, 0.14, 0]} castShadow>
+          <cylinderGeometry args={[0.004, 0.002, 0.3, 6]} />
+          <meshStandardMaterial color="#e8e0d0" />
+        </mesh>
+        <mesh position={[0.018, 0.2, 0]} scale={[0.035, 0.12, 0.004]} castShadow>
+          <sphereGeometry args={[1, 12, 8]} />
+          <meshStandardMaterial color="#f2ece0" roughness={0.9} side={THREE.DoubleSide} />
+        </mesh>
+      </group>
+      {/* granos de cacao sobre la mesa: por eso la quería */}
+      {Array.from({ length: 34 }, (_, i) => (
+        <mesh key={i} geometry={granoGeo} material={granoMat} position={[-0.7 + rnd(i * 3) * 0.32, 0.818, -0.75 + rnd(i * 7) * 0.4]} rotation={[0, rnd(i) * 6, 0]} castShadow />
+      ))}
+      <Monton position={[-0.58, 0.81, -0.62]} r={0.12} alto={0.07} sueltos={20} semilla={21} />
+      {/* la vela */}
+      <mesh position={[0.72, 0.87, -0.7]} castShadow>
+        <cylinderGeometry args={[0.03, 0.03, 0.14, 14]} />
+        <meshStandardMaterial color="#efe6cf" roughness={0.6} />
+      </mesh>
+      <mesh position={[0.72, 0.965, -0.7]} scale={[0.012, 0.03 * llama, 0.012]}>
+        <sphereGeometry args={[1, 10, 8]} />
+        <meshBasicMaterial color="#ffd27a" />
+      </mesh>
+      <pointLight position={[0.72, 1.02, -0.7]} intensity={2.2 * llama} distance={4} decay={1.6} color="#ffb860" castShadow />
+    </group>
+  );
+};
+
+/** el morión (casco) de la época, con su cresta */
+const morionGeo = (() => {
+  const pts = [[0, 0.17], [0.06, 0.168], [0.11, 0.15], [0.145, 0.11], [0.16, 0.06], [0.165, 0.01], [0.2, -0.004], [0.25, 0.012], [0.28, 0.04]].map(([x, y]) => new THREE.Vector2(x, y));
+  const g = new THREE.LatheGeometry(pts, 40);
+  g.scale(1, 1, 1.35);
+  return g;
+})();
+const crestaGeo = (() => {
+  const g = new THREE.CircleGeometry(0.16, 24, 0, Math.PI);
+  g.scale(1.2, 0.55, 1);
+  g.rotateY(Math.PI / 2);
+  return g;
+})();
+const Morion: React.FC<{ position: [number, number, number]; rot?: [number, number, number] }> = ({ position, rot = [0, 0, 0] }) => (
+  <group position={position} rotation={rot}>
+    <mesh geometry={morionGeo} castShadow>
+      <meshStandardMaterial color="#a8aeb4" roughness={0.28} metalness={0.9} side={THREE.DoubleSide} />
+    </mesh>
+    <mesh geometry={crestaGeo} position={[0, 0.16, 0]} castShadow>
+      <meshStandardMaterial color="#a8aeb4" roughness={0.28} metalness={0.9} side={THREE.DoubleSide} />
+    </mesh>
+  </group>
+);
+const Espada: React.FC<{ position: [number, number, number]; giro?: number }> = ({ position, giro = 0 }) => (
+  <group position={position} rotation={[0, giro, 0]}>
+    <mesh position={[0, 0.012, 0.45]} material={acero} castShadow>
+      <boxGeometry args={[0.03, 0.008, 0.9]} />
+    </mesh>
+    <mesh position={[0, 0.02, -0.02]} material={hierro} castShadow>
+      <boxGeometry args={[0.22, 0.02, 0.025]} />
+    </mesh>
+    <mesh position={[0, 0.02, -0.12]} rotation={[Math.PI / 2, 0, 0]} castShadow>
+      <cylinderGeometry args={[0.016, 0.016, 0.17, 8]} />
+      <meshStandardMaterial color="#3a2418" roughness={0.8} />
+    </mesh>
+    <mesh position={[0, 0.02, -0.22]} material={hierro}>
+      <sphereGeometry args={[0.025, 10, 8]} />
+    </mesh>
+  </group>
+);
+
+/** el camino de Nochistlán: el galope, el caballo que se espanta (cascos revueltos y polvo), el casco y la espada en el suelo */
+const Nochistlan: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0 }) => {
+  const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  // 5: el galope llega; 6: se espanta (cascos revueltos, polvo, cae el casco); 7: quietud
+  const avance = li === 5 ? k(t0 + 0.5, t0 + 7) : li > 5 ? 1 : 0;
+  const caos = li === 6 ? k(t0 + 0.3, t0 + 2.2) : li > 6 ? 1 : 0;
+  const cae = li === 6 ? k(t0 + 1.4, t0 + 2.4) : li > 6 ? 1 : 0;
+  const polvo = li === 6 ? k(t0 + 0.6, t0 + 1.8) * (1 - k(t0 + 3.5, t0 + 8)) : 0;
+  const n = 120;
+  const m = useMemo(() => {
+    const im = new THREE.InstancedMesh(herraduraGeo, new THREE.MeshStandardMaterial({ color: '#2a1a0e', roughness: 1, side: THREE.DoubleSide }), n + 40);
+    im.frustumCulled = false;
+    return im;
+  }, []);
+  const o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const z = 14 - i * 0.22 - Math.floor(i / 4) * 0.25;
+    const x = (i % 2 ? 0.16 : -0.16) + Math.sin(i * 0.2) * 0.2;
+    o.position.set(x, 0.021, z);
+    o.rotation.set(0, Math.PI, 0);
+    o.scale.setScalar(i / n < avance && z > -2 ? 1 : 0);
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  }
+  // cascos revueltos donde se espantó
+  for (let j = 0; j < 40; j++) {
+    o.position.set((rnd(j * 3) - 0.5) * 2.2, 0.022, -2 + (rnd(j * 5) - 0.5) * 2);
+    o.rotation.set(0, rnd(j * 11) * 6.28, 0);
+    o.scale.setScalar(j / 40 < caos ? 1 : 0);
+    o.updateMatrix();
+    m.setMatrixAt(n + j, o.matrix);
+  }
+  m.instanceMatrix.needsUpdate = true;
+  const caida = 1 - (1 - cae) * (1 - cae);
+  return (
+    <group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 4]} receiveShadow>
+        <planeGeometry args={[3.2, 30]} />
+        <meshStandardMaterial color="#9a7c58" roughness={1} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, -2]} receiveShadow>
+        <circleGeometry args={[1.8, 32]} />
+        <meshStandardMaterial color="#8a6c4a" roughness={1} />
+      </mesh>
+      <primitive object={m} />
+      <group visible={li >= 6}>
+        <Morion position={[0.9 - caida * 0.3, 0.02 + (1 - caida) * 1.3, -1.6 + caida * 0.5]} rot={[cae * 1.5, cae * 0.8, cae * 0.25]} />
+      </group>
+      <group visible={cae > 0.5}>
+        <Espada position={[-0.6, 0.014, -2.4]} giro={0.9} />
+      </group>
+      {Array.from({ length: 30 }, (_, i) => {
+        const a = rnd(i) * 6.28;
+        const r = 0.4 + polvo * (0.8 + rnd(i * 3) * 1.5);
+        return (
+          <mesh key={i} position={[Math.cos(a) * r, 0.25 + rnd(i * 7) * 0.9 * polvo, -2 + Math.sin(a) * r]} scale={0.25 + rnd(i * 5) * 0.4}>
+            <sphereGeometry args={[1, 10, 8]} />
+            <meshStandardMaterial color="#b89c78" transparent opacity={polvo * 0.32} depthWrite={false} />
+          </mesh>
+        );
+      })}
+      <Pasto n={4000} radio={6} alto={0.4} centro={[-6, 0, 3]} hueco={0} tono={0.6} />
+      <Pasto n={4000} radio={6} alto={0.4} centro={[6.5, 0, 3]} hueco={0} tono={0.6} />
+      <Pasto n={2500} radio={5} alto={0.35} centro={[0, 0, -9]} hueco={0} tono={0.6} />
+    </group>
+  );
+};
+
+const Final: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0 }) => (
+  <group position={[FINAL.x, 0, FINAL.z]}>
+    <group position={[-30, 0, 0]}>
+      <Escritorio t={t} li={li} t0={t0} />
+    </group>
+    <Nochistlan t={t} li={li} t0={t0} />
+  </group>
+);
+const FX = FINAL.x;
+const FZ = FINAL.z;
+const EX = FX - 30;
+export const TOMAS_FINAL: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[EX + 1.3, 1.7, FZ + 1.6], [EX + 0.6, 1.35, FZ + 0.6], [EX, 0.85, FZ - 0.45], [EX - 0.15, 0.82, FZ - 0.35]],
+  5: [[FX + 1.6, 1.2, FZ + 15], [FX + 1.0, 1.0, FZ + 6], [FX, 0.3, FZ + 8], [FX, 0.2, FZ - 2]],
+  6: [[FX + 2.4, 1.6, FZ + 2.6], [FX + 2.0, 1.3, FZ + 1.4], [FX, 0.4, FZ - 2], [FX, 0.3, FZ - 2]],
+  7: [[FX + 2.6, 1.3, FZ + 0.8], [FX + 2.0, 0.85, FZ - 0.3], [FX + 0.6, 0.1, FZ - 1.1], [FX + 0.6, 0.12, FZ - 1.1]],
+  8: [[EX - 0.9, 1.3, FZ + 0.3], [EX - 0.4, 1.1, FZ - 0.1], [EX - 0.55, 0.8, FZ - 0.6], [EX - 0.3, 0.8, FZ - 0.4]],
+  9: [[EX + 0.55, 1.55, FZ + 0.6], [EX + 0.4, 1.3, FZ + 0.25], [EX + 0.3, 0.82, FZ - 0.38], [EX + 0.3, 0.82, FZ - 0.38]],
+};
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
   canones: P(14, 0, -12),
@@ -1707,7 +2004,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false, pipil = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; final?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false, pipil = false, final = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -1742,6 +2039,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
+      {final && <Final t={t} li={li} t0={t0} />}
       {pipil && <Pipiles t={t} li={li} t0={t0} t1={t1} />}
       {lago && <Lago t={t} li={li} t0={t0} t1={t1} />}
       {capital && <Capital t={t} li={li} t0={t0} t1={t1} iximche={iximche} />}

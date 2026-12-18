@@ -14,7 +14,7 @@ import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
 import { Costa3D, TOMAS_COSTA } from './Costa';
-import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA, TOMAS_LEYENDA, TOMAS_CAPITAL, TOMAS_IXIMCHE, TOMAS_LAGO, TOMAS_PIPIL } from './Tributo';
+import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA, TOMAS_LEYENDA, TOMAS_CAPITAL, TOMAS_IXIMCHE, TOMAS_LAGO, TOMAS_PIPIL, TOMAS_FINAL } from './Tributo';
 
 // "Tacaná, la casa de fuego". Voz de Antonio, sin música, subtítulos palabra por palabra.
 // Todo lo que dice la voz se ve: Chiapas en relieve (alturas reales), la placa de Cocos hundiéndose,
@@ -1534,7 +1534,7 @@ const BotonesFinal: React.FC<{ t: number; desde: number; u: number; w: number; h
 
 // Episodios de la serie: qué escena del mundo 3D va con cada línea de la voz y qué rótulos salen.
 type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number; gigante?: boolean };
-export type Episodio = { orden: number[]; rotulos: Rotulo[]; tomas?: number[]; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
+export type Episodio = { orden: number[]; rotulos: Rotulo[]; tomas?: number[]; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; final?: boolean; mundos?: (string | null)[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
 // vuelo de dron sobre Chiapas en relieve (escena 15): a qué punto va la cámara en cada línea de la voz
 const VUELO = {
   arriba: { uv: [0.45, 0.5], off: [0.0, 9.5, 6.5], etiqueta: 'chiapas' },
@@ -2024,6 +2024,39 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LO SABÍAS? 👇', fondo: '#133621', fila: 2 },
     ],
   },
+  // parte 15 (final): Iximché capital, el Soconusco provincia, la muerte de Alvarado y la petición de Cervantes (cambia de mundo por línea)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [0, 5, 9, 6, 4, 5, 6, 7, 8, 9, 7, 0],
+    mundos: ['final', 'iximche', 'iximche', null, 'ruta', 'final', 'final', 'final', 'final', 'final', null, null, null],
+    rotulos: [
+      { l: 0, w: 'quijote', texto: '📖 EL AUTOR DEL QUIJOTE', big: true, color: '#ffd84d' },
+      { l: 0, w: 'gobernar', texto: '¿QUISO GOBERNAR EL SOCONUSCO? 🤔', fondo: '#9b1c23', fila: 2 },
+      { l: 1, w: 'julio', texto: 'JULIO DE 1524', fondo: '#3a2a20' },
+      { l: 1, w: 'capital', texto: 'SANTIAGO DE LOS CABALLEROS', big: true, color: '#ffd84d', fila: 2 },
+      { l: 2, w: 'veintisiete', texto: '1527', big: true, color: '#ffd84d' },
+      { l: 2, w: 'almolonga', texto: '➜ VALLE DE ALMOLONGA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'veintiséis', texto: '1526: PROVINCIA DEL SOCONUSCO', fondo: '#133621' },
+      { l: 3, w: 'méxico', texto: '🏛️ GOBERNADO DESDE LA CIUDAD DE MÉXICO', fondo: '#3a2a20', fila: 2 },
+      { l: 4, w: 'enfermedades', texto: '🦠 ENFERMEDADES DE EUROPA', fondo: '#9b1c23' },
+      { l: 4, w: 'malos', texto: 'MALOS TRATOS', fondo: '#3a2a20', fila: 1 },
+      { l: 4, w: 'fueron', texto: 'PUEBLOS VACÍOS', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'cuarenta', texto: '1541', big: true, color: '#ffd84d' },
+      { l: 5, w: 'nochistlán', texto: '📍 NOCHISTLÁN (HOY ZACATECAS)', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'espantado', texto: '🐎 UN CABALLO ESPANTADO', big: true, color: '#ffd84d' },
+      { l: 6, w: 'julio', texto: '✝️ 4 DE JULIO DE 1541', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'galope', texto: 'LLEGÓ CON EL GALOPE…', fondo: '#3a2a20' },
+      { l: 7, w: 'terminó', texto: '…Y CAYÓ BAJO UN CABALLO', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'cacao', texto: '🍫 EL CACAO MÁS FAMOSO', fondo: '#3a2a20' },
+      { l: 8, w: 'cervantes', texto: '✍️ MIGUEL DE CERVANTES', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'no', texto: '❌ "BUSQUE POR ACÁ…"', fondo: '#9b1c23' },
+      { l: 9, w: 'quijote', texto: '📖 DON QUIJOTE, 1605', big: true, color: '#ffd84d', fila: 2 },
+      { l: 10, w: 'cuarenta', texto: '🇲🇽 1842: SE UNE A MÉXICO', fondo: '#133621' },
+      { l: 10, w: 'rambután', texto: '¡Y HOY, NUESTRO RAMBUTÁN!', color: '#ff6b74', big: true, fila: 2 },
+      { l: 11, w: 'termina', texto: '🎬 FIN DE LA SERIE', big: true, color: '#ffd84d' },
+      { l: 11, w: 'serie', texto: '¿QUÉ HISTORIA SIGUE? 👇', fondo: '#133621', fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
@@ -2075,6 +2108,9 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const li = Math.max(0, inicios.map((x, i) => (i === 0 ? 0 : x)).filter((x) => t >= x).length - 1);
   // toma del mundo 3D para esta línea (los cortos reusan tomas de la parte larga)
   const lt = ep?.tomas?.[li] ?? li;
+  // mundo de esta línea (la parte 15 cambia de mundo línea por línea)
+  const mw = ep?.mundos?.[li] ?? null;
+  const em = mw && ep ? { ...ep, ruta: mw === 'ruta', leyenda: mw === 'leyenda', capital: mw === 'capital' || mw === 'iximche', iximche: mw === 'iximche', lago: mw === 'lago', pipil: mw === 'pipil', final: mw === 'final' } : ep;
   const lerp = (a: THREE.Vector3, b: THREE.Vector3, x: number) => a.clone().lerp(b, x);
   // ventana [desde, hasta] de cada rótulo del episodio
   const ventana = (i: number): [number, number] => {
@@ -2161,12 +2197,13 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   if (esc === 10) cielo = nublar(cieloEntre('dia', 'dia', 0), lluviaF * 0.9);
   if (esc === 15) cielo = cieloEntre('dia', 'atardecer', li / 9);
   if (costa) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 7) * 0.45) : lt === 1 || lt === 2 ? cieloEntre('amanecer', 'dia', lt === 1 ? 0.2 : 0.6) : lt === 0 || lt === 5 ? cieloEntre('atardecer', 'dia', 0.55) : cieloEntre('dia', 'dia', 0);
-  if (tributo && ep?.pipil) cielo = lt === 9 ? cieloEntre('dia', 'atardecer', 0.85) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.4) : cieloEntre('dia', 'dia', 0);
-  else if (tributo && ep?.lago) cielo = lt === 0 ? cieloEntre('amanecer', 'dia', 0.3) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 7 ? cieloEntre('amanecer', 'dia', 0.5) : cieloEntre('dia', 'dia', 0);
-  else if (tributo && ep?.iximche) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', 0.4) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
-  else if (tributo && ep?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
-  else if (tributo && ep?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
-  else if (tributo) cielo = ep?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
+  if (tributo && em?.final) cielo = lt === 5 ? cieloEntre('dia', 'atardecer', 0.75) : lt === 6 || lt === 7 ? cieloEntre('atardecer', 'noche', 0.35) : cieloEntre('noche', 'noche', 0);
+  else if (tributo && em?.pipil) cielo = lt === 9 ? cieloEntre('dia', 'atardecer', 0.85) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.4) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && em?.lago) cielo = lt === 0 ? cieloEntre('amanecer', 'dia', 0.3) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 7 ? cieloEntre('amanecer', 'dia', 0.5) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && em?.iximche) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', 0.4) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && em?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && em?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
+  else if (tributo) cielo = em?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -2256,7 +2293,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   } else if (tributo) {
     const t1 = inicios[li + 1] ?? t0li + 8;
     const x = Easing.inOut(Easing.sin)(k(t0li, t1));
-    const [pa, pb, ma, mb] = (ep?.pipil ? TOMAS_PIPIL[lt] : ep?.lago ? TOMAS_LAGO[lt] : ep?.iximche ? TOMAS_IXIMCHE[lt] : ep?.capital ? TOMAS_CAPITAL[lt] : ep?.leyenda ? TOMAS_LEYENDA[lt] : ep?.ruta ? TOMAS_RUTA[lt] : TOMAS_TRIBUTO[lt]) ?? TOMAS_TRIBUTO[0];
+    const [pa, pb, ma, mb] = (em?.final ? TOMAS_FINAL[lt] : em?.pipil ? TOMAS_PIPIL[lt] : em?.lago ? TOMAS_LAGO[lt] : em?.iximche ? TOMAS_IXIMCHE[lt] : em?.capital ? TOMAS_CAPITAL[lt] : em?.leyenda ? TOMAS_LEYENDA[lt] : em?.ruta ? TOMAS_RUTA[lt] : TOMAS_TRIBUTO[lt]) ?? TOMAS_TRIBUTO[0];
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), x);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), x);
   } else if (costa) {
@@ -2411,11 +2448,12 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}
-        {tributo && ep?.pipil && <fog attach="fog" args={['#d8dcd0', 50, 360]} />}
-        {tributo && ep?.lago && <fog attach="fog" args={[lt === 0 ? '#e0c8b0' : '#c8d8e0', 60, 420]} />}
-        {tributo && ep?.capital && <fog attach="fog" args={[ep?.iximche ? (lt === 7 ? '#4a3030' : '#c8d4dc') : lt === 9 ? '#2a2030' : lt === 0 || lt === 6 || lt === 10 ? '#4a3030' : lt === 5 ? '#e0b890' : '#c8d4dc', 50, 380]} />}
-        {tributo && ep?.leyenda && <fog attach="fog" args={[lt === 9 ? '#2a2030' : lt === 6 || lt === 7 ? '#e0b890' : '#c8d4dc', 40, 420]} />}
-        {tributo && !ep?.leyenda && !ep?.capital && !ep?.lago && !ep?.pipil && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
+        {tributo && em?.final && <fog attach="fog" args={[lt === 5 ? '#e0b890' : lt === 6 || lt === 7 ? '#6a4a40' : '#1a1418', 30, 260]} />}
+        {tributo && em?.pipil && <fog attach="fog" args={['#d8dcd0', 50, 360]} />}
+        {tributo && em?.lago && <fog attach="fog" args={[lt === 0 ? '#e0c8b0' : '#c8d8e0', 60, 420]} />}
+        {tributo && em?.capital && <fog attach="fog" args={[em?.iximche ? (lt === 7 ? '#4a3030' : '#c8d4dc') : lt === 9 ? '#2a2030' : lt === 0 || lt === 6 || lt === 10 ? '#4a3030' : lt === 5 ? '#e0b890' : '#c8d4dc', 50, 380]} />}
+        {tributo && em?.leyenda && <fog attach="fog" args={[lt === 9 ? '#2a2030' : lt === 6 || lt === 7 ? '#e0b890' : '#c8d4dc', 40, 420]} />}
+        {tributo && !em?.leyenda && !em?.capital && !em?.lago && !em?.pipil && !em?.final && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
         {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
@@ -2469,7 +2507,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
         )}
         {tributo && (
           <group>
-            <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!ep?.ruta} leyenda={!!ep?.leyenda} capital={!!ep?.capital} iximche={!!ep?.iximche} lago={!!ep?.lago} pipil={!!ep?.pipil} />
+            <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!em?.ruta} leyenda={!!em?.leyenda} capital={!!em?.capital} iximche={!!em?.iximche} lago={!!em?.lago} pipil={!!em?.pipil} final={!!em?.final} />
             <LuzSol position={lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt >= 2 && lt <= 5 ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
@@ -2499,7 +2537,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.55) 100%)' }} />
       {(izapa || costa || tributo) && (
         <>
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: (tributo ? lt === (ep?.leyenda || ep?.capital ? 9 : 8) : lt === 7) ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
+          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', mixBlendMode: 'soft-light', background: (tributo ? lt === (em?.leyenda || em?.capital ? 9 : 8) : lt === 7) ? 'linear-gradient(180deg, rgba(90,60,160,.45), rgba(255,120,60,.35))' : 'linear-gradient(180deg, rgba(255,214,150,.35), rgba(120,80,40,.25))' }} />
           <Destello x={w * 0.62} y={h * 0.04} w={w} h={h} fuerza={0.25 + cenit * 0.6} />
         </>
       )}
