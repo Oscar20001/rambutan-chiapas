@@ -770,6 +770,193 @@ const Puesto: React.FC<{ t: number; position: [number, number, number] }> = ({ t
   </group>
 );
 
+// petate: estera tejida de palma
+const petateTex = lienzo(512, 512, (g) => {
+  g.fillStyle = '#b89a5e';
+  g.fillRect(0, 0, 512, 512);
+  const c = 32;
+  for (let y = 0; y < 512; y += c)
+    for (let x = 0; x < 512; x += c) {
+      const h = ((x / c + y / c) % 2) === 0;
+      const grd = h ? g.createLinearGradient(x, y, x, y + c) : g.createLinearGradient(x, y, x + c, y);
+      grd.addColorStop(0, '#9a7c44');
+      grd.addColorStop(0.5, '#d2b77a');
+      grd.addColorStop(1, '#8a6c3a');
+      g.fillStyle = grd;
+      g.fillRect(x + 1, y + 1, c - 2, c - 2);
+      g.strokeStyle = 'rgba(80,55,25,.35)';
+      for (let k = 6; k < c; k += 6) {
+        g.beginPath();
+        if (h) { g.moveTo(x + k, y + 2); g.lineTo(x + k, y + c - 2); } else { g.moveTo(x + 2, y + k); g.lineTo(x + c - 2, y + k); }
+        g.stroke();
+      }
+    }
+});
+if (petateTex) {
+  petateTex.wrapS = petateTex.wrapT = THREE.RepeatWrapping;
+  petateTex.repeat.set(10, 7.5);
+}
+/** mercancías del mercado: jitomates, mazorcas y chiles (lo que se compraba con cacao) */
+const Mercancias: React.FC<{ position: [number, number, number] }> = ({ position }) => (
+  <group position={position}>
+    {Array.from({ length: 7 }, (_, i) => (
+      <mesh key={`j${i}`} position={[(i % 4) * 0.075 - 0.1, 0.035 + Math.floor(i / 4) * 0.05, Math.floor(i / 4) * 0.03 + (i % 2) * 0.02]} scale={[1, 0.82, 1]} castShadow>
+        <sphereGeometry args={[0.04, 16, 12]} />
+        <meshStandardMaterial color="#c8281e" roughness={0.35} />
+      </mesh>
+    ))}
+    {[0, 1, 2].map((i) => (
+      <mesh key={`m${i}`} position={[0.35 + i * 0.07, 0.03, 0.02 + i * 0.02]} rotation={[Math.PI / 2, 0, 0.3 - i * 0.2]} castShadow>
+        <capsuleGeometry args={[0.028, 0.16, 6, 12]} />
+        <meshStandardMaterial color={i === 1 ? '#7a2a6a' : '#e8b830'} roughness={0.6} />
+      </mesh>
+    ))}
+    {[0, 1, 2, 3].map((i) => (
+      <mesh key={`c${i}`} position={[-0.3 + i * 0.03, 0.015, 0.06 + i * 0.025]} rotation={[Math.PI / 2, 0, 1.2 + i * 0.3]} castShadow>
+        <coneGeometry args={[0.014, 0.09, 8]} />
+        <meshStandardMaterial color="#2f7a2a" roughness={0.4} />
+      </mesh>
+    ))}
+  </group>
+);
+
+
+// ---------- parte 10: la leyenda de Tecún Umán (sin personas: el quetzal, el penacho, las huellas) ----------
+const verdeQ = new THREE.MeshStandardMaterial({ color: '#0f8a4a', roughness: 0.25, metalness: 0.45 });
+/** quetzal macho: cuerpo verde brillante, cresta, pico amarillo y dos plumas largas en la cola.
+ *  aleteo 0 = alas cerradas; rojo 0 → 1 = el pecho se tiñe de rojo */
+export const Quetzal: React.FC<{ t: number; position: [number, number, number]; giro?: number; aleteo?: number; rojo?: number; escala?: number }> = ({ t, position, giro = 0, aleteo = 0, rojo = 1, escala = 1 }) => {
+  const ala = Math.sin(t * 14) * 0.9 * aleteo + 0.15;
+  const pecho = new THREE.Color('#0f8a4a').lerp(new THREE.Color('#c8102e'), rojo);
+  return (
+    <group position={position} rotation={[0, giro, 0]} scale={escala}>
+      {/* cuerpo */}
+      <mesh position={[0, 0.16, 0]} scale={[0.075, 0.1, 0.085]} rotation={[0.35, 0, 0]} material={verdeQ} castShadow>
+        <sphereGeometry args={[1, 20, 16]} />
+      </mesh>
+      {/* pecho y vientre */}
+      <mesh position={[0, 0.12, 0.035]} scale={[0.065, 0.075, 0.06]} rotation={[0.35, 0, 0]} castShadow>
+        <sphereGeometry args={[1, 18, 14]} />
+        <meshStandardMaterial color={pecho} roughness={0.5} />
+      </mesh>
+      {/* cabeza, cresta, pico y ojos */}
+      <group position={[0, 0.27, 0.045]}>
+        <mesh scale={[0.04, 0.042, 0.045]} material={verdeQ} castShadow>
+          <sphereGeometry args={[1, 18, 14]} />
+        </mesh>
+        {[-0.5, -0.25, 0, 0.25, 0.5].map((a, i) => (
+          <mesh key={i} position={[a * 0.02, 0.035, -0.01]} rotation={[-0.3, 0, a * 0.5]} material={verdeQ}>
+            <coneGeometry args={[0.012, 0.05, 5]} />
+          </mesh>
+        ))}
+        <mesh position={[0, -0.008, 0.055]} rotation={[Math.PI / 2 + 0.2, 0, 0]}>
+          <coneGeometry args={[0.011, 0.026, 8]} />
+          <meshStandardMaterial color="#f2c230" roughness={0.4} />
+        </mesh>
+        {[-1, 1].map((l) => (
+          <mesh key={l} position={[l * 0.03, 0.008, 0.035]}>
+            <sphereGeometry args={[0.007, 8, 6]} />
+            <meshStandardMaterial color="#111" roughness={0.2} />
+          </mesh>
+        ))}
+      </group>
+      {/* alas */}
+      {[-1, 1].map((l) => (
+        <group key={l} position={[l * 0.055, 0.2, -0.01]} rotation={[0.2, aleteo > 0 ? l * 0.2 : l * 0.25, l * (aleteo > 0 ? ala : -1.25)]}>
+          <mesh position={[l * 0.1, 0, -0.02]} scale={[0.11, 0.006, 0.055]} material={verdeQ} castShadow>
+            <sphereGeometry args={[1, 16, 8]} />
+          </mesh>
+          <mesh position={[l * 0.17, -0.002, -0.035]} scale={[0.05, 0.005, 0.035]} castShadow>
+            <sphereGeometry args={[1, 12, 6]} />
+            <meshStandardMaterial color="#1a2a20" roughness={0.5} />
+          </mesh>
+        </group>
+      ))}
+      {/* cola: plumas cortas negras y blancas + las dos plumas largas verdes */}
+      <mesh position={[0, 0.07, -0.08]} rotation={[-0.9, 0, 0]} scale={[0.035, 0.08, 0.01]}>
+        <sphereGeometry args={[1, 10, 8]} />
+        <meshStandardMaterial color="#f2f2f2" roughness={0.6} />
+      </mesh>
+      {[-1, 1].map((l) => (
+        <mesh key={l} geometry={plumaGeo} material={plumaMats[0]} position={[l * 0.012, 0.07, -0.1]} rotation={[-1.25 - Math.sin(t * 2 + l) * 0.05 * (1 + aleteo * 3), 0, l * 0.05]} scale={[0.8, 0.95, 1]} />
+      ))}
+    </group>
+  );
+};
+
+/** penacho de plumas de quetzal sobre su base de madera */
+const Penacho: React.FC<{ t: number; position: [number, number, number]; giro?: number }> = ({ t, position, giro = 0 }) => (
+  <group position={position} rotation={[0, giro, 0]}>
+    <mesh position={[0, 0.45, 0]} material={maderaMat} castShadow>
+      <cylinderGeometry args={[0.04, 0.06, 0.9, 8]} />
+    </mesh>
+    <mesh position={[0, 0.95, 0]} castShadow>
+      <cylinderGeometry args={[0.16, 0.14, 0.12, 20]} />
+      <meshStandardMaterial color="#c8a030" roughness={0.35} metalness={0.6} />
+    </mesh>
+    {Array.from({ length: 27 }, (_, i) => {
+      const a = (i / 26 - 0.5) * 2.9;
+      return (
+        <group key={i} position={[Math.sin(a) * 0.1, 1.0, -0.05 - (i % 2) * 0.02]} rotation={[-0.2 + Math.sin(t * 1.4 + i) * 0.02, 0, -a * 0.75]}>
+          <mesh geometry={plumaGeo} material={plumaMats[i % 4]} position={[0, 0.5, 0]} scale={[1.3, 1.1, 1]} castShadow />
+        </group>
+      );
+    })}
+    {Array.from({ length: 9 }, (_, i) => {
+      const a = (i / 8 - 0.5) * 2.2;
+      return (
+        <mesh key={`r${i}`} position={[Math.sin(a) * 0.17, 1.12 + Math.cos(a) * 0.08, 0.04]} rotation={[0, 0, -a * 0.8]} castShadow>
+          <coneGeometry args={[0.03, 0.26, 6]} />
+          <meshStandardMaterial color={i % 2 ? '#c8102e' : '#1d4f8a'} roughness={0.5} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+
+/** volcán de cono casi perfecto (Santa María), con barrancas, selva abajo y roca arriba */
+const volcanGeo = (() => {
+  const g = new THREE.ConeGeometry(40, 44, 96, 24, true);
+  g.translate(0, 22, 0);
+  const p = g.getAttribute('position') as THREE.BufferAttribute;
+  const col: number[] = [];
+  const c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i);
+    const y = p.getY(i);
+    const z = p.getZ(i);
+    const a = Math.atan2(z, x);
+    const r = Math.hypot(x, z);
+    const barranca = 1 - Math.pow(Math.abs(Math.sin(a * 11 + y * 0.05)), 6) * 0.08 * (1 - y / 44);
+    const ens = 1 + (1 - y / 44) * 0.35; // falda más ancha abajo
+    p.setXYZ(i, (x / (r || 1)) * r * barranca * ens, y, (z / (r || 1)) * r * barranca * ens);
+    const h = y / 44;
+    if (h < 0.55) c.setHSL(0.28, 0.45, 0.14 + h * 0.08 + rnd(i) * 0.02);
+    else c.setHSL(0.08, 0.12, 0.22 + (h - 0.55) * 0.3 + rnd(i) * 0.03);
+    col.push(c.r, c.g, c.b);
+  }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+})();
+
+/** huellas de sandalia (caites) */
+const caiteGeo = (() => {
+  const g = new THREE.CircleGeometry(0.06, 12);
+  g.scale(0.7, 1.9, 1);
+  g.rotateX(-Math.PI / 2);
+  return g;
+})();
+const Caites: React.FC<{ centro: [number, number, number] }> = ({ centro }) => (
+  <group position={centro}>
+    {Array.from({ length: 26 }, (_, i) => (
+      <mesh key={i} geometry={caiteGeo} position={[(i % 2 ? 0.12 : -0.12) + Math.sin(i * 0.4) * 0.3, 0.022, -i * 0.38]} rotation={[0, Math.PI + Math.sin(i * 0.4) * 0.2, 0]}>
+        <meshStandardMaterial color="#2e1e12" roughness={1} transparent opacity={0.85} />
+      </mesh>
+    ))}
+  </group>
+);
+
 // ---------- el mundo completo ----------
 export const ZONAS = {
   canones: P(14, 0, -12),
@@ -783,7 +970,7 @@ export const ZONAS = {
   mar: P(0, 0, 70),
 };
 
-export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean }> = ({ t, li, t0, t1, ruta = false }) => {
+export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
@@ -818,6 +1005,51 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#6a7a3a" roughness={1} />
       </mesh>
+      {leyenda && (() => {
+        const Lx = ZONAS.llano.x;
+        const Lz = ZONAS.llano.z;
+        // el quetzal baja y se posa sobre el escudo (líneas 0 y 6); el pecho se vuelve rojo al posarse
+        const baja = li === 0 || li === 6;
+        const u = baja ? k(t0 + (li === 0 ? 0.4 : 2.5), t0 + (li === 0 ? 4.0 : 6.5)) : 1;
+        const suelo: [number, number, number] = [Lx, 0.2, Lz - 3];
+        const de = li === 6 ? new THREE.Vector3(Lx + 3, 3.5, Lz - 6.5) : new THREE.Vector3(Lx - 3, 3.5, Lz - 6);
+        const pq = de.clone().lerp(new THREE.Vector3(...suelo), 1 - (1 - u) * (1 - u));
+        const rojo = baja ? k(t0 + (li === 0 ? 5.0 : 7.0), t0 + (li === 0 ? 7.5 : 9.5)) : li > 6 || li === 1 ? 1 : 0;
+        const chimalliCae = li === 5 ? k(t0 + 1.5, t0 + 2.3) : li >= 6 || li === 0 ? 1 : 0;
+        return (
+          <group>
+            <Pasto n={14000} radio={18} alto={0.3} centro={[Lx, 0, Lz - 6]} hueco={0} />
+            <mesh geometry={volcanGeo} position={[Lx + 8, -1, Lz - 120]}>
+              <meshStandardMaterial vertexColors roughness={1} />
+            </mesh>
+            {(li === 0 || li >= 5) && li !== 8 && li !== 9 && (
+              <group position={[suelo[0], 0.04 + (1 - chimalliCae) * 0.9, suelo[2]]} rotation={[0, 0, (1 - chimalliCae) * 1.2]}>
+                <Chimalli position={[0, 0.1, 0]} giro={0.3} />
+              </group>
+            )}
+            {(li === 0 || li === 6 || li === 7) && <Quetzal t={t} position={[pq.x, pq.y + (u >= 1 ? 0.14 : 0), pq.z]} giro={li === 6 ? (u >= 1 ? 0.5 : -1.7) : u >= 1 ? 0.6 : 0.9} aleteo={u < 1 ? 1 : 0} rojo={rojo} escala={1.2} />}
+            {li === 1 || li === 7 ? <Penacho t={t} position={[Lx + 1.4, 0, Lz - 4.5]} giro={-0.4} /> : null}
+            {(li === 2 || li === 3 || li === 4) && (
+              <>
+                <Bandera t={t} position={[Lx - 4, 1.6, Lz - 14]} alza={1} tex={borgonaTex} penacho={false} />
+                <Caites centro={[Lx + 0.6, 0, Lz - 1]} />
+                {Array.from({ length: 30 }, (_, i) => (
+                  <mesh key={i} geometry={herraduraGeo} position={[Lx - 0.6 + (i % 2) * 0.18 + Math.sin(i * 0.3) * 0.2, 0.022, Lz - 1 - i * 0.45]} rotation={[0, Math.PI, 0]}>
+                    <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
+                  </mesh>
+                ))}
+              </>
+            )}
+            {li === 4 && <Humo t={t} position={[Lx, 0, Lz - 12]} color="#a08a68" />}
+            {li === 5 && (
+              <mesh position={[Lx + 0.4, 0.9, Lz - 3.4]} rotation={[0.35, 0, -0.25]} material={maderaMat} castShadow>
+                <cylinderGeometry args={[0.025, 0.025, 2.2, 6]} />
+              </mesh>
+            )}
+            {li === 9 && <Antorchas t={t} centro={[Lx, 0, Lz]} />}
+          </group>
+        );
+      })()}
       {ruta ? (
         <>
           <Bandera t={t} position={[ZONAS.bandera.x + 1.3, 1.6, ZONAS.bandera.z + 0.4]} alza={li === 1 ? Math.max(0.02, k(t0 + 0.6, t0 + 2.2)) : 1} tex={borgonaTex} penacho={false} />
@@ -859,7 +1091,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       <group position={[M.x, 0, M.z]}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]} receiveShadow>
           <planeGeometry args={[8, 6]} />
-          <meshStandardMaterial color="#b89a5e" roughness={1} />
+          <meshStandardMaterial map={petateTex} roughness={1} />
         </mesh>
         <mesh rotation={[-Math.PI / 2, 0, 0.05]} position={[-2, 0.02, -1]} receiveShadow castShadow>
           <planeGeometry args={[1.0, 1.37]} />
@@ -876,7 +1108,8 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <Jicaras position={[1.9, 0, 1.2]} n={6} />
         <Jicaras position={[2.2, 0, 1.35]} n={4} />
         <Jicaras position={[2.1, 0, 0.95]} n={5} />
-        {/* granos como monedas (el cacao era dinero) */}
+        {/* granos como monedas (el cacao era dinero) y lo que se compraba */}
+        <Mercancias position={[-0.42, 0, -0.22]} />
         {Array.from({ length: 40 }, (_, i) => {
           const sale = li === 5 ? Math.min(1, Math.max(0, (t - t0 - 0.4 - i * 0.12) / 0.25)) : li > 5 ? 1 : 0;
           return <mesh key={i} geometry={granoGeo} material={granoMat} position={[-0.6 + (i % 10) * 0.03, 0.007 + (1 - sale) * 0.05, Math.floor(i / 10) * 0.035]} rotation={[0, 0.2 + rnd(i) * 0.4, 0]} scale={sale} castShadow />;
@@ -939,13 +1172,26 @@ export const TOMAS_RUTA: Record<number, [number[], number[], number[], number[]]
   7: [[ZONAS.nopal.x + 15, 2.0, ZONAS.nopal.z + 17], [ZONAS.nopal.x + 12, 2.8, ZONAS.nopal.z + 14], [ZONAS.nopal.x + 2, 1.5, ZONAS.nopal.z + 5], [ZONAS.nopal.x + 4, 2.4, ZONAS.nopal.z + 1]],
   8: [[ZONAS.llano.x, 3, ZONAS.llano.z + 6], [ZONAS.llano.x, 3.6, ZONAS.llano.z], [ZONAS.llano.x, 3, ZONAS.llano.z - 60], [ZONAS.llano.x + 4, 6, ZONAS.llano.z - 80]],
 };
+const LL = ZONAS.llano;
+export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number[]]> = {
+  0: [[LL.x + 1.6, 1.0, LL.z - 0.4], [LL.x + 0.9, 0.9, LL.z - 1.4], [LL.x - 1.5, 1.4, LL.z - 5], [LL.x, 0.45, LL.z - 3]],
+  1: [[LL.x + 3.6, 1.3, LL.z - 1.2], [LL.x + 3.2, 1.5, LL.z - 2.0], [LL.x + 1.4, 1.2, LL.z - 4.5], [LL.x + 1.4, 1.35, LL.z - 4.5]],
+  2: [[LL.x, 1.4, LL.z + 3], [LL.x, 2.2, LL.z + 1], [LL.x, 2, LL.z - 30], [LL.x, 6, LL.z - 80]],
+  3: [[LL.x + 0.2, 1.3, LL.z + 1.2], [LL.x, 0.9, LL.z - 1.5], [LL.x, 0, LL.z - 3], [LL.x, 0, LL.z - 7]],
+  4: [[LL.x + 1.5, 1.2, LL.z - 3], [LL.x + 1, 1.6, LL.z - 5], [LL.x, 1, LL.z - 12], [LL.x, 2, LL.z - 12]],
+  5: [[LL.x + 2.2, 1.2, LL.z - 0.8], [LL.x + 1.8, 1.0, LL.z - 1.6], [LL.x + 0.3, 0.6, LL.z - 3.2], [LL.x + 0.1, 0.3, LL.z - 3]],
+  6: [[LL.x + 0.8, 1.0, LL.z - 0.2], [LL.x + 0.5, 0.8, LL.z - 1.3], [LL.x + 2.4, 2.8, LL.z - 5.9], [LL.x, 0.45, LL.z - 3]],
+  7: [[LL.x + 3.4, 1.3, LL.z - 1.5], [LL.x + 3.2, 1.5, LL.z - 2.6], [LL.x + 1, 0.8, LL.z - 4], [LL.x + 1.2, 1.2, LL.z - 4.4]],
+  8: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
+  9: [[LL.x, 3, LL.z + 6], [LL.x, 3.6, LL.z], [LL.x, 3, LL.z - 60], [LL.x + 4, 6, LL.z - 80]],
+};
 export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number[]]> = {
   0: [[1.2, 0.7, 3.6], [2.2, 2.6, 6.5], [0, 0.6, 0], [-4, 1.8, -12]],
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
   2: [[M.x - 2, 1.5, -0.3], [M.x - 2, 1.05, -0.55], [M.x - 2, 0, -1.05], [M.x - 2, 0, -1.0]],
   3: [[M.x + 2.3, 0.75, 0.2], [M.x + 1.9, 0.6, -0.1], [M.x + 1.2, 0.2, -1.1], [M.x + 1.2, 0.15, -1.1]],
-  4: [[M.x - 2.7, 0.9, 2.9], [M.x + 2.4, 0.9, 2.9], [M.x - 2.6, 0.2, 1.25], [M.x + 2.4, 0.15, 1.15]],
-  5: [[M.x - 0.45, 0.55, 0.55], [M.x - 0.45, 0.42, 0.42], [M.x - 0.46, 0.0, 0.05], [M.x - 0.46, 0.0, 0.05]],
+  4: [[M.x - 1.6, 0.9, 2.7], [M.x + 2.4, 0.9, 2.9], [M.x - 1.1, 0.1, 1.25], [M.x + 2.4, 0.15, 1.15]],
+  5: [[M.x - 0.3, 0.2, 0.36], [M.x - 0.44, 0.15, 0.3], [M.x - 0.46, 0.0, 0.03], [M.x - 0.47, 0.0, 0.0]],
   6: [caminoP(0.0, 0.9, 0.8), caminoP(0.2, 1.8, 1.2), caminoP(0.05, 0, 0), caminoP(0.55, 3, 0)],
   7: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
   8: [[4.0, 1.0, 0.8], [5.2, 1.3, -0.6], [7.4, 2.3, -7], [7.8, 2.4, -7]],
