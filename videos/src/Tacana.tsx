@@ -2060,8 +2060,8 @@ export const EPISODIOS: Episodio[] = [
   // corto 10 (vie 25, 18:00): ¿qué escritor pidió gobernar el Soconusco? (Cervantes, mundo final)
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [8, 0, 9, 7],
-    final: true,
+    tomas: [0, 6, 8, 7],
+    mundos: ['final', 'final', 'final', null, null],
     rotulos: [
       { l: 0, w: 'famoso', texto: '✍️ UN ESCRITOR FAMOSO', fondo: '#3a2a20', fila: 2 },
       { l: 0, w: 'quién', texto: '¿QUIÉN FUE? 🤔', big: true, color: '#ffd84d' },
