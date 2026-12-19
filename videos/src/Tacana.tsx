@@ -2057,6 +2057,25 @@ export const EPISODIOS: Episodio[] = [
       { l: 11, w: 'serie', texto: '¿QUÉ HISTORIA SIGUE? 👇', fondo: '#133621', fila: 2 },
     ],
   },
+  // corto 10 (vie 25, 18:00): ¿qué escritor pidió gobernar el Soconusco? (Cervantes, mundo final)
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [8, 0, 9, 7],
+    final: true,
+    rotulos: [
+      { l: 0, w: 'famoso', texto: '✍️ UN ESCRITOR FAMOSO', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'quién', texto: '¿QUIÉN FUE? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cervantes', texto: '¡MIGUEL DE CERVANTES!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'quijote', texto: '📖 EL AUTOR DEL QUIJOTE', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'no', texto: '❌ 1590: LE DIJERON QUE NO', fondo: '#9b1c23', fila: 3 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

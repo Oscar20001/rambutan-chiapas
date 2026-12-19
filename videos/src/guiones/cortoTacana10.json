@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana10",
+ "voz": "IKne3meq5aSn9XLyUdCD",
+ "modelo": "eleven_v3",
+ "fuentes": [
+  "Wikipedia: Miguel de Cervantes (en 1590 pidió al Consejo de Indias un cargo en América, entre ellos la gobernación del Soconusco; respuesta: 'Busque por acá en qué se le haga merced')"
+ ],
+ "lineas": [
+  "[curious] Un escritor muy famoso pidió ser gobernador del Soconusco. [pause] ¿Quién fue? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Miguel de Cervantes! [amazed] El autor del Quijote. En mil quinientos noventa pidió ese cargo… y le dijeron que no.",
+  "[warm] Y aquí, en el Soconusco, crece nuestro rambután. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}

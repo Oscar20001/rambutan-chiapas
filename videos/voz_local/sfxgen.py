@@ -117,6 +117,8 @@ def corto9():
         ["shimmer-medium-soft", w("apartar", 3, -0.1), -14]])
     return [x for x in c if not (x[0] == "shimmer-medium-soft" and x[1] == w("rambután", N - 1, -0.1))]
 S["cortoTacana9"] = corto9
+S["cortoTacana10"] = lambda: corto("amb:grillos", None, "cervantes", 2, [*CUENTA(),
+    ["shimmer-medium-soft", w("quijote", 2, -0.1), -14], ["impact-medium-firm", w("no", 2, -0.05), -15]])
 S["cortoTacana3"] = lambda: corto("amb:aves", None, "cacao", 2, [*CUENTA(),
     ["impact-medium-firm", w("cargas", 2, -0.05), -14], ["amb:tambores", L(2), -25, L(N)]])
 c = S[ID]()
