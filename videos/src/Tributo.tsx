@@ -826,7 +826,7 @@ const Mercancias: React.FC<{ position: [number, number, number] }> = ({ position
  *  cobertoras doradas que caen sobre las alas, cola blanca por debajo y dos plumas larguísimas que caen hacia atrás.
  *  aleteo 0 = posado (erguido, alas plegadas, patas sujetando); aleteo 1 = en vuelo (cuerpo horizontal, plumas detrás).
  *  rojo 0 → 1 = el pecho se tiñe de rojo */
-const verdeQ = new THREE.MeshStandardMaterial({ color: '#0d8f52', roughness: 0.18, metalness: 0.55, emissive: '#04301a', emissiveIntensity: 0.35 });
+const verdeQ = new THREE.MeshStandardMaterial({ color: '#119a58', roughness: 0.38, metalness: 0.35, emissive: '#04301a', emissiveIntensity: 0.3 });
 const doradoQ = new THREE.MeshStandardMaterial({ color: '#5fb83a', roughness: 0.22, metalness: 0.6, emissive: '#1a3a08', emissiveIntensity: 0.25 });
 const plumaLargaGeo = (() => {
   // pluma de cola: cinta curva que nace en 0 y cae a lo largo de -y, ancha en medio y fina en la punta
@@ -834,7 +834,7 @@ const plumaLargaGeo = (() => {
   const p = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) {
     const v = 0.5 - p.getY(i); // 0 base → 1 punta
-    const ancho = 0.05 * Math.sin(Math.PI * Math.min(1, 0.15 + v * 0.95)) + 0.006;
+    const ancho = 0.11 * Math.sin(Math.PI * Math.min(1, 0.12 + v * 0.9)) + 0.01;
     p.setX(i, p.getX(i) * ancho);
     p.setY(i, -v);
     p.setZ(i, -v * v * 0.35);
@@ -854,7 +854,7 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
     <group position={position} rotation={[0, giro, 0]} scale={escala}>
       <group position={[0, 0.17, 0]} rotation={[inclina, 0, 0]}>
         {/* cuerpo: dorso esmeralda */}
-        <mesh scale={[0.07 * respira, 0.12, 0.075]} material={verdeQ} castShadow>
+        <mesh scale={[0.062 * respira, 0.135, 0.068]} material={verdeQ} castShadow>
           <sphereGeometry args={[1, 28, 20]} />
         </mesh>
         {/* pecho y vientre rojos (mitad baja y frontal) */}
@@ -863,7 +863,7 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
           <meshStandardMaterial color={pecho} roughness={0.55} />
         </mesh>
         {/* babero verde del pecho alto */}
-        <mesh position={[0, 0.045, 0.04]} scale={[0.058, 0.045, 0.045]} material={verdeQ}>
+        <mesh position={[0, 0.05, 0.03]} scale={[0.056, 0.04, 0.04]} material={verdeQ}>
           <sphereGeometry args={[1, 18, 12]} />
         </mesh>
         {/* cabeza con cresta redondeada en cepillo, pico amarillo y ojo grande */}
@@ -900,10 +900,10 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
         {[-1, 1].map((l) => (
           <group key={l} position={[l * 0.06, 0.03, -0.01]} rotation={vuelo ? [0, 0, l * (0.15 + ala * 0.9)] : [0.15, l * 0.12, l * 0.08]}>
             <group position={vuelo ? [l * 0.15, 0, 0] : [l * 0.008, -0.05, -0.02]} rotation={vuelo ? [0, 0, 0] : [0.15, 0, l * 1.45]}>
-              <mesh scale={vuelo ? [0.17, 0.008, 0.065] : [0.075, 0.01, 0.042]} material={verdeQ} castShadow>
+              <mesh scale={vuelo ? [0.17, 0.008, 0.065] : [0.06, 0.008, 0.03]} material={verdeQ} castShadow>
                 <sphereGeometry args={[1, 18, 10]} />
               </mesh>
-              {Array.from({ length: 6 }, (_, i) => (
+              {Array.from({ length: vuelo ? 6 : 0 }, (_, i) => (
                 <mesh key={i} position={vuelo ? [l * (0.06 + i * 0.022), -0.002, -0.05 - i * 0.004] : [l * (0.035 + i * 0.008), -0.003, -0.035 - i * 0.005]} rotation={[0, l * (vuelo ? -0.1 + i * 0.16 : 0.2 + i * 0.12), 0]}>
                   <boxGeometry args={[0.016, 0.004, vuelo ? 0.1 : 0.05]} />
                   <meshStandardMaterial color="#14201a" roughness={0.45} />
@@ -917,6 +917,12 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
             </group>
           </group>
         ))}
+        {/* capa de cobertoras largas que cae sobre las alas y los lados del pecho rojo (rasgo típico del quetzal) */}
+        {!vuelo && [-1, 1].map((l) => Array.from({ length: 4 }, (_, i) => (
+          <mesh key={`${l}k${i}`} position={[l * (0.056 - i * 0.003), 0.0 - i * 0.03, -0.012 - i * 0.008]} rotation={[0.12 + i * 0.04, 0, l * (0.08 + i * 0.03)]} scale={[0.02, 0.07, 0.008]} material={doradoQ} castShadow>
+            <sphereGeometry args={[1, 12, 8]} />
+          </mesh>
+        )))}
         {/* cola: plumas blancas por debajo y las dos larguísimas verdes */}
         <group position={[0, -0.1, -0.035]}>
           <mesh rotation={[0.5, 0, 0]} position={[0, -0.03, -0.01]} scale={[0.03, 0.055, 0.01]}>
@@ -925,7 +931,7 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
           </mesh>
           {[-1, 1].map((l) => (
             <mesh key={l} geometry={plumaLargaGeo} material={plumaLargaMat} position={[l * 0.008, 0, 0]}
-              rotation={[(aleteo > 0 ? 0.25 : 0.42) + Math.sin(t * 1.7 + l) * 0.04 * (1 + aleteo * 4), 0, l * 0.04 + Math.sin(t * 1.1 + l * 2) * 0.03]} scale={[1, 0.62, 1]} castShadow />
+              rotation={[(aleteo > 0 ? 0.25 : 0.42) + Math.sin(t * 1.7 + l) * 0.04 * (1 + aleteo * 4), 0, l * 0.04 + Math.sin(t * 1.1 + l * 2) * 0.03]} scale={[1, 0.95, 1]} castShadow />
           ))}
         </group>
       </group>
@@ -2135,7 +2141,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
                 <Chimalli position={[0, 0.1, 0]} giro={0.3} />
               </group>
             )}
-            {(li === 0 || li === 6 || li === 7) && <Quetzal t={t} position={[pq.x, pq.y + (u >= 1 ? 0.14 : 0), pq.z]} giro={li === 6 ? (u >= 1 ? 0.5 : -1.7) : u >= 1 ? 0.6 : 0.9} aleteo={u < 1 ? 1 : 0} rojo={rojo} escala={1.2} />}
+            {(li === 0 || li === 6 || li === 7) && <Quetzal t={t} position={[pq.x, pq.y + (u >= 1 ? 0.14 : 0), pq.z]} giro={li === 6 ? (u >= 1 ? 1.45 : -1.7) : u >= 1 ? 1.45 : 0.9} aleteo={u < 1 ? 1 : 0} rojo={rojo} escala={1.6} />}
             {li === 1 || li === 7 ? <Penacho t={t} position={[Lx + 1.4, 0, Lz - 4.5]} giro={-0.4} /> : null}
             {(li === 2 || li === 3 || li === 4) && (
               <>

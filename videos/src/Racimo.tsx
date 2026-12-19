@@ -111,7 +111,9 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
     () =>
       Array.from({ length: racimos }, (_, i) => {
         const a = (i / racimos) * Math.PI * 2 + 0.4;
-        return new THREE.Vector3(Math.cos(a) * (2.0 + rnd(i * 13) * 0.4), 3.3 + rnd(i * 11) * 1.0, Math.sin(a) * (1.8 + rnd(i * 17) * 0.4));
+        // por fuera de la copa, colgando: que se vean rojos desde lejos
+        const r = 2.55 + rnd(i * 13) * 0.45;
+        return new THREE.Vector3(Math.cos(a) * r, 3.0 + rnd(i * 11) * 1.4, Math.sin(a) * r * 0.9);
       }),
     [racimos],
   );
@@ -132,7 +134,7 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
           <primitive object={copa} />
           {lugares.map((p, i) => {
             const v = relojViento.value * 1.6 + i * 1.7 + position[0];
-            return <Racimo key={i} n={9} semilla={i + 3} pelos={70} escala={0.34} position={[p.x, p.y, p.z]} rotation={[Math.sin(v) * 0.06, -Math.atan2(p.z, p.x), Math.cos(v * 0.8) * 0.07]} hojas={false} />;
+            return <Racimo key={i} n={11} semilla={i + 3} pelos={70} escala={0.42} position={[p.x, p.y, p.z]} rotation={[Math.sin(v) * 0.06, -Math.atan2(p.z, p.x), Math.cos(v * 0.8) * 0.07]} hojas={false} />;
           })}
         </group>
       </group>
