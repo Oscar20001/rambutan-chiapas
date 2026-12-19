@@ -48,7 +48,31 @@ def recorta(x: np.ndarray, umbral=0.012) -> np.ndarray:
     idx = np.where(a > umbral)[0]
     if not len(idx):
         return x
-    return x[max(0, idx[0] - int(0.04 * SR)): idx[-1] + int(0.12 * SR)]
+    y = x[max(0, idx[0] - int(0.04 * SR)): idx[-1] + int(0.25 * SR)].astype(np.float32)
+    fl = int(0.04 * SR)  # sin corte seco al final de la frase
+    y[-fl:] *= np.linspace(1, 0, fl)
+    return y
+
+
+def estabilidad(x: np.ndarray) -> tuple[float, int]:
+    """(caída de volumen al final en dB, huecos raros >=0.36 s dentro de la frase): la voz 'que se va' o 'que se corta'."""
+    w = int(SR * 0.02)
+    e = np.array([np.sqrt(np.mean(x[i * w:(i + 1) * w] ** 2)) + 1e-9 for i in range(len(x) // w)])
+    db = 20 * np.log10(e)
+    pk = np.percentile(db, 95)
+    v = np.where(db > pk - 30)[0]
+    if len(v) < 10:
+        return -99.0, 9
+    seg = db[v[0]:v[-1] + 1]
+    med = np.median(seg[seg > pk - 30])
+    fin = seg[-25:]
+    caida = float(np.median(fin[fin > pk - 40]) - med) if len(fin[fin > pk - 40]) else -99.0
+    huecos, run = 0, 0
+    for s in seg < pk - 35:
+        run = run + 1 if s else 0
+        if run == 18:
+            huecos += 1
+    return caida, huecos
 
 
 def main():
@@ -60,6 +84,8 @@ def main():
     ap.add_argument("--ritmo", type=float, default=0.078, help="segundos por letra")
     ap.add_argument("--steps", type=int, default=16)
     ap.add_argument("--hilos", type=int, default=4)
+    ap.add_argument("--umbral", type=float, default=0.86, help="parecido mínimo con el texto (Whisper)")
+    ap.add_argument("--intentos", type=int, default=4)
     ap.add_argument("--emocion", action="store_true", help="cambia ritmo, tono y fuerza según la etiqueta [excited], [sad]… de cada frase")
     ap.add_argument("--ref", default=None, help="voz de referencia (wav) a clonar; su texto en el .json del mismo nombre")
     a = ap.parse_args()
@@ -103,8 +129,8 @@ def main():
             cache = f"{a.salida}/f_{li}_{fi}"
             if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
                 c = json.load(open(cache + ".json"))
-                mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"])
-            for intento in range(0 if mejor else 4):
+                mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"], 9.0)
+            for intento in range(0 if mejor else a.intentos):
                 torch.manual_seed(a.seed + 97 * intento + li * 7 + fi)
                 kw = dict(text=limpio, language="es", num_step=a.steps, duration=dur * (1 + 0.08 * intento))
                 if clon is None:
@@ -114,12 +140,16 @@ def main():
                 x = recorta(m.generate(**kw)[0])
                 oido = stt({"raw": x, "sampling_rate": SR}, generate_kwargs={"language": "es", "task": "transcribe"})["text"]
                 sim = difflib.SequenceMatcher(None, norm(limpio), norm(oido)).ratio()
-                print(f"L{li}.{fi} intento {intento} sim {sim:.2f} | {oido.strip()}", file=sys.stderr, flush=True)
-                if mejor is None or sim > mejor[0]:
-                    mejor = (sim, x, oido)
-                if sim >= 0.86:
+                caida, huecos = estabilidad(x)
+                huecos = max(0, huecos - len(re.findall(r"[.?!…:;]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
+                # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
+                nota = sim - 0.01 * max(0.0, -caida - 4) - 0.03 * huecos
+                print(f"L{li}.{fi} intento {intento} sim {sim:.2f} caida {caida:+.1f} huecos {huecos} | {oido.strip()}", file=sys.stderr, flush=True)
+                if mejor is None or nota > mejor[3]:
+                    mejor = (sim, x, oido, nota)
+                if sim >= a.umbral and caida > -6 and huecos == 0:
                     break
-            sim, x, oido = mejor
+            sim, x, oido, _ = mejor
             # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)

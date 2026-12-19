@@ -121,6 +121,11 @@ S["cortoTacana10"] = lambda: corto("amb:grillos", None, "cervantes", 2, [*CUENTA
     ["shimmer-medium-soft", w("quijote", 2, -0.1), -14], ["impact-medium-firm", w("no", 2, -0.05), -15]])
 S["cortoTacana3"] = lambda: corto("amb:aves", None, "cacao", 2, [*CUENTA(),
     ["impact-medium-firm", w("cargas", 2, -0.05), -14], ["amb:tambores", L(2), -25, L(N)]])
+S["cortoTacana11"] = lambda: corto("amb:aves", None, "pelo", 2, [*CUENTA(), ["shimmer-medium-soft", w("malayo", 2, -0.1), -14]])
+S["cortoTacana12"] = lambda: corto("amb:aves", None, "cuatrocientos", 2, [*CUENTA(), ["shimmer-medium-soft", w("racimos", 2, -0.1), -14]])
+S["cortoTacana13"] = lambda: corto("amb:aves", None, "lichi", 2, [*CUENTA(), ["shimmer-medium-soft", w("familia", 2, -0.1), -14]])
+S["cortoTacana14"] = lambda: corto("amb:olas", None, "asia", 2, [*CUENTA(), ["shimmer-medium-soft", w("malayo", 2, -0.1), -14]])
+S["cortoTacana15"] = lambda: corto("amb:viento", None, "veinte", 2, [*CUENTA(), ["boom-hit-soft", w("pisos", 2, -0.05), -14]])
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

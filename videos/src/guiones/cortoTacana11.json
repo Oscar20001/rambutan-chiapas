@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana11",
+ "voz": "",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum"
+ ],
+ "lineas": [
+  "[curious] Esta fruta tiene un nombre que viene de otro idioma. [pause] ¿Qué significa rambután? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Pelo! [amazed] En malayo, rambut quiere decir pelo o cabello. Por eso se llama así: es la fruta peluda.",
+  "[warm] Y aquí, en el Soconusco, crece nuestro rambután. ¿Lo sabías? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}

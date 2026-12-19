@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana15",
+ "voz": "",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum"
+ ],
+ "lineas": [
+  "[curious] Un árbol de rambután bien cuidado. [pause] ¿Cuánto puede llegar a medir? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡De doce a veinte metros! [amazed] Más alto que una casa de cuatro pisos.",
+  "[warm] Así crece nuestro rambután en el Soconusco. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}

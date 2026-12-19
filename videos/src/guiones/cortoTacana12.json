@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana12",
+ "voz": "",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum"
+ ],
+ "lineas": [
+  "[curious] Un solo árbol de rambután, ya grande. [pause] ¿Cuántos kilos de fruta puede dar en un año? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Hasta cuatrocientos kilos! [amazed] Y la fruta crece en racimos de diez a veinte.",
+  "[warm] Por eso vendemos por tonelada. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}

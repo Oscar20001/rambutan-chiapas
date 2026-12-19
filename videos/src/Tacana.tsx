@@ -2076,6 +2076,91 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // corto 11 (13:00): ¿qué significa rambután?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [7, 6, 7, 0],
+    rotulos: [
+      { l: 0, w: 'idioma', texto: '🌏 UN NOMBRE DE OTRO IDIOMA', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'significa', texto: '¿QUÉ SIGNIFICA RAMBUTÁN? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'pelo', texto: '¡PELO! 💇', big: true, color: '#ffd84d' },
+      { l: 2, w: 'malayo', texto: 'EN MALAYO: RAMBUT = PELO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 12 (13:00): ¿cuántos kilos da un árbol?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [6, 1, 7, 0],
+    rotulos: [
+      { l: 0, w: 'árbol', texto: '🌳 UN SOLO ÁRBOL', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'kilos', texto: '¿CUÁNTOS KILOS AL AÑO? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cuatrocientos', texto: '¡HASTA 400 KG!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'racimos', texto: 'RACIMOS DE 10 A 20', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'tonelada', texto: '🚚 POR ESO VENDEMOS POR TONELADA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 13 (13:00): ¿cuál es su prima famosa?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [7, 0, 6, 7],
+    rotulos: [
+      { l: 0, w: 'famosa', texto: '👀 UNA PRIMA MUY FAMOSA', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'cuál', texto: '¿CUÁL ES SU PRIMA? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'lichi', texto: '¡EL LICHI!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'familia', texto: 'MISMA FAMILIA QUE EL LONGAN', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡Y AQUÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 14 (13:00): ¿de dónde viene?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [0, 6, 7, 6],
+    rotulos: [
+      { l: 0, w: 'aquí', texto: '🌎 NO NACIÓ AQUÍ', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'viene', texto: '¿DE DÓNDE VIENE? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'asia', texto: '¡DEL SUDESTE DE ASIA!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'malayo', texto: '🏝️ ARCHIPIÉLAGO MALAYO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'tropical', texto: '☀️ HOY CRECE EN EL SOCONUSCO', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // corto 15 (13:00): ¿cuánto mide el árbol?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [6, 0, 7, 7],
+    rotulos: [
+      { l: 0, w: 'cuidado', texto: '🌳 UN ÁRBOL BIEN CUIDADO', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'medir', texto: '¿CUÁNTO MIDE? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'veinte', texto: '¡DE 12 A 20 METROS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'pisos', texto: '🏢 MÁS QUE 4 PISOS', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rambután', texto: '¡ASÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

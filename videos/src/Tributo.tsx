@@ -822,63 +822,127 @@ const Mercancias: React.FC<{ position: [number, number, number] }> = ({ position
 
 
 // ---------- parte 10: la leyenda de Tecún Umán (sin personas: el quetzal, el penacho, las huellas) ----------
-const verdeQ = new THREE.MeshStandardMaterial({ color: '#0f8a4a', roughness: 0.25, metalness: 0.45 });
-/** quetzal macho: cuerpo verde brillante, cresta, pico amarillo y dos plumas largas en la cola.
- *  aleteo 0 = alas cerradas; rojo 0 → 1 = el pecho se tiñe de rojo */
+/** quetzal macho (Pharomachrus mocinno): cuerpo esmeralda iridiscente, cresta redondeada, pecho rojo carmesí,
+ *  cobertoras doradas que caen sobre las alas, cola blanca por debajo y dos plumas larguísimas que caen hacia atrás.
+ *  aleteo 0 = posado (erguido, alas plegadas, patas sujetando); aleteo 1 = en vuelo (cuerpo horizontal, plumas detrás).
+ *  rojo 0 → 1 = el pecho se tiñe de rojo */
+const verdeQ = new THREE.MeshStandardMaterial({ color: '#0d8f52', roughness: 0.18, metalness: 0.55, emissive: '#04301a', emissiveIntensity: 0.35 });
+const doradoQ = new THREE.MeshStandardMaterial({ color: '#5fb83a', roughness: 0.22, metalness: 0.6, emissive: '#1a3a08', emissiveIntensity: 0.25 });
+const plumaLargaGeo = (() => {
+  // pluma de cola: cinta curva que nace en 0 y cae a lo largo de -y, ancha en medio y fina en la punta
+  const g = new THREE.PlaneGeometry(1, 1, 1, 24);
+  const p = g.getAttribute('position') as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) {
+    const v = 0.5 - p.getY(i); // 0 base → 1 punta
+    const ancho = 0.05 * Math.sin(Math.PI * Math.min(1, 0.15 + v * 0.95)) + 0.006;
+    p.setX(i, p.getX(i) * ancho);
+    p.setY(i, -v);
+    p.setZ(i, -v * v * 0.35);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+const plumaLargaMat = new THREE.MeshStandardMaterial({ map: plumaTex, alphaTest: 0.35, roughness: 0.2, metalness: 0.55, side: THREE.DoubleSide, emissive: '#03301a', emissiveIntensity: 0.3 });
 export const Quetzal: React.FC<{ t: number; position: [number, number, number]; giro?: number; aleteo?: number; rojo?: number; escala?: number }> = ({ t, position, giro = 0, aleteo = 0, rojo = 1, escala = 1 }) => {
-  const ala = Math.sin(t * 14) * 0.9 * aleteo + 0.15;
-  const pecho = new THREE.Color('#0f8a4a').lerp(new THREE.Color('#c8102e'), rojo);
+  const vuelo = aleteo > 0;
+  const ala = vuelo ? Math.sin(t * 11) : 0;
+  const pecho = new THREE.Color('#0d8f52').lerp(new THREE.Color('#d0122c'), rojo);
+  const respira = 1 + Math.sin(t * 3) * 0.015;
+  const cabeza = vuelo ? 0 : Math.sin(t * 0.9) * 0.25 + Math.sin(t * 2.3) * 0.08;
+  const inclina = vuelo ? 1.15 : 0.12; // posado casi erguido; en vuelo el cuerpo va horizontal
   return (
     <group position={position} rotation={[0, giro, 0]} scale={escala}>
-      {/* cuerpo */}
-      <mesh position={[0, 0.16, 0]} scale={[0.075, 0.1, 0.085]} rotation={[0.35, 0, 0]} material={verdeQ} castShadow>
-        <sphereGeometry args={[1, 20, 16]} />
-      </mesh>
-      {/* pecho y vientre */}
-      <mesh position={[0, 0.12, 0.035]} scale={[0.065, 0.075, 0.06]} rotation={[0.35, 0, 0]} castShadow>
-        <sphereGeometry args={[1, 18, 14]} />
-        <meshStandardMaterial color={pecho} roughness={0.5} />
-      </mesh>
-      {/* cabeza, cresta, pico y ojos */}
-      <group position={[0, 0.27, 0.045]}>
-        <mesh scale={[0.04, 0.042, 0.045]} material={verdeQ} castShadow>
-          <sphereGeometry args={[1, 18, 14]} />
+      <group position={[0, 0.17, 0]} rotation={[inclina, 0, 0]}>
+        {/* cuerpo: dorso esmeralda */}
+        <mesh scale={[0.07 * respira, 0.12, 0.075]} material={verdeQ} castShadow>
+          <sphereGeometry args={[1, 28, 20]} />
         </mesh>
-        {[-0.5, -0.25, 0, 0.25, 0.5].map((a, i) => (
-          <mesh key={i} position={[a * 0.02, 0.035, -0.01]} rotation={[-0.3, 0, a * 0.5]} material={verdeQ}>
-            <coneGeometry args={[0.012, 0.05, 5]} />
-          </mesh>
-        ))}
-        <mesh position={[0, -0.008, 0.055]} rotation={[Math.PI / 2 + 0.2, 0, 0]}>
-          <coneGeometry args={[0.011, 0.026, 8]} />
-          <meshStandardMaterial color="#f2c230" roughness={0.4} />
+        {/* pecho y vientre rojos (mitad baja y frontal) */}
+        <mesh position={[0, -0.035, 0.028]} scale={[0.062 * respira, 0.08, 0.058]} castShadow>
+          <sphereGeometry args={[1, 24, 18]} />
+          <meshStandardMaterial color={pecho} roughness={0.55} />
         </mesh>
-        {[-1, 1].map((l) => (
-          <mesh key={l} position={[l * 0.03, 0.008, 0.035]}>
-            <sphereGeometry args={[0.007, 8, 6]} />
-            <meshStandardMaterial color="#111" roughness={0.2} />
+        {/* babero verde del pecho alto */}
+        <mesh position={[0, 0.045, 0.04]} scale={[0.058, 0.045, 0.045]} material={verdeQ}>
+          <sphereGeometry args={[1, 18, 12]} />
+        </mesh>
+        {/* cabeza con cresta redondeada en cepillo, pico amarillo y ojo grande */}
+        <group position={[0, 0.125, 0.02]} rotation={[-inclina * 0.8, cabeza, 0]}>
+          <mesh scale={[0.045, 0.046, 0.05]} material={verdeQ} castShadow>
+            <sphereGeometry args={[1, 20, 16]} />
           </mesh>
-        ))}
-      </group>
-      {/* alas */}
-      {[-1, 1].map((l) => (
-        <group key={l} position={[l * 0.055, 0.2, -0.01]} rotation={[0.2, aleteo > 0 ? l * 0.2 : l * 0.25, l * (aleteo > 0 ? ala : -1.25)]}>
-          <mesh position={[l * 0.1, 0, -0.02]} scale={[0.11, 0.006, 0.055]} material={verdeQ} castShadow>
-            <sphereGeometry args={[1, 16, 8]} />
+          <mesh position={[0, 0.028, 0.006]} scale={[0.022, 0.036, 0.05]} material={verdeQ}>
+            <sphereGeometry args={[1, 16, 12]} />
           </mesh>
-          <mesh position={[l * 0.17, -0.002, -0.035]} scale={[0.05, 0.005, 0.035]} castShadow>
-            <sphereGeometry args={[1, 12, 6]} />
-            <meshStandardMaterial color="#1a2a20" roughness={0.5} />
+          {Array.from({ length: 9 }, (_, i) => (
+            <mesh key={i} position={[0, 0.03 + Math.sin((i / 8) * Math.PI) * 0.012, 0.04 - i * 0.011]} rotation={[-0.4 - i * 0.12, 0, 0]} material={verdeQ}>
+              <boxGeometry args={[0.03, 0.028, 0.006]} />
+            </mesh>
+          ))}
+          <mesh position={[0, -0.006, 0.052]} rotation={[Math.PI / 2 + 0.25, 0, 0]}>
+            <coneGeometry args={[0.012, 0.03, 10]} />
+            <meshStandardMaterial color="#f5c534" roughness={0.35} />
           </mesh>
+          {[-1, 1].map((l) => (
+            <group key={l} position={[l * 0.036, 0.008, 0.026]}>
+              <mesh>
+                <sphereGeometry args={[0.0095, 12, 10]} />
+                <meshStandardMaterial color="#0a0a0a" roughness={0.08} />
+              </mesh>
+              <mesh position={[l * 0.002, 0.003, 0.007]}>
+                <sphereGeometry args={[0.0025, 6, 6]} />
+                <meshBasicMaterial color="#ffffff" />
+              </mesh>
+            </group>
+          ))}
         </group>
-      ))}
-      {/* cola: plumas cortas negras y blancas + las dos plumas largas verdes */}
-      <mesh position={[0, 0.07, -0.08]} rotation={[-0.9, 0, 0]} scale={[0.035, 0.08, 0.01]}>
-        <sphereGeometry args={[1, 10, 8]} />
-        <meshStandardMaterial color="#f2f2f2" roughness={0.6} />
-      </mesh>
-      {[-1, 1].map((l) => (
-        <mesh key={l} geometry={plumaGeo} material={plumaMats[0]} position={[l * 0.012, 0.07, -0.1]} rotation={[-1.25 - Math.sin(t * 2 + l) * 0.05 * (1 + aleteo * 3), 0, l * 0.05]} scale={[0.8, 0.95, 1]} />
+        {/* alas: plegadas a los lados (posado) o abiertas con primarias negras (vuelo); cobertoras doradas encima */}
+        {[-1, 1].map((l) => (
+          <group key={l} position={[l * 0.06, 0.03, -0.01]} rotation={vuelo ? [0, 0, l * (0.15 + ala * 0.9)] : [0.15, l * 0.12, l * 0.08]}>
+            <group position={vuelo ? [l * 0.15, 0, 0] : [l * 0.008, -0.05, -0.02]} rotation={vuelo ? [0, 0, 0] : [0.15, 0, l * 1.45]}>
+              <mesh scale={vuelo ? [0.17, 0.008, 0.065] : [0.075, 0.01, 0.042]} material={verdeQ} castShadow>
+                <sphereGeometry args={[1, 18, 10]} />
+              </mesh>
+              {Array.from({ length: 6 }, (_, i) => (
+                <mesh key={i} position={vuelo ? [l * (0.06 + i * 0.022), -0.002, -0.05 - i * 0.004] : [l * (0.035 + i * 0.008), -0.003, -0.035 - i * 0.005]} rotation={[0, l * (vuelo ? -0.1 + i * 0.16 : 0.2 + i * 0.12), 0]}>
+                  <boxGeometry args={[0.016, 0.004, vuelo ? 0.1 : 0.05]} />
+                  <meshStandardMaterial color="#14201a" roughness={0.45} />
+                </mesh>
+              ))}
+              {Array.from({ length: 5 }, (_, i) => (
+                <mesh key={'c' + i} position={vuelo ? [l * (0.02 + i * 0.022), 0.006, -0.02 - i * 0.006] : [l * (0.0 + i * 0.016), 0.006, -0.012 - i * 0.008]} rotation={[0.1, l * 0.3, 0]} scale={[0.02, 0.005, vuelo ? 0.05 : 0.075]} material={doradoQ}>
+                  <sphereGeometry args={[1, 10, 6]} />
+                </mesh>
+              ))}
+            </group>
+          </group>
+        ))}
+        {/* cola: plumas blancas por debajo y las dos larguísimas verdes */}
+        <group position={[0, -0.1, -0.035]}>
+          <mesh rotation={[0.5, 0, 0]} position={[0, -0.03, -0.01]} scale={[0.03, 0.055, 0.01]}>
+            <sphereGeometry args={[1, 12, 8]} />
+            <meshStandardMaterial color="#f4f4f0" roughness={0.6} />
+          </mesh>
+          {[-1, 1].map((l) => (
+            <mesh key={l} geometry={plumaLargaGeo} material={plumaLargaMat} position={[l * 0.008, 0, 0]}
+              rotation={[(aleteo > 0 ? 0.25 : 0.42) + Math.sin(t * 1.7 + l) * 0.04 * (1 + aleteo * 4), 0, l * 0.04 + Math.sin(t * 1.1 + l * 2) * 0.03]} scale={[1, 0.62, 1]} castShadow />
+          ))}
+        </group>
+      </group>
+      {/* patas sujetando la percha (solo posado) */}
+      {!vuelo && [-1, 1].map((l) => (
+        <group key={l} position={[l * 0.022, 0.06, 0.02]}>
+          <mesh position={[0, 0.0, 0]}>
+            <cylinderGeometry args={[0.005, 0.005, 0.04, 6]} />
+            <meshStandardMaterial color="#6b5a3a" roughness={0.7} />
+          </mesh>
+          {[-0.5, 0, 0.5].map((a, i) => (
+            <mesh key={i} position={[Math.sin(a) * 0.012, -0.02, Math.cos(a) * 0.012]} rotation={[Math.PI / 2, 0, a]}>
+              <cylinderGeometry args={[0.003, 0.002, 0.024, 5]} />
+              <meshStandardMaterial color="#6b5a3a" roughness={0.7} />
+            </mesh>
+          ))}
+        </group>
       ))}
     </group>
   );

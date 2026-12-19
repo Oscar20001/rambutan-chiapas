@@ -1,0 +1,15 @@
+{
+ "id": "cortoTacana14",
+ "voz": "",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum"
+ ],
+ "lineas": [
+  "[curious] El rambután crece en el Soconusco… [pause] pero no nació aquí. ¿De dónde viene? Tienes tres segundos.",
+  "[whispers] Tres… dos… uno…",
+  "[excited] ¡Del sudeste de Asia! [amazed] Probablemente del archipiélago malayo, al otro lado del mundo.",
+  "[warm] Y hoy crece en el Soconusco, con nuestro clima tropical. ¿Le atinaste? Cuéntame en los comentarios.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+ ]
+}
