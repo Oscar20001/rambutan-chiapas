@@ -2079,7 +2079,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 11 (13:00): ¿qué significa rambután?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [7, 6, 7, 0],
+    tomas: [0, 6, 7, 7],
     rotulos: [
       { l: 0, w: 'idioma', texto: '🌏 UN NOMBRE DE OTRO IDIOMA', fondo: '#133621', fila: 2 },
       { l: 0, w: 'significa', texto: '¿QUÉ SIGNIFICA RAMBUTÁN? 🤔', big: true, color: '#ffd84d' },
