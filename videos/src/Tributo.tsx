@@ -2309,4 +2309,6 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   6: [caminoP(0.0, 0.9, 0.8), caminoP(0.2, 1.8, 1.2), caminoP(0.05, 0, 0), caminoP(0.55, 3, 0)],
   7: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
   8: [[4.0, 1.0, 0.8], [5.2, 1.3, -0.6], [7.4, 2.3, -7], [7.8, 2.4, -7]],
+  // 9: solo el árbol de rambután con sus racimos (sin el nopal), acercándose y rodeándolo
+  9: [[ZONAS.nopal.x + 6.2, 1.5, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 5.6, 2.0, ZONAS.nopal.z + 4.0], [ZONAS.nopal.x + 4.5, 2.3, ZONAS.nopal.z + 0.5], [ZONAS.nopal.x + 4.0, 2.4, ZONAS.nopal.z + 0.8]],
 };

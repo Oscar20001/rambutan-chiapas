@@ -1,0 +1,23 @@
+{
+  "id": "rambutan1",
+  "voz": "omnivoice-voz3",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es): Nephelium lappaceum (nativo del sudeste de Asia, probablemente del archipiélago malayo; árabes lo llevaron a Zanzíbar y Pemba entre los siglos XIII y XV; holandeses a Surinam en el siglo XIX; Filipinas en 1912; en México se le llama rambután o achotillo)",
+    "Avendaño-Arrazate et al., Agroproductividad: introducido al Soconusco entre 1950 y 1960, desde Malasia e Indonesia, primero por semilla",
+    "Bello, ageconsearch 344461: su historia en Tuxtla Chico empezó en las instalaciones del INIFAP"
+  ],
+  "lineas": [
+    "[curious] Esta fruta peluda viajó medio mundo… [pause] para llegar a Tuxtla Chico.",
+    "[mysterious] Su casa original está al otro lado del planeta: en el sudeste de Asia, probablemente en las islas de Malasia e Indonesia.",
+    "[serious] Hace siglos, comerciantes árabes la llevaron por mar hasta las islas de Zanzíbar y Pemba, en África.",
+    "[curious] Mucho después, en el siglo diecinueve, los holandeses la cruzaron el océano hasta Surinam, en Sudamérica.",
+    "[warm] Y en mil novecientos doce llegó a Filipinas.",
+    "[amazed] ¿Y a México? Llegó al Soconusco entre mil novecientos cincuenta y mil novecientos sesenta. Las primeras plantas nacieron de semilla.",
+    "[warm] Aquí, en Tuxtla Chico, en un campo experimental, empezó su historia en nuestra tierra.",
+    "[excited] Y le gustó tanto el clima húmedo del Soconusco… que se quedó para siempre.",
+    "[curious] ¿Tú cómo le dices: rambután, achotillo o mamón chino? Cuéntame en los comentarios.",
+    "[warm] Esto es Secretos del rambután, parte uno de quince. Mañana: los árboles que nunca dan fruta.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

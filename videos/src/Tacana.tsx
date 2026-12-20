@@ -2096,7 +2096,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 12 (13:00): ¿cuántos kilos da un árbol?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [6, 1, 7, 0],
+    tomas: [6, 1, 9, 0],
     rotulos: [
       { l: 0, w: 'árbol', texto: '🌳 UN SOLO ÁRBOL', fondo: '#133621', fila: 2 },
       { l: 0, w: 'kilos', texto: '¿CUÁNTOS KILOS AL AÑO? 🤔', big: true, color: '#ffd84d' },
@@ -2113,7 +2113,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 13 (13:00): ¿cuál es su prima famosa?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [7, 0, 6, 7],
+    tomas: [9, 0, 6, 9],
     rotulos: [
       { l: 0, w: 'famosa', texto: '👀 UNA PRIMA MUY FAMOSA', fondo: '#133621', fila: 2 },
       { l: 0, w: 'cuál', texto: '¿CUÁL ES SU PRIMA? 🤔', big: true, color: '#ffd84d' },
@@ -2130,7 +2130,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 14 (13:00): ¿de dónde viene?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [0, 6, 7, 6],
+    tomas: [0, 6, 9, 6],
     rotulos: [
       { l: 0, w: 'aquí', texto: '🌎 NO NACIÓ AQUÍ', fondo: '#133621', fila: 2 },
       { l: 0, w: 'viene', texto: '¿DE DÓNDE VIENE? 🤔', big: true, color: '#ffd84d' },
@@ -2147,7 +2147,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 15 (13:00): ¿cuánto mide el árbol?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [6, 0, 7, 7],
+    tomas: [6, 0, 9, 9],
     rotulos: [
       { l: 0, w: 'cuidado', texto: '🌳 UN ÁRBOL BIEN CUIDADO', fondo: '#133621', fila: 2 },
       { l: 0, w: 'medir', texto: '¿CUÁNTO MIDE? 🤔', big: true, color: '#ffd84d' },
