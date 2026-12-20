@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana22",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (Tailandia, mayor productor)"
+  ],
+  "lineas": [
+    "[curious] El rambután se cultiva en muchos países. [pause] ¿Cuál es el que más produce en el mundo? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Tailandia! [amazed] El mayor productor del mundo está en Asia.",
+    "[warm] Y aquí, en el Soconusco, Chiapas, también lo cultivamos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

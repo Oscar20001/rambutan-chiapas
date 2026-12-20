@@ -2205,6 +2205,128 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 32 · Secretos del rambután, parte 2: árboles macho y hembra (sáb 26 dic 10:00)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
+    tomas: [6, 9, 6, 9, 0, 6, 9, 9, 9, 6, 9],
+    vuelo: [null, null, null, null, null, null, null, 'soconusco', null, null, null],
+    rotulos: [
+      { l: 0, w: 'jamás', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'fruta', texto: '🚫 ÁRBOLES QUE NUNCA DAN FRUTA', fondo: '#9b1c23', fila: 2 },
+      { l: 1, w: 'macho', texto: '♂️ ÁRBOLES MACHO', big: true, color: '#8fd3ff' },
+      { l: 1, w: 'hembra', texto: '♀️ Y ÁRBOLES HEMBRA', big: true, color: '#ffb0c8', fila: 2 },
+      { l: 2, w: 'polen', texto: '🌼 SOLO FLORES CON POLEN', fondo: '#3a2a20' },
+      { l: 2, w: 'milímetros', texto: 'FLORES DE 2 MM, SIN PÉTALOS', big: true, color: '#ffd84d', fila: 2 },
+      { l: 3, w: 'hembras', texto: '🔴 LAS HEMBRAS SÍ DAN FRUTA', fondo: '#133621' },
+      { l: 3, w: 'hermafroditas', texto: 'Y LAS HERMAFRODITAS', big: true, color: '#ffd84d', fila: 2 },
+      { l: 4, w: 'florece', texto: '🤷 NO LO SABES HASTA QUE FLORECE', fondo: '#3a2a20' },
+      { l: 4, w: 'seis', texto: 'DE 4 A 6 AÑOS', big: true, color: '#ffd84d', fila: 2 },
+      { l: 5, w: 'machos', texto: '✂️ SE QUITAN LOS MACHOS', fondo: '#9b1c23' },
+      { l: 5, w: 'injerta', texto: 'O SE LES INJERTA UNA RAMA', big: true, color: '#ffd84d', fila: 2 },
+      { l: 6, w: 'racimos', texto: '¡RACIMOS Y RACIMOS!', big: true, color: '#ffd84d' },
+      { l: 7, w: 'tuxtla', texto: '📍 TUXTLA CHICO, CHIAPAS', fondo: '#133621' },
+      { l: 8, w: 'macho', texto: '¿SABÍAS QUE HABÍA MACHO Y HEMBRA?', fondo: '#3a2a20' },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 2 DE 15', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: ¿CUÁNTO DA UN ÁRBOL?', fondo: '#111', fila: 2 },
+    ],
+  },
+  // índice 33 · corto 17
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'semillas', texto: '🌰 ¿CUÁNTAS SEMILLAS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'una', texto: '¡SOLO UNA!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'semilla', texto: '🌰 UNA SEMILLA GRANDE', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'pulpa', texto: '🍽️ TODA LA PULPA ES TUYA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 34 · corto 18
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'pican', texto: '🔴 ¿PICAN SUS PELITOS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'pican', texto: '¡NO PICAN!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'suaves', texto: 'SUAVES COMO CABELLO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'manos', texto: '🖐️ SE PELA CON LAS MANOS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 35 · corto 19
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'color', texto: '🎨 ¿HAY DE OTRO COLOR?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'amarillas', texto: '¡SÍ! AMARILLO Y NARANJA', big: true, color: '#ffd84d' },
+      { l: 2, w: 'anaranjadas', texto: '🟡 VARIEDADES DE COLOR', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rojo', texto: '🔴 EL ROJO, EL DEL SOCONUSCO', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 36 · corto 20
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'centímetros', texto: '📏 ¿CUÁNTOS CENTÍMETROS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'seis', texto: '¡DE 3 A 6 CM!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'huevo', texto: '🥚 COMO UN HUEVO PEQUEÑO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'racimos', texto: '🍇 CRECE EN RACIMOS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 37 · corto 21
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'pulpa', texto: '🤍 ¿DE QUÉ COLOR LA PULPA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'blanca', texto: '¡BLANCA, CASI TRANSPARENTE!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'uva', texto: '🍇 JUGOSA COMO UVA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'roja', texto: 'ROJA POR FUERA, BLANCA POR DENTRO', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 38 · corto 22
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'produce', texto: '🌏 ¿QUIÉN PRODUCE MÁS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'tailandia', texto: '¡TAILANDIA! 🇹🇭', big: true, color: '#ffd84d' },
+      { l: 2, w: 'productor', texto: 'EL MAYOR PRODUCTOR DEL MUNDO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'soconusco', texto: '📍 Y AQUÍ, EN EL SOCONUSCO', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

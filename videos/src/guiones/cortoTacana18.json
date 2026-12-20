@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana18",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (cáscara con espinas carnosas y flexibles)"
+  ],
+  "lineas": [
+    "[curious] El rambután está lleno de pelitos. [pause] ¿Pican o no pican? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡No pican! [amazed] Son suaves y se doblan con los dedos, como cabello.",
+    "[warm] Por eso se pela fácil, con las manos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

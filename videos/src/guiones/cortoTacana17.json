@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana17",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (fruto con una sola semilla)"
+  ],
+  "lineas": [
+    "[curious] Abres un rambután y te comes la pulpa. [pause] ¿Cuántas semillas tiene adentro? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Solo una! [amazed] Una sola semilla, grande, en el centro de la pulpa.",
+    "[warm] Toda la pulpa que la rodea es para ti. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

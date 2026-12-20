@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana19",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (variedades rojas, amarillas y anaranjadas)"
+  ],
+  "lineas": [
+    "[curious] Todos conocen el rambután rojo. [pause] ¿Existe un rambután de otro color? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Sí! [amazed] También hay variedades amarillas y anaranjadas.",
+    "[warm] Pero el rojo es el más famoso del Soconusco. ¿Lo sabías? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

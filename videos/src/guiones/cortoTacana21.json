@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana21",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (pulpa translúcida, blanquecina, dulce)"
+  ],
+  "lineas": [
+    "[curious] Le quitas la cáscara roja al rambután. [pause] ¿De qué color es la pulpa? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Blanca, casi transparente! [amazed] Jugosa y dulce, como una uva.",
+    "[warm] Roja por fuera y blanca por dentro. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

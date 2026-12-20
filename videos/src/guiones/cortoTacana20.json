@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana20",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es/en): Nephelium lappaceum (fruto de 3 a 6 cm de largo)"
+  ],
+  "lineas": [
+    "[curious] Un rambután en la palma de tu mano. [pause] ¿Cuántos centímetros mide? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De tres a seis centímetros! [amazed] Más o menos como un huevo pequeño.",
+    "[warm] Y crece en racimos, muchos juntos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

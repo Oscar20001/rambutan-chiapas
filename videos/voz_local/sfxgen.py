@@ -31,6 +31,21 @@ S["rambutan1"] = lambda: [
     ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("parte", 9, -0.05), -14],
     ["sting-warm-long", L(N), -9],
 ]
+S["rambutan2"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("jamás", 0, -0.05), -14],
+    ["amb:aves", L(1), -20, L(7)], ["impact-medium-firm", w("hembra", 1, -0.05), -16],
+    ["shimmer-medium-soft", w("milímetros", 2, -0.1), -14], ["shimmer-medium-soft", w("hermafroditas", 3, -0.1), -14],
+    ["boom-drop-soft", w("seis", 4, -0.05), -14], ["cinematic-drum-big", w("injerta", 5, -0.05), -12],
+    ["shimmer-medium-soft", w("racimos", 6, -0.1), -14], ["amb:viento", L(7), -22, L(8)],
+    ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("parte", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["cortoTacana17"] = lambda: corto("amb:aves", None, "una", 2, [*CUENTA()])
+S["cortoTacana18"] = lambda: corto("amb:aves", None, "pican", 2, [*CUENTA()])
+S["cortoTacana19"] = lambda: corto("amb:aves", None, "amarillas", 2, [*CUENTA()])
+S["cortoTacana20"] = lambda: corto("amb:aves", None, "seis", 2, [*CUENTA()])
+S["cortoTacana21"] = lambda: corto("amb:aves", None, "blanca", 2, [*CUENTA()])
+S["cortoTacana22"] = lambda: corto("amb:aves", None, "tailandia", 2, [*CUENTA()])
 S["secreto11"] = lambda: [
     ["whoosh-slow-soft", 0.3, -18], ["amb:fuego", 0, -19, L(1)], ["amb:suspenso", 0, -22, L(1)],
     ["boom-hit-soft", w("reyes", 0, -0.05), -14],
