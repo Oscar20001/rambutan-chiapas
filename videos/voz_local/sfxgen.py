@@ -20,6 +20,17 @@ def w(word, linea, extra=0.0):
 L = lambda i: round(ini[i], 2)
 N = len(ini) - 1  # línea del cierre
 S = {}
+S["rambutan1"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:aves", 0, -20, L(2)], ["shimmer-medium-soft", w("peluda", 0, -0.1), -14],
+    ["cinematic-drum-big", w("asia", 1, -0.05), -12], ["amb:suspenso", L(1), -23, L(2)],
+    ["amb:olas", L(2), -20, L(5)], ["boom-hit-soft", w("zanzíbar", 2, -0.05), -14],
+    ["impact-medium-firm", w("surinam", 3, -0.05), -16], ["boom-drop-soft", w("filipinas", 4, -0.05), -14],
+    ["riser-4s-soft", w("méxico", 5, -4.0), -17], ["cinematic-slam-big", w("soconusco", 5, -0.05), -12], ["amb:viento", L(5), -22, L(6)],
+    ["amb:aves", L(6), -18, L(9)], ["shimmer-medium-soft", w("semilla", 5, -0.1), -14],
+    ["shimmer-medium-soft", w("siempre", 7, -0.1), -14],
+    ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("parte", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
 S["secreto11"] = lambda: [
     ["whoosh-slow-soft", 0.3, -18], ["amb:fuego", 0, -19, L(1)], ["amb:suspenso", 0, -22, L(1)],
     ["boom-hit-soft", w("reyes", 0, -0.05), -14],

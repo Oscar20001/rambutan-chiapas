@@ -2113,7 +2113,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 13 (13:00): ¿cuál es su prima famosa?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 0, 6, 9],
+    tomas: [9, 6, 9, 9],
     rotulos: [
       { l: 0, w: 'famosa', texto: '👀 UNA PRIMA MUY FAMOSA', fondo: '#133621', fila: 2 },
       { l: 0, w: 'cuál', texto: '¿CUÁL ES SU PRIMA? 🤔', big: true, color: '#ffd84d' },
@@ -2130,7 +2130,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 14 (13:00): ¿de dónde viene?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [0, 6, 9, 6],
+    tomas: [6, 0, 9, 9],
     rotulos: [
       { l: 0, w: 'aquí', texto: '🌎 NO NACIÓ AQUÍ', fondo: '#133621', fila: 2 },
       { l: 0, w: 'viene', texto: '¿DE DÓNDE VIENE? 🤔', big: true, color: '#ffd84d' },
@@ -2159,6 +2159,33 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'pisos', texto: '🏢 MÁS QUE 4 PISOS', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'rambután', texto: '¡ASÍ CRECE NUESTRO RAMBUTÁN!', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 30 · Secretos del rambután, parte 1: de Malasia al Soconusco (estreno dom 20 dic 10:00)
+  {
+    orden: [18, 18, 18, 18, 18, 15, 18, 18, 18, 18, 11],
+    tomas: [9, 9, 6, 6, 9, 9, 0, 9, 9, 6, 9],
+    vuelo: [null, null, null, null, null, 'soconusco', null, null, null, null, null],
+    rotulos: [
+      { l: 0, w: 'peluda', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'tuxtla', texto: '🌍 UN VIAJE DE MEDIO MUNDO', fondo: '#133621', fila: 2 },
+      { l: 1, w: 'asia', texto: '🌏 SUDESTE DE ASIA', big: true, color: '#ffd84d' },
+      { l: 1, w: 'malasia', texto: 'MALASIA E INDONESIA', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'árabes', texto: '⛵ COMERCIANTES ÁRABES', fondo: '#1d3a5c' },
+      { l: 2, w: 'zanzíbar', texto: 'ZANZÍBAR Y PEMBA · ÁFRICA', big: true, color: '#ffd84d', fila: 2 },
+      { l: 3, w: 'holandeses', texto: '⛵ SIGLO XIX · HOLANDESES', fondo: '#1d3a5c' },
+      { l: 3, w: 'surinam', texto: 'SURINAM · SUDAMÉRICA', big: true, color: '#ffd84d', fila: 2 },
+      { l: 4, w: 'filipinas', texto: '1912 · FILIPINAS', big: true, color: '#ffd84d' },
+      { l: 5, w: 'méxico', texto: '¿Y A MÉXICO? 🇲🇽', big: true, color: '#ffd84d' },
+      { l: 5, w: 'soconusco', texto: 'SOCONUSCO · 1950-1960', fondo: '#9b1c23', fila: 2 },
+      { l: 6, w: 'semilla', texto: '🌱 PRIMERO, POR SEMILLA', fondo: '#133621' },
+      { l: 6, w: 'experimental', texto: 'TUXTLA CHICO, CHIAPAS', big: true, color: '#ffd84d', fila: 2 },
+      { l: 7, w: 'húmedo', texto: '🌧️ CLIMA HÚMEDO DEL SOCONUSCO', fondo: '#133621' },
+      { l: 7, w: 'siempre', texto: '¡SE QUEDÓ PARA SIEMPRE!', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'rambután', texto: '¿RAMBUTÁN, ACHOTILLO O MAMÓN CHINO?', fondo: '#3a2a20' },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 1 DE 15', big: true, color: '#ffd84d' },
+      { l: 9, w: 'sábado', texto: 'PARTE 2: SÁBADO 26', fondo: '#111', fila: 2 },
     ],
   },
 ];
