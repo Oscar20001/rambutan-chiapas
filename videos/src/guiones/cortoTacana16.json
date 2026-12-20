@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana16",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (es): Nephelium lappaceum (empieza a producir a los 4-6 años)"
+  ],
+  "lineas": [
+    "[curious] Siembras un arbolito de rambután. [pause] ¿Cuántos años tarda en darte su primera cosecha? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De cuatro a seis años! [amazed] Años de cuidarlo antes de ver el primer racimo rojo.",
+    "[warm] Por eso cada rambután del Soconusco vale la espera. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

@@ -137,6 +137,7 @@ S["cortoTacana12"] = lambda: corto("amb:aves", None, "cuatrocientos", 2, [*CUENT
 S["cortoTacana13"] = lambda: corto("amb:aves", None, "lichi", 2, [*CUENTA(), ["shimmer-medium-soft", w("familia", 2, -0.1), -14]])
 S["cortoTacana14"] = lambda: corto("amb:olas", None, "asia", 2, [*CUENTA(), ["shimmer-medium-soft", w("malayo", 2, -0.1), -14]])
 S["cortoTacana15"] = lambda: corto("amb:viento", None, "veinte", 2, [*CUENTA(), ["boom-hit-soft", w("pisos", 2, -0.05), -14]])
+S["cortoTacana16"] = lambda: corto("amb:aves", None, "seis", 2, [*CUENTA(), ["shimmer-medium-soft", w("racimo", 2, -0.1), -14]])
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

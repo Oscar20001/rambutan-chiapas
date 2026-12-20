@@ -2009,7 +2009,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 9 (18:00): ¿cuándo empieza la venta? (anuncio de temporada, mundo del tributo)
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [7, 6, 7, 0],
+    tomas: [9, 6, 9, 0],
     rotulos: [
       { l: 0, w: 'negocio', texto: '🏪 ¿TIENES NEGOCIO DE FRUTA?', fondo: '#133621', fila: 0 },
       { l: 0, w: 'mes', texto: '¿EN QUÉ MES EMPIEZA LA VENTA? 🤔', big: true, color: '#ffd84d' },
@@ -2027,7 +2027,7 @@ export const EPISODIOS: Episodio[] = [
   // parte 15 (final): Iximché capital, el Soconusco provincia, la muerte de Alvarado y la petición de Cervantes (cambia de mundo por línea)
   {
     orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [0, 5, 9, 6, 4, 5, 6, 7, 8, 9, 7, 0],
+    tomas: [0, 5, 9, 6, 4, 5, 6, 7, 8, 9, 9, 0],
     mundos: ['final', 'iximche', 'iximche', null, 'ruta', 'final', 'final', 'final', 'final', 'final', null, null, null],
     rotulos: [
       { l: 0, w: 'quijote', texto: '📖 EL AUTOR DEL QUIJOTE', big: true, color: '#ffd84d' },
@@ -2060,7 +2060,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 10 (vie 25, 18:00): ¿qué escritor pidió gobernar el Soconusco? (Cervantes, mundo final)
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [0, 6, 8, 7],
+    tomas: [0, 6, 8, 9],
     mundos: ['final', 'final', 'final', null, null],
     rotulos: [
       { l: 0, w: 'famoso', texto: '✍️ UN ESCRITOR FAMOSO', fondo: '#3a2a20', fila: 2 },
@@ -2186,6 +2186,23 @@ export const EPISODIOS: Episodio[] = [
       { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
       { l: 9, w: 'parte', texto: 'PARTE 1 DE 15', big: true, color: '#ffd84d' },
       { l: 9, w: 'sábado', texto: 'PARTE 2: SÁBADO 26', fondo: '#111', fila: 2 },
+    ],
+  },
+  // índice 31 · corto 16 (vie 25, 13:00): ¿cuántos años para la primera cosecha?
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 0, 9, 9],
+    rotulos: [
+      { l: 0, w: 'arbolito', texto: '🌱 SIEMBRAS UN ARBOLITO', fondo: '#133621', fila: 2 },
+      { l: 0, w: 'cosecha', texto: '¿CUÁNTOS AÑOS? 🤔', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'seis', texto: '¡DE 4 A 6 AÑOS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'racimo', texto: '🔴 HASTA VER EL PRIMER RACIMO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'espera', texto: '¡VALE LA ESPERA!', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
 ];
