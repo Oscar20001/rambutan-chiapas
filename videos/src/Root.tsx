@@ -53,6 +53,9 @@ import cortoTacana15 from './guiones/cortoTacana15.json';
 import rambutan1 from './guiones/rambutan1.json';
 import cortoTacana16 from './guiones/cortoTacana16.json';
 import rambutan2 from './guiones/rambutan2.json';
+import rambutan3 from './guiones/rambutan3.json';
+import rambutan4 from './guiones/rambutan4.json';
+import rambutan5 from './guiones/rambutan5.json';
 import cortoTacana17 from './guiones/cortoTacana17.json';
 import cortoTacana18 from './guiones/cortoTacana18.json';
 import cortoTacana19 from './guiones/cortoTacana19.json';
@@ -64,7 +67,7 @@ const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPIS
 // los cortos ocupan los lugares 7 y 8 de EPISODIOS; la parte 8 va después
 const SECRETO_COMP = SECRETOS.map((_, i) => Secreto([0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 16, 17, 18, 23][i]));
 // cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
-const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38]];
+const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38], [rambutan3, 39], [rambutan4, 40], [rambutan5, 41]];
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';

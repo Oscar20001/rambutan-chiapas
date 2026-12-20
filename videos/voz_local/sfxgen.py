@@ -46,6 +46,30 @@ S["cortoTacana19"] = lambda: corto("amb:aves", None, "amarillas", 2, [*CUENTA()]
 S["cortoTacana20"] = lambda: corto("amb:aves", None, "seis", 2, [*CUENTA()])
 S["cortoTacana21"] = lambda: corto("amb:aves", None, "blanca", 2, [*CUENTA()])
 S["cortoTacana22"] = lambda: corto("amb:aves", None, "tailandia", 2, [*CUENTA()])
+S["rambutan3"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:aves", 0, -20, L(7)], ["shimmer-medium-soft", w("árbol", 0, -0.1), -14],
+    ["cinematic-drum-big", w("cuatrocientos", 1, -0.05), -12], ["impact-medium-firm", w("gramos", 2, -0.05), -16],
+    ["boom-hit-soft", w("miles", 3, -0.05), -14], ["boom-drop-soft", w("seis", 4, -0.05), -14],
+    ["shimmer-medium-soft", w("ramas", 6, -0.1), -14], ["amb:viento", L(7), -22, L(8)], ["cinematic-slam-big", w("tonelada", 7, -0.05), -13],
+    ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("parte", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["rambutan4"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("rojo", 0, -0.05), -14],
+    ["amb:aves", L(1), -20, L(6)], ["cinematic-drum-big", w("veinte", 1, -0.05), -12], ["impact-medium-firm", w("diez", 2, -0.05), -16],
+    ["shimmer-medium-soft", w("cacao", 3, -0.1), -14], ["shimmer-medium-soft", w("racimos", 5, -0.1), -14],
+    ["amb:viento", L(6), -22, L(7)], ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["rambutan5"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("tuxtla", 0, -0.05), -14],
+    ["amb:viento", L(1), -22, L(2)], ["cinematic-drum-big", w("rosario", 1, -0.05), -12],
+    ["amb:aves", L(2), -20, L(8)], ["impact-medium-firm", w("distinto", 3, -0.05), -16],
+    ["cinematic-slam-big", w("clones", 4, -0.05), -13], ["shimmer-medium-soft", w("parejos", 5, -0.1), -14],
+    ["boom-drop-soft", w("estados", 6, -0.05), -14],
+    ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
 S["secreto11"] = lambda: [
     ["whoosh-slow-soft", 0.3, -18], ["amb:fuego", 0, -19, L(1)], ["amb:suspenso", 0, -22, L(1)],
     ["boom-hit-soft", w("reyes", 0, -0.05), -14],
