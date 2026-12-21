@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana37",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Business rule confirmed by the owner: minimum order 5 tons"
+  ],
+  "lineas": [
+    "[curious] Para comprarnos rambután, hay un pedido mínimo. [pause] ¿De cuántas toneladas? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Cinco toneladas! [amazed] Tú traes tu tráiler y lo llenas.",
+    "[warm] La venta empieza en abril. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

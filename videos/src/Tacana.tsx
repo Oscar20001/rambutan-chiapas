@@ -2743,6 +2743,63 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 61 · Secretos del rambután, parte 11
+  {
+    orden: [18, 18, 15, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [9, 9, 9, 6, 9, 9, 9, 9, 6, 9],
+    vuelo: [null, null, 'soconusco', null, null, null, null, null, null, null],
+    rotulos: [
+      { l: 0, w: 'ciudad', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'compras', texto: '🛒 ASÍ NOS COMPRAS', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'tonelada', texto: '1️⃣ POR TONELADA', big: true, color: '#ffd84d' },
+      { l: 1, w: 'pedido', texto: 'DESDE 5 TONELADAS', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'tráiler', texto: '2️⃣ TRAE TU TRÁILER 🚛', big: true, color: '#ffd84d' },
+      { l: 2, w: 'tuxtla', texto: 'SE CARGA EN TUXTLA CHICO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'abril', texto: '3️⃣ VENTA DESDE ABRIL', big: true, color: '#ffd84d' },
+      { l: 3, w: 'apartar', texto: '📅 APARTA DESDE AHORA', fondo: '#3a2a20', fila: 2 },
+      { l: 4, w: 'preséntate', texto: '4️⃣ PRESÉNTATE', big: true, color: '#ffd84d' },
+      { l: 4, w: 'negocio', texto: 'NOMBRE · NEGOCIO · CIUDAD', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'probar', texto: '😋 VEN A PROBARLA', big: true, color: '#ffd84d' },
+      { l: 5, w: 'temporada', texto: 'EN TEMPORADA, EN LA HUERTA', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'punto', texto: 'LISTO PARA TU MERCADO', big: true, color: '#ffd84d' },
+      { l: 7, w: 'ciudad', texto: '¿DESDE QUÉ CIUDAD?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 11 DE 15', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: OTRO SECRETO', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 62 · corto 37
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'mínimo', texto: '🚛 ¿PEDIDO MÍNIMO?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cinco', texto: '¡5 TONELADAS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'tráiler', texto: 'TRAE TU TRÁILER', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'abril', texto: '📅 VENTA DESDE ABRIL', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 63 · corto 38
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'idioma', texto: '🗣️ ¿EN QUÉ IDIOMA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'malayo', texto: '¡EN MALAYO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'malasia', texto: 'RAMBUT = PELO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'peluda', texto: 'UNA FRUTA PELUDA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

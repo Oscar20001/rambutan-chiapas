@@ -1,0 +1,20 @@
+{
+  "id": "rambutan11",
+  "voz": "omnivoice-voz3",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Business rules confirmed by the owner (project memory): sale by the ton, minimum 5 tons, buyer brings own truck, sales season from April, buyers identify with name/business/city, buyers may visit the orchard to taste in season"
+  ],
+  "lineas": [
+    "[mysterious] ¿Quieres vender rambután en tu ciudad? [pause] Así nos compras.",
+    "[warm] Primero: vendemos por tonelada, desde cinco toneladas por pedido.",
+    "[curious] Segundo: tú traes tu tráiler, y lo cargas aquí, en Tuxtla Chico.",
+    "[serious] Tercero: la temporada de venta empieza en abril. Por eso conviene apartar desde ahora.",
+    "[warm] Cuarto: cuando nos escribas, preséntate con tu nombre, tu negocio y tu ciudad.",
+    "[amazed] Y en temporada, puedes venir a la huerta a probar la fruta antes de cargar.",
+    "[warm] Rambután del Soconusco, cortado en su punto, listo para tu mercado.",
+    "[curious] ¿Desde qué ciudad nos ves? Cuéntame en los comentarios.",
+    "[warm] Esto es Secretos del rambután, parte once de quince. Mañana: otro secreto del rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

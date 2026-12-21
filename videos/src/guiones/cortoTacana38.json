@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana38",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (name from Malay rambut, 'hair')"
+  ],
+  "lineas": [
+    "[curious] La palabra rambután viene de rambut, que significa pelo. [pause] ¿En qué idioma? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En malayo! [amazed] El idioma de Malasia y de sus vecinos.",
+    "[warm] Una fruta peluda, con nombre de pelo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
