@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana35",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (an annual rambutan fair is held during August harvest time, Ban Na San, Thailand)"
+  ],
+  "lineas": [
+    "[curious] En Tailandia, el rambután tiene su propia feria. [pause] ¿En qué mes? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En agosto! [amazed] Cada año, en plena cosecha, le hacen su fiesta.",
+    "[warm] Aquí la venta empieza en abril. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

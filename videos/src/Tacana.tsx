@@ -2687,6 +2687,62 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 58 · Secretos del rambután, parte 10
+  {
+    orden: [18, 18, 15, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9, 6, 9, 9, 9, 6, 9],
+    vuelo: [null, null, 'soconusco', null, null, null, null, null, null, null],
+    rotulos: [
+      { l: 0, w: 'lugar', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'exigente', texto: '🧐 MUY EXIGENTE', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'ecuador', texto: '🌍 CERCA DEL ECUADOR', big: true, color: '#ffd84d' },
+      { l: 1, w: 'latitud', texto: 'A 12–15° DE LATITUD', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'norte', texto: 'TUXTLA CHICO: ~15° N', big: true, color: '#ffd84d' },
+      { l: 2, w: 'franja', texto: '✅ DENTRO DE LA FRANJA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'quinientos', texto: '⛰️ MENOS DE 500 M', big: true, color: '#ffd84d' },
+      { l: 4, w: 'metros', texto: 'TUXTLA CHICO: ~320 M', big: true, color: '#ffd84d' },
+      { l: 4, w: 'medida', texto: '✅ A SU MEDIDA', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'profundo', texto: '🌱 SUELO PROFUNDO', big: true, color: '#ffd84d' },
+      { l: 5, w: 'agua', texto: 'RICO Y CON BUEN DRENAJE', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'soconusco', texto: '💚 SOCONUSCO + RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'exigente', texto: '¿LO SABÍAS?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 10 DE 15', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: OTRO SECRETO', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 59 · corto 35
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'mes', texto: '🎉 ¿EN QUÉ MES ES SU FERIA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'agosto', texto: '¡EN AGOSTO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'fiesta', texto: '🇹🇭 EN TAILANDIA, CADA AÑO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'abril', texto: '🚛 AQUÍ: VENTA DESDE ABRIL', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 60 · corto 36
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'usa', texto: '🌳 ¿QUÉ MÁS SE USA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'corteza', texto: '¡RAÍZ, CORTEZA Y HOJAS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'tradicional', texto: 'MEDICINA TRADICIONAL', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'todo', texto: 'UN ÁRBOL QUE LO DA TODO', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

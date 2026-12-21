@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana36",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (the roots, bark, and leaves are used in traditional medicine)"
+  ],
+  "lineas": [
+    "[curious] Del árbol de rambután no solo se usa la fruta. [pause] ¿Qué más se usa? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡La raíz, la corteza y las hojas! [amazed] Se usan en la medicina tradicional.",
+    "[warm] Un árbol que lo da todo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

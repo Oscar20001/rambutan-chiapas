@@ -1,0 +1,21 @@
+{
+  "id": "rambutan10",
+  "voz": "omnivoice-voz3",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (grown commercially within 12-15° of the equator; grows well up to 500 m; deep clay loam or sandy loam rich in organic matter; good drainage)",
+    "Tuxtla Chico ~14.9° N, ~320 m (Bello et al., AgEcon)"
+  ],
+  "lineas": [
+    "[mysterious] El rambután no crece en cualquier lugar… [pause] es muy exigente.",
+    "[curious] Se cultiva cerca del ecuador: a no más de doce o quince grados de latitud.",
+    "[amazed] ¿Y Tuxtla Chico? Está casi a quince grados al norte. Justo dentro de la franja.",
+    "[serious] Además, crece bien por debajo de los quinientos metros de altura.",
+    "[warm] Tuxtla Chico está a unos trescientos veinte metros. Otra vez, a su medida.",
+    "[curious] Y pide suelo profundo, rico en materia orgánica, que deje correr bien el agua.",
+    "[warm] Por eso el Soconusco y el rambután se llevan tan bien.",
+    "[curious] ¿Sabías que el rambután era tan exigente? Cuéntame en los comentarios.",
+    "[warm] Esto es Secretos del rambután, parte diez de quince. Mañana: otro secreto del rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}
