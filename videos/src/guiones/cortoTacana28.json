@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana28",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (the seed is bitter and has narcotic properties)"
+  ],
+  "lineas": [
+    "[curious] Te comes el rambután y queda la semilla. [pause] ¿Se puede comer? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Mejor no! [amazed] La semilla es amarga y no se recomienda comerla.",
+    "[warm] Lo rico es la pulpa blanca y jugosa. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

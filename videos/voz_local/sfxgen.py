@@ -70,6 +70,28 @@ S["rambutan5"] = lambda: [
     ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
     ["sting-warm-long", L(N), -9],
 ]
+S["cortoTacana23"] = lambda: corto("amb:aves", None, "madura", 2, [*CUENTA()])
+S["cortoTacana24"] = lambda: corto("amb:aves", None, "espinternos", 2, [*CUENTA()])
+S["cortoTacana25"] = lambda: corto("amb:aves", None, "nephelium", 2, [*CUENTA()])
+S["cortoTacana26"] = lambda: corto("amb:aves", None, "dos", 2, [*CUENTA()])
+S["cortoTacana27"] = lambda: corto("amb:aves", None, "siete", 2, [*CUENTA()])
+S["cortoTacana28"] = lambda: corto("amb:aves", None, "mejor", 2, [*CUENTA()])
+S["rambutan6"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("conoces", 0, -0.05), -14],
+    ["amb:aves", L(1), -20, L(4)], ["shimmer-medium-soft", w("vainillina", 1, -0.1), -13],
+    ["impact-medium-firm", w("agua", 3, -0.05), -16], ["amb:viento", L(4), -22, L(5)], ["amb:aves", L(5), -20, L(8)],
+    ["shimmer-medium-soft", w("mermelada", 6, -0.1), -14],
+    ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["rambutan7"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(2)], ["boom-hit-soft", w("delicada", 0, -0.05), -14],
+    ["impact-medium-firm", w("golpea", 1, -0.05), -16], ["amb:aves", L(2), -20, L(6)],
+    ["shimmer-medium-soft", w("rojo", 2, -0.1), -14], ["cinematic-drum-big", w("siete", 3, -0.05), -12],
+    ["amb:viento", L(6), -22, L(7)], ["cinematic-slam-big", w("tonelada", 6, -0.05), -13],
+    ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
 S["secreto11"] = lambda: [
     ["whoosh-slow-soft", 0.3, -18], ["amb:fuego", 0, -19, L(1)], ["amb:suspenso", 0, -22, L(1)],
     ["boom-hit-soft", w("reyes", 0, -0.05), -14],

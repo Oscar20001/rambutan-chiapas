@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana26",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (in some areas rambutan trees bear fruit twice annually)"
+  ],
+  "lineas": [
+    "[curious] Un árbol de rambután. [pause] ¿Cuántas veces al año puede dar fruta? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Hasta dos veces! [amazed] En algunas regiones del mundo, el árbol da fruta dos veces al año.",
+    "[warm] Y aquí, en el Soconusco, la venta empieza en abril. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

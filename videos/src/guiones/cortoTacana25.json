@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana25",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (Nephelium lappaceum L., Sapindaceae)"
+  ],
+  "lineas": [
+    "[curious] El rambután tiene un nombre científico. [pause] ¿Cuál es? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Nephelium lappaceum! [amazed] Y es de la familia del lichi y el longan.",
+    "[warm] Un nombre muy elegante para una fruta peluda. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana23",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (the fragile fruit must ripen on the tree)"
+  ],
+  "lineas": [
+    "[curious] Cortas un rambután todavía verde. [pause] ¿Madura después, en tu casa? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡No madura! [amazed] El rambután tiene que madurar en el árbol, por eso se corta ya rojo.",
+    "[warm] Del árbol, directo a la cosecha. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

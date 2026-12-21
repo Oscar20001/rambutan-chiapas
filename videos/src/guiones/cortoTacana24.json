@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana24",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (spines or spinterns let the fruit transpire water)"
+  ],
+  "lineas": [
+    "[curious] Los pelitos del rambután tienen un nombre. [pause] ¿Sabes cómo se llaman? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Espinternos! [amazed] Y ayudan a la fruta a sacar el agua que le sobra.",
+    "[warm] Cada pelito tiene su trabajo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
