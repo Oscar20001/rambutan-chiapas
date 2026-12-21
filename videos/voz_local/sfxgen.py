@@ -93,7 +93,7 @@ S["rambutan8"] = lambda: [
     ["sting-warm-long", L(N), -9],
 ]
 S["rambutan9"] = lambda: [
-    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("mundo", 0, -0.05), -14],
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("logrado", 0, -0.05), -14],
     ["amb:aves", L(1), -20, L(6)], ["whoosh-fast-soft", w("avión", 1, -0.1), -14],
     ["cinematic-drum-big", w("único", 2, -0.05), -12], ["impact-medium-firm", w("siete", 3, -0.05), -15],
     ["shimmer-medium-soft", w("exportación", 4, -0.1), -14], ["impact-medium-firm", w("millón", 5, -0.05), -15],

@@ -2574,8 +2574,8 @@ export const EPISODIOS: Episodio[] = [
     tomas: [9, 6, 9, 9, 6, 9, 9, 9, 6, 9],
     vuelo: [null, null, null, null, null, null, 'soconusco', null, null, null],
     rotulos: [
-      { l: 0, w: 'chiapas', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
-      { l: 0, w: 'mundo', texto: '🌎 YA VIAJÓ POR EL MUNDO', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'soconusco', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'logrado', texto: '📍 TIERRA DE RAMBUTÁN', fondo: '#3a2a20', fila: 2 },
       { l: 1, w: 'avión', texto: '✈️ DESDE EL AÑO 2000', big: true, color: '#ffd84d' },
       { l: 1, w: 'japón', texto: 'JAPÓN · EE. UU. · CANADÁ · GUATEMALA', fondo: '#3a2a20', fila: 2 },
       { l: 2, w: 'único', texto: 'CHIAPAS: EL ÚNICO ESTADO', big: true, color: '#ffd84d' },
