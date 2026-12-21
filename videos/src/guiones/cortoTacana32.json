@@ -3,13 +3,13 @@
   "voz": "",
   "modelo": "omnivoice",
   "fuentes": [
-    "Wikipedia (en): Rambutan (seed-grown trees up to two-thirds male; grafting/budding essential)"
+    "Wikipedia (en): Rambutan (yields 1.2 t/ha in young orchards to about 20 t/ha on mature trees)"
   ],
   "lineas": [
-    "[curious] ¿Por qué los huertos de rambután no se siembran de semilla? [pause] Tienes tres segundos.",
+    "[curious] Una hectárea de rambután adulto… [pause] ¿cuántas toneladas puede dar? Tienes tres segundos.",
     "[whispers] Tres… dos… uno…",
-    "[excited] ¡Porque muchos salen machos! [amazed] Hasta dos de cada tres árboles de semilla no dan fruta.",
-    "[warm] Por eso se injertan, para tener árboles que sí producen. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Hasta veinte toneladas! [amazed] Un huerto joven da mucho menos: poco más de una.",
+    "[warm] Por eso aquí vendemos por tonelada. ¿Le atinaste? Cuéntame en los comentarios.",
     "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
   ]
 }
