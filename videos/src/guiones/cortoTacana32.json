@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana32",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (seed-grown trees up to two-thirds male; grafting/budding essential)"
+  ],
+  "lineas": [
+    "[curious] ¿Por qué los huertos de rambután no se siembran de semilla? [pause] Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Porque muchos salen machos! [amazed] Hasta dos de cada tres árboles de semilla no dan fruta.",
+    "[warm] Por eso se injertan, para tener árboles que sí producen. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

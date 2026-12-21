@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana31",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (flowers small, 2.5-5 mm, apetalous)"
+  ],
+  "lineas": [
+    "[curious] El rambután da flores. [pause] ¿Tienen pétalos? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡No tienen! [amazed] Son florecitas diminutas, de apenas unos milímetros.",
+    "[warm] Y de esas flores tan pequeñas sale la fruta. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

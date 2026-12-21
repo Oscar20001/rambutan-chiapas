@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana34",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (manganese 15% DV, other micronutrients under 10%)"
+  ],
+  "lineas": [
+    "[curious] El rambután tiene un mineral que destaca sobre los demás. [pause] ¿Cuál es? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El manganeso! [amazed] Es el mineral que más aporta esta fruta.",
+    "[warm] Rico y con su toque nutritivo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

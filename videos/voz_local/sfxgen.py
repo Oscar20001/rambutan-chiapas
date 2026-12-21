@@ -84,6 +84,29 @@ S["rambutan6"] = lambda: [
     ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
     ["sting-warm-long", L(N), -9],
 ]
+S["rambutan8"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(2)], ["boom-hit-soft", w("primos", 0, -0.05), -14],
+    ["shimmer-medium-soft", w("espuma", 2, -0.1), -14], ["amb:aves", L(2), -20, L(7)],
+    ["impact-medium-firm", w("lichi", 3, -0.05), -16], ["impact-medium-firm", w("longan", 4, -0.05), -16],
+    ["impact-medium-firm", w("guaya", 5, -0.05), -16], ["cinematic-drum-big", w("maple", 6, -0.05), -12],
+    ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["rambutan9"] = lambda: [
+    ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w("soconusco", 0, -0.05), -14],
+    ["amb:aves", L(1), -20, L(6)], ["shimmer-medium-soft", w("asia", 1, -0.1), -14],
+    ["impact-medium-firm", w("tuxtla", 2, -0.05), -16], ["cinematic-drum-big", w("único", 4, -0.05), -12],
+    ["impact-medium-firm", w("millón", 5, -0.05), -15], ["amb:viento", L(6), -22, L(7)],
+    ["shimmer-medium-soft", w("casa", 6, -0.1), -14],
+    ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
+S["cortoTacana29"] = lambda: corto("amb:aves", None, "diez", 2, [*CUENTA()])
+S["cortoTacana30"] = lambda: corto("amb:aves", None, "mil", 2, [*CUENTA()])
+S["cortoTacana31"] = lambda: corto("amb:aves", None, "tienen", 2, [*CUENTA()])
+S["cortoTacana32"] = lambda: corto("amb:aves", None, "machos", 2, [*CUENTA()])
+S["cortoTacana33"] = lambda: corto("amb:aves", None, "jabón", 2, [*CUENTA()])
+S["cortoTacana34"] = lambda: corto("amb:aves", None, "manganeso", 2, [*CUENTA()])
 S["rambutan7"] = lambda: [
     ["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(2)], ["boom-hit-soft", w("delicada", 0, -0.05), -14],
     ["impact-medium-firm", w("golpea", 1, -0.05), -16], ["amb:aves", L(2), -20, L(6)],

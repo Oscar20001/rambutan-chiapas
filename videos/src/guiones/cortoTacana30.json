@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana30",
+  "voz": "",
+  "modelo": "omnivoice",
+  "fuentes": [
+    "Wikipedia (en): Rambutan (average tree 5,000-6,000 or more fruit)"
+  ],
+  "lineas": [
+    "[curious] Un árbol de rambután adulto, en una temporada… [pause] ¿cuántos frutos puede dar? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Cinco mil o más! [amazed] Un solo árbol, miles de rambutanes.",
+    "[warm] Imagínate una huerta entera. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
