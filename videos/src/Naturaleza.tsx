@@ -282,6 +282,24 @@ const rayasTex = (() => {
   return t;
 })();
 const abdomenMat = new THREE.MeshStandardMaterial({ map: rayasTex, roughness: 0.6 });
+// la abeja sin aguijón: café oscura con rayitas ámbar, y alas claras más largas que el cuerpo
+const rayasFinasTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = 32;
+  c.height = 256;
+  const x = c.getContext('2d')!;
+  x.fillStyle = '#3a2210';
+  x.fillRect(0, 0, 32, 256);
+  for (let i = 0; i < 6; i++) {
+    x.fillStyle = '#c98a35';
+    x.fillRect(0, 70 + i * 28, 32, 7);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
+const abdomenOscuroMat = new THREE.MeshStandardMaterial({ map: rayasFinasTex, roughness: 0.6 });
+const alaClaraMat = new THREE.MeshStandardMaterial({ color: '#fff6e0', roughness: 0.25, transparent: true, opacity: 0.62, side: THREE.DoubleSide, emissive: new THREE.Color('#8a7a50'), emissiveIntensity: 0.35 });
 const toraxMat = new THREE.MeshStandardMaterial({ color: '#4a3410', roughness: 0.9 });
 const negroMat = new THREE.MeshStandardMaterial({ color: '#120c06', roughness: 0.4 });
 const alaMat = new THREE.MeshPhysicalMaterial({ color: '#e8f2ff', roughness: 0.1, transparent: true, opacity: 0.38, side: THREE.DoubleSide, iridescence: 1, iridescenceIOR: 1.3 });
@@ -293,7 +311,7 @@ const alaGeo = (() => {
   return new THREE.ShapeGeometry(s, 12);
 })();
 
-export const Abeja: React.FC<{ position: THREE.Vector3; mira: THREE.Vector3; t: number; escala?: number }> = ({ position, mira, t, escala = 0.22 }) => {
+export const Abeja: React.FC<{ position: THREE.Vector3; mira: THREE.Vector3; t: number; escala?: number; oscura?: boolean }> = ({ position, mira, t, escala = 0.22, oscura = false }) => {
   const aleteo = Math.sin(t * Math.PI * 2 * 11.3) * 0.7;
   const rot = useMemo(() => new THREE.Euler(), []);
   const m = new THREE.Matrix4().lookAt(position, mira, new THREE.Vector3(0, 1, 0));
@@ -301,7 +319,7 @@ export const Abeja: React.FC<{ position: THREE.Vector3; mira: THREE.Vector3; t: 
   return (
     <group position={position} rotation={rot} scale={escala}>
       {/* el frente mira a -z */}
-      <mesh material={abdomenMat} position={[0, 0, 0.26]} rotation={[Math.PI / 2 + 0.25, 0, 0]} scale={[0.15, 0.22, 0.14]}>
+      <mesh material={oscura ? abdomenOscuroMat : abdomenMat} position={[0, 0, 0.26]} rotation={[Math.PI / 2 + 0.25, 0, 0]} scale={oscura ? [0.115, 0.2, 0.105] : [0.15, 0.22, 0.14]}>
         <sphereGeometry args={[1, 20, 16]} />
       </mesh>
       <mesh material={toraxMat} position={[0, 0.02, 0.02]}>
@@ -316,7 +334,7 @@ export const Abeja: React.FC<{ position: THREE.Vector3; mira: THREE.Vector3; t: 
             <cylinderGeometry args={[0.006, 0.006, 0.14, 4]} />
           </mesh>
           <group position={[l * 0.06, 0.1, 0.02]} rotation={[0, l > 0 ? -0.35 : Math.PI + 0.35, l * aleteo]}>
-            <mesh geometry={alaGeo} material={alaMat} rotation={[Math.PI / 2, 0, 0]} />
+            <mesh geometry={alaGeo} material={oscura ? alaClaraMat : alaMat} rotation={[Math.PI / 2, 0, 0]} scale={oscura ? 1.45 : 1} />
           </group>
           {[0, 1, 2].map((k) => (
             <mesh key={k} material={negroMat} position={[l * 0.08, -0.1, -0.04 + k * 0.08]} rotation={[0, 0, l * 0.7]}>

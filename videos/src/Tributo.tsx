@@ -6,6 +6,7 @@ import { ArbolCacao, ArbolSombra } from './Antiguos';
 import { Arbol } from './Racimo';
 import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
+import { Colmenas, Floracion } from './Abejas';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
 // el cacao amontonado, los cacaxtles (armazones de carga) listos, la bandera mexica en la loma,
@@ -2099,7 +2100,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
-  const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li === 9);
+  const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
   return (
     <group>
@@ -2286,7 +2287,10 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
           <Sotobosque />
           <Pasto n={9000} radio={9} alto={0.22} centro={[4.5, 0, 0.5]} hueco={0.5} />
         </group>
-        <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : 22} frente />
+        {enRambutan && li === 10 && <Floracion t={t} florecer={0.45 + 0.55 * k(t0, t0 + 2.5)} />}
+        {enRambutan && li === 11 && <Colmenas t={t} />}
+        {/* en flor todavía no hay fruta */}
+        <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : li === 10 && enRambutan ? 0 : 22} frente />
       </group>
 
       {/* el mar y los barcos de 1524 */}
@@ -2346,4 +2350,7 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   8: [[4.0, 1.0, 0.8], [5.2, 1.3, -0.6], [7.4, 2.3, -7], [7.8, 2.4, -7]],
   // 9: solo el árbol de rambután con sus racimos (sin el nopal), acercándose y rodeándolo
   9: [[ZONAS.nopal.x + 6.2, 1.5, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 5.6, 2.0, ZONAS.nopal.z + 4.0], [ZONAS.nopal.x + 4.5, 2.3, ZONAS.nopal.z + 0.5], [ZONAS.nopal.x + 4.0, 2.4, ZONAS.nopal.z + 0.8]],
+  // 10: la rama en flor con las abejas, de cerca · 11: las colmenas bajo el árbol
+  10: [[ZONAS.nopal.x + 5.5, 2.3, ZONAS.nopal.z + 4.7], [ZONAS.nopal.x + 4.9, 2.35, ZONAS.nopal.z + 4.2], [ZONAS.nopal.x + 4.95, 2.22, ZONAS.nopal.z + 2.9], [ZONAS.nopal.x + 4.93, 2.25, ZONAS.nopal.z + 2.9]],
+  11: [[ZONAS.nopal.x + 6.6, 1.5, ZONAS.nopal.z + 6.6], [ZONAS.nopal.x + 5.8, 1.45, ZONAS.nopal.z + 5.6], [ZONAS.nopal.x + 5.0, 1.4, ZONAS.nopal.z + 2.6], [ZONAS.nopal.x + 5.2, 1.3, ZONAS.nopal.z + 2.8]],
 };
