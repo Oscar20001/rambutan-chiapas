@@ -363,3 +363,34 @@ export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | nul
     </group>
   );
 };
+
+// el semáforo de alerta volcánica del Popocatépetl, en amarillo
+const LUCES: [string, string][] = [['#4a0f0b', '#ff2a1a'], ['#ffc21a', '#ffb000'], ['#0c3a1a', '#20d060']];
+export const Semaforo: React.FC<{ s: Sitio; t: number }> = ({ s, t }) => {
+  const p = useMemo(() => s.punto(0.72, 0.66), [s]);
+  const negro = useMemo(() => new THREE.MeshPhysicalMaterial({ color: '#1b1d1f', roughness: 0.45, clearcoat: 0.4, side: THREE.DoubleSide }), []);
+  const late = 0.75 + 0.25 * Math.sin(t * 3.2);
+  return (
+    <group position={p} rotation={[0, Math.atan2(3, 2.3), 0]}>
+      <Caja p={[0, 0.02, 0]} s={[0.34, 0.12, 0.34]} m={concreto} />
+      <mesh position={[0, 0.45, 0]} material={metal} castShadow>
+        <cylinderGeometry args={[0.032, 0.04, 0.9, 20]} />
+      </mesh>
+      <mesh position={[0, 1.26, 0]} material={negro} castShadow receiveShadow>
+        <boxGeometry args={[0.36, 0.98, 0.2]} />
+      </mesh>
+      {LUCES.map(([c, e], i) => (
+        <group key={i} position={[0, 1.56 - i * 0.3, 0.1]}>
+          <mesh scale={[1, 1, 0.35]}>
+            <sphereGeometry args={[0.115, 36, 24]} />
+            <meshPhysicalMaterial color={c} emissive={e} emissiveIntensity={i === 1 ? 1.5 * late : 0} roughness={0.25} clearcoat={0.8} />
+          </mesh>
+          {/* visera */}
+          <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.075]} material={negro} castShadow>
+            <cylinderGeometry args={[0.133, 0.133, 0.16, 36, 1, true, Math.PI * 0.55, Math.PI * 0.9]} />
+          </mesh>
+        </group>
+      ))}
+    </group>
+  );
+};

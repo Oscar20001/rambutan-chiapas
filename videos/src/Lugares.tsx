@@ -5,7 +5,7 @@ import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
 import { Pieza, PiezaMaya, Quetzal, TemploCruz, camaraPieza, traePieza } from './Piezas';
 import { Cascadas, camaraCascada } from './Cascadas';
-import { Agaves, Chepe, DesdeElMar, Ofrendas, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
+import { Agaves, Chepe, DesdeElMar, Ofrendas, Semaforo, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
@@ -367,6 +367,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {detalle && lugar === 'silla' && <Teleferico s={s} t={t} x={avance} />}
       {detalle && lugar === 'tequila' && <Agaves s={s} />}
       {detalle && lugar === 'barrancas' && <Chepe s={s} x={avance} />}
+      {detalle && lugar === 'popo' && <Semaforo s={s} t={t} />}
       {detalle && lugar === 'orizaba' && <DesdeElMar t={t} x={avance} />}
       {detalle && lugar === 'nevado' && piedra && <Ofrendas s={s} t={t} nube={nubeTex} piedra={piedra} />}
       {/* la fumarola del Popocatépetl, siempre encendida */}
@@ -439,7 +440,7 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   montebello: [[0.6, 0.6, 0, 0, 10, 11], [0.52, 0.56, 0, -2.6, 4.2, 5.6], [0.68, 0.8, 0, -3, 4.6, 6], [0.8, 0.55, 0, 2.4, 4, 5]],
   yaxchilan: [[0.46, 0.62, 0, 0, 11, 11], [0.4, 0.66, 0, -3.6, 5, 7], [0.48, 0.55, 0, 1, 6, 8.5], [0.47, 0.56, 0.8, 1.2, 1.3, 4.8], [0.47, 0.56, 1.1, -1, 0.7, 3.3]],
   silla: [[0.5, 0.5, -1, 0, 0.6, -12], [0.5, 0.5, -1, -10, 1, -7], [0.5, 0.5, -1, 10, 1, -7], [0.478, 0.415, 1.0, 1.9, 0.3, -2.3], [0.5, 0.485, 0.2, -2.2, 0.9, -2.6]],
-  popo: [[0.5, 0.5, -1.2, -6, 3.6, 12], [0.53, 0.5, 0, 3, 3, 4.6], [0.5, 0.5, -1.4, 11, 2, 6]],
+  popo: [[0.5, 0.5, -1.2, -6, 3.6, 12], [0.53, 0.5, 0, 3, 3, 4.6], [0.5, 0.5, -1.4, 11, 2, 6], [0.72, 0.66, 1.35, 3.1, 0.35, 2.4]],
   orizaba: [[0.5, 0.5, -1.2, -6, 3.4, 12], [0.5, 0.5, 0, 3, 2.8, 4.6], [0.5, 0.5, -1.4, 10, 2, -7]],
   tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7], [0.78, 0.22, 0.75, 2.2, 0.12, -1.85]],
   barrancas: [[0.6, 0.6, 0, -2, 8, 11], [0.62, 0.45, 0, -3, 3.8, 6], [0.55, 0.72, 0, 4, 4, 6]],

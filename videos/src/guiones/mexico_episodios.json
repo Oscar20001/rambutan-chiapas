@@ -228,8 +228,8 @@
    },
    {
     "k": "popo",
-    "toma": 2,
-    "giro": -1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "popo",
