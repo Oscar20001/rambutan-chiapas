@@ -28,3 +28,5 @@ corte=$(python3 -c "print(min($fin, $dur))")
 ffmpeg -y -v error -i $S/v4_$id-sfx.mp4 -t $corte -af "afade=t=out:st=$(python3 -c "print($corte-0.6)"):d=0.6" -c:v libx264 -preset medium -crf 18 -c:a aac -b:a 192k -movflags +faststart $S/v4_$id.mp4
 ffmpeg -y -v error -i $S/v4_$id.mp4 -vf scale=720:-2 -c:v libx264 -preset veryfast -crf 26 -maxrate 2M -bufsize 4M -c:a aac -b:a 128k -movflags +faststart $S/v4_$id-cel.mp4
 echo "RENDER4_$id OK $corte de $dur"
+# los tramos ya no hacen falta (unos 600 MB por video); si algo falló antes, el script salió y se conservan para reanudar
+[ -s "$S/v4_$id.mp4" ] && [ -n "$id" ] && rm -r "$S/tramos_$id"
