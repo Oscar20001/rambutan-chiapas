@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { Caballo, Montura } from './Caballos';
+import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda } from './Paisaje';
 import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra } from './Antiguos';
@@ -546,9 +548,29 @@ const sierraGeo = (() => {
   g.computeVertexNormals();
   return g;
 })();
+// copas de árboles y barrancas pintadas sobre la sierra: de lejos ya no se ve lisa
+const conBosque = (sh: THREE.WebGLProgramParametersWithUniforms) => {
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vB;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvB = position;');
+  sh.fragmentShader = sh.fragmentShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+varying vec3 vB;
+float hB(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 9758.5453); }
+float nB(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hB(i), hB(i+vec2(1.0,0.0)), f.x), mix(hB(i+vec2(0.0,1.0)), hB(i+vec2(1.0,1.0)), f.x), f.y); }`,
+    )
+    .replace(
+      '#include <color_fragment>',
+      `#include <color_fragment>
+{ vec2 q = vec2(vB.x, vB.y * 1.3 - vB.z * 0.6);
+  float copa = nB(q * 1.5) * 0.55 + nB(q * 3.4) * 0.45;
+  float barranca = 1.0 - abs(2.0 * nB(vec2(vB.x * 0.11, vB.y * 0.05 + 3.0)) - 1.0);
+  diffuseColor.rgb *= (0.35 + 1.25 * copa) * mix(1.12, 0.55, smoothstep(0.7, 1.0, barranca)); }`,
+    );
+};
 const Sierra: React.FC = () => (
   <mesh geometry={sierraGeo} position={[-30, -0.5, -200]} receiveShadow>
-    <meshStandardMaterial vertexColors roughness={1} />
+    <meshStandardMaterial vertexColors roughness={1} envMapIntensity={0.15} onBeforeCompile={conBosque} customProgramCacheKey={() => 'bosque'} />
   </mesh>
 );
 
@@ -575,7 +597,7 @@ const Nopal: React.FC<{ position: [number, number, number]; semilla?: number; es
         <group key={i} position={q.p} rotation={q.r} scale={q.s}>
           <mesh scale={[0.2, 0.28, 0.04]} castShadow>
             <sphereGeometry args={[1, 16, 12]} />
-            <meshStandardMaterial color="#5f8a3a" roughness={0.7} />
+            <meshStandardMaterial color="#4c6b3a" roughness={0.9} envMapIntensity={0.2} />
           </mesh>
           {i > 3 &&
             [0, 1, 2].map((k) => (
@@ -1703,31 +1725,14 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
   const vuela = li === 0 ? k(t0 + 0.8, t0 + 3.2) : li === 6 ? k(t0 + 0.4, t0 + 2.6) : -1;
   return (
     <group>
-      <mesh position={[X - 12, -5, Z - 16]} receiveShadow castShadow>
-        <sphereGeometry args={[12, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#5f7a38" roughness={1} />
-      </mesh>
-      <Pasto n={9000} radio={12} alto={0.35} centro={[X - 12, 4, Z - 16]} hueco={0} />
+      <Cerro position={[X - 12, 0, Z - 16]} radio={13} cima={6.6} />
       {/* pasto a los dos lados de una vereda de arena: ahí caen la flecha y quedan las huellas */}
       <Pasto n={7000} radio={12} alto={0.3} centro={[X - 11.7, 0, Z]} hueco={0} />
       <Pasto n={7000} radio={12} alto={0.3} centro={[X + 14.9, 0, Z]} hueco={0} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X + 1.6, 0.012, Z - 1]} receiveShadow>
-        <planeGeometry args={[2.6, 26]} />
-        <meshStandardMaterial color="#a8916a" roughness={1} />
-      </mesh>
-      {/* el mar de Acajutla, con su espuma */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.07, Z + 90]} material={aguaMat} receiveShadow>
-        <planeGeometry args={[260, 130]} />
-      </mesh>
-      {[0, 1, 2].map((i) => {
-        const f = (t * 0.18 + i / 3) % 1;
-        return (
-          <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.09, Z + 26.5 + f * 2]}>
-            <planeGeometry args={[260, 0.5 + (1 - f) * 0.6]} />
-            <meshBasicMaterial color="#f4f8f6" transparent opacity={(1 - f) * 0.8} depthWrite={false} />
-          </mesh>
-        );
-      })}
+      <Vereda position={[X + 1.6, 0.014, Z + 3]} ancho={4} largo={36} color="#d8c09a" />
+      {/* la playa y el mar de Acajutla */}
+      <Vereda position={[X, 0.018, Z + 24.5]} ancho={13} largo={170} giro={Math.PI / 2} color="#e6d2ac" />
+      <Mar t={t} position={[X, 0.05, Z + 26.5]} />
       {/* cacaotal */}
       {Array.from({ length: 18 }, (_, i) => (
         <ArbolCacao key={i} position={[X + 10 + (i % 6) * 2.6 + rnd(i) * 0.8, 0, Z - 12 + Math.floor(i / 6) * 2.8 + rnd(i * 2) * 0.8]} semilla={i * 2.1} escala={0.95 + rnd(i * 5) * 0.3} />
@@ -1752,7 +1757,23 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
             <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
           </mesh>
         ))}
-      {(li === 1 || li === 4 || li === 9) && <Bandera t={t} position={[X + 6, 1.6, Z + 14]} alza={li === 1 ? Math.max(0.02, k(t0 + 1.5, t0 + 3.5)) : 1} tex={borgonaTex} penacho={false} />}
+      {/* la caballería de Alvarado: llega al paso, finge la retirada al galope y vuelve */}
+      {li === 1 &&
+        ([['caballero', 0, 0], ['caballo', 2.9, 1.7], ['caballero', 3.4, -0.9], ['caballero', 6.3, 0.9]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => {
+          const u = t - t0;
+          return <Caballo key={i} tipo={tipo} paso="paso" ciclo={(u * 1.35) / 1.6 + i * 0.37} t={t + i} position={[X + 11 + dx - u * 1.35, 0, Z + 15.5 + dz]} giro={-Math.PI / 2} />;
+        })}
+      {li === 4 &&
+        ([['caballero', 0, 0], ['caballero', 1.5, -2.6], ['caballero', -0.3, -5]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => {
+          const u = t - t0 - i * 0.12;
+          const ida = -5 + 4.6 * Math.min(u, 3.4);
+          const vuelta = Math.max(0, u - 4.5) * 4.8;
+          const g = k(t0 + 3.4 + i * 0.12, t0 + 4.5 + i * 0.12);
+          const recorrido = 4.6 * Math.min(u, 3.4) + 1.6 * g + vuelta;
+          return <Caballo key={i} tipo={tipo} paso="galope" ciclo={recorrido / 3.2 + i * 0.41} t={t + i} position={[X + 1.6 + dx + Math.sin(g * Math.PI) * 0.8, 0, Z + ida + dz - vuelta]} giro={g * g * (3 - 2 * g) * Math.PI} />;
+        })}
+      {li === 9 && <Caballo tipo="caballo" paso="quieto" ciclo={0} t={t} position={[X + 4.2, 0, Z + 13.4]} giro={0.9} />}
+      {(li === 1 || li === 9) && <Bandera t={t} position={[X + 6, 1.6, Z + 14]} alza={li === 1 ? Math.max(0.02, k(t0 + 1.5, t0 + 3.5)) : 1} tex={borgonaTex} penacho={false} />}
       {vuela >= 0 && vuela < 1 && <Flecha a={cerro} b={blanco} u={vuela} />}
       {li === 0 && vuela >= 1 && <Flecha a={cerro} b={new THREE.Vector3(X + 1.5, 0.6, Z + 6)} u={1} />}
       {(li === 6 || li === 7) && (
@@ -1768,7 +1789,8 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
       {(li === 1 || li === 8) &&
         [0, 1, 2].map((i) => {
           const a = t * 0.3 + i * 2.1;
-          return <Quetzal key={i} t={t + i} position={[X + Math.cos(a) * (8 + i * 3), 7 + i, Z + Math.sin(a) * 6]} giro={-a} aleteo={1} rojo={1} escala={1.3} />;
+          const R = 8 + i * 3;
+          return <QuetzalVuela key={i} t={t + i * 0.37} position={[X + Math.cos(a) * R, 7 + i, Z + Math.sin(a) * 6]} rumbo={Math.atan2(-Math.sin(a) * R, Math.cos(a) * 6)} escala={1.6} />;
         })}
     </group>
   );
@@ -1997,6 +2019,19 @@ const Espada: React.FC<{ position: [number, number, number]; giro?: number }> = 
   </group>
 );
 
+/** se para de manos dos veces y sale huyendo */
+const CaballoEspantado: React.FC<{ t: number }> = ({ t }) => {
+  const onda = (a: number, b: number, c: number, d: number) => {
+    const u = t < b ? (t - a) / (b - a) : 1 - (t - c) / (d - c);
+    const q = Math.min(1, Math.max(0, u));
+    return q * q * (3 - 2 * q);
+  };
+  const alza = Math.max(onda(0.15, 0.95, 1.7, 2.3), 0.7 * onda(2.35, 2.9, 3.1, 3.6));
+  const h = Math.max(0, t - 3.6);
+  const d = 1.2 * h * h + 1.2 * h;
+  return <Caballo tipo="caballo" paso={h > 0 ? 'galope' : 'quieto'} ciclo={d / 3} alza={alza} t={t} position={[0.2 - d * 0.93, 0, -2.6 - d * 0.36]} giro={-1.94} />;
+};
+
 /** el camino de Nochistlán: el galope, el caballo que se espanta (cascos revueltos y polvo), el casco y la espada en el suelo */
 const Nochistlan: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0 }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
@@ -2033,31 +2068,30 @@ const Nochistlan: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0
   const caida = 1 - (1 - cae) * (1 - cae);
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 4]} receiveShadow>
-        <planeGeometry args={[3.2, 30]} />
-        <meshStandardMaterial color="#9a7c58" roughness={1} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.014, -2]} receiveShadow>
-        <circleGeometry args={[1.8, 32]} />
-        <meshStandardMaterial color="#8a6c4a" roughness={1} />
-      </mesh>
+      <Vereda position={[0, 0.013, 2]} ancho={4.6} largo={40} color="#d0ab7c" />
       <primitive object={m} />
+      {li === 5 &&
+        ([['caballero', 0.1, 0], ['caballero', -0.8, 3]] as [Montura, number, number][]).map(([tipo, x, dz], i) => {
+          const d = Math.max(0, t - t0) * 3.6;
+          return <Caballo key={i} tipo={tipo} paso="galope" ciclo={d / 3 + i * 0.4} t={t + i} position={[x, 0, 9.5 + dz - d]} giro={Math.PI} />;
+        })}
+      {li === 6 && <CaballoEspantado t={t - t0} />}
+      {li === 7 && <Caballo tipo="caballo" paso="quieto" ciclo={0} t={t} position={[-1.4, 0, -7.5]} giro={2.3} />}
       <group visible={li >= 6}>
-        <Morion position={[0.9 - caida * 0.3, 0.02 + (1 - caida) * 1.3, -1.6 + caida * 0.5]} rot={[cae * 1.5, cae * 0.8, cae * 0.25]} />
+        <Objeto k="conquista/casco" largo={0.42} position={[0.9 - caida * 0.3, 0.17 + (1 - caida) * 1.3, -1.6 + caida * 0.5]} rot={[cae * 0.9, cae * 0.8, cae * 1.1]} />
       </group>
       <group visible={cae > 0.5}>
-        <Espada position={[-0.6, 0.014, -2.4]} giro={0.9} />
+        <Objeto k="conquista/espada" largo={1.15} position={[-0.35, 0.05, -1.5]} rot={[0, 0.9, 0]} />
       </group>
-      {Array.from({ length: 30 }, (_, i) => {
-        const a = rnd(i) * 6.28;
-        const r = 0.4 + polvo * (0.8 + rnd(i * 3) * 1.5);
-        return (
-          <mesh key={i} position={[Math.cos(a) * r, 0.25 + rnd(i * 7) * 0.9 * polvo, -2 + Math.sin(a) * r]} scale={0.25 + rnd(i * 5) * 0.4}>
-            <sphereGeometry args={[1, 10, 8]} />
-            <meshStandardMaterial color="#b89c78" transparent opacity={polvo * 0.32} depthWrite={false} />
-          </mesh>
-        );
-      })}
+      <Polvareda centro={[0, 0, -2.6]} fuerza={polvo} t={t} />
+      {/* mezquites y nopales al fondo del llano */}
+      {[[-7, -15, 0.7], [8, -17, 0.8], [-15, -22, 1], [16, -25, 1.1], [2.5, -30, 1]].map(([x, z, e], i) => (
+        <ArbolSombra key={`m${i}`} position={[x, 0, z]} semilla={i * 3.7 + 2} escala={e} />
+      ))}
+      {[[-7.5, -11, 1.5], [6.4, -9, 1.3], [9, -13, 1.6]].map(([x, z, e], i) => (
+        <Nopal key={`n${i}`} position={[x, 0, z]} semilla={i * 5 + 1} escala={e} />
+      ))}
+      {li === 5 && <Polvareda centro={[-0.3, 0, 11.5 - Math.max(0, t - t0) * 3.6]} fuerza={0.55} t={t} n={14} abre={1.1} />}
       <Pasto n={4000} radio={6} alto={0.4} centro={[-6, 0, 3]} hueco={0} tono={0.6} />
       <Pasto n={4000} radio={6} alto={0.4} centro={[6.5, 0, 3]} hueco={0} tono={0.6} />
       <Pasto n={2500} radio={5} alto={0.35} centro={[0, 0, -9]} hueco={0} tono={0.6} />
@@ -2079,7 +2113,7 @@ const EX = FX - 30;
 export const TOMAS_FINAL: Record<number, [number[], number[], number[], number[]]> = {
   0: [[EX + 1.3, 1.7, FZ + 1.6], [EX + 0.6, 1.35, FZ + 0.6], [EX, 0.85, FZ - 0.45], [EX - 0.15, 0.82, FZ - 0.35]],
   5: [[FX + 1.6, 1.2, FZ + 15], [FX + 1.0, 1.0, FZ + 6], [FX, 0.3, FZ + 8], [FX, 0.2, FZ - 2]],
-  6: [[FX + 2.4, 1.6, FZ + 2.6], [FX + 2.0, 1.3, FZ + 1.4], [FX, 0.4, FZ - 2], [FX, 0.3, FZ - 2]],
+  6: [[FX + 3.0, 1.5, FZ + 4.4], [FX + 2.5, 1.3, FZ + 3.0], [FX - 0.1, 1.15, FZ - 2.4], [FX + 0.1, 0.65, FZ - 2]],
   7: [[FX + 2.6, 1.3, FZ + 0.8], [FX + 2.0, 0.85, FZ - 0.3], [FX + 0.6, 0.1, FZ - 1.1], [FX + 0.6, 0.12, FZ - 1.1]],
   8: [[EX - 0.9, 1.3, FZ + 0.3], [EX - 0.4, 1.1, FZ - 0.1], [EX - 0.55, 0.8, FZ - 0.6], [EX - 0.3, 0.8, FZ - 0.4]],
   9: [[EX + 0.55, 1.55, FZ + 0.6], [EX + 0.4, 1.3, FZ + 0.25], [EX + 0.3, 0.82, FZ - 0.38], [EX + 0.3, 0.82, FZ - 0.38]],
@@ -2298,14 +2332,13 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       </group>
 
       {/* el mar y los barcos de 1524 */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, ZONAS.mar.z + 60]}>
-        <planeGeometry args={[400, 120]} />
-        <meshStandardMaterial color="#1a3040" roughness={0.95} metalness={0} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, ZONAS.mar.z - 2]}>
-        <planeGeometry args={[400, 8]} />
-        <meshStandardMaterial color="#c8b48a" roughness={1} />
-      </mesh>
+      {/* la costa de los pipiles trae su propio mar, más cerca */}
+      {!pipil && (
+        <>
+          <Vereda position={[0, 0.018, ZONAS.mar.z - 3]} ancho={13} largo={300} giro={Math.PI / 2} color="#e6d2ac" />
+          <Mar t={t} position={[0, 0.05, ZONAS.mar.z - 1]} />
+        </>
+      )}
       <Nubes t={t} n={8} altura={30} dist={120} ancho={260} opacidad={0.7} tam={0.9} />
     </group>
   );

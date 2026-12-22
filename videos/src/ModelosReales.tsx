@@ -100,3 +100,21 @@ export const Tronco: React.FC<{ alto: number; arriba: number; abajo: number }> =
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: corteza, bumpMap: corteza, bumpScale: 2, color: l ? '#d9c8b4' : '#5b4330', roughness: 0.95 }), [l]);
   return <mesh geometry={geo} material={mat} castShadow receiveShadow />;
 };
+
+/** Espera una carga cualquiera de modelos antes de dibujar el cuadro (cada carga con su propia espera). */
+export const useCarga = (lista: () => boolean, trae: () => Promise<unknown>) => {
+  const avanza = useThree((st) => st.advance);
+  const [ok, pon] = useState(lista);
+  const [espera] = useState(() => (ok ? null : delayRender('modelos extra')));
+  useEffect(() => {
+    if (!ok) trae().then(() => pon(true));
+  }, []);
+  useEffect(() => {
+    if (!ok || espera === null) return;
+    requestAnimationFrame(() => {
+      avanza(performance.now());
+      requestAnimationFrame(() => continueRender(espera));
+    });
+  }, [ok, espera, avanza]);
+  return ok;
+};
