@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { continueRender, delayRender, staticFile } from 'remotion';
 import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
+import { Cascadas, camaraCascada } from './Cascadas';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
@@ -295,11 +296,12 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
   );
 };
 
-export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1 }) => {
+export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1 }) => {
   const s = sitio(lugar);
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
   if (!s) return null;
+  if (cascada >= 0) return <Cascadas t={t} agua={cascada} nube={nubeTex} />;
   return (
     <group>
       <mesh geometry={s.geo} castShadow receiveShadow>
@@ -343,11 +345,12 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; lancha?: boolean };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number] };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);
   if (!s) return null;
+  if (q.cascada !== undefined) return camaraCascada(q.cascada, x, q.giro);
   if (q.mascara) {
     const b = (q.giro ?? 1) * (x - 0.5) * 0.7;
     const r = 6.3 - 0.9 * x;
