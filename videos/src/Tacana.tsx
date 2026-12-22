@@ -3146,7 +3146,7 @@ export const EPISODIOS: Episodio[] = [
       { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
       { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
       { l: 2, w: 'azul', texto: '¡AGUA AZUL!', big: true, color: '#ffd84d' },
-      { l: 2, w: 'rocas', texto: 'LAS ROCAS TAPARON EL RÍO', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'rocas', texto: 'LAS ROCAS BLOQUEARON EL RÍO', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'volvió', texto: 'EL AGUA VOLVIÓ', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],

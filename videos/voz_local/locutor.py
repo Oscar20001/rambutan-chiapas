@@ -88,6 +88,24 @@ def estabilidad(x: np.ndarray) -> tuple[float, int]:
     return caida, huecos
 
 
+class Perezoso:
+    """Modelo que solo se carga (6 GB) si de verdad hay una frase nueva por grabar."""
+
+    def __init__(self, carga):
+        self._carga, self._m = carga, None
+
+    def _real(self):
+        if self._m is None:
+            self._m = self._carga()
+        return self._m
+
+    def __getattr__(self, k):
+        return getattr(self._real(), k)
+
+    def __call__(self, *a, **k):
+        return self._real()(*a, **k)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("guion")
@@ -113,10 +131,10 @@ def main():
 
     lineas = json.load(open(a.guion))["lineas"]
     if a.motor == 'chatter':
-        m = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+        m = Perezoso(lambda: ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3"))
     else:
-        m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
-    stt = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
+        m = Perezoso(lambda: OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32))
+    stt = Perezoso(lambda: pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu"))
     import os
     os.makedirs(a.salida, exist_ok=True)
 

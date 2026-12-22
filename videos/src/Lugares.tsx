@@ -101,23 +101,114 @@ const traePiedra = async () => {
 };
 const nubeTex = (() => {
   if (typeof document === 'undefined') return null;
+  const n = 256;
   const c = document.createElement('canvas');
-  c.width = c.height = 256;
+  c.width = c.height = n;
   const g = c.getContext('2d')!;
-  for (let i = 0; i < 46; i++) {
-    const a = rnd(i) * Math.PI * 2;
-    const r = Math.sqrt(rnd(i * 3 + 1)) * 72;
-    const s = 22 + rnd(i * 7 + 2) * 34;
-    const x = 128 + Math.cos(a) * r;
-    const y = 128 + Math.sin(a) * r * 0.55;
-    const q = g.createRadialGradient(x, y, 0, x, y, s);
-    q.addColorStop(0, 'rgba(255,255,255,0.32)');
-    q.addColorStop(1, 'rgba(255,255,255,0)');
-    g.fillStyle = q;
-    g.fillRect(0, 0, 256, 256);
-  }
-  return new THREE.CanvasTexture(c);
+  const im = g.createImageData(n, n);
+  const red = (x: number, y: number) => {
+    const xi = Math.floor(x);
+    const yi = Math.floor(y);
+    const u = (x - xi) ** 2 * (3 - 2 * (x - xi));
+    const v = (y - yi) ** 2 * (3 - 2 * (y - yi));
+    const h = (a: number, b: number) => rnd(a * 57 + b * 131 + 7);
+    return (h(xi, yi) * (1 - u) + h(xi + 1, yi) * u) * (1 - v) + (h(xi, yi + 1) * (1 - u) + h(xi + 1, yi + 1) * u) * v;
+  };
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      let f = 0;
+      for (let o = 0; o < 5; o++) f += red((x / n) * 5 * 2 ** o + o * 9, (y / n) * 5 * 2 ** o) / 2 ** (o + 1);
+      const q = Math.hypot((x / n - 0.5) * 2, (y / n - 0.5) * 2.5);
+      const a = Math.min(1, Math.max(0, (f - 0.24 - q * q * 0.5) * 3.2));
+      const luz = 255 - 40 * Math.min(1, Math.max(0, y / n - 0.35)) * 2 * (1 - f * 0.6);
+      im.data.set([luz, luz, Math.min(255, luz + 6), a * 255], (y * n + x) * 4);
+    }
+  g.putImageData(im, 0, 0);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 })();
+
+// la foto de satélite tiene 10 m por píxel: de cerca se ve borrosa. Este dosel de copas (repetido sobre la selva)
+// y un grano de roca (en lo demás) le devuelven el detalle; las copas se desvanecen solas a lo lejos por los mipmaps.
+const dosel = (() => {
+  if (typeof document === 'undefined') return null;
+  const n = 1024;
+  const c = document.createElement('canvas');
+  c.width = c.height = n;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#3c3c3c';
+  g.fillRect(0, 0, n, n);
+  for (let i = 0; i < 2600; i++) {
+    const r = 11 + rnd(i * 3 + 1) ** 2 * 20;
+    const x0 = rnd(i * 7 + 2) * n;
+    const y0 = rnd(i * 11 + 5) * n;
+    const l = 105 + rnd(i * 13 + 3) * 100;
+    for (const dx of [-n, 0, n])
+      for (const dy of [-n, 0, n]) {
+        const x = x0 + dx;
+        const y = y0 + dy;
+        if (x < -40 || y < -40 || x > n + 40 || y > n + 40) continue;
+        // copa irregular: varios racimos de hojas con luz arriba a la izquierda y sombra al otro lado
+        g.fillStyle = 'rgba(18,18,18,0.45)';
+        g.beginPath();
+        g.arc(x + r * 0.3, y + r * 0.35, r * 1.02, 0, 7);
+        g.fill();
+        for (let k = 0; k < 9; k++) {
+          const a = rnd(i * 17 + k * 5) * 6.28;
+          const q = k ? rnd(i * 19 + k) * r * 0.62 : 0;
+          const rr = k ? r * (0.3 + rnd(i + k * 23) * 0.28) : r * 0.8;
+          const v = Math.round(l * (1 - 0.32 * ((Math.cos(a) + Math.sin(a)) * q) / r) * (0.86 + rnd(i * 29 + k) * 0.28));
+          g.fillStyle = `rgb(${v},${v},${v})`;
+          g.beginPath();
+          g.arc(x + Math.cos(a) * q, y + Math.sin(a) * q, rr, 0, 7);
+          g.fill();
+        }
+      }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.anisotropy = 8;
+  return t;
+})();
+const conDetalle = (lugar: Lugar) => (sh: THREE.WebGLProgramParametersWithUniforms) => {
+  sh.uniforms.dosel = { value: dosel };
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPl;\nvarying vec3 vNl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvPl = position;\nvNl = normal;');
+  sh.fragmentShader = sh.fragmentShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+      uniform sampler2D dosel;
+      varying vec3 vPl;
+      varying vec3 vNl;
+      // la textura se proyecta por las tres caras: en los acantilados no se estira
+      float caras(vec3 e, vec3 w) {
+        return texture2D(dosel, vPl.zy * e.zy).r * w.x + texture2D(dosel, vPl.xz * e.xz).r * w.y + texture2D(dosel, vPl.xy * e.xy).r * w.z;
+      }`,
+    )
+    .replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      {
+        vec3 c0 = diffuseColor.rgb;
+        vec3 w = pow(abs(normalize(vNl)), vec3(4.0));
+        w /= w.x + w.y + w.z;
+        float br = c0.b / max(c0.r, 0.004);
+        float selva = smoothstep(1.02, 1.32, c0.g / max(c0.r, 0.004)) * smoothstep(1.0, 1.25, c0.g / max(c0.b, 0.004));
+        float clara = smoothstep(0.98, 1.12, br) * smoothstep(0.12, 0.3, c0.b);
+        float agua = max(clara, smoothstep(1.5, 2.1, br)) * smoothstep(0.75, 0.95, w.y);
+        float d1 = caras(vec3(1.67), w);
+        float d2 = caras(vec3(0.31), w);
+        float d3 = caras(vec3(0.5, 2.6, 0.5), w);
+        float copa = mix(1.0, d1 * 2.1 + 0.1, 0.85) * mix(1.0, d2 * 1.5 + 0.35, 0.35);
+        float pared = 1.0 - smoothstep(0.35, 0.8, w.y);
+        float roca = mix(1.0, d1 * 1.5 + 0.35, 0.3) * mix(1.0, d3 * 2.0 + 0.1, 0.75 * pared);
+        diffuseColor.rgb *= mix(mix(roca, copa, selva), 1.0, agua);
+        ${lugar === 'chichon' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.4, 0.4) * (0.55 + 0.7 * c0.g), clara * 0.8);' : ''}
+        ${lugar === 'aguaazul' ? 'diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.42, 0.44) * (0.5 + 0.9 * c0.g), smoothstep(1.0, 1.14, br) * smoothstep(0.1, 0.25, c0.b) * 0.8);' : ''}
+      }`,
+    );
+};
 
 // columna de ceniza de El Chichón (1982): bolas de humo que suben, se abren y se van con el viento
 const Ceniza: React.FC<{ t: number; desde: THREE.Vector3; o: number }> = ({ t, desde, o }) =>
@@ -212,7 +303,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
   return (
     <group>
       <mesh geometry={s.geo} castShadow receiveShadow>
-        <meshStandardMaterial map={s.tex} color="#e4dfd6" roughness={1} envMapIntensity={0.1} />
+        <meshStandardMaterial key={lugar} map={s.tex} color="#e4dfd6" roughness={1} envMapIntensity={0.1} onBeforeCompile={conDetalle(lugar)} customProgramCacheKey={() => `detalle-${lugar}`} />
       </mesh>
       {s.rio && (
         <mesh geometry={s.rio} receiveShadow>
