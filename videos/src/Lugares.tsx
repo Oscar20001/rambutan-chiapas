@@ -211,6 +211,43 @@ const conDetalle = (lugar: Lugar) => (sh: THREE.WebGLProgramParametersWithUnifor
     );
 };
 
+// agua del río: tono según la hondura (uv.x cruza el cauce), vetas que avanzan y oleaje que rompe el brillo del sol
+const relojRio = { value: 0 };
+const conCorriente = (lugar: Lugar) => (sh: THREE.WebGLProgramParametersWithUniforms) => {
+  sh.uniforms.relojRio = relojRio;
+  sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vRio;\nvarying vec2 vCauce;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvRio = position;\nvCauce = uv;');
+  const [hondo, claro] = lugar === 'sumidero' ? ['0.018, 0.105, 0.075', '0.06, 0.22, 0.15'] : ['0.014, 0.115, 0.080', '0.075, 0.20, 0.115'];
+  sh.fragmentShader = sh.fragmentShader
+    .replace(
+      '#include <common>',
+      `#include <common>
+      uniform float relojRio;
+      varying vec3 vRio;
+      varying vec2 vCauce;
+      float hr(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float nr(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hr(i), hr(i + vec2(1, 0)), f.x), mix(hr(i + vec2(0, 1)), hr(i + vec2(1, 1)), f.x), f.y); }
+      float olas(vec2 p) { return 0.5 * nr(p + relojRio * 0.7) + 0.3 * nr(p * 2.3 - relojRio * 0.9) + 0.2 * nr(p * 5.1 + relojRio * 1.3); }`,
+    )
+    .replace(
+      '#include <map_fragment>',
+      `{
+        float orilla = smoothstep(0.0, 0.32, min(vCauce.x, 1.0 - vCauce.x));
+        float veta = nr(vec2(vCauce.x * 9.0, vCauce.y * 3.0 - relojRio * 0.35)) * 0.6 + nr(vec2(vCauce.x * 22.0, vCauce.y * 7.0 - relojRio * 0.6)) * 0.4;
+        diffuseColor.rgb = mix(vec3(${claro}), vec3(${hondo}), orilla * (0.55 + 0.45 * veta)) * (0.8 + 0.4 * olas(vRio.xz * 5.0));
+      }`,
+    )
+    .replace(
+      '#include <normal_fragment_maps>',
+      `{
+        vec2 q = vRio.xz * 9.0;
+        float e = 0.1;
+        float a0 = olas(q);
+        vec3 g = vec3(olas(q + vec2(e, 0.0)) - a0, 0.0, olas(q + vec2(0.0, e)) - a0) / e;
+        normal = normalize(normal - (viewMatrix * vec4(g * 0.2, 0.0)).xyz);
+      }`,
+    );
+};
+
 // columna de ceniza de El Chichón (1982): bolas de humo que suben, se abren y se van con el viento
 const Ceniza: React.FC<{ t: number; desde: THREE.Vector3; o: number }> = ({ t, desde, o }) =>
   o <= 0 || !nubeTex ? null : (
@@ -287,8 +324,8 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
         const l = (i + ((t * 9) % 1)) / 34;
         return [-1, 1].map((s) => (
           <mesh key={`${i}${s}`} position={[-0.85 - l * 2.4, -0.05, s * (0.05 + l * 0.42)]} rotation={[-Math.PI / 2, 0, 0]}>
-            <circleGeometry args={[0.05 + l * 0.1, 14]} />
-            <meshBasicMaterial color="#fffaf0" transparent opacity={0.55 * (1 - l)} depthWrite={false} />
+            <planeGeometry args={[0.3 + l * 0.4, 0.2 + l * 0.34]} />
+            <meshBasicMaterial map={nubeTex} color="#f4fbf8" transparent opacity={0.8 * (1 - l)} depthWrite={false} />
           </mesh>
         ));
       })}
@@ -301,6 +338,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
   if (!s) return null;
+  relojRio.value = t;
   if (cascada >= 0) return <Cascadas t={t} agua={cascada} nube={nubeTex} />;
   return (
     <group>
@@ -309,7 +347,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       </mesh>
       {s.rio && (
         <mesh geometry={s.rio} receiveShadow>
-          <meshPhysicalMaterial color={lugar === 'sumidero' ? '#2f6a55' : '#8a7a58'} roughness={0.16 + Math.sin(t * 1.3) * 0.02} metalness={0} clearcoat={0.6} side={THREE.DoubleSide} />
+<meshPhysicalMaterial key={`rio-${lugar}`} color="#ffffff" roughness={0.3} metalness={0} clearcoat={0.35} clearcoatRoughness={0.25} envMapIntensity={0.32} side={THREE.DoubleSide} onBeforeCompile={conCorriente(lugar)} customProgramCacheKey={() => `rio-${lugar}`} />
         </mesh>
       )}
       {lugar === 'palenque' && piedra && pasto && <CiudadPalenque piedra={piedra} pasto={pasto} p={plaza!} altura={s.altura} />}
