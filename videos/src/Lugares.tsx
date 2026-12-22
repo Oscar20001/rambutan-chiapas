@@ -9,7 +9,7 @@ import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenqu
 
 export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana';
 type Dato = { n: number; km: number; min: number; max: number; alt: string; rio?: number[][] };
-export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; km: number };
+export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; cauce: THREE.CatmullRomCurve3 | null; km: number };
 
 export const LADO = 24; // unidades por lado de cada maqueta
 const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15 };
@@ -70,7 +70,8 @@ const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
     rio.setIndex(idx);
     rio.computeVertexNormals();
   }
-  return { geo, tex, altura, punto, rio, km: d.km };
+  const cauce = d.rio ? new THREE.CatmullRomCurve3(d.rio.map(([u, v, m]) => new THREE.Vector3((u - 0.5) * LADO, alto(m), (v - 0.5) * LADO))) : null;
+  return { geo, tex, altura, punto, rio, cauce, km: d.km };
 };
 
 const listos: Partial<Record<Lugar, Sitio>> = {};
@@ -136,7 +137,74 @@ const Ceniza: React.FC<{ t: number; desde: THREE.Vector3; o: number }> = ({ t, d
     </group>
   );
 
-export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false }) => {
+// lancha de motor con toldo, como las que llevan a Yaxchilán; x (0 a 1) es su avance durante la línea
+const U_LANCHA = (x: number) => 0.18 + 0.11 * x;
+const casco = (() => {
+  const g = new THREE.BoxGeometry(1, 0.13, 0.24, 24, 3, 4);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i) + 0.5; // 0 popa, 1 proa
+    const f = x < 0.45 ? 1 : 1 - ((x - 0.45) / 0.55) ** 2.2 * 0.96;
+    const y = p.getY(i);
+    p.setXYZ(i, p.getX(i), y + (x > 0.6 ? ((x - 0.6) / 0.4) ** 2 * 0.09 : 0), p.getZ(i) * f * (y > 0 ? 1 : 0.72));
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> = ({ cauce, x, t }) => {
+  const p = cauce.getPointAt(U_LANCHA(x));
+  const d = cauce.getTangentAt(U_LANCHA(x));
+  return (
+    <group position={[p.x, p.y + 0.05 + Math.sin(t * 5) * 0.006, p.z]} rotation={[0, Math.atan2(-d.z, d.x), 0]} scale={0.5}>
+      <group rotation={[Math.sin(t * 3) * 0.03, 0, 0.035]} scale={[1.7, 0.85, 1]}>
+      <mesh geometry={casco} castShadow>
+        <meshStandardMaterial color="#f2efe6" roughness={0.45} />
+      </mesh>
+      <mesh position={[-0.08, 0.055, 0]}>
+        <boxGeometry args={[0.78, 0.03, 0.19]} />
+        <meshStandardMaterial color="#6b4a2c" roughness={0.9} />
+      </mesh>
+      <mesh position={[0.02, -0.005, 0]} scale={[0.86, 1, 1.03]}>
+        <boxGeometry args={[0.9, 0.03, 0.235]} />
+        <meshStandardMaterial color="#1f6fb0" roughness={0.5} />
+      </mesh>
+      {[-0.36, 0.16].flatMap((a) => [-0.095, 0.095].map((b) => (
+        <mesh key={`${a}${b}`} position={[a, 0.15, b]}>
+          <cylinderGeometry args={[0.006, 0.006, 0.2, 6]} />
+          <meshStandardMaterial color="#d8d8d8" />
+        </mesh>
+      )))}
+      {/* toldo curvo de palma */}
+      <mesh position={[-0.1, 0.16, 0]} rotation={[0, 0, Math.PI / 2]} castShadow>
+        <cylinderGeometry args={[0.165, 0.165, 0.62, 24, 1, true, Math.PI * 0.22, Math.PI * 0.56]} />
+        <meshStandardMaterial color="#b89a5e" roughness={1} side={THREE.DoubleSide} />
+      </mesh>
+      {[-0.28, -0.12, 0.04, 0.2].map((a) => (
+        <mesh key={a} position={[a, 0.095, 0]}>
+          <boxGeometry args={[0.05, 0.014, 0.2]} />
+          <meshStandardMaterial color="#8a6238" roughness={0.9} />
+        </mesh>
+      ))}
+      <mesh position={[-0.52, 0.09, 0]} scale={[0.7, 1, 1]}>
+        <capsuleGeometry args={[0.032, 0.05, 6, 14]} />
+        <meshStandardMaterial color="#22252a" roughness={0.35} />
+      </mesh>
+      </group>
+      {/* estela de espuma */}
+      {Array.from({ length: 34 }, (_, i) => {
+        const l = (i + ((t * 9) % 1)) / 34;
+        return [-1, 1].map((s) => (
+          <mesh key={`${i}${s}`} position={[-0.85 - l * 2.4, -0.05, s * (0.05 + l * 0.42)]} rotation={[-Math.PI / 2, 0, 0]}>
+            <circleGeometry args={[0.05 + l * 0.1, 14]} />
+            <meshBasicMaterial color="#fffaf0" transparent opacity={0.55 * (1 - l)} depthWrite={false} />
+          </mesh>
+        ));
+      })}
+    </group>
+  );
+};
+
+export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1 }) => {
   const s = sitio(lugar);
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
@@ -152,6 +220,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
         </mesh>
       )}
       {lugar === 'palenque' && piedra && pasto && <CiudadPalenque piedra={piedra} pasto={pasto} p={plaza!} altura={s.altura} />}
+      {lancha >= 0 && s.cauce && <Lancha cauce={s.cauce} x={lancha} t={t} />}
       {lugar === 'yaxchilan' && piedra && <CiudadYaxchilan piedra={piedra} p={plaza!} altura={s.altura} />}
       {lugar === 'palenque' && piedra && mascara && <MascaraJade t={t} piedra={piedra} />}
       {lugar === 'chichon' && vapor > 0 && <Ceniza t={t * 0.6} desde={s.punto(0.482, 0.495).add(new THREE.Vector3(0, 0.05, 0))} o={vapor * 0.22} />}
@@ -183,7 +252,7 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; lancha?: boolean };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);
@@ -192,6 +261,14 @@ export const camaraLugar = (q: Parada, x: number) => {
     const b = (q.giro ?? 1) * (x - 0.5) * 0.7;
     const r = 6.3 - 0.9 * x;
     return { pos: new THREE.Vector3(Math.sin(b) * r, 0.25, Math.cos(b) * r).add(MASCARA), mira: MASCARA.clone().add(new THREE.Vector3(0, -0.15, 0)) };
+  }
+  if (q.lancha && s.cauce) {
+    // la cámara acompaña a la lancha por el río
+    const b = s.cauce.getPointAt(U_LANCHA(x));
+    const d = s.cauce.getTangentAt(U_LANCHA(x));
+    const pos = new THREE.Vector3(b.x - d.x * 1.9 + d.z * 0.9, b.y + 0.95, b.z - d.z * 1.9 - d.x * 0.9);
+    pos.y = Math.max(pos.y, s.altura(pos.x, pos.z) + 0.35);
+    return { pos, mira: b.clone().add(new THREE.Vector3(d.x * 0.5, 0.25, d.z * 0.5)) };
   }
   const [u, v, h, dx, dy, dz] = TOMAS_LUGAR[q.k][q.toma];
   const mira = s.punto(u, v);

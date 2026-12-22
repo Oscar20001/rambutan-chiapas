@@ -3174,7 +3174,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 84 · Chiapas desde el cielo, parte 5 (yaxchilan)
   {
     orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2 }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
+    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
     rotulos: [
       { l: 0, w: 'ciudad', texto: 'UNA CIUDAD MAYA ESCONDIDA', big: true, color: '#ffd84d' },
       { l: 1, w: 'yaxchilán', texto: 'YAXCHILÁN', big: true, color: '#ffd84d' },
@@ -3264,7 +3264,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 89 · corto 53
   {
     orden: [19, 19, 19, 19, 11],
-    lugares: [{ k: 'yaxchilan', toma: 0 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2 }, { k: 'yaxchilan', toma: 3 }],
+    lugares: [{ k: 'yaxchilan', toma: 0 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 3 }],
     rotulos: [
       { l: 0, w: 'cómo', texto: '¿CÓMO SE LLEGA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -3756,7 +3756,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         />
         <directionalLight position={[15, 6, -12]} intensity={parada ? (parada.mascara ? 0 : 0.35) : 0.9} color="#ffb08a" />
         {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', 13, 40]} />}
-        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} mascara={parada.mascara} />}
+        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} mascara={parada.mascara} lancha={parada.lancha ? Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li)) : -1} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}
