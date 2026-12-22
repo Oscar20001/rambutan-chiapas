@@ -9,12 +9,12 @@ import { Cascadas, camaraCascada } from './Cascadas';
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
 
-export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga';
+export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga' | 'silla' | 'popo' | 'orizaba' | 'tequila' | 'barrancas' | 'nevado';
 type Dato = { n: number; km: number; min: number; max: number; alt: string; rio?: number[][] };
 export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; cauce: THREE.CatmullRomCurve3 | null; km: number };
 
 export const LADO = 24; // unidades por lado de cada maqueta
-const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2 };
+const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2, silla: 1.5, popo: 1.2, orizaba: 1.2, tequila: 1.4, barrancas: 1.3, nevado: 1.4 };
 
 const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
   const { n } = d;
@@ -427,6 +427,12 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   aguaazul: [[0.42, 0.32, 0, 0.5, 9, 9.5], [0.4, 0.28, 0, -2.2, 4.4, 5.6], [0.47, 0.5, 0, 2, 3.6, 4.6], [0.66, 0.38, 0, 2, 4.2, 5]],
   montebello: [[0.6, 0.6, 0, 0, 10, 11], [0.52, 0.56, 0, -2.6, 4.2, 5.6], [0.68, 0.8, 0, -3, 4.6, 6], [0.8, 0.55, 0, 2.4, 4, 5]],
   yaxchilan: [[0.46, 0.62, 0, 0, 11, 11], [0.4, 0.66, 0, -3.6, 5, 7], [0.48, 0.55, 0, 1, 6, 8.5], [0.47, 0.56, 0.8, 1.2, 1.3, 4.8], [0.47, 0.56, 1.1, -1, 0.7, 3.3]],
+  silla: [[0.5, 0.52, 0.4, -9, 3.6, -10], [0.5, 0.52, 0.2, -5, 3.4, 6.5], [0.45, 0.28, 0, -2, 5, -9]],
+  popo: [[0.5, 0.5, -1.2, -6, 3.6, 12], [0.53, 0.5, 0, 3, 3, 4.6], [0.5, 0.5, -1.4, 11, 2, 6]],
+  orizaba: [[0.5, 0.5, -1.2, -6, 3.4, 12], [0.5, 0.5, 0, 3, 2.8, 4.6], [0.5, 0.5, -1.4, 10, 2, -7]],
+  tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7]],
+  barrancas: [[0.6, 0.6, 0, -2, 8, 11], [0.62, 0.45, 0, -3, 3.8, 6], [0.55, 0.72, 0, 4, 4, 6]],
+  nevado: [[0.5, 0.49, -0.4, -4, 4.6, 11], [0.49, 0.485, 0, 1.5, 3.6, 4.6], [0.5, 0.49, -0.8, 9, 2.4, 6]],
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
   tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7]],
 };
