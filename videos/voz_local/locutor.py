@@ -100,15 +100,22 @@ def main():
     ap.add_argument("--umbral", type=float, default=0.86, help="parecido mínimo con el texto (Whisper)")
     ap.add_argument("--intentos", type=int, default=4)
     ap.add_argument("--emocion", action="store_true", help="cambia ritmo, tono y fuerza según la etiqueta [excited], [sad]… de cada frase")
+    ap.add_argument("--motor", choices=["omni", "chatter"], default="omni", help="chatter = Chatterbox Multilingual v3 (requiere --ref)")
     ap.add_argument("--banco", default=None, help="carpeta de frases ya aprobadas (se reutilizan si el texto se repite)")
     ap.add_argument("--ref", default=None, help="voz de referencia (wav) a clonar; su texto en el .json del mismo nombre")
     a = ap.parse_args()
     torch.set_num_threads(a.hilos)
-    from omnivoice.models.omnivoice import OmniVoice
+    if a.motor == 'omni':
+        from omnivoice.models.omnivoice import OmniVoice
+    else:
+        from chatterbox.mtl_tts import ChatterboxMultilingualTTS
     from transformers import pipeline
 
     lineas = json.load(open(a.guion))["lineas"]
-    m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
+    if a.motor == 'chatter':
+        m = ChatterboxMultilingualTTS.from_pretrained(device="cpu", t3_model="v3")
+    else:
+        m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
     stt = pipeline("automatic-speech-recognition", model="openai/whisper-small", device="cpu")
     import os
     os.makedirs(a.salida, exist_ok=True)
@@ -119,7 +126,7 @@ def main():
         shutil.copy(a.ref, f"{a.salida}/ref.wav")
         shutil.copy(a.ref[:-4] + ".json", f"{a.salida}/ref.json")
     if os.path.exists(f"{a.salida}/ref.wav"):  # reanudar: la voz ya quedó definida
-        clon = m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=json.load(open(f"{a.salida}/ref.json"))["texto"])
+        clon = "chatter" if a.motor == "chatter" else m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=json.load(open(f"{a.salida}/ref.json"))["texto"])
     pista, info = [], []
     t = 0.0
     # cada emoción del guion cambia el ritmo, el tono y la fuerza de la misma voz
@@ -147,7 +154,7 @@ def main():
             if a.banco and clon is not None:  # misma frase (p. ej. el cierre) ya grabada bien con esta voz: se reutiliza
                 import hashlib
                 os.makedirs(a.banco, exist_ok=True)
-                glob = f"{a.banco}/" + hashlib.md5((open(f"{a.salida}/ref.json").read() + limpio).encode()).hexdigest()[:16]
+                glob = f"{a.banco}/" + hashlib.md5((("" if a.motor == "omni" else a.motor) + open(f"{a.salida}/ref.json").read() + limpio).encode()).hexdigest()[:16]
                 if not os.path.exists(cache + ".wav") and os.path.exists(glob + ".wav"):
                     import shutil
                     shutil.copy(glob + ".wav", cache + ".wav"); shutil.copy(glob + ".json", cache + ".json")
@@ -162,9 +169,19 @@ def main():
                     kw["instruct"] = a.instruct
                 else:
                     kw["voice_clone_prompt"] = clon
-                x = recorta(m.generate(**kw)[0])
+                if a.motor == "chatter":
+                    import librosa
+                    marca = "Ixchel" in limpio  # Chatterbox lee "Michel"; escrito "Ishchel" lo dice bien
+                    if marca:
+                        torch.manual_seed(21 + 97 * intento)
+                    w = m.generate(limpio.replace("Ixchel", "Ishchel"), language_id="es", audio_prompt_path=f"{a.salida}/ref.wav", exaggeration=0.5, cfg_weight=0.5)
+                    x = recorta(librosa.resample(w.squeeze().numpy(), orig_sr=m.sr, target_sr=SR))
+                else:
+                    x = recorta(m.generate(**kw)[0])
                 oido = stt({"raw": x, "sampling_rate": SR}, generate_kwargs={"language": "es", "task": "transcribe"})["text"]
                 sim = difflib.SequenceMatcher(None, norm(limpio), norm(oido)).ratio()
+                if a.motor == "chatter" and re.search(r"\bis+h?chel\b", norm(oido)):
+                    sim = difflib.SequenceMatcher(None, norm(limpio), re.sub(r"\bis+h?chel\b", "ixchel", norm(oido))).ratio()
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
