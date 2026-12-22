@@ -176,11 +176,11 @@ S["secreto13"] = lambda: [
 ]
 S["secreto14"] = lambda: [
     ["whoosh-slow-soft", w("flecha", 0, -0.3), -15], ["amb:olas", 0, -21, L(N)], ["amb:suspenso", 0, -23, L(1)],
-    ["boom-hit-soft", w("cojeó", 0, -0.05), -14],
+    ["boom-hit-soft", w("conquistador", 0, -0.05), -14],
     ["cinematic-drum-big", w("junio", 1, -0.05), -11], ["amb:aves", L(1), -22, L(3)],
     ["shimmer-medium-soft", w("cacao", 2, -0.1), -14],
     ["impact-medium-firm", w("algodón", 3, -0.05), -16], ["amb:tambores", L(3), -26, L(6)],
-    ["riser-4s-soft", w("vuelta", 4, -4.0), -17], ["cinematic-slam-big", w("vuelta", 4, -0.05), -12],
+    ["amb:galope", L(4) + 0.1, -17, L(5)], ["fx:relincho", w("vuelta", 4, -0.6), -15], ["riser-4s-soft", w("vuelta", 4, -4.0), -17], ["cinematic-slam-big", w("vuelta", 4, -0.05), -12],
     ["impact-heavy-soft", w("levantarse", 5, -0.05), -14],
     ["whoosh-slow-soft", L(6) + 0.2, -14], ["boom-drop-soft", w("muslo", 6, -0.05), -12], ["amb:suspenso", L(6), -20, L(8)],
     ["shimmer-medium-soft", w("atonal", 7, -0.1), -14],
@@ -195,7 +195,7 @@ S["secreto15"] = lambda: [
     ["impact-medium-firm", w("almolonga", 2, -0.05), -16],
     ["amb:aves", L(3), -21, L(4)], ["boom-hit-soft", w("provincia", 3, -0.05), -14],
     ["amb:viento", L(4), -20, L(5)], ["boom-drop-soft", w("enfermedades", 4, -0.05), -13],
-    ["amb:suspenso", L(5), -21, L(8)], ["amb:galope", w("nochistlán", 5, -1.0), -16, w("espantado", 6, 0.6)],
+    ["amb:suspenso", L(5), -21, L(8)], ["amb:galope", L(5) + 0.1, -17, w("espantado", 6, 0.6)],
     ["fx:relincho", w("espantado", 6, -0.4), -12], ["cinematic-slam-big", w("encima", 6, -0.05), -12],
     ["impact-heavy-soft", w("murió", 6, -0.05), -14],
     ["boom-drop-soft", w("caballo", 7, -0.05), -12],

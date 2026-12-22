@@ -1933,7 +1933,7 @@ export const EPISODIOS: Episodio[] = [
     pipil: true,
     rotulos: [
       { l: 0, w: 'flecha', texto: '🏹 UNA SOLA FLECHA', big: true, color: '#ffd84d' },
-      { l: 0, w: 'cojeó', texto: '¿QUIÉN LA DISPARÓ? 🤔', fondo: '#9b1c23', fila: 2 },
+      { l: 0, w: 'conquistador', texto: '¿QUIÉN LA DISPARÓ? 🤔', fondo: '#9b1c23', fila: 2 },
       { l: 1, w: 'junio', texto: 'JUNIO DE 1524', fondo: '#3a2a20' },
       { l: 1, w: 'pipiles', texto: '📍 HOY EL SALVADOR: LOS PIPILES', fondo: '#1d4f8a', fila: 2 },
       { l: 2, w: 'náhuat', texto: 'HABLABAN NÁHUAT', fondo: '#133621' },
