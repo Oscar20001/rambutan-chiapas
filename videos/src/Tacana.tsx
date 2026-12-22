@@ -2990,8 +2990,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 74 · Chiapas desde el cielo, parte 1 (El Chichón)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1, noche: true }, { k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 1, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 0, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 2, giro: -1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1, noche: true }, { k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 1, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 0, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 2, giro: -1 }, null, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }],
     rotulos: [
       { l: 0, w: 'turquesa', texto: '🌋 UN LAGO EN UN VOLCÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'chiapas', texto: 'CHIAPAS, MÉXICO', fondo: '#133621', fila: 2 },
@@ -3005,16 +3006,18 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'semanas', texto: 'EN UNAS 3 SEMANAS', fondo: '#3a2a20', fila: 2 },
       { l: 6, w: 'kilómetro', texto: 'CRÁTER: 1 KM DE ANCHO', big: true, color: '#ffd84d' },
       { l: 6, w: 'ácido', texto: 'LAGO ÁCIDO', fondo: '#133621', fila: 2 },
-      { l: 7, w: 'selva', texto: 'LA SELVA VOLVIÓ 🌿', fondo: '#133621' },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
-      { l: 8, w: 'parte', texto: 'PARTE 1 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: UN CAÑÓN GIGANTE', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'tacaná', texto: 'OTRO VOLCÁN: EL TACANÁ', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 1 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: UN CAÑÓN GIGANTE', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 75 · Chiapas desde el cielo, parte 2 (Cañón del Sumidero)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 0 }, { k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 2 }, { k: 'sumidero', toma: 3, giro: -1 }, { k: 'sumidero', toma: 1, giro: -1 }, { k: 'sumidero', toma: 0, giro: -1 }, { k: 'sumidero', toma: 2, giro: -1 }, { k: 'sumidero', toma: 1 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 0 }, { k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 2 }, { k: 'sumidero', toma: 3, giro: -1 }, { k: 'sumidero', toma: 1, giro: -1 }, { k: 'sumidero', toma: 0, giro: -1 }, null, { k: 'sumidero', toma: 2, giro: -1 }, { k: 'sumidero', toma: 1 }],
     rotulos: [
       { l: 0, w: 'montaña', texto: 'UN RÍO PARTIÓ LA MONTAÑA', big: true, color: '#ffd84d' },
       { l: 0, w: 'mil', texto: 'PAREDES DE HASTA 1,000 METROS', fondo: '#3a2a20', fila: 2 },
@@ -3028,16 +3031,19 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'cocodrilos', texto: '🐊 COCODRILOS', big: true, color: '#ffd84d' },
       { l: 5, w: 'aves', texto: 'CASI 200 ESPECIES DE AVES', fondo: '#133621', fila: 2 },
       { l: 6, w: 'serpiente', texto: 'UNA SERPIENTE VERDE', big: true, color: '#ffd84d' },
-      { l: 7, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#3a2a20' },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
-      { l: 8, w: 'parte', texto: 'PARTE 2 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: EL RÍO TURQUESA', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'lluvia', texto: 'LA LLUVIA DEL SOCONUSCO', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#3a2a20' },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 2 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: EL RÍO TURQUESA', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 76 · Chiapas desde el cielo, parte 3 (Agua Azul)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }, { k: 'aguaazul', toma: 3 }, { k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 1, giro: -1 }, { k: 'aguaazul', toma: 2, giro: -1 }, { k: 'aguaazul', toma: 0, giro: -1 }, { k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 3, giro: -1 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }, { k: 'aguaazul', toma: 3 }, { k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 1, giro: -1 }, { k: 'aguaazul', toma: 2, giro: -1 }, { k: 'aguaazul', toma: 0, giro: -1 }, null, { k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 3, giro: -1 }],
     rotulos: [
       { l: 0, w: 'turquesa', texto: '¿POR QUÉ ES TURQUESA?', big: true, color: '#ffd84d' },
       { l: 1, w: 'azul', texto: 'CASCADAS DE AGUA AZUL', big: true, color: '#ffd84d' },
@@ -3049,15 +3055,18 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'noviembre', texto: 'NOVIEMBRE DE 2017', big: true, color: '#ffd84d' },
       { l: 5, w: 'agua', texto: 'CASI SIN AGUA', fondo: '#9b1c23', fila: 2 },
       { l: 6, w: 'volvió', texto: '¡EL AGUA VOLVIÓ! 💧', big: true, color: '#ffd84d' },
-      { l: 7, w: 'nadar', texto: '¿NADARÍAS AQUÍ?', fondo: '#12405a' },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
-      { l: 8, w: 'parte', texto: 'PARTE 3 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: LOS LAGOS DE COLORES', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'agua', texto: 'EL AGUA DA VIDA 💧', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'nadar', texto: '¿NADARÍAS AQUÍ?', fondo: '#12405a' },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 3 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: LOS LAGOS DE COLORES', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 77 · corto 45
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 2 }, { k: 'chichon', toma: 1 }],
     rotulos: [
       { l: 0, w: 'cómo', texto: '🌋 ¿CÓMO SE LLAMA?', big: true, color: '#ffd84d' },
@@ -3069,11 +3078,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'kilómetro', texto: 'CRÁTER DE 1 KM', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'nació', texto: 'NACIÓ EN 1982', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 78 · corto 46
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }, { k: 'chichon', toma: 2 }],
     rotulos: [
       { l: 0, w: 'cuántas', texto: '🌍 ¿EN CUÁNTAS SEMANAS?', big: true, color: '#ffd84d' },
@@ -3085,11 +3096,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'chichón', texto: 'VOLCÁN EL CHICHÓN', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'selva', texto: 'LA SELVA VOLVIÓ 🌿', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 79 · corto 47
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 2 }, { k: 'sumidero', toma: 0 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '📏 ¿CUÁNTOS METROS?', big: true, color: '#ffd84d' },
@@ -3101,11 +3114,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'roca', texto: '1 KM DE PURA ROCA', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'grijalva', texto: 'RÍO GRIJALVA', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 80 · corto 48
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 0 }, { k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 2 }],
     rotulos: [
       { l: 0, w: 'cuál', texto: '¿QUÉ REPTIL VIVE AQUÍ?', big: true, color: '#ffd84d' },
@@ -3117,11 +3132,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'sumidero', texto: 'CAÑÓN DEL SUMIDERO', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'ojos', texto: 'ABRE BIEN LOS OJOS 👀', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 81 · corto 49
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }, { k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 3 }],
     rotulos: [
       { l: 0, w: 'qué', texto: '¿QUÉ LO PINTA ASÍ?', big: true, color: '#ffd84d' },
@@ -3133,11 +3150,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'caliza', texto: 'DE LA PIEDRA CALIZA', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'azul', texto: 'CASCADAS DE AGUA AZUL', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 82 · corto 50
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 3 }, { k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }],
     rotulos: [
       { l: 0, w: 'cómo', texto: '💧 ¿CÓMO SE LLAMAN?', big: true, color: '#ffd84d' },
@@ -3149,12 +3168,14 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'rocas', texto: 'LAS ROCAS BLOQUEARON EL RÍO', fondo: '#3a2a20', fila: 2 },
       { l: 3, w: 'volvió', texto: 'EL AGUA VOLVIÓ', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 83 · Chiapas desde el cielo, parte 4 (montebello)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'montebello', toma: 1 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 0, giro: -1 }, { k: 'montebello', toma: 2 }, { k: 'montebello', toma: 3 }, { k: 'montebello', toma: 1, giro: -1 }, { k: 'montebello', toma: 2, giro: -1 }, { k: 'montebello', toma: 3, giro: -1 }, { k: 'montebello', toma: 0 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'montebello', toma: 1 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 0, giro: -1 }, { k: 'montebello', toma: 2 }, { k: 'montebello', toma: 3 }, { k: 'montebello', toma: 1, giro: -1 }, { k: 'montebello', toma: 2, giro: -1 }, null, { k: 'montebello', toma: 3, giro: -1 }, { k: 'montebello', toma: 0 }],
     rotulos: [
       { l: 0, w: 'colores', texto: '¿POR QUÉ TANTOS COLORES?', big: true, color: '#ffd84d' },
       { l: 1, w: 'montebello', texto: 'LAGUNAS DE MONTEBELLO', big: true, color: '#ffd84d' },
@@ -3166,15 +3187,18 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'primer', texto: 'PRIMER PARQUE NACIONAL DE CHIAPAS', fondo: '#133621', fila: 2 },
       { l: 6, w: 'color', texto: 'PIERDEN SU COLOR', big: true, color: '#ffd84d' },
       { l: 6, w: 'sucia', texto: 'AGUA SUCIA Y TALA', fondo: '#9b1c23', fila: 2 },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
-      { l: 8, w: 'parte', texto: 'PARTE 4 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: LA CIUDAD MAYA DEL RÍO', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'calor', texto: 'PREFIERE EL CALOR', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
+      { l: 9, w: 'parte', texto: 'PARTE 4 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: LA CIUDAD MAYA DEL RÍO', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 84 · Chiapas desde el cielo, parte 5 (yaxchilan)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, null, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
     rotulos: [
       { l: 0, w: 'ciudad', texto: 'UNA CIUDAD MAYA ESCONDIDA', big: true, color: '#ffd84d' },
       { l: 1, w: 'yaxchilán', texto: 'YAXCHILÁN', big: true, color: '#ffd84d' },
@@ -3187,15 +3211,18 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'sesenta', texto: 'CERCA DE 60 AÑOS DE REY', fondo: '#133621', fila: 2 },
       { l: 6, w: 'abandonada', texto: 'ABANDONADA', big: true, color: '#ffd84d' },
       { l: 6, w: 'selva', texto: 'LA SELVA LA CUBRIÓ', fondo: '#133621', fila: 2 },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
-      { l: 8, w: 'parte', texto: 'PARTE 5 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: LA TUMBA SECRETA', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'asia', texto: 'LLEGÓ DE ASIA', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
+      { l: 9, w: 'parte', texto: 'PARTE 5 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: LA TUMBA SECRETA', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 85 · Chiapas desde el cielo, parte 6 (palenque)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'palenque', toma: 1 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 3, giro: -1 }, { k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 5, giro: -1 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0 }],
+    orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
+    lugares: [{ k: 'palenque', toma: 1 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 3, giro: -1 }, { k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 5, giro: -1 }, null, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0 }],
     rotulos: [
       { l: 0, w: 'rey', texto: 'AQUÍ DURMIÓ UN REY', big: true, color: '#ffd84d' },
       { l: 1, w: 'palenque', texto: 'PALENQUE', big: true, color: '#ffd84d' },
@@ -3206,15 +3233,18 @@ export const EPISODIOS: Episodio[] = [
       { l: 5, w: 'pakal', texto: 'EL REY PAKAL', big: true, color: '#ffd84d' },
       { l: 5, w: 'jade', texto: 'MÁSCARA DE JADE', fondo: '#133621', fila: 2 },
       { l: 6, w: 'doce', texto: 'REY A LOS 12 AÑOS', big: true, color: '#ffd84d' },
-      { l: 7, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#12405a' },
-      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
-      { l: 8, w: 'parte', texto: 'PARTE 6 DE 7', big: true, color: '#ffd84d' },
-      { l: 8, w: 'mañana', texto: 'MAÑANA: EL GRAN FINAL', fondo: '#3a2a20', fila: 2 },
+      { l: 7, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'cacao', texto: 'TIERRA DE CACAO 🍫', fondo: '#133621', fila: 2 },
+      { l: 8, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#12405a' },
+      { l: 8, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 9, w: 'parte', texto: 'PARTE 6 DE 7', big: true, color: '#ffd84d' },
+      { l: 9, w: 'mañana', texto: 'MAÑANA: EL GRAN FINAL', fondo: '#3a2a20', fila: 2 },
     ],
   },
   // índice 86 · Chiapas desde el cielo, parte 7 (tacana)
   {
-    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
+    tomas: [0, 1, 2, 3, 4, 5, 9, 7, 8],
     lugares: [{ k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 1, giro: -1 }, { k: 'tacana', toma: 0, giro: -1 }, { k: 'tacana', toma: 3 }, { k: 'tacana', toma: 3, giro: -1 }, { k: 'tacana', toma: 2, giro: -1 }, { k: 'tacana', toma: 0 }],
     rotulos: [
       { l: 0, w: 'cuatro', texto: 'MÁS DE 4,000 METROS', big: true, color: '#ffd84d' },
@@ -3233,7 +3263,8 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 87 · corto 51
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'montebello', toma: 1 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 2 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '¿CUÁNTOS LAGOS HAY?', big: true, color: '#ffd84d' },
@@ -3244,11 +3275,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'cincuenta', texto: '¡59 LAGOS!', big: true, color: '#ffd84d' },
       { l: 3, w: 'minerales', texto: 'EL COLOR: SUS MINERALES', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 88 · corto 52
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'montebello', toma: 2 }, { k: 'montebello', toma: 3 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 1 }],
     rotulos: [
       { l: 0, w: 'primer', texto: '¿CUÁL FUE EL PRIMER PARQUE NACIONAL?', big: true, color: '#ffd84d' },
@@ -3259,11 +3292,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'montebello', texto: '¡MONTEBELLO!', big: true, color: '#ffd84d' },
       { l: 3, w: 'guatemala', texto: 'CERCA DE GUATEMALA', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 89 · corto 53
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'yaxchilan', toma: 0 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 3 }],
     rotulos: [
       { l: 0, w: 'cómo', texto: '¿CÓMO SE LLEGA?', big: true, color: '#ffd84d' },
@@ -3274,11 +3309,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'lancha', texto: '¡EN LANCHA!', big: true, color: '#ffd84d' },
       { l: 3, w: 'yaxchilán', texto: 'YAXCHILÁN, CHIAPAS', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 90 · corto 54
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 0 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS FUE REY?', big: true, color: '#ffd84d' },
@@ -3289,11 +3326,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'sesenta', texto: '¡CERCA DE 60!', big: true, color: '#ffd84d' },
       { l: 3, w: 'yaxchilán', texto: 'YAXCHILÁN, CHIAPAS', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 91 · corto 55
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0, mascara: true, giro: -1 }, { k: 'palenque', toma: 5 }],
     rotulos: [
       { l: 0, w: 'piedra', texto: '¿DE QUÉ PIEDRA ERA?', big: true, color: '#ffd84d' },
@@ -3304,11 +3343,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'jade', texto: '¡DE JADE!', big: true, color: '#ffd84d' },
       { l: 3, w: 'palenque', texto: 'PALENQUE, 1952', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 92 · corto 56
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'palenque', toma: 3 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 5, giro: -1 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS TENÍA?', big: true, color: '#ffd84d' },
@@ -3319,11 +3360,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'doce', texto: '¡12 AÑOS!', big: true, color: '#ffd84d' },
       { l: 3, w: 'palenque', texto: 'PALENQUE, CHIAPAS', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 93 · corto 57
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'tacana', toma: 0 }, { k: 'tacana', toma: 1 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 3 }],
     rotulos: [
       { l: 0, w: 'cuánto', texto: '¿CUÁNTO MIDE?', big: true, color: '#ffd84d' },
@@ -3334,11 +3377,13 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'cuatro', texto: '¡MÁS DE 4,000 METROS!', big: true, color: '#ffd84d' },
       { l: 3, w: 'rambután', texto: 'TIERRA DE RAMBUTÁN', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
   // índice 94 · corto 58
   {
-    orden: [19, 19, 19, 19, 11],
+    orden: [19, 19, 19, 19, 18, 11],
+    tomas: [0, 1, 2, 3, 9],
     lugares: [{ k: 'tacana', toma: 2 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }],
     rotulos: [
       { l: 0, w: 'año', texto: '¿EN QUÉ AÑO FUE?', big: true, color: '#ffd84d' },
@@ -3349,6 +3394,7 @@ export const EPISODIOS: Episodio[] = [
       { l: 2, w: 'ochenta', texto: '¡EN 1986!', big: true, color: '#ffd84d' },
       { l: 3, w: 'vigilan', texto: 'HOY LO VIGILAN', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+      { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
 ];

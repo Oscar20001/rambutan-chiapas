@@ -264,6 +264,10 @@ S["cortoTacana44"] = lambda: corto("amb:aves", None, "ciento", 2, [*CUENTA()])
 # Chiapas desde el cielo
 def cielo(clave0, medios, amb="amb:viento"):
     return [["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w(clave0, 0, -0.05), -14],
+        [amb, L(1), -20, L(9)], *medios, BRI("rambután", 7),
+        ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("parte", 9, -0.05), -14], ["sting-warm-long", L(N), -9]]
+def cielo7(clave0, medios, amb="amb:viento"):
+    return [["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w(clave0, 0, -0.05), -14],
         [amb, L(1), -20, L(8)], *medios,
         ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14], ["sting-warm-long", L(N), -9]]
 S["cielo1"] = lambda: cielo("volcán", [IMP("chichón", 1), TAM("marzo", 2), ["cinematic-slam-big", w("explosiones", 3, -0.05), -12], ["amb:fuego", L(3), -18, L(4)], TAM("tierra", 5), IMP("cráter", 6), BRI("selva", 7)])
@@ -278,7 +282,7 @@ S["cortoTacana50"] = lambda: corto("amb:agua", None, "azul", 2, [*CUENTA()])
 S["cielo4"] = lambda: cielo("colores", [IMP("montebello", 1), TAM("cincuenta", 2), BRI("minerales", 3), IMP("mil", 4), TAM("mil", 5), IMP("sucia", 6)], "amb:agua")
 S["cielo5"] = lambda: cielo("río", [IMP("yaxchilán", 1), BRI("usumacinta", 2), IMP("lancha", 3), BRI("cien", 4), TAM("jaguar", 5), IMP("abandonada", 6)], "amb:selva")
 S["cielo6"] = lambda: cielo("rey", [IMP("palenque", 1), IMP("escalera", 2), BRI("tres", 3), TAM("tumba", 4), BRI("jade", 5), IMP("doce", 6)], "amb:selva")
-S["cielo7"] = lambda: cielo("gigante", [IMP("tacaná", 1), BRI("tajumulco", 2), TAM("erupción", 3), IMP("doscientas", 4), BRI("ríos", 5), BRI("rambután", 6)])
+S["cielo7"] = lambda: cielo7("gigante", [IMP("tacaná", 1), BRI("tajumulco", 2), TAM("erupción", 3), IMP("doscientas", 4), BRI("ríos", 5), BRI("rambután", 6)])
 S["cortoTacana51"] = lambda: corto("amb:agua", None, "cincuenta", 2, [*CUENTA()])
 S["cortoTacana52"] = lambda: corto("amb:agua", None, "montebello", 2, [*CUENTA()])
 S["cortoTacana53"] = lambda: corto("amb:selva", None, "lancha", 2, [*CUENTA()])
