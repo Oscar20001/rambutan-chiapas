@@ -54,6 +54,19 @@ def recorta(x: np.ndarray, umbral=0.012) -> np.ndarray:
     return y
 
 
+def nivela(x: np.ndarray, meta_db=-20.0) -> np.ndarray:
+    """Solo volumen: todas las frases al mismo nivel de voz (sin efectos), para que ninguna suene apagada."""
+    w = int(SR * 0.02)
+    e = np.array([np.sqrt(np.mean(x[i * w:(i + 1) * w] ** 2)) + 1e-9 for i in range(len(x) // w)])
+    db = 20 * np.log10(e)
+    hab = db[db > np.percentile(db, 95) - 20]
+    if not len(hab):
+        return x
+    g = 10 ** ((meta_db - float(np.median(hab))) / 20)
+    g = min(g, 0.97 / (np.max(np.abs(x)) + 1e-9))
+    return (x * g).astype(np.float32)
+
+
 def estabilidad(x: np.ndarray) -> tuple[float, int]:
     """(caída de volumen al final en dB, huecos raros >=0.36 s dentro de la frase): la voz 'que se va' o 'que se corta'."""
     w = int(SR * 0.02)
@@ -87,6 +100,7 @@ def main():
     ap.add_argument("--umbral", type=float, default=0.86, help="parecido mínimo con el texto (Whisper)")
     ap.add_argument("--intentos", type=int, default=4)
     ap.add_argument("--emocion", action="store_true", help="cambia ritmo, tono y fuerza según la etiqueta [excited], [sad]… de cada frase")
+    ap.add_argument("--banco", default=None, help="carpeta de frases ya aprobadas (se reutilizan si el texto se repite)")
     ap.add_argument("--ref", default=None, help="voz de referencia (wav) a clonar; su texto en el .json del mismo nombre")
     a = ap.parse_args()
     torch.set_num_threads(a.hilos)
@@ -127,9 +141,20 @@ def main():
             dur = max(1.4, len(norm(fr)) * a.ritmo + fr.count("…") * 0.35) / rit
             mejor = None
             cache = f"{a.salida}/f_{li}_{fi}"
+            glob = None
+            # correos y teléfonos: Whisper nunca los escribe igual, así que piden menos parecido
+            umbral = 0.88 if re.search(r"\d|gmail|arroba|@", limpio.lower()) else a.umbral
+            if a.banco and clon is not None:  # misma frase (p. ej. el cierre) ya grabada bien con esta voz: se reutiliza
+                import hashlib
+                os.makedirs(a.banco, exist_ok=True)
+                glob = f"{a.banco}/" + hashlib.md5((open(f"{a.salida}/ref.json").read() + limpio).encode()).hexdigest()[:16]
+                if not os.path.exists(cache + ".wav") and os.path.exists(glob + ".wav"):
+                    import shutil
+                    shutil.copy(glob + ".wav", cache + ".wav"); shutil.copy(glob + ".json", cache + ".json")
             if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
                 c = json.load(open(cache + ".json"))
-                mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"], 9.0)
+                if c["sim"] >= umbral or a.intentos == 0:  # una frase dudosa se vuelve a grabar
+                    mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"], 9.0)
             for intento in range(0 if mejor else a.intentos):
                 torch.manual_seed(a.seed + 97 * intento + li * 7 + fi)
                 kw = dict(text=limpio, language="es", num_step=a.steps, duration=dur * (1 + 0.08 * intento))
@@ -143,16 +168,20 @@ def main():
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
-                nota = sim - 0.01 * max(0.0, -caida - 4) - 0.03 * huecos
+                nota = 3 * sim - 0.01 * max(0.0, -caida - 4) - 0.03 * huecos
                 print(f"L{li}.{fi} intento {intento} sim {sim:.2f} caida {caida:+.1f} huecos {huecos} | {oido.strip()}", file=sys.stderr, flush=True)
                 if mejor is None or nota > mejor[3]:
                     mejor = (sim, x, oido, nota)
-                if sim >= a.umbral and caida > -6 and huecos == 0:
+                if sim >= umbral and caida > -5 and huecos == 0:
                     break
             sim, x, oido, _ = mejor
+            x = nivela(x)
             # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
+            if glob and sim >= 0.97 and not os.path.exists(glob + ".wav"):
+                sf.write(glob + ".wav", x, SR)
+                json.dump({"sim": sim, "oido": oido}, open(glob + ".json", "w"), ensure_ascii=False)
             if clon is None:  # la primera frase buena define la voz de todo el guion
                 sf.write(f"{a.salida}/ref.wav", x, SR)
                 json.dump({"texto": limpio}, open(f"{a.salida}/ref.json", "w"), ensure_ascii=False)
