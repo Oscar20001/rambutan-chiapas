@@ -2911,6 +2911,82 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 70 · Secretos del rambután, parte 14 (sembrar la semilla)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [9, 16, 16, 17, 17, 18, 9, 17, 9, 9],
+    rotulos: [
+      { l: 0, w: 'rambután', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'semilla', texto: '🌱 ¿Y SI LA SIEMBRAS?', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'espera', texto: '1️⃣ LA SEMILLA NO ESPERA', big: true, color: '#ffd84d' },
+      { l: 1, w: 'seca', texto: 'SI SE SECA, YA NO NACE', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'fresca', texto: 'SE SIEMBRA FRESCA', big: true, color: '#ffd84d' },
+      { l: 3, w: 'tres', texto: '2️⃣ HASTA 2 DE 3 SON MACHOS', big: true, color: '#ffd84d' },
+      { l: 3, w: 'fruta', texto: 'Y NO DAN FRUTA', fondo: '#9b1c23', fila: 2 },
+      { l: 4, w: 'primera', texto: '⏳ DE 4 A 6 AÑOS', big: true, color: '#ffd84d' },
+      { l: 5, w: 'injerto', texto: 'EL TRUCO: EL INJERTO', big: true, color: '#ffd84d' },
+      { l: 5, w: 'yema', texto: 'YEMA + PLANTA JOVEN', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'madre', texto: 'IGUAL QUE SU ÁRBOL MADRE', big: true, color: '#ffd84d' },
+      { l: 7, w: 'sembrado', texto: '¿TÚ LA HAS SEMBRADO?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 14 DE 15', big: true, color: '#ffd84d' },
+      { l: 8, w: 'final', texto: 'MAÑANA: EL GRAN FINAL', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 71 · Secretos del rambután, parte 15 (el gran final)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [9, 9, 9, 10, 12, 9, 11, 13, 9, 9],
+    rotulos: [
+      { l: 0, w: 'secretos', texto: '15 SECRETOS, 1 FRUTA', big: true, color: '#ffd84d' },
+      { l: 0, w: 'final', texto: '🎬 EL GRAN FINAL', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'asia', texto: '🌏 DESDE ASIA…', big: true, color: '#ffd84d' },
+      { l: 1, w: 'soconusco', texto: 'HASTA EL SOCONUSCO', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'suaves', texto: 'PELITOS SUAVES', big: true, color: '#ffd84d' },
+      { l: 2, w: 'dulce', texto: 'BLANCO, DULCE Y JUGOSO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'abeja', texto: '🐝 SU ABEJA AYUDANTE', big: true, color: '#ffd84d' },
+      { l: 4, w: 'velas', texto: '🕯️ VELAS Y JABÓN', big: true, color: '#ffd84d' },
+      { l: 5, w: 'cuatrocientos', texto: '¡HASTA 400 KILOS!', big: true, color: '#ffd84d' },
+      { l: 5, w: 'año', texto: 'UN SOLO ÁRBOL, EN UN AÑO', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'tuxtla', texto: '📍 TUXTLA CHICO, CHIAPAS', big: true, color: '#ffd84d' },
+      { l: 7, w: 'favorito', texto: '¿TU SECRETO FAVORITO?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 15 DE 15', big: true, color: '#ffd84d' },
+      { l: 8, w: 'gracias', texto: '¡GRACIAS POR ACOMPAÑARNOS!', fondo: '#133621', fila: 2 },
+    ],
+  },
+  // índice 72 · corto 43
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [17, 6, 17, 18],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '🌱 ¿CUÁNTOS SALEN MACHOS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'dos', texto: '¡HASTA 2 DE 3!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'injertados', texto: 'POR ESO SE INJERTAN', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'fruta', texto: 'ASÍ TODOS DAN FRUTA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 73 · corto 44
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [10, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '🌼 DE FLOR A FRUTA: ¿DÍAS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'ciento', texto: '¡UNOS 110 DÍAS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'meses', texto: 'CASI 4 MESES', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'prisa', texto: 'SIN PRISA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

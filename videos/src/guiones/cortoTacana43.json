@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana43",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Wikipedia (en/es): Rambutan (seed-grown trees up to 2/3 male; males bear no fruit; budding is the most used grafting method; first harvest at 4-6 years; up to 400 kg per adult tree a year)"
+  ],
+  "lineas": [
+    "[curious] Siembras tres semillas de rambután. [pause] ¿Cuántos árboles pueden salir machos, sin fruta? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Hasta dos de tres! [amazed] Por eso, en los huertos se usan árboles injertados.",
+    "[warm] Así todos dan fruta. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

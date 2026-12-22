@@ -8,6 +8,7 @@ import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
 import { Colmenas, Floracion } from './Abejas';
 import { Taller } from './Taller';
+import { Vivero } from './Vivero';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
 // el cacao amontonado, los cacaxtles (armazones de carga) listos, la bandera mexica en la loma,
@@ -2290,7 +2291,8 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         </group>
         {enRambutan && li === 10 && <Floracion t={t} florecer={0.45 + 0.55 * k(t0, t0 + 2.5)} />}
         {enRambutan && li === 11 && <Colmenas t={t} />}
-        {enRambutan && li >= 12 && <Taller t={t} telas={li >= 14} verde={li === 15 ? k(t1 - 2.2, t1 - 0.6) : 0} />}
+        {enRambutan && li >= 16 && <Vivero t={t} modo={li === 16 ? 'semilla' : li === 17 ? 'fila' : 'injerto'} avance={k(t0 + 0.6, Math.max(t0 + 2.5, t1 - 0.8))} />}
+        {enRambutan && li >= 12 && li < 16 && <Taller t={t} telas={li >= 14} verde={li === 15 ? k(t1 - 2.2, t1 - 0.6) : 0} />}
         {/* en flor todavía no hay fruta */}
         <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : li === 10 && enRambutan ? 0 : 22} frente />
       </group>
@@ -2359,5 +2361,9 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   13: [[ZONAS.nopal.x + 4.75, 1.45, ZONAS.nopal.z + 4.3], [ZONAS.nopal.x + 4.6, 1.3, ZONAS.nopal.z + 3.9], [ZONAS.nopal.x + 4.58, 1.0, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.55, 0.97, ZONAS.nopal.z + 3.0]],
   14: [[ZONAS.nopal.x + 5.6, 1.5, ZONAS.nopal.z + 5.8], [ZONAS.nopal.x + 5.1, 1.35, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 4.92, 0.95, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.92, 0.92, ZONAS.nopal.z + 3.0]],
   15: [[ZONAS.nopal.x + 5.1, 1.35, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 5.3, 1.3, ZONAS.nopal.z + 4.7], [ZONAS.nopal.x + 4.92, 0.92, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 5.08, 0.9, ZONAS.nopal.z + 3.0]],
+  // vivero · 16: la semilla fresca brota y la seca no · 17: tres plantitas · 18: el injerto, de cerca
+  16: [[ZONAS.nopal.x + 5.2, 1.75, ZONAS.nopal.z + 4.5], [ZONAS.nopal.x + 5.0, 1.65, ZONAS.nopal.z + 4.2], [ZONAS.nopal.x + 4.9, 1.2, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.9, 1.28, ZONAS.nopal.z + 3.0]],
+  17: [[ZONAS.nopal.x + 5.6, 1.6, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 4.6, 1.6, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x + 4.92, 1.32, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.88, 1.32, ZONAS.nopal.z + 3.0]],
+  18: [[ZONAS.nopal.x + 5.3, 1.6, ZONAS.nopal.z + 4.3], [ZONAS.nopal.x + 5.1, 1.55, ZONAS.nopal.z + 3.95], [ZONAS.nopal.x + 4.9, 1.4, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.9, 1.38, ZONAS.nopal.z + 3.0]],
   11: [[ZONAS.nopal.x + 6.6, 1.5, ZONAS.nopal.z + 6.6], [ZONAS.nopal.x + 5.8, 1.45, ZONAS.nopal.z + 5.6], [ZONAS.nopal.x + 5.0, 1.4, ZONAS.nopal.z + 2.6], [ZONAS.nopal.x + 5.2, 1.3, ZONAS.nopal.z + 2.8]],
 };
