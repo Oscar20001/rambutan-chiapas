@@ -394,8 +394,8 @@
    },
    {
     "k": "orizaba",
-    "toma": 1,
-    "giro": -1
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "orizaba",
@@ -906,17 +906,19 @@
    },
    {
     "k": "nevado",
-    "toma": 2
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "nevado",
-    "toma": 1,
-    "giro": -1
+    "toma": 3,
+    "giro": -1,
+    "detalle": true
    },
    {
     "k": "nevado",
-    "toma": 2,
-    "giro": -1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "nevado",
@@ -1610,7 +1612,8 @@
    },
    {
     "k": "orizaba",
-    "toma": 0
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "orizaba",
@@ -2259,7 +2262,8 @@
   "lugares": [
    {
     "k": "nevado",
-    "toma": 1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "nevado",
@@ -2267,7 +2271,9 @@
    },
    {
     "k": "nevado",
-    "toma": 0
+    "toma": 3,
+    "giro": -1,
+    "detalle": true
    },
    {
     "k": "nevado",

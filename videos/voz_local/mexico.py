@@ -43,7 +43,7 @@ PARTES = [
   "[excited] Es el Pico de Orizaba, entre Puebla y Veracruz.",
   "[amazed] Mide cinco mil seiscientos treinta y seis metros. Es el volcán más alto de Norteamérica.",
   "[mysterious] En náhuatl le dicen el cerro de la estrella.",
-  "[curious] Los barcos que llegan al puerto de Veracruz lo alcanzan a ver desde el mar.",
+  "[curious] Desde hace siglos, los barcos que llegan a Veracruz lo alcanzan a ver desde el mar.",
   "[serious] Su última erupción fue en mil ochocientos cuarenta y seis. Desde entonces, duerme.",
   "[serious] En su cima todavía queda hielo todo el año."],
   "[warm] Del hielo pasamos al calor: en el Soconusco, nuestro rambután crece con sol y mucha lluvia.",
@@ -111,8 +111,8 @@ CAM = [(0, 1), (1, 1), (0, -1), (2, 1), (1, -1), (2, -1), (0, 1), None, (1, 1), 
 eps, sfx = [], {}
 def guarda(id_, fuentes, lineas): json.dump({"id": id_, "voz": "", "modelo": "chatterbox", "fuentes": [fuentes, RELIEVE], "lineas": lineas}, open(f"src/guiones/{id_}.json", "w"), ensure_ascii=False, indent=2)
 # lo que nombra la voz, línea por línea: teleférico (silla), agaves (tequila) y el Chepe (barrancas)
-DET = {("silla", 4): (3, 1), ("silla", 5): (4, 1), ("tequila", 5): (3, 1), ("tequila", 6): (3, -1), ("barrancas", 5): (0, 1), ("barrancas", 8): (0, 1)}
-DETC = {60: {0: (3, 1), 2: (4, 1), 3: (3, -1)}, 65: {2: (3, 1)}, 68: {0: (0, 1), 2: (0, 1)}}
+DET = {("silla", 4): (3, 1), ("silla", 5): (4, 1), ("tequila", 5): (3, 1), ("tequila", 6): (3, -1), ("barrancas", 5): (0, 1), ("barrancas", 8): (0, 1), ("orizaba", 4): (0, 1), ("nevado", 3): (3, 1), ("nevado", 4): (3, -1), ("nevado", 5): (3, 1)}
+DETC = {60: {0: (3, 1), 2: (4, 1), 3: (3, -1)}, 65: {2: (3, 1)}, 68: {0: (0, 1), 2: (0, 1)}, 64: {2: (0, 1)}, 70: {0: (3, 1), 2: (3, -1)}}
 def con(k, c, det): return {**parada(k, det), "detalle": True} if det else parada(k, c)
 def parada(k, c): return None if c is None else {"k": k, "toma": c[0], **({"giro": -1} if c[1] < 0 else {})}
 for n, (k, f, li, ram, preg, man, rot, rman, cues, rram) in enumerate(PARTES, 1):

@@ -2,7 +2,8 @@ import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { rnd } from './Naturaleza';
-import { tierraMat } from './Paisaje';
+import { NaoVictoria } from './Caballos';
+import { Mar, tierraMat } from './Paisaje';
 import type { Sitio } from './Lugares';
 
 // Lo que la voz menciona en "México desde el cielo": teleférico del Cerro de la Silla, agaves de Tequila y el Chepe.
@@ -233,4 +234,132 @@ export const camaraChepe = (s: Sitio, x: number) => {
   const pos = mira.clone().add(new THREE.Vector3(2.3 - 0.3 * x, 0.95, -1.7));
   pos.y = Math.max(pos.y, s.altura(pos.x, pos.z) + 0.5);
   return { pos, mira };
+};
+
+// el Pico de Orizaba visto desde el mar, con la nao entrando a Veracruz (la distancia está comprimida)
+const NIVEL_MAR = 1.35;
+export const DesdeElMar: React.FC<{ t: number; x: number }> = ({ t, x }) => (
+  <group>
+    <group rotation={[0, Math.PI / 2, 0]} position={[10.4, NIVEL_MAR, 0]} scale={0.22}>
+      <Mar t={t} position={[0, 0, 0]} />
+    </group>
+    <NaoVictoria t={t} position={[16.2 - 0.9 * x, NIVEL_MAR - 0.11, 0.75]} giro={-Math.PI / 2 - 0.25} escala={0.085} />
+  </group>
+);
+export const camaraMar = (x: number) => ({ pos: new THREE.Vector3(20.6 - 0.9 * x, NIVEL_MAR + 0.75, 2.4 - 1.2 * x), mira: new THREE.Vector3(10, NIVEL_MAR + 1.75, 0.2) });
+
+// ofrendas del Nevado de Toluca: trece cetros ondulados, copal encendido y púas de maguey
+const barro = new THREE.MeshStandardMaterial({ color: '#8a4a2c', roughness: 0.9, side: THREE.DoubleSide });
+const pua = new THREE.MeshStandardMaterial({ color: '#c9b98a', roughness: 0.6 });
+const brasa = new THREE.MeshStandardMaterial({ color: '#2a1208', emissive: '#ff5a14', emissiveIntensity: 1.6 });
+const ceniza = new THREE.MeshStandardMaterial({ color: '#5b5550', roughness: 1 });
+const petateMat = () => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  for (let i = 0; i < 64; i++)
+    for (let j = 0; j < 64; j++) {
+      const h = (i + j) % 4 < 2;
+      const l = 48 + rnd(i * 71 + j * 13) * 14;
+      const gr = h ? g.createLinearGradient(0, j * 8, 0, j * 8 + 8) : g.createLinearGradient(i * 8, 0, i * 8 + 8, 0);
+      gr.addColorStop(0, `hsl(40,42%,${l - 20}%)`);
+      gr.addColorStop(0.5, `hsl(41,46%,${l + 6}%)`);
+      gr.addColorStop(1, `hsl(40,42%,${l - 20}%)`);
+      g.fillStyle = gr;
+      g.fillRect(i * 8, j * 8, 8, 8);
+    }
+  const tx = new THREE.CanvasTexture(c);
+  tx.colorSpace = THREE.SRGBColorSpace;
+  tx.anisotropy = 8;
+  return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95 });
+};
+// cetro en forma de rayo: mango recto y cuerpo quebrado, tallado en una tabla
+const cetroGeo = (() => {
+  const eje = [[0, -0.27], [0, -0.06], [0.032, 0.0], [-0.03, 0.065], [0.03, 0.13], [-0.026, 0.195], [0.0, 0.29]];
+  const w = [0.013, 0.014, 0.02, 0.021, 0.02, 0.017, 0.001];
+  const f = new THREE.Shape();
+  eje.forEach(([x, y], k) => (k ? f.lineTo(x - w[k], y - (k > 1 && k < 6 ? 0.008 : 0)) : f.moveTo(x - w[k], y)));
+  for (let k = eje.length - 1; k >= 0; k--) f.lineTo(eje[k][0] + w[k], eje[k][1] + (k > 1 && k < 6 ? 0.008 : 0));
+  return new THREE.ExtrudeGeometry(f, { depth: 0.014, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 3 }).rotateX(-Math.PI / 2);
+})();
+const vetas = () => {
+  const c = document.createElement('canvas');
+  c.width = 256;
+  c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#6b4a30';
+  g.fillRect(0, 0, 256, 512);
+  for (let i = 0; i < 260; i++) {
+    g.strokeStyle = `rgba(${i % 3 ? '34,20,12' : '150,112,76'},${0.12 + rnd(i) * 0.3})`;
+    g.lineWidth = 0.6 + rnd(i * 3) * 2.2;
+    const x = rnd(i * 7) * 256;
+    g.beginPath();
+    g.moveTo(x, 0);
+    g.bezierCurveTo(x + (rnd(i * 5) - 0.5) * 26, 170, x + (rnd(i * 11) - 0.5) * 26, 340, x, 512);
+    g.stroke();
+  }
+  const tx = new THREE.CanvasTexture(c);
+  tx.colorSpace = THREE.SRGBColorSpace;
+  tx.wrapS = tx.wrapT = THREE.RepeatWrapping;
+  tx.repeat.set(5, 2);
+  return new THREE.MeshStandardMaterial({ map: tx, bumpMap: tx, bumpScale: 0.6, roughness: 0.85 });
+};
+export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | null; piedra: THREE.Texture }> = ({ s, t, nube, piedra }) => {
+  const p = useMemo(() => {
+    const q = s.punto(0.488, 0.521);
+    for (const a of [-0.55, 0, 0.55]) for (const b of [-0.35, 0, 0.35]) q.y = Math.max(q.y, s.altura(q.x + a, q.z + b));
+    return q;
+  }, [s]);
+  const petate = useMemo(petateMat, []);
+  const madera = useMemo(vetas, []);
+  const losa = useMemo(() => new THREE.MeshStandardMaterial({ map: piedra, bumpMap: piedra, bumpScale: 1.5, color: '#b5a48d', roughness: 1, envMapIntensity: 0.1 }), [piedra]);
+  const losaGeo = useMemo(() => {
+    const g = new THREE.CylinderGeometry(0.8, 0.9, 0.5, 64, 6);
+    const a = g.attributes.position;
+    for (let i = 0; i < a.count; i++) {
+      const an = Math.atan2(a.getZ(i), a.getX(i));
+      const f = 1 + 0.07 * Math.sin(an * 3 + 1) + 0.04 * Math.sin(an * 7) + 0.02 * Math.sin(an * 17 + a.getY(i) * 9);
+      a.setX(i, a.getX(i) * f);
+      a.setZ(i, a.getZ(i) * f * 0.72);
+    }
+    const uv = g.attributes.uv;
+    for (let i = 0; i < a.count; i++) uv.setXY(i, a.getX(i) * 0.7 + a.getY(i) * 0.5, a.getZ(i) * 0.7 + a.getY(i) * 0.9);
+    g.computeVertexNormals();
+    return g;
+  }, []);
+  const cuenco = useMemo(() => new THREE.LatheGeometry([[0.0, 0], [0.05, 0], [0.055, 0.03], [0.1, 0.07], [0.115, 0.12], [0.105, 0.12], [0.09, 0.075], [0, 0.06]].map(([a, b]) => new THREE.Vector2(a, b)), 40), []);
+  return (
+    <group position={p}>
+      <mesh geometry={losaGeo} material={losa} position={[0, -0.23, 0]} castShadow receiveShadow />
+      <mesh position={[0, 0.028, 0.06]} material={petate} castShadow receiveShadow>
+        <boxGeometry args={[1.18, 0.012, 0.62]} />
+      </mesh>
+      {Array.from({ length: 13 }, (_, i) => (
+        <mesh key={i} geometry={cetroGeo} material={madera} position={[(i - 6) * 0.083, 0.04, 0.08 + (rnd(i * 3) - 0.5) * 0.03]} rotation={[0, (rnd(i * 7) - 0.5) * 0.12, 0]} castShadow receiveShadow />
+      ))}
+      <group position={[-0.36, 0.02, -0.38]}>
+        <mesh geometry={cuenco} material={barro} castShadow receiveShadow />
+        {Array.from({ length: 9 }, (_, i) => (
+          <mesh key={i} material={i % 3 ? brasa : ceniza} position={[Math.cos(i * 2.4) * 0.05, 0.088 + rnd(i) * 0.012, Math.sin(i * 2.4) * 0.05]} rotation={[i, i * 2, 0]} scale={0.024}>
+            <dodecahedronGeometry />
+          </mesh>
+        ))}
+        {nube &&
+          Array.from({ length: 34 }, (_, i) => {
+            const l = (t / 4.2 + i / 34) % 1;
+            const e = 0.07 + l * 0.34;
+            return (
+              <sprite key={i} position={[Math.sin(l * 6 + t * 0.6) * 0.05 * l * 2 + l * l * 0.22, 0.12 + l * 1.15, Math.cos(l * 5 + i) * 0.03 * l]} scale={[e, e * 1.25, 1]}>
+                <spriteMaterial map={nube} color="#e9ecef" transparent opacity={0.6 * Math.min(1, l * 8) * (1 - l)} depthWrite={false} rotation={rnd(i * 13) * 6 + l * 1.5} />
+              </sprite>
+            );
+          })}
+      </group>
+      {Array.from({ length: 16 }, (_, i) => (
+        <mesh key={i} material={pua} position={[0.22 + rnd(i * 3) * 0.3, 0.04, -0.4 + rnd(i * 5) * 0.12]} rotation={[Math.PI / 2, 0, rnd(i * 9) * 3]} castShadow>
+          <coneGeometry args={[0.008, 0.11, 8]} />
+        </mesh>
+      ))}
+    </group>
+  );
 };

@@ -5,7 +5,7 @@ import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
 import { Pieza, PiezaMaya, Quetzal, TemploCruz, camaraPieza, traePieza } from './Piezas';
 import { Cascadas, camaraCascada } from './Cascadas';
-import { Agaves, Chepe, Teleferico, camaraChepe } from './DetallesMexico';
+import { Agaves, Chepe, DesdeElMar, Ofrendas, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
@@ -89,6 +89,7 @@ const trae = (k: Lugar) =>
     if (k === 'palenque') await Promise.all([traePiedra(), traePieza('pakal'), traePieza('cruz')]);
     if (k === 'yaxchilan') await Promise.all([traePiedra(), traePieza('dintel24'), traePieza('jaguar'), traePieza('dintel25')]);
     if (k === 'tacana') await traePieza('quetzal');
+    if (k === 'nevado') await traePiedra();
     return (listos[k] = arma(d[k], k, tex));
   })());
 // piedra de los templos (solo Palenque la usa)
@@ -366,6 +367,8 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {detalle && lugar === 'silla' && <Teleferico s={s} t={t} x={avance} />}
       {detalle && lugar === 'tequila' && <Agaves s={s} />}
       {detalle && lugar === 'barrancas' && <Chepe s={s} x={avance} />}
+      {detalle && lugar === 'orizaba' && <DesdeElMar t={t} x={avance} />}
+      {detalle && lugar === 'nevado' && piedra && <Ofrendas s={s} t={t} nube={nubeTex} piedra={piedra} />}
       {/* la fumarola del Popocatépetl, siempre encendida */}
       {lugar === 'popo' && <Ceniza t={t * 0.7} desde={s.punto(0.541, 0.487)} o={0.3} />}
       {nubeTex &&
@@ -416,6 +419,7 @@ export const camaraLugar = (q: Parada, x: number) => {
     return { pos, mira: b.clone().add(new THREE.Vector3(d.x * 0.5, 0.25, d.z * 0.5)) };
   }
   if (q.detalle && q.k === 'barrancas') return camaraChepe(s, x);
+  if (q.detalle && q.k === 'orizaba') return camaraMar(x);
   const [u, v, h, dx, dy, dz] = TOMAS_LUGAR[q.k][q.toma];
   const mira = s.punto(u, v);
   mira.y += h;
@@ -439,7 +443,7 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   orizaba: [[0.5, 0.5, -1.2, -6, 3.4, 12], [0.5, 0.5, 0, 3, 2.8, 4.6], [0.5, 0.5, -1.4, 10, 2, -7]],
   tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7], [0.78, 0.22, 0.75, 2.2, 0.12, -1.85]],
   barrancas: [[0.6, 0.6, 0, -2, 8, 11], [0.62, 0.45, 0, -3, 3.8, 6], [0.55, 0.72, 0, 4, 4, 6]],
-  nevado: [[0.5, 0.49, -0.4, -4, 4.6, 11], [0.49, 0.485, 0, 1.5, 3.6, 4.6], [0.5, 0.49, -0.8, 9, 2.4, 6]],
+  nevado: [[0.5, 0.49, -0.4, -4, 4.6, 11], [0.49, 0.485, 0, 1.5, 3.6, 4.6], [0.5, 0.49, -0.8, 9, 2.4, 6], [0.488, 0.515, 0.12, 0.4, 1.7, 2.3]],
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
   tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7]],
 };
