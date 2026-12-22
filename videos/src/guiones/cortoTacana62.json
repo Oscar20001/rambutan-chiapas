@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana62",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "eos.org Popocatepetl: ~5,400 m, active again since late 1994, traffic light alert since 1998, Don Goyo; nmas.com.mx: monte que humea, crater up to 900 m",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Al volcán Popocatépetl la gente le tiene un apodo. [pause] ¿Cómo le dicen de cariño? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Don Goyo! [amazed] Así lo llaman en los pueblos cercanos.",
+    "[warm] Despertó en mil novecientos noventa y cuatro. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

@@ -291,6 +291,13 @@ S["cortoTacana55"] = lambda: corto("amb:selva", None, "jade", 2, [*CUENTA()])
 S["cortoTacana56"] = lambda: corto("amb:selva", None, "doce", 2, [*CUENTA()])
 S["cortoTacana57"] = lambda: corto("amb:viento", None, "cuatro", 2, [*CUENTA()])
 S["cortoTacana58"] = lambda: corto("amb:viento", None, "ochenta", 2, [*CUENTA()])
+# México desde el cielo: las palabras clave salen de voz_local/mexico.py
+MEX = json.load(open("/home/user/rambutan-chiapas/videos/voz_local/mexico_sfx.json"))
+def mexico(cues):
+    golpes = [IMP, TAM, BRI, TAM, IMP, BRI]
+    return cielo(cues[0], [golpes[i](*c) for i, c in enumerate(cues[1:])])
+for id_, c_ in MEX.items():
+    S[id_] = (lambda c_=c_: mexico(c_)) if id_.startswith("mexico") else (lambda c_=c_: corto("amb:viento", None, c_, 2, [*CUENTA()]))
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

@@ -1,0 +1,22 @@
+{
+  "id": "mexico2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "eos.org Popocatepetl: ~5,400 m, active again since late 1994, traffic light alert since 1998, Don Goyo; nmas.com.mx: monte que humea, crater up to 900 m",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[mysterious] Este volcán lleva más de treinta años echando humo. [pause] Y millones de personas viven cerca.",
+    "[excited] Es el Popocatépetl. En náhuatl, su nombre quiere decir: monte que humea.",
+    "[amazed] Mide unos cinco mil cuatrocientos metros. Es el segundo más alto de México.",
+    "[curious] Su cráter llega a medir novecientos metros de ancho.",
+    "[serious] Durmió durante décadas, y despertó a fines de mil novecientos noventa y cuatro.",
+    "[serious] Por eso lo vigilan día y noche, y un semáforo de colores avisa del peligro.",
+    "[warm] La gente de los pueblos le dice, con cariño, Don Goyo.",
+    "[warm] Nosotros también vivimos junto a un volcán, el Tacaná. En esa tierra crece nuestro rambután.",
+    "[curious] ¿Lo has visto echar humo? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte dos de seis. Y mañana: la montaña más alta de México.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

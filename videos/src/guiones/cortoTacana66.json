@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana66",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx volcan de tequila: 2,920 m, volcanic neck, blue agave, agave landscape UNESCO 2006; en.wikipedia.org Tequila_Volcano: ~200,000 years dormant",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] El volcán de Tequila tiene una torre de roca en la cima. [pause] ¿De qué está hecha? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De lava! [amazed] Se endureció adentro del volcán.",
+    "[warm] Lleva unos doscientos mil años dormido. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

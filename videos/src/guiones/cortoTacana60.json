@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana60",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Cerro_de_la_Silla: 1,820 m, four peaks, cable car opened and closed 2 June 1961 after an accident, natural monument 1991",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] El Cerro de la Silla estrenó un teleférico. [pause] ¿Cuánto tiempo funcionó? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Un solo día! [serious] Hubo un accidente, y no volvió a abrir.",
+    "[warm] Fue en Monterrey, en mil novecientos sesenta y uno. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

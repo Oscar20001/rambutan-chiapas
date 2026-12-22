@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana67",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx barrancas del cobre: Urique 1,879 m, deeper than the Grand Canyon, copper mines, Chepe train Chihuahua-Pacific, Divisadero",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En México hay un cañón más hondo que el Gran Cañón del Colorado. [pause] ¿En qué estado está? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En Chihuahua! [amazed] Son las Barrancas del Cobre.",
+    "[warm] La más honda mide mil ochocientos setenta y nueve metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

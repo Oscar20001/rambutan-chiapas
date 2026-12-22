@@ -1,3 +1,4 @@
+import mexico from './guiones/mexico_episodios.json';
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -3399,6 +3400,8 @@ export const EPISODIOS: Episodio[] = [
       { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
+  // índices 95-112 · México desde el cielo (6 partes y cortos 59-70): los escribe voz_local/mexico.py
+  ...(mexico as Episodio[]),
 ];
 
 // los episodios de lugares reales esperan a que carguen el relieve y la foto de satélite

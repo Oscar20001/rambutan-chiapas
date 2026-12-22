@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana61",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "eos.org Popocatepetl: ~5,400 m, active again since late 1994, traffic light alert since 1998, Don Goyo; nmas.com.mx: monte que humea, crater up to 900 m",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En náhuatl, el nombre de este volcán dice lo que hace. [pause] ¿Qué quiere decir Popocatépetl? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Monte que humea! [amazed] Y sigue echando humo.",
+    "[warm] Mide unos cinco mil cuatrocientos metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

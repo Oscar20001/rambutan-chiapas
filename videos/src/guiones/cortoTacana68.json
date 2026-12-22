@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana68",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx barrancas del cobre: Urique 1,879 m, deeper than the Grand Canyon, copper mines, Chepe train Chihuahua-Pacific, Divisadero",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Un tren famoso cruza las Barrancas del Cobre. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El Chepe! [amazed] Va de Chihuahua hasta el Pacífico.",
+    "[warm] En la estación Divisadero te asomas al abismo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

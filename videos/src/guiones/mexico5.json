@@ -1,0 +1,22 @@
+{
+  "id": "mexico5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx barrancas del cobre: Urique 1,879 m, deeper than the Grand Canyon, copper mines, Chepe train Chihuahua-Pacific, Divisadero",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[mysterious] En el norte de México hay un cañón todavía más hondo que el Gran Cañón del Colorado.",
+    "[excited] Son las Barrancas del Cobre, en la sierra de Chihuahua.",
+    "[amazed] La más honda es la de Urique: mil ochocientos setenta y nueve metros.",
+    "[curious] No es una sola: son muchas barrancas unidas, como un laberinto de piedra.",
+    "[serious] Su nombre viene de las minas de cobre que hubo ahí.",
+    "[excited] Un tren cruza la sierra: es el famoso Chepe, que baja hasta el Pacífico.",
+    "[amazed] En la estación Divisadero, los viajeros se asoman al abismo.",
+    "[warm] Allá la sierra es fría. En cambio, nuestro rambután quiere calor, y por eso crece en Chiapas.",
+    "[curious] ¿Te subirías a ese tren? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte cinco de seis. Y mañana: dos lagunas adentro de un volcán.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

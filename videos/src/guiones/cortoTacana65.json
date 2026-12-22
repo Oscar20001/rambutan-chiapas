@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana65",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx volcan de tequila: 2,920 m, volcanic neck, blue agave, agave landscape UNESCO 2006; en.wikipedia.org Tequila_Volcano: ~200,000 years dormant",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este volcán de Jalisco se llama igual que una bebida. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Tequila! [amazed] A sus pies crece el agave azul.",
+    "[warm] Mide dos mil novecientos veinte metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

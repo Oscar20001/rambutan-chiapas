@@ -1,0 +1,176 @@
+{
+ "mexico1": [
+  "silla",
+  [
+   "silla",
+   1
+  ],
+  [
+   "mil",
+   2
+  ],
+  [
+   "cuatro",
+   3
+  ],
+  [
+   "teleférico",
+   4
+  ],
+  [
+   "accidente",
+   5
+  ],
+  [
+   "monumento",
+   6
+  ]
+ ],
+ "mexico2": [
+  "volcán",
+  [
+   "popocatépetl",
+   1
+  ],
+  [
+   "cinco",
+   2
+  ],
+  [
+   "novecientos",
+   3
+  ],
+  [
+   "despertó",
+   4
+  ],
+  [
+   "semáforo",
+   5
+  ],
+  [
+   "goyo",
+   6
+  ]
+ ],
+ "mexico3": [
+  "montaña",
+  [
+   "orizaba",
+   1
+  ],
+  [
+   "cinco",
+   2
+  ],
+  [
+   "estrella",
+   3
+  ],
+  [
+   "barcos",
+   4
+  ],
+  [
+   "erupción",
+   5
+  ],
+  [
+   "hielo",
+   6
+  ]
+ ],
+ "mexico4": [
+  "volcán",
+  [
+   "tequila",
+   1
+  ],
+  [
+   "dos",
+   2
+  ],
+  [
+   "torre",
+   3
+  ],
+  [
+   "doscientos",
+   4
+  ],
+  [
+   "agave",
+   5
+  ],
+  [
+   "patrimonio",
+   6
+  ]
+ ],
+ "mexico5": [
+  "cañón",
+  [
+   "barrancas",
+   1
+  ],
+  [
+   "urique",
+   2
+  ],
+  [
+   "laberinto",
+   3
+  ],
+  [
+   "minas",
+   4
+  ],
+  [
+   "chepe",
+   5
+  ],
+  [
+   "abismo",
+   6
+  ]
+ ],
+ "mexico6": [
+  "volcán",
+  [
+   "nevado",
+   1
+  ],
+  [
+   "cuatro",
+   2
+  ],
+  [
+   "ofrendas",
+   3
+  ],
+  [
+   "trece",
+   4
+  ],
+  [
+   "tláloc",
+   5
+  ],
+  [
+   "pueblos",
+   6
+  ]
+ ],
+ "cortoTacana59": "monterrey",
+ "cortoTacana60": "solo",
+ "cortoTacana61": "monte",
+ "cortoTacana62": "goyo",
+ "cortoTacana63": "orizaba",
+ "cortoTacana64": "estrella",
+ "cortoTacana65": "tequila",
+ "cortoTacana66": "lava",
+ "cortoTacana67": "chihuahua",
+ "cortoTacana68": "chepe",
+ "cortoTacana69": "sol",
+ "cortoTacana70": "tláloc"
+}

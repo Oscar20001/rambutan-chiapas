@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana63",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Pico_de_Orizaba: 5,636 m, highest volcano in North America, third peak, last eruption 1846, Star Mountain, glaciers, seen from ships near Veracruz",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Esta es la montaña más alta de todo México. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Pico de Orizaba! [amazed] Y también es un volcán.",
+    "[warm] Mide cinco mil seiscientos treinta y seis metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

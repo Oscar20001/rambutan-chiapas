@@ -1,0 +1,22 @@
+{
+  "id": "mexico3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Pico_de_Orizaba: 5,636 m, highest volcano in North America, third peak, last eruption 1846, Star Mountain, glaciers, seen from ships near Veracruz",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[amazed] Esta es la montaña más alta de todo México. [pause] Y también es un volcán.",
+    "[excited] Es el Pico de Orizaba, entre Puebla y Veracruz.",
+    "[amazed] Mide cinco mil seiscientos treinta y seis metros. Es el volcán más alto de Norteamérica.",
+    "[mysterious] En náhuatl le dicen el cerro de la estrella.",
+    "[curious] Los barcos que llegan al puerto de Veracruz lo alcanzan a ver desde el mar.",
+    "[serious] Su última erupción fue en mil ochocientos cuarenta y seis. Desde entonces, duerme.",
+    "[serious] En su cima todavía queda hielo todo el año.",
+    "[warm] Del hielo pasamos al calor: en el Soconusco, nuestro rambután crece con sol y mucha lluvia.",
+    "[curious] ¿Te animarías a subir? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte tres de seis. Y mañana: el volcán que tiene nombre de bebida.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

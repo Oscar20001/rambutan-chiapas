@@ -1,0 +1,22 @@
+{
+  "id": "mexico1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Cerro_de_la_Silla: 1,820 m, four peaks, cable car opened and closed 2 June 1961 after an accident, natural monument 1991",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este cerro tiene forma de silla de montar. [pause] ¿Ya sabes cuál es?",
+    "[excited] Es el Cerro de la Silla, el guardián de la ciudad de Monterrey.",
+    "[amazed] Su punto más alto está a mil ochocientos veinte metros sobre el mar.",
+    "[serious] Tiene cuatro picos: Norte, Sur, Antena y La Virgen.",
+    "[mysterious] En mil novecientos sesenta y uno estrenó un teleférico… que funcionó un solo día.",
+    "[serious] Hubo un accidente, y nunca volvió a abrir. Arriba todavía queda la estación.",
+    "[warm] Desde mil novecientos noventa y uno, es monumento natural de México.",
+    "[warm] Si vives en Monterrey, te cuento algo: al otro extremo del país, en Chiapas, crece nuestro rambután.",
+    "[curious] ¿Ya lo subiste? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte uno de seis. Y mañana: el volcán que echa humo.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

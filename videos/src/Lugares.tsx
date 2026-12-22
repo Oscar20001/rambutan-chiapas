@@ -362,6 +362,8 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {lugar === 'palenque' && piedra && mascara && <MascaraJade t={t} piedra={piedra} />}
       {lugar === 'chichon' && vapor > 0 && <Ceniza t={t * 0.6} desde={s.punto(0.482, 0.495).add(new THREE.Vector3(0, 0.05, 0))} o={vapor * 0.22} />}
       {lugar === 'chichon' && <Ceniza t={t} desde={s.punto(0.482, 0.495)} o={ceniza} />}
+      {/* la fumarola del Popocatépetl, siempre encendida */}
+      {lugar === 'popo' && <Ceniza t={t * 0.7} desde={s.punto(0.541, 0.487)} o={0.3} />}
       {nubeTex &&
         bruma.map((q, i) => (
           <sprite key={i} position={[((q.x + t * 0.12 + LADO * 0.6) % (LADO * 1.2)) - LADO * 0.6, q.y, q.z]} scale={[q.s * 1.5, q.s * 0.8, 1]}>
@@ -427,7 +429,7 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   aguaazul: [[0.42, 0.32, 0, 0.5, 9, 9.5], [0.4, 0.28, 0, -2.2, 4.4, 5.6], [0.47, 0.5, 0, 2, 3.6, 4.6], [0.66, 0.38, 0, 2, 4.2, 5]],
   montebello: [[0.6, 0.6, 0, 0, 10, 11], [0.52, 0.56, 0, -2.6, 4.2, 5.6], [0.68, 0.8, 0, -3, 4.6, 6], [0.8, 0.55, 0, 2.4, 4, 5]],
   yaxchilan: [[0.46, 0.62, 0, 0, 11, 11], [0.4, 0.66, 0, -3.6, 5, 7], [0.48, 0.55, 0, 1, 6, 8.5], [0.47, 0.56, 0.8, 1.2, 1.3, 4.8], [0.47, 0.56, 1.1, -1, 0.7, 3.3]],
-  silla: [[0.5, 0.52, 0.4, -9, 3.6, -10], [0.5, 0.52, 0.2, -5, 3.4, 6.5], [0.45, 0.28, 0, -2, 5, -9]],
+  silla: [[0.5, 0.5, -1, 0, 0.6, -12], [0.5, 0.5, -1, -10, 1, -7], [0.5, 0.5, -1, 10, 1, -7]],
   popo: [[0.5, 0.5, -1.2, -6, 3.6, 12], [0.53, 0.5, 0, 3, 3, 4.6], [0.5, 0.5, -1.4, 11, 2, 6]],
   orizaba: [[0.5, 0.5, -1.2, -6, 3.4, 12], [0.5, 0.5, 0, 3, 2.8, 4.6], [0.5, 0.5, -1.4, 10, 2, -7]],
   tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7]],

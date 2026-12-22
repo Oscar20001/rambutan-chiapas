@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana59",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Cerro_de_la_Silla: 1,820 m, four peaks, cable car opened and closed 2 June 1961 after an accident, natural monument 1991",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este cerro tiene forma de silla de montar. [pause] ¿Qué ciudad de México vive a sus pies? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Monterrey! [amazed] Es el Cerro de la Silla.",
+    "[warm] Su pico más alto llega a mil ochocientos veinte metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

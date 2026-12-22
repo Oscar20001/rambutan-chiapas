@@ -1,0 +1,22 @@
+{
+  "id": "mexico4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx volcan de tequila: 2,920 m, volcanic neck, blue agave, agave landscape UNESCO 2006; en.wikipedia.org Tequila_Volcano: ~200,000 years dormant",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En México hay un volcán que se llama igual que una bebida muy famosa. [pause] ¿Cuál es?",
+    "[excited] ¡El volcán de Tequila! Está en Jalisco.",
+    "[amazed] Mide dos mil novecientos veinte metros sobre el mar.",
+    "[mysterious] En su cima sobresale una torre de roca: es lava que se endureció adentro del volcán.",
+    "[serious] Lleva unos doscientos mil años dormido.",
+    "[warm] Sus erupciones dejaron una tierra muy fértil, y ahí crece el agave azul.",
+    "[amazed] Desde el año dos mil seis, ese paisaje de agaves es Patrimonio Mundial.",
+    "[warm] Cada tierra tiene su tesoro. El de la nuestra, en Tuxtla Chico, Chiapas, es el rambután.",
+    "[curious] ¿Ya conoces Tequila? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte cuatro de seis. Y mañana: los cañones gigantes del norte.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}
