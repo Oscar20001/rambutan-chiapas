@@ -1129,8 +1129,39 @@ const Pinos: React.FC<{ puntos: [number, number, number, number][] }> = ({ punto
   );
 };
 
-const estucoMat = new THREE.MeshStandardMaterial({ color: '#e8dccb', roughness: 0.85 });
-const rojoMat = new THREE.MeshStandardMaterial({ color: '#a8321e', roughness: 0.8 });
+// estuco viejo: manchas de lluvia, desgaste y hiladas de piedra que se asoman
+const conEstuco = (m: THREE.MeshStandardMaterial) => {
+  m.onBeforeCompile = (sh) => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vE;\nvarying vec3 vF;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvE = (modelMatrix * vec4(position, 1.0)).xyz;\nvF = normalize(mat3(modelMatrix) * normal);');
+    sh.fragmentShader = sh.fragmentShader
+      .replace(
+        '#include <common>',
+        `#include <common>
+varying vec3 vE; varying vec3 vF;
+float hE(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float nE(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hE(i), hE(i+vec2(1.0,0.0)), f.x), mix(hE(i+vec2(0.0,1.0)), hE(i+vec2(1.0,1.0)), f.x), f.y); }`,
+      )
+      .replace(
+        '#include <color_fragment>',
+        `#include <color_fragment>
+{ vec3 w = abs(vF);
+  vec2 q = w.y > 0.6 ? vE.xz : (w.x > w.z ? vE.zy : vE.xy);
+  float mancha = nE(q * 0.9) * 0.5 + nE(q * 2.7) * 0.3 + nE(q * 9.0) * 0.2;
+  float chorreo = w.y > 0.6 ? 0.0 : smoothstep(0.45, 0.8, nE(vec2(q.x * 3.2, q.y * 0.35)));
+  float gasto = smoothstep(0.52, 0.66, nE(q * 1.4 + 7.0) * 0.6 + nE(q * 5.0) * 0.4);
+  vec2 h = vec2(q.x * 1.7 + 0.5 * mod(floor(q.y * 3.4), 2.0), q.y * 3.4);
+  vec2 j = abs(fract(h) - 0.5);
+  float junta = smoothstep(0.42, 0.49, max(j.x * 0.98, j.y));
+  vec3 piedra = vec3(0.34, 0.30, 0.24) * (0.75 + 0.5 * hE(floor(h))) * (1.0 - 0.6 * junta) * (0.7 + 0.6 * nE(q * 14.0));
+  diffuseColor.rgb *= (0.62 + 0.55 * mancha) * (1.0 - 0.38 * chorreo);
+  diffuseColor.rgb = mix(diffuseColor.rgb, piedra, gasto * 0.85); }`,
+      );
+  };
+  m.customProgramCacheKey = () => 'estuco';
+  return m;
+};
+const estucoMat = conEstuco(new THREE.MeshStandardMaterial({ color: '#e2d3bc', roughness: 0.95, envMapIntensity: 0.3 }));
+const rojoMat = conEstuco(new THREE.MeshStandardMaterial({ color: '#a03a26', roughness: 0.9, envMapIntensity: 0.3 }));
 const ruinaMat = new THREE.MeshStandardMaterial({ color: '#8a8476', roughness: 1 });
 const musgoMat = new THREE.MeshStandardMaterial({ color: '#5a6a3a', roughness: 1 });
 const quemadoMat = new THREE.MeshStandardMaterial({ color: '#2a2420', roughness: 1 });
@@ -1155,9 +1186,36 @@ const Templo: React.FC<{ position: [number, number, number]; base?: number; piso
         );
       })}
       {/* escalinata */}
-      <mesh position={[0, (alto * n) / 2, base / 2 - 0.2]} rotation={[Math.atan2(alto * n, base * 0.45), 0, 0]} material={ruina ? ruinaMat : quemado > 0.5 ? quemadoMat : rojoMat} castShadow>
-        <boxGeometry args={[base * 0.22, 0.25, Math.hypot(alto * n, base * 0.45)]} />
-      </mesh>
+      {ruina ? (
+        <mesh position={[0, (alto * n) / 2, base / 2 - 0.2]} rotation={[Math.atan2(alto * n, base * 0.45), 0, 0]} material={ruinaMat} castShadow>
+          <boxGeometry args={[base * 0.22, 0.25, Math.hypot(alto * n, base * 0.45)]} />
+        </mesh>
+      ) : (
+        <>
+          {/* peldaños de verdad, con una alfarda a cada lado */}
+          {Array.from({ length: n * 5 }, (_, i) => {
+            const h = (alto * n * (i + 1)) / (n * 5);
+            const z = base / 2 + 0.12 + base * 0.09 * (1 - (h - alto * 0.2) / alto); // sigue la línea de las orillas de cada cuerpo
+            return (
+              <mesh key={i} position={[0, h - alto * 0.1, z - 0.5]} material={quemado > 0.5 ? quemadoMat : estucoMat} castShadow receiveShadow>
+                <boxGeometry args={[base * 0.2, alto * 0.2, 1]} />
+              </mesh>
+            );
+          })}
+          {[-1, 1].map((l) => (
+            <mesh key={l} position={[l * base * 0.12, (alto * n) / 2, base / 2 + 0.05 + base * 0.09 * (1 - n / 2)]} rotation={[Math.atan2(alto, base * 0.09), 0, 0]} material={quemado > 0.5 ? quemadoMat : rojoMat} castShadow receiveShadow>
+              <boxGeometry args={[base * 0.045, 0.45, n * Math.hypot(alto, base * 0.09)]} />
+            </mesh>
+          ))}
+          {/* cornisa roja en el borde de cada cuerpo */}
+          {!redondo &&
+            Array.from({ length: n }, (_, i) => (
+              <mesh key={`c${i}`} position={[0, alto * (i + 1) - 0.09, 0]} material={quemado > 0.5 ? quemadoMat : rojoMat} castShadow>
+                <boxGeometry args={[base * (1 - i * 0.18) + 0.12, 0.17, base * (1 - i * 0.18) + 0.12]} />
+              </mesh>
+            ))}
+        </>
+      )}
       {!ruina && (
         <group position={[0, alto * n, 0]}>
           <mesh position={[0, 0.9, 0]} material={quemado > 0.5 ? quemadoMat : rojoMat} castShadow>

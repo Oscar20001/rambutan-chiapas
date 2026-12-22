@@ -1,4 +1,5 @@
-import { Modelo } from './ModelosReales';
+import { Modelo, Tronco } from './ModelosReales';
+import { hojaGeo, hojaMat } from './Racimo';
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -254,28 +255,61 @@ export const Milpa: React.FC<{ centro: [number, number]; ancho: number; fondo: n
 const troncoMat = new THREE.MeshStandardMaterial({ color: '#5a4630', roughness: 0.95 });
 const copaMat = conViento(new THREE.MeshStandardMaterial({ map: hojaTex, color: '#c8e0a0', roughness: 0.85 }), 0.03, 'hoja', 1.1);
 const COLORES_MAZORCA = ['#d8b03a', '#c98a2a', '#9a4a2a', '#a8b04a', '#b8702a'];
+// mazorca con sus surcos y punta
+const mazorcaGeo = (() => {
+  const g = new THREE.SphereGeometry(1, 40, 24);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+    const a = Math.atan2(z, x);
+    const surco = 1 + 0.07 * Math.cos(a * 10) + 0.012 * Math.sin(y * 23 + a * 5);
+    const punta = y < 0 ? 1 - 0.28 * y * y : 1;
+    p.setXYZ(i, x * 0.055 * surco * punta, y * (y < 0 ? 0.14 : 0.11), z * 0.055 * surco * punta);
+  }
+  g.computeVertexNormals();
+  return g;
+})();
+// copa de hojas grandes que cuelgan (las del cacao miden unos 30 cm); una sola malla compartida por todos los árboles
+const copaCacao = (() => {
+  const n = 420;
+  const m = new THREE.InstancedMesh(hojaGeo, hojaMat, n);
+  const o = new THREE.Object3D();
+  const arriba = new THREE.Vector3(0, 1, 0);
+  const giro = new THREE.Quaternion();
+  for (let i = 0; i < n; i++) {
+    const a = rnd(i * 1.3) * 6.283;
+    const r = 0.25 + Math.sqrt(rnd(i * 2.9)) * 1.5;
+    const y = 2.35 + (1 - (r / 1.9) ** 2) * (0.25 + rnd(i * 4.1) * 1.25);
+    const fuera = new THREE.Vector3(Math.cos(a) * (0.5 + rnd(i * 5.3)), -0.5 - rnd(i * 6.7) * 0.7, Math.sin(a) * (0.5 + rnd(i * 7.9))).normalize();
+    o.position.set(Math.cos(a) * r, y, Math.sin(a) * r);
+    o.quaternion.setFromUnitVectors(arriba, fuera).premultiply(giro.setFromAxisAngle(fuera, rnd(i * 8.3) * 6.283));
+    o.scale.setScalar(0.2 + rnd(i * 9.1) * 0.12);
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+    const nueva = rnd(i * 10.7) < 0.08; // los brotes del cacao son rojizos
+    m.setColorAt(i, new THREE.Color().setHSL(nueva ? 0.06 : 0.25 + rnd(i * 3.7) * 0.06, 0.45, 0.2 + rnd(i * 11.3) * 0.16));
+  }
+  return m;
+})();
 export const ArbolCacao: React.FC<{ position: [number, number, number]; semilla: number; escala?: number }> = ({ position, semilla, escala = 1 }) => (
   <group position={position} scale={escala} rotation={[0, semilla, 0]}>
-    <mesh position={[0, 1, 0]} material={troncoMat} castShadow>
-      <cylinderGeometry args={[0.09, 0.13, 2, 8]} />
-    </mesh>
+    <group position={[0, 1.05, 0]}>
+      <Tronco alto={2.1} arriba={0.09} abajo={0.12} />
+    </group>
     {[0, 2.1, 4.2].map((a, i) => (
-      <mesh key={i} position={[Math.cos(a) * 0.45, 2.15, Math.sin(a) * 0.45]} rotation={[Math.sin(a) * 0.8, 0, -Math.cos(a) * 0.8]} material={troncoMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.07, 1.2, 6]} />
-      </mesh>
+      <group key={i} position={[Math.cos(a) * 0.03, 1.8, Math.sin(a) * 0.03]} rotation={[Math.sin(a) * 0.8, 0, -Math.cos(a) * 0.8]}>
+        <mesh position={[0, 0.65, 0]} material={troncoMat} castShadow>
+          <cylinderGeometry args={[0.03, 0.065, 1.3, 8]} />
+        </mesh>
+      </group>
     ))}
-    {Array.from({ length: 8 }, (_, j) => (
-      <mesh key={j} position={[Math.cos(j * 2.4 + semilla) * 1.0, 2.9 + Math.sin(j * 1.7) * 0.35, Math.sin(j * 2.4 + semilla) * 1.0]} material={copaMat} castShadow>
-        <icosahedronGeometry args={[0.85 + rnd(semilla * 9 + j) * 0.35, 2]} />
-      </mesh>
-    ))}
+    <instancedMesh args={[hojaGeo, hojaMat, copaCacao.count]} instanceMatrix={copaCacao.instanceMatrix} instanceColor={copaCacao.instanceColor} castShadow receiveShadow frustumCulled={false} />
     {Array.from({ length: 7 }, (_, j) => {
       const a = j * 2.2 + semilla;
       const y = 0.6 + rnd(semilla * 3 + j) * 1.3;
       return (
-        <mesh key={j} position={[Math.cos(a) * 0.14, y, Math.sin(a) * 0.14]} rotation={[0, -a, 0.15]} scale={[0.05, 0.11, 0.05]} castShadow>
-          <sphereGeometry args={[1, 12, 10]} />
-          <meshStandardMaterial color={COLORES_MAZORCA[Math.floor(rnd(semilla * 5 + j) * COLORES_MAZORCA.length)]} roughness={0.55} />
+        <mesh key={j} geometry={mazorcaGeo} position={[Math.cos(a) * 0.16, y, Math.sin(a) * 0.16]} rotation={[0, -a, 0.15]} castShadow>
+          <meshStandardMaterial color={COLORES_MAZORCA[Math.floor(rnd(semilla * 5 + j) * COLORES_MAZORCA.length)]} roughness={0.6} />
         </mesh>
       );
     })}

@@ -7,7 +7,7 @@ from PIL import Image
 LUGARES = {  # lat, lon, km de lado
     "chichon": (17.360, -93.228, 11), "sumidero": (16.835, -93.085, 16), "palenque": (17.484, -92.046, 9),
     "aguaazul": (17.258, -92.115, 9), "montebello": (16.115, -91.700, 11), "yaxchilan": (16.899, -90.967, 11),
-    "tacana": (15.128, -92.108, 12),
+    "tacana": (15.128, -92.108, 12), "almolonga": (14.495, -90.748, 13),
 }
 Z, N = 13, 240
 cache = {}

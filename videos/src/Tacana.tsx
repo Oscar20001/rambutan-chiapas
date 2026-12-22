@@ -2027,9 +2027,10 @@ export const EPISODIOS: Episodio[] = [
   },
   // parte 15 (final): Iximché capital, el Soconusco provincia, la muerte de Alvarado y la petición de Cervantes (cambia de mundo por línea)
   {
-    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [0, 5, 9, 6, 4, 5, 6, 7, 8, 9, 9, 0],
-    mundos: ['final', 'iximche', 'iximche', null, 'ruta', 'final', 'final', 'final', 'final', 'final', null, null, null],
+    orden: [18, 18, 19, 19, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [0, 5, 9, 6, 6, 5, 6, 7, 8, 9, 9, 0],
+    lugares: [null, null, { k: 'almolonga', toma: 0 }, { k: 'tacana', toma: 0 }],
+    mundos: ['final', 'iximche', null, null, null, 'final', 'final', 'final', 'final', 'final', null, null, null],
     rotulos: [
       { l: 0, w: 'quijote', texto: '📖 EL AUTOR DEL QUIJOTE', big: true, color: '#ffd84d' },
       { l: 0, w: 'gobernar', texto: '¿QUISO GOBERNAR EL SOCONUSCO? 🤔', fondo: '#9b1c23', fila: 2 },
