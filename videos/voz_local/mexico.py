@@ -110,19 +110,23 @@ CORTOS = [
 CAM = [(0, 1), (1, 1), (0, -1), (2, 1), (1, -1), (2, -1), (0, 1), None, (1, 1), (0, -1)]
 eps, sfx = [], {}
 def guarda(id_, fuentes, lineas): json.dump({"id": id_, "voz": "", "modelo": "chatterbox", "fuentes": [fuentes, RELIEVE], "lineas": lineas}, open(f"src/guiones/{id_}.json", "w"), ensure_ascii=False, indent=2)
+# lo que nombra la voz, línea por línea: teleférico (silla), agaves (tequila) y el Chepe (barrancas)
+DET = {("silla", 4): (3, 1), ("silla", 5): (4, 1), ("tequila", 5): (3, 1), ("tequila", 6): (3, -1), ("barrancas", 5): (0, 1), ("barrancas", 8): (0, 1)}
+DETC = {60: {0: (3, 1), 2: (4, 1), 3: (3, -1)}, 65: {2: (3, 1)}, 68: {0: (0, 1), 2: (0, 1)}}
+def con(k, c, det): return {**parada(k, det), "detalle": True} if det else parada(k, c)
 def parada(k, c): return None if c is None else {"k": k, "toma": c[0], **({"giro": -1} if c[1] < 0 else {})}
 for n, (k, f, li, ram, preg, man, rot, rman, cues, rram) in enumerate(PARTES, 1):
     nueve = f"[warm] Esta es la parte {NUM[n]} de seis. Y mañana: {man}" if man else "[warm] Esta es la parte seis, la última de México desde el cielo."
     guarda(f"mexico{n}", f, [*li, ram, preg, nueve, LARGO])
     r = [*rot, B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), S(7, "crece" if n not in (4,) else "tuxtla", rram, VERDE), B(8, "comentarios", "CUÉNTAME 👇", fila=2), B(9, "parte", f"PARTE {n} DE 6")]
     if rman: r.append(S(9, "mañana", "MAÑANA: " + rman))
-    eps.append({"orden": [19] * 7 + [18, 19, 19, 11], "tomas": [0, 1, 2, 3, 4, 5, 6, 9, 8, 9], "lugares": [parada(k, c) for c in CAM], "rotulos": r})
+    eps.append({"orden": [19] * 7 + [18, 19, 19, 11], "tomas": [0, 1, 2, 3, 4, 5, 6, 9, 8, 9], "lugares": [con(k, c, DET.get((k, i))) for i, c in enumerate(CAM)], "rotulos": r})
     sfx[f"mexico{n}"] = cues
 for n, (k, q, rq, a, ra, d, rd) in enumerate(CORTOS, 59):
     id_ = f"cortoTacana{n}"
     guarda(id_, next(p[1] for p in PARTES if p[0] == k), [f"[curious] {q} Tienes tres segundos.", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste? Cuéntame en los comentarios.", RAMB[n % 2], BREVE])
     cam = [(0, 1), (1, 1), (2, 1), (0, -1)] if n % 2 else [(1, 1), (2, 1), (0, 1), (1, -1)]
-    eps.append({"orden": [19, 19, 19, 19, 18, 11], "tomas": [0, 1, 2, 3, 9], "lugares": [parada(k, c) for c in cam], "rotulos": [
+    eps.append({"orden": [19, 19, 19, 19, 18, 11], "tomas": [0, 1, 2, 3, 9], "lugares": [con(k, c, DETC.get(n, {}).get(i)) for i, c in enumerate(cam)], "rotulos": [
         B(0, *rq), {"l": 0, "w": "segundos", "texto": "⏱️ TIENES 3 SEGUNDOS", "fondo": ROJO, "fila": 3, "giro": 2},
         *[{"l": 1, "w": w, "texto": x, "big": True, "color": c, "fila": 2, "gigante": True} for w, x, c in (("tres", "3", "#fff"), ("dos", "2", "#fff"), ("uno", "1", "#ffb070"))],
         B(2, *ra), S(3, *rd, VERDE, 0), B(3, "comentarios", "¿LE ATINASTE? 👇", fila=2), B(4, "rambután", "🔴 NUESTRO RAMBUTÁN")]})

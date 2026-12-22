@@ -45,13 +45,13 @@
    },
    {
     "k": "silla",
-    "toma": 1,
-    "giro": -1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "silla",
-    "toma": 2,
-    "giro": -1
+    "toma": 4,
+    "detalle": true
    },
    {
     "k": "silla",
@@ -570,12 +570,14 @@
    },
    {
     "k": "tequila",
-    "toma": 2,
-    "giro": -1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "tequila",
-    "toma": 0
+    "toma": 3,
+    "giro": -1,
+    "detalle": true
    },
    null,
    {
@@ -741,8 +743,8 @@
    },
    {
     "k": "barrancas",
-    "toma": 2,
-    "giro": -1
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "barrancas",
@@ -751,7 +753,8 @@
    null,
    {
     "k": "barrancas",
-    "toma": 1
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "barrancas",
@@ -1160,7 +1163,8 @@
   "lugares": [
    {
     "k": "silla",
-    "toma": 1
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "silla",
@@ -1168,12 +1172,14 @@
    },
    {
     "k": "silla",
-    "toma": 0
+    "toma": 4,
+    "detalle": true
    },
    {
     "k": "silla",
-    "toma": 1,
-    "giro": -1
+    "toma": 3,
+    "giro": -1,
+    "detalle": true
    }
   ],
   "rotulos": [
@@ -1713,7 +1719,8 @@
    },
    {
     "k": "tequila",
-    "toma": 2
+    "toma": 3,
+    "detalle": true
    },
    {
     "k": "tequila",
@@ -2032,7 +2039,8 @@
   "lugares": [
    {
     "k": "barrancas",
-    "toma": 1
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "barrancas",
@@ -2040,7 +2048,8 @@
    },
    {
     "k": "barrancas",
-    "toma": 0
+    "toma": 0,
+    "detalle": true
    },
    {
     "k": "barrancas",
