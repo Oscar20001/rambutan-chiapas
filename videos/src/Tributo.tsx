@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { Caballo, Montura } from './Caballos';
-import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda } from './Paisaje';
+import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda, tierraMat } from './Paisaje';
 import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra } from './Antiguos';
@@ -483,13 +483,17 @@ const LluviaGranos: React.FC<{ t: number; centro: [number, number, number]; n?: 
 
 // ---------- huellas hundidas en la tierra ----------
 /** huella con la orilla suave, el fondo oscuro y el borde levantado que agarra la luz */
-const huellaTex = (bota: boolean) =>
+type Pisada = 'caite' | 'bota' | 'casco';
+const huellaTex = (tipo: Pisada) =>
   lienzo(128, 256, (g) => {
+    const bota = tipo === 'bota';
     const dentro = (x: number, y: number) => {
       const u = (x / 128) * 2 - 1;
       const v = 1 - (y / 256) * 2; // v = 1 en la punta
       const d = bota
         ? Math.min(Math.hypot((u - 0.03) / 0.5, (v - 0.3) / 0.58) - 1, Math.max(Math.abs(u) / 0.36, Math.abs(v + 0.62) / 0.24) - 1)
+        : tipo === 'casco'
+        ? Math.max(Math.abs(Math.hypot(u / 0.62, (v - 0.05) / 0.68) - 1) / 0.24 - 1, v < -0.35 ? (0.34 - Math.abs(u)) * 4 : -1, (-0.62 - v) * 6) * 0.35
         : Math.abs(u) / (0.4 + 0.14 * Math.sin((v + 0.15) * 1.6)) - Math.sqrt(Math.max(0, 1 - Math.abs(v / 0.88) ** 5));
       const e = Math.min(1, Math.max(0, 0.5 - (d + (rnd(x * 1.9 + y * 5.3) - 0.5) * 0.1) * 2.2));
       return e * e * (3 - 2 * e);
@@ -510,8 +514,8 @@ const huellaTex = (bota: boolean) =>
       }
     g.putImageData(im, 0, 0);
   });
-const huellaMat = (bota: boolean) => new THREE.MeshStandardMaterial({ map: huellaTex(bota), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2 });
-const [caiteMat, botaMat] = [huellaMat(false), huellaMat(true)];
+const huellaMat = (tipo: Pisada) => new THREE.MeshStandardMaterial({ map: huellaTex(tipo), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2 });
+const [caiteMat, botaMat] = [huellaMat('caite'), huellaMat('bota')];
 const pisada = (ancho: number, largo: number) => new THREE.PlaneGeometry(ancho, largo).rotateX(-Math.PI / 2); // la punta mira a -z
 
 // ---------- camino con huellas ----------
@@ -521,6 +525,7 @@ const Huellas: React.FC<{ t: number; avance: number }> = ({ avance }) => {
   const n = 560;
   const m = useMemo(() => {
     const im = new THREE.InstancedMesh(huellaGeo, caiteMat, n);
+    im.renderOrder = 1; // encima de la tierra, que también es transparente
     im.receiveShadow = true;
     im.frustumCulled = false;
     return im;
@@ -547,20 +552,25 @@ const Huellas: React.FC<{ t: number; avance: number }> = ({ avance }) => {
 const caminoGeo = (() => {
   const pts = CAMINO.getSpacedPoints(160);
   const pos: number[] = [];
+  const uv: number[] = [];
   const idx: number[] = [];
+  const L = CAMINO.getLength();
   pts.forEach((p, i) => {
     const tg = CAMINO.getTangentAt(i / 160);
-    const nx = -tg.z * 1.6;
-    const nz = tg.x * 1.6;
+    const nx = -tg.z * 2.3;
+    const nz = tg.x * 2.3;
+    uv.push(-2.3, (i / 160 - 0.5) * L, 2.3, (i / 160 - 0.5) * L);
     pos.push(p.x - nx, 0.008, p.z - nz, p.x + nx, 0.008, p.z + nz);
     if (i) idx.push(i * 2 - 2, i * 2 - 1, i * 2, i * 2 - 1, i * 2 + 1, i * 2);
   });
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx);
   g.computeVertexNormals();
   return g;
 })();
+const caminoMat = tierraMat(4.6, CAMINO.getLength(), '#c49a6c', true);
 
 // montañas lejanas (la sierra) y la ciudad sobre el lago, en la bruma
 const sierraGeo = (() => {
@@ -699,15 +709,13 @@ const Nao: React.FC<{ position: [number, number, number]; t: number; escala?: nu
 
 // ---------- parte 9: la ruta de Alvarado (sin personas) ----------
 // huellas de herradura al galope por el camino
-const herraduraGeo = (() => {
-  const g = new THREE.RingGeometry(0.045, 0.07, 16, 1, -0.6, Math.PI + 1.2);
-  g.rotateX(-Math.PI / 2);
-  return g;
-})();
+const herraduraGeo = pisada(0.2, 0.24).rotateY(Math.PI); // la punta mira a +z
+const herraduraMat = huellaMat('casco');
 const Herraduras: React.FC<{ avance: number }> = ({ avance }) => {
   const n = 360;
   const m = useMemo(() => {
-    const im = new THREE.InstancedMesh(herraduraGeo, new THREE.MeshStandardMaterial({ color: '#2a1a0e', roughness: 1, side: THREE.DoubleSide }), n);
+    const im = new THREE.InstancedMesh(herraduraGeo, herraduraMat, n);
+    im.renderOrder = 1; // encima de la tierra, que también es transparente
     im.frustumCulled = false;
     return im;
   }, []);
@@ -721,7 +729,7 @@ const Herraduras: React.FC<{ avance: number }> = ({ avance }) => {
     const tg = CAMINO.getTangentAt(uu);
     const lado = (i % 2 ? 1 : -1) * 0.16 + ((zancada % 3) - 1) * 0.5;
     o.position.set(p.x - tg.z * lado, 0.021, p.z + tg.x * lado);
-    o.rotation.set(0, Math.atan2(tg.x, tg.z) + Math.PI, 0);
+    o.rotation.set(0, Math.atan2(tg.x, tg.z), 0);
     o.scale.setScalar(u < avance ? 1 : 0);
     o.updateMatrix();
     m.setMatrixAt(i, o.matrix);
@@ -1129,7 +1137,7 @@ const caiteGeo = pisada(0.15, 0.3).rotateY(Math.PI);
 const Caites: React.FC<{ centro: [number, number, number] }> = ({ centro }) => (
   <group position={centro}>
     {Array.from({ length: 26 }, (_, i) => (
-      <mesh key={i} geometry={caiteGeo} material={caiteMat} position={[(i % 2 ? 0.12 : -0.12) + Math.sin(i * 0.4) * 0.3, 0.022, -i * 0.38]} rotation={[0, Math.PI + Math.sin(i * 0.4) * 0.2, 0]} />
+      <mesh key={i} geometry={caiteGeo} material={caiteMat} renderOrder={1} position={[(i % 2 ? 0.12 : -0.12) + Math.sin(i * 0.4) * 0.3, 0.022, -i * 0.38]} rotation={[0, Math.PI + Math.sin(i * 0.4) * 0.2, 0]} />
     ))}
   </group>
 );
@@ -1621,9 +1629,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
           <Humo t={t} position={[-2, 0, 2]} n={10} color="#8a8070" />
           <Fuego t={t} position={[-2, 0, 2]} escala={0.5} n={6} luz={8} />
           {Array.from({ length: 24 }, (_, i) => (
-            <mesh key={i} geometry={herraduraGeo} position={[9 - i * 0.42, 0.022, 2.5 + Math.sin(i * 0.5) * 0.3 + (i % 2) * 0.18]} rotation={[0, -Math.PI / 2, 0]}>
-              <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
-            </mesh>
+            <mesh key={i} geometry={herraduraGeo} material={herraduraMat} renderOrder={1} position={[9 - i * 0.42, 0.022, 2.5 + Math.sin(i * 0.5) * 0.3 + (i % 2) * 0.18]} rotation={[0, -Math.PI / 2, 0]} />
           ))}
         </group>
       )}
@@ -1795,9 +1801,7 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
         <group position={[X - 3, 0, Z + 46]}>
           <Bandera t={t} position={[0, 1.6, 0]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />
           {Array.from({ length: 26 }, (_, i) => (
-            <mesh key={i} geometry={herraduraGeo} position={[3 + (i % 2) * 0.18, 0.022, 14 - i * 0.5]} rotation={[0, Math.PI, 0]}>
-              <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
-            </mesh>
+            <mesh key={i} geometry={herraduraGeo} material={herraduraMat} renderOrder={1} position={[3 + (i % 2) * 0.18, 0.022, 14 - i * 0.5]} rotation={[0, Math.PI, 0]} />
           ))}
         </group>
       )}
@@ -1979,8 +1983,8 @@ const HuellasCojo: React.FC<{ centro: [number, number, number]; n: number }> = (
       const z = -Math.floor(i / 2) * 1.05 - (i % 2) * 0.32;
       return (
         <group key={i} position={[(i % 2 ? 0.16 : -0.16), 0.021, z]}>
-          <mesh geometry={botaGeo} material={botaMat} scale={[i % 2 ? 1 : -1, 1, 1]} rotation={[0, (i % 2 ? -0.12 : 0.1) + (rnd(i * 3) - 0.5) * 0.12, 0]} receiveShadow />
-          {i % 2 === 1 && <mesh geometry={arrastreGeo} material={arrastreMat} position={[0.01, -0.001, 0.36]} rotation={[0, (rnd(i) - 0.5) * 0.2, 0]} receiveShadow />}
+          <mesh geometry={botaGeo} material={botaMat} renderOrder={1} scale={[i % 2 ? 1 : -1, 1, 1]} rotation={[0, (i % 2 ? -0.12 : 0.1) + (rnd(i * 3) - 0.5) * 0.12, 0]} receiveShadow />
+          {i % 2 === 1 && <mesh geometry={arrastreGeo} material={arrastreMat} renderOrder={1} position={[0.01, -0.001, 0.36]} rotation={[0, (rnd(i) - 0.5) * 0.2, 0]} receiveShadow />}
         </group>
       );
     })}
@@ -2024,9 +2028,7 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
       {/* la retirada fingida: herraduras que se alejan y regresan */}
       {(li === 4 || li === 1) &&
         Array.from({ length: 36 }, (_, i) => (
-          <mesh key={i} geometry={herraduraGeo} position={[X + 3 + (i < 18 ? 0 : 1.4) + (i % 2) * 0.18, 0.022, Z + 12 - (i < 18 ? i : 35 - i) * 0.5]} rotation={[0, i < 18 ? Math.PI : 0, 0]}>
-            <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
-          </mesh>
+          <mesh key={i} geometry={herraduraGeo} material={herraduraMat} renderOrder={1} position={[X + 3 + (i < 18 ? 0 : 1.4) + (i % 2) * 0.18, 0.022, Z + 12 - (i < 18 ? i : 35 - i) * 0.5]} rotation={[0, i < 18 ? Math.PI : 0, 0]} />
         ))}
       {/* la caballería de Alvarado: llega al paso, finge la retirada al galope y vuelve */}
       {li === 1 &&
@@ -2313,7 +2315,8 @@ const Nochistlan: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0
   const polvo = li === 6 ? k(t0 + 0.6, t0 + 1.8) * (1 - k(t0 + 3.5, t0 + 8)) : 0;
   const n = 120;
   const m = useMemo(() => {
-    const im = new THREE.InstancedMesh(herraduraGeo, new THREE.MeshStandardMaterial({ color: '#2a1a0e', roughness: 1, side: THREE.DoubleSide }), n + 40);
+    const im = new THREE.InstancedMesh(herraduraGeo, herraduraMat, n + 40);
+    im.renderOrder = 1; // encima de la tierra, que también es transparente
     im.frustumCulled = false;
     return im;
   }, []);
@@ -2349,7 +2352,7 @@ const Nochistlan: React.FC<{ t: number; li: number; t0: number }> = ({ t, li, t0
       {li === 6 && <CaballoEspantado t={t - t0} />}
       {li === 7 && <Caballo tipo="caballo" paso="quieto" ciclo={0} t={t} position={[-1.4, 0, -7.5]} giro={2.3} />}
       <group visible={li >= 6}>
-        <Objeto k="conquista/casco" largo={0.42} position={[0.9 - caida * 0.3, 0.17 + (1 - caida) * 1.3, -1.6 + caida * 0.5]} rot={[cae * 0.9, cae * 0.8, cae * 1.1]} />
+        <Objeto k="conquista/casco" largo={0.42} position={[0.9 - caida * 0.3, 0.1 + (1 - caida) * 1.3, -1.6 + caida * 0.5]} rot={[cae * 0.9, cae * 0.8, cae * 1.1]} />
       </group>
       <group visible={cae > 0.5}>
         <Objeto k="conquista/espada" largo={1.15} position={[-0.35, 0.05, -1.5]} rot={[0, 0.9, 0]} />
@@ -2509,9 +2512,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
                 <Bandera t={t} position={[Lx - 4, 1.6, Lz - 14]} alza={1} tex={borgonaTex} penacho={false} />
                 <Caites centro={[Lx + 0.6, 0, Lz - 1]} />
                 {Array.from({ length: 30 }, (_, i) => (
-                  <mesh key={i} geometry={herraduraGeo} position={[Lx - 0.6 + (i % 2) * 0.18 + Math.sin(i * 0.3) * 0.2, 0.022, Lz - 1 - i * 0.45]} rotation={[0, Math.PI, 0]}>
-                    <meshStandardMaterial color="#2a1a0e" roughness={1} side={THREE.DoubleSide} />
-                  </mesh>
+                  <mesh key={i} geometry={herraduraGeo} material={herraduraMat} renderOrder={1} position={[Lx - 0.6 + (i % 2) * 0.18 + Math.sin(i * 0.3) * 0.2, 0.022, Lz - 1 - i * 0.45]} rotation={[0, Math.PI, 0]} />
                 ))}
               </>
             )}
@@ -2592,9 +2593,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       </group>
 
       {/* el camino de los cargadores */}
-      <mesh geometry={caminoGeo} receiveShadow>
-        <meshStandardMaterial color="#8a6a48" roughness={1} />
-      </mesh>
+      <mesh geometry={caminoGeo} material={caminoMat} receiveShadow />
       <group visible={!enRambutan}>
       <Huellas t={t} avance={li === 6 ? k(t0, t1 - 0.5) : li > 6 ? 1 : 0} />
       {Array.from({ length: 16 }, (_, i) => {

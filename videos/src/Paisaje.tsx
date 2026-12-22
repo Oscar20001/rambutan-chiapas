@@ -75,11 +75,11 @@ export const Cerro: React.FC<{ position: [number, number, number]; radio?: numbe
 };
 
 // arena o tierra: la orilla la dibuja un ruido que no se repite, con pasto que se mete y granos sueltos
-export const Vereda: React.FC<{ position: [number, number, number]; ancho: number; largo: number; color?: string; giro?: number }> = ({ position, ancho, largo, color = '#ffffff', giro = 0 }) => {
-  const mat = useMemo(() => {
+/** porUv: el camino curvo trae en uv los metros a lo ancho y a lo largo */
+export const tierraMat = (ancho: number, largo: number, color = '#ffffff', porUv = false) => {
     const m = new THREE.MeshStandardMaterial({ color, transparent: true, depthWrite: false, roughness: 1, envMapIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -1 });
     m.onBeforeCompile = (s) => {
-      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvV = position.xy;');
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vV;').replace('#include <begin_vertex>', `#include <begin_vertex>\nvV = ${porUv ? 'uv' : 'position.xy'};`);
       s.fragmentShader = s.fragmentShader
         .replace(
           '#include <common>',
@@ -108,9 +108,11 @@ diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.13, 0.09) * (0.7 + 0.5 * n
 diffuseColor.a *= a * punta;`,
         );
     };
-    m.customProgramCacheKey = () => `vereda${ancho}|${largo}`;
+    m.customProgramCacheKey = () => `vereda${ancho}|${largo}|${porUv}`;
     return m;
-  }, []);
+};
+export const Vereda: React.FC<{ position: [number, number, number]; ancho: number; largo: number; color?: string; giro?: number }> = ({ position, ancho, largo, color, giro = 0 }) => {
+  const mat = useMemo(() => tierraMat(ancho, largo, color), []);
   return (
     <mesh rotation={[-Math.PI / 2, 0, giro]} position={position} receiveShadow material={mat}>
       <planeGeometry args={[ancho, largo]} />
