@@ -243,6 +243,24 @@ S["cortoTacana13"] = lambda: corto("amb:aves", None, "lichi", 2, [*CUENTA(), ["s
 S["cortoTacana14"] = lambda: corto("amb:olas", None, "asia", 2, [*CUENTA(), ["shimmer-medium-soft", w("malayo", 2, -0.1), -14]])
 S["cortoTacana15"] = lambda: corto("amb:viento", None, "veinte", 2, [*CUENTA(), ["boom-hit-soft", w("pisos", 2, -0.05), -14]])
 S["cortoTacana16"] = lambda: corto("amb:aves", None, "seis", 2, [*CUENTA(), ["shimmer-medium-soft", w("racimo", 2, -0.1), -14]])
+# partes 12-15 y cortos 39-44
+def parte(clave0, medios, fin_amb=7):
+    return [["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w(clave0, 0, -0.05), -14],
+        ["amb:aves", L(1), -20, L(fin_amb)], *medios,
+        ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14], ["sting-warm-long", L(N), -9]]
+IMP = lambda p, l: ["impact-medium-firm", w(p, l, -0.05), -16]
+BRI = lambda p, l: ["shimmer-medium-soft", w(p, l, -0.1), -14]
+TAM = lambda p, l: ["cinematic-drum-big", w(p, l, -0.05), -12]
+S["rambutan12"] = lambda: parte("aguijón", [BRI("abeja", 1), IMP("polen", 2), IMP("taparon", 3), TAM("nueve", 4), BRI("colmenas", 5), ["cinematic-slam-big", w("siete", 6, -0.05), -13]])
+S["rambutan13"] = lambda: parte("velas", [IMP("semilla", 1), BRI("manteca", 2), BRI("velas", 3), TAM("negro", 4), BRI("verde", 5), IMP("fruta", 6)])
+S["rambutan14"] = lambda: parte("fruta", [IMP("seca", 1), BRI("fresca", 2), TAM("machos", 3), IMP("cuatro", 4), BRI("injerto", 5), BRI("roja", 6)])
+S["rambutan15"] = lambda: parte("quince", [IMP("asia", 1), BRI("suaves", 2), BRI("abeja", 3), IMP("velas", 4), TAM("cuatrocientos", 5), BRI("lluvia", 6)])
+S["cortoTacana39"] = lambda: corto("amb:aves", None, "doscientas", 2, [*CUENTA()])
+S["cortoTacana40"] = lambda: corto("amb:aves", None, "nueve", 2, [*CUENTA()])
+S["cortoTacana41"] = lambda: corto("amb:aves", None, "negra", 2, [*CUENTA()])
+S["cortoTacana42"] = lambda: corto("amb:selva", None, "tres", 2, [*CUENTA()])
+S["cortoTacana43"] = lambda: corto("amb:aves", None, "dos", 2, [*CUENTA()])
+S["cortoTacana44"] = lambda: corto("amb:aves", None, "ciento", 2, [*CUENTA()])
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

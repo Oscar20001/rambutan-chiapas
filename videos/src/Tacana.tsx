@@ -3487,7 +3487,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
             const size = r.gigante ? big * 3.4 : r.big ? big : med * (r.texto.length > 28 ? 0.8 : 1);
             return (
               <Sello key={i} t={t} desde={desde} hasta={hasta} top={r.gigante ? h * 0.3 : tituloTop + (r.fila ?? 0) * big * 1.08} size={size} fondo={r.fondo} color={r.color} giro={r.giro}>
-                {r.texto}
+                {r.texto.replace(/ (\S{1,2})$/, '\u00a0$1')}
               </Sello>
             );
           })
