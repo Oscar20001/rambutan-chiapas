@@ -7,6 +7,7 @@ import { Arbol } from './Racimo';
 import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
 import { Colmenas, Floracion } from './Abejas';
+import { Taller } from './Taller';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
 // el cacao amontonado, los cacaxtles (armazones de carga) listos, la bandera mexica en la loma,
@@ -2289,6 +2290,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         </group>
         {enRambutan && li === 10 && <Floracion t={t} florecer={0.45 + 0.55 * k(t0, t0 + 2.5)} />}
         {enRambutan && li === 11 && <Colmenas t={t} />}
+        {enRambutan && li >= 12 && <Taller t={t} telas={li >= 14} verde={li === 15 ? k(t1 - 2.2, t1 - 0.6) : 0} />}
         {/* en flor todavía no hay fruta */}
         <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : li === 10 && enRambutan ? 0 : 22} frente />
       </group>
@@ -2352,5 +2354,10 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   9: [[ZONAS.nopal.x + 6.2, 1.5, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 5.6, 2.0, ZONAS.nopal.z + 4.0], [ZONAS.nopal.x + 4.5, 2.3, ZONAS.nopal.z + 0.5], [ZONAS.nopal.x + 4.0, 2.4, ZONAS.nopal.z + 0.8]],
   // 10: la rama en flor con las abejas, de cerca · 11: las colmenas bajo el árbol
   10: [[ZONAS.nopal.x + 5.5, 2.3, ZONAS.nopal.z + 4.7], [ZONAS.nopal.x + 4.9, 2.35, ZONAS.nopal.z + 4.2], [ZONAS.nopal.x + 4.95, 2.22, ZONAS.nopal.z + 2.9], [ZONAS.nopal.x + 4.93, 2.25, ZONAS.nopal.z + 2.9]],
+  // 12: la mesa con velas y jabón · 13: las semillas, de cerca · 14: la seda teñida de negro · 15: la amarilla que se vuelve verde
+  12: [[ZONAS.nopal.x + 5.5, 1.75, ZONAS.nopal.z + 5.3], [ZONAS.nopal.x + 5.2, 1.6, ZONAS.nopal.z + 4.7], [ZONAS.nopal.x + 4.92, 1.18, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.95, 1.12, ZONAS.nopal.z + 3.0]],
+  13: [[ZONAS.nopal.x + 4.75, 1.45, ZONAS.nopal.z + 4.3], [ZONAS.nopal.x + 4.6, 1.3, ZONAS.nopal.z + 3.9], [ZONAS.nopal.x + 4.58, 1.0, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.55, 0.97, ZONAS.nopal.z + 3.0]],
+  14: [[ZONAS.nopal.x + 5.6, 1.5, ZONAS.nopal.z + 5.8], [ZONAS.nopal.x + 5.1, 1.35, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 4.92, 0.95, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 4.92, 0.92, ZONAS.nopal.z + 3.0]],
+  15: [[ZONAS.nopal.x + 5.1, 1.35, ZONAS.nopal.z + 5.2], [ZONAS.nopal.x + 5.3, 1.3, ZONAS.nopal.z + 4.7], [ZONAS.nopal.x + 4.92, 0.92, ZONAS.nopal.z + 3.0], [ZONAS.nopal.x + 5.08, 0.9, ZONAS.nopal.z + 3.0]],
   11: [[ZONAS.nopal.x + 6.6, 1.5, ZONAS.nopal.z + 6.6], [ZONAS.nopal.x + 5.8, 1.45, ZONAS.nopal.z + 5.6], [ZONAS.nopal.x + 5.0, 1.4, ZONAS.nopal.z + 2.6], [ZONAS.nopal.x + 5.2, 1.3, ZONAS.nopal.z + 2.8]],
 };

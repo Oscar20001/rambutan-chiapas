@@ -2823,6 +2823,94 @@ export const EPISODIOS: Episodio[] = [
       { l: 8, w: 'mañana', texto: 'MAÑANA: OTRO SECRETO', fondo: '#3a2a20', fila: 2 },
     ],
   },
+  // índice 65 · Secretos del rambután, parte 13 (velas, jabón y seda)
+  {
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [12, 13, 13, 12, 14, 15, 9, 12, 9, 9],
+    rotulos: [
+      { l: 0, w: 'semilla', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'velas', texto: '🕯️ ¿VELAS DE RAMBUTÁN?', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'semilla', texto: 'LO QUE TODOS TIRAN', big: true, color: '#ffd84d' },
+      { l: 1, w: 'basura', texto: 'LA SEMILLA', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'grasa', texto: 'GRASA NATURAL', big: true, color: '#ffd84d' },
+      { l: 2, w: 'cacao', texto: 'COMO MANTECA DE CACAO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'velas', texto: '🕯️ VELAS Y JABÓN 🧼', big: true, color: '#ffd84d' },
+      { l: 3, w: 'lámparas', texto: 'ACEITE PARA LÁMPARAS', fondo: '#3a2a20', fila: 2 },
+      { l: 4, w: 'cáscara', texto: 'LA CÁSCARA TIÑE', big: true, color: '#ffd84d' },
+      { l: 4, w: 'negro', texto: 'SEDA NEGRA', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'brotes', texto: '🌿 LOS BROTES TIERNOS', big: true, color: '#ffd84d' },
+      { l: 5, w: 'verde', texto: 'SEDA VERDE', fondo: '#133621', fila: 2 },
+      { l: 6, w: 'fruta', texto: 'LO MEJOR: LA FRUTA', big: true, color: '#ffd84d' },
+      { l: 7, w: 'sorprendió', texto: '¿QUÉ TE SORPRENDIÓ?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 13 DE 15', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: OTRO SECRETO', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 66 · corto 39
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'variedades', texto: '¿CUÁNTAS VARIEDADES?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'doscientas', texto: '¡MÁS DE 200!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'asia', texto: 'EN EL ASIA TROPICAL', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'pelitos', texto: 'TODAS CON PELITOS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 67 · corto 40
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [10, 6, 10, 11],
+    rotulos: [
+      { l: 0, w: 'cuántas', texto: '🐝 ¿CUÁNTAS VECES MÁS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'nueve', texto: '¡9 VECES MÁS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'soconusco', texto: 'ESTUDIO EN EL SOCONUSCO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'aguijón', texto: 'ABEJAS SIN AGUIJÓN', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 68 · corto 41
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 14, 14],
+    rotulos: [
+      { l: 0, w: 'color', texto: '🧵 ¿DE QUÉ COLOR TIÑE?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'negra', texto: '¡NEGRA!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'plantas', texto: 'MEZCLADA CON OTRAS PLANTAS', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'rojo', texto: '¿DIJISTE ROJO?', fondo: '#9b1c23' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 69 · corto 42
+  {
+    orden: [18, 18, 18, 18, 11],
+    tomas: [9, 6, 9, 9],
+    rotulos: [
+      { l: 0, w: 'litros', texto: '🌧️ ¿CUÁNTA LLUVIA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'dos', texto: '¡2,000 A 3,000 LITROS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'soconusco', texto: 'POR M², CADA AÑO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'lluvia', texto: 'AQUÍ NO FALTA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {

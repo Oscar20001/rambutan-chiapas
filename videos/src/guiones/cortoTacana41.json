@@ -1,0 +1,15 @@
+{
+  "id": "cortoTacana41",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "World Agroforestry (ICRAF) tree database, Nephelium lappaceum: seed fat 'rambutan tallow' similar to cacao butter, used for soap and candles; seed oil once used for lamps; fruit walls with tannin-rich plants dye silk black; young shoots dye silk green over turmeric yellow; mean annual rainfall 2,000-3,000 mm"
+  ],
+  "lineas": [
+    "[curious] Con la cáscara del rambután se ha teñido la seda. [pause] ¿De qué color queda? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Negra! [amazed] Aunque la cáscara es roja, mezclada con otras plantas pinta de negro.",
+    "[warm] ¿Le atinaste, o dijiste rojo? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
