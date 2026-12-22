@@ -2658,7 +2658,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 56 · corto 33
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [13, 12, 12, 9],
     rotulos: [
       { l: 0, w: 'sirve', texto: '🌰 ¿PARA QUÉ SIRVE LA SEMILLA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2674,7 +2674,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 57 · corto 34
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'mineral', texto: '💪 ¿QUÉ MINERAL DESTACA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2690,7 +2690,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 58 · Secretos del rambután, parte 10
   {
     orden: [18, 18, 15, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9, 6, 9, 9, 9, 6, 9],
+    tomas: [9, 17, 9, 9, 9, 16, 9, 9, 9, 9],
     vuelo: [null, null, 'soconusco', null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'lugar', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2714,7 +2714,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 59 · corto 35
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'mes', texto: '🎉 ¿EN QUÉ MES ES SU FERIA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2730,7 +2730,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 60 · corto 36
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 17, 9],
     rotulos: [
       { l: 0, w: 'usa', texto: '🌳 ¿QUÉ MÁS SE USA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2746,7 +2746,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 61 · Secretos del rambután, parte 11
   {
     orden: [18, 18, 15, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [9, 9, 9, 6, 9, 9, 9, 9, 6, 9],
+    tomas: [9, 9, 9, 10, 9, 9, 9, 9, 9, 9],
     vuelo: [null, null, 'soconusco', null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'ciudad', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2771,7 +2771,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 62 · corto 37
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'mínimo', texto: '🚛 ¿PEDIDO MÍNIMO?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2787,7 +2787,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 63 · corto 38
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'idioma', texto: '🗣️ ¿EN QUÉ IDIOMA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2850,7 +2850,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 66 · corto 39
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'variedades', texto: '¿CUÁNTAS VARIEDADES?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2866,7 +2866,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 67 · corto 40
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [10, 6, 10, 11],
+    tomas: [10, 11, 10, 11],
     rotulos: [
       { l: 0, w: 'cuántas', texto: '🐝 ¿CUÁNTAS VECES MÁS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2882,7 +2882,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 68 · corto 41
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 14, 14],
+    tomas: [9, 13, 14, 14],
     rotulos: [
       { l: 0, w: 'color', texto: '🧵 ¿DE QUÉ COLOR TIÑE?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2898,7 +2898,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 69 · corto 42
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 17, 9, 9],
     rotulos: [
       { l: 0, w: 'litros', texto: '🌧️ ¿CUÁNTA LLUVIA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2958,7 +2958,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 72 · corto 43
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [17, 6, 17, 18],
+    tomas: [17, 16, 17, 18],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '🌱 ¿CUÁNTOS SALEN MACHOS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2974,7 +2974,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 73 · corto 44
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [10, 6, 9, 9],
+    tomas: [10, 10, 9, 9],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '🌼 DE FLOR A FRUTA: ¿DÍAS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
