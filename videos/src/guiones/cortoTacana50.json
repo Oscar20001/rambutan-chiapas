@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana50",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Wikipedia Agua Azul (calcium carbonate; limestone coating on rocks and fallen trees; 69 km from Palenque); BBC Mundo via t13.cl, Nov 2017 (river down 85%, rock collapse, 8.2 earthquake on Sept 7, material removed and water back; ~200,000 visitors a year)",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En dos mil diecisiete, estas cascadas de Chiapas casi se secan. [pause] ¿Cómo se llaman? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Agua Azul! [amazed] Unas rocas taparon el río.",
+    "[warm] Las quitaron, y el agua volvió. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

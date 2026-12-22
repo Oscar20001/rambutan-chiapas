@@ -13,6 +13,7 @@ import { TACANA_DEM } from './tacanaDem';
 import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
+import { Lugar3D, Parada, camaraLugar, useSitios } from './Lugares';
 import { Costa3D, TOMAS_COSTA } from './Costa';
 import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA, TOMAS_LEYENDA, TOMAS_CAPITAL, TOMAS_IXIMCHE, TOMAS_LAGO, TOMAS_PIPIL, TOMAS_FINAL } from './Tributo';
 
@@ -1534,7 +1535,7 @@ const BotonesFinal: React.FC<{ t: number; desde: number; u: number; w: number; h
 
 // Episodios de la serie: qué escena del mundo 3D va con cada línea de la voz y qué rótulos salen.
 type Rotulo = { l: number; w?: string; texto: string; fondo?: string; color?: string; big?: boolean; fila?: number; giro?: number; gigante?: boolean };
-export type Episodio = { orden: number[]; rotulos: Rotulo[]; tomas?: number[]; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; final?: boolean; mundos?: (string | null)[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean };
+export type Episodio = { orden: number[]; rotulos: Rotulo[]; tomas?: number[]; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; final?: boolean; mundos?: (string | null)[]; brasa?: boolean; vuelo?: (keyof typeof VUELO | null)[]; rebobinar?: boolean; lugares?: (Parada | null)[] };
 // vuelo de dron sobre Chiapas en relieve (escena 15): a qué punto va la cámara en cada línea de la voz
 const VUELO = {
   arriba: { uv: [0.45, 0.5], off: [0.0, 9.5, 6.5], etiqueta: 'chiapas' },
@@ -2987,9 +2988,177 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 74 · Chiapas desde el cielo, parte 1 (El Chichón)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }, { k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 0, vapor: 1, giro: -1 }, { k: 'chichon', toma: 1, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 2, giro: -1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }],
+    rotulos: [
+      { l: 0, w: 'turquesa', texto: '🌋 UN LAGO EN UN VOLCÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'chiapas', texto: 'CHIAPAS, MÉXICO', fondo: '#133621', fila: 2 },
+      { l: 1, w: 'chichón', texto: 'VOLCÁN EL CHICHÓN', big: true, color: '#ffd84d' },
+      { l: 1, w: 'siglos', texto: 'SIGLOS DORMIDO', fondo: '#3a2a20', fila: 2 },
+      { l: 2, w: 'marzo', texto: '28 DE MARZO DE 1982', big: true, color: '#ffd84d' },
+      { l: 3, w: 'explosiones', texto: 'EXPLOSIONES ENORMES', big: true, color: '#ffb070' },
+      { l: 3, w: 'ceniza', texto: 'LA CENIZA TAPÓ EL CIELO', fondo: '#3a2a20', fila: 2 },
+      { l: 4, w: 'tragedia', texto: 'UNA TRAGEDIA', fondo: '#9b1c23' },
+      { l: 5, w: 'vuelta', texto: '🌍 DIO LA VUELTA AL MUNDO', big: true, color: '#ffd84d' },
+      { l: 5, w: 'semanas', texto: 'EN UNAS 3 SEMANAS', fondo: '#3a2a20', fila: 2 },
+      { l: 6, w: 'kilómetro', texto: 'CRÁTER: 1 KM DE ANCHO', big: true, color: '#ffd84d' },
+      { l: 6, w: 'ácido', texto: 'LAGO ÁCIDO', fondo: '#133621', fila: 2 },
+      { l: 7, w: 'selva', texto: 'LA SELVA VOLVIÓ 🌿', fondo: '#133621' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 1 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: UN CAÑÓN GIGANTE', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 75 · Chiapas desde el cielo, parte 2 (Cañón del Sumidero)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 0 }, { k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 2 }, { k: 'sumidero', toma: 3, giro: -1 }, { k: 'sumidero', toma: 1, giro: -1 }, { k: 'sumidero', toma: 0, giro: -1 }, { k: 'sumidero', toma: 2, giro: -1 }, { k: 'sumidero', toma: 1 }],
+    rotulos: [
+      { l: 0, w: 'montaña', texto: 'UN RÍO PARTIÓ LA MONTAÑA', big: true, color: '#ffd84d' },
+      { l: 0, w: 'mil', texto: 'PAREDES DE HASTA 1,000 METROS', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'sumidero', texto: 'CAÑÓN DEL SUMIDERO', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tuxtla', texto: 'JUNTO A TUXTLA GUTIÉRREZ', fondo: '#133621', fila: 2 },
+      { l: 2, w: 'grijalva', texto: 'RÍO GRIJALVA', big: true, color: '#ffd84d' },
+      { l: 2, w: 'trece', texto: '13 KM DE ROCA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'millones', texto: '35 MILLONES DE AÑOS', big: true, color: '#ffd84d' },
+      { l: 4, w: 'fósiles', texto: '🐚 FÓSILES MARINOS', big: true, color: '#ffd84d' },
+      { l: 4, w: 'mar', texto: 'ESTUVO BAJO EL MAR', fondo: '#12405a', fila: 2 },
+      { l: 5, w: 'cocodrilos', texto: '🐊 COCODRILOS', big: true, color: '#ffd84d' },
+      { l: 5, w: 'aves', texto: 'CASI 200 ESPECIES DE AVES', fondo: '#133621', fila: 2 },
+      { l: 6, w: 'serpiente', texto: 'UNA SERPIENTE VERDE', big: true, color: '#ffd84d' },
+      { l: 7, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#3a2a20' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 2 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: EL RÍO TURQUESA', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 76 · Chiapas desde el cielo, parte 3 (Agua Azul)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }, { k: 'aguaazul', toma: 3 }, { k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 1, giro: -1 }, { k: 'aguaazul', toma: 2, giro: -1 }, { k: 'aguaazul', toma: 0, giro: -1 }, { k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 3, giro: -1 }],
+    rotulos: [
+      { l: 0, w: 'turquesa', texto: '¿POR QUÉ ES TURQUESA?', big: true, color: '#ffd84d' },
+      { l: 1, w: 'azul', texto: 'CASCADAS DE AGUA AZUL', big: true, color: '#ffd84d' },
+      { l: 1, w: 'palenque', texto: 'A 70 KM DE PALENQUE', fondo: '#133621', fila: 2 },
+      { l: 2, w: 'caliza', texto: 'PIEDRA CALIZA', big: true, color: '#ffd84d' },
+      { l: 2, w: 'minerales', texto: 'AGUA LLENA DE MINERALES', fondo: '#12405a', fila: 2 },
+      { l: 3, w: 'capa', texto: 'UNA CAPA DURA', big: true, color: '#ffd84d' },
+      { l: 4, w: 'escalones', texto: 'ASÍ NACEN LOS ESCALONES', big: true, color: '#ffd84d' },
+      { l: 5, w: 'noviembre', texto: 'NOVIEMBRE DE 2017', big: true, color: '#ffd84d' },
+      { l: 5, w: 'agua', texto: 'CASI SIN AGUA', fondo: '#9b1c23', fila: 2 },
+      { l: 6, w: 'volvió', texto: '¡EL AGUA VOLVIÓ! 💧', big: true, color: '#ffd84d' },
+      { l: 7, w: 'nadar', texto: '¿NADARÍAS AQUÍ?', fondo: '#12405a' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 3 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: LOS LAGOS DE COLORES', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 77 · corto 45
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 2 }, { k: 'chichon', toma: 1 }],
+    rotulos: [
+      { l: 0, w: 'cómo', texto: '🌋 ¿CÓMO SE LLAMA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'chichón', texto: '¡EL CHICHÓN!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'kilómetro', texto: 'CRÁTER DE 1 KM', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'nació', texto: 'NACIÓ EN 1982', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 78 · corto 46
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }, { k: 'chichon', toma: 2 }],
+    rotulos: [
+      { l: 0, w: 'cuántas', texto: '🌍 ¿EN CUÁNTAS SEMANAS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'tres', texto: '¡UNAS 3 SEMANAS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'chichón', texto: 'VOLCÁN EL CHICHÓN', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'selva', texto: 'LA SELVA VOLVIÓ 🌿', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 79 · corto 47
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 2 }, { k: 'sumidero', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '📏 ¿CUÁNTOS METROS?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'mil', texto: '¡HASTA 1,000 METROS!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'roca', texto: '1 KM DE PURA ROCA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'grijalva', texto: 'RÍO GRIJALVA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 80 · corto 48
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'sumidero', toma: 1 }, { k: 'sumidero', toma: 0 }, { k: 'sumidero', toma: 3 }, { k: 'sumidero', toma: 2 }],
+    rotulos: [
+      { l: 0, w: 'cuál', texto: '¿QUÉ REPTIL VIVE AQUÍ?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cocodrilo', texto: '🐊 ¡EL COCODRILO!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'sumidero', texto: 'CAÑÓN DEL SUMIDERO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'ojos', texto: 'ABRE BIEN LOS OJOS 👀', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 81 · corto 49
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }, { k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 3 }],
+    rotulos: [
+      { l: 0, w: 'qué', texto: '¿QUÉ LO PINTA ASÍ?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'minerales', texto: '¡LOS MINERALES!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'caliza', texto: 'DE LA PIEDRA CALIZA', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'azul', texto: 'CASCADAS DE AGUA AZUL', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 82 · corto 50
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'aguaazul', toma: 2 }, { k: 'aguaazul', toma: 3 }, { k: 'aguaazul', toma: 1 }, { k: 'aguaazul', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'cómo', texto: '💧 ¿CÓMO SE LLAMAN?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'azul', texto: '¡AGUA AZUL!', big: true, color: '#ffd84d' },
+      { l: 2, w: 'rocas', texto: 'LAS ROCAS TAPARON EL RÍO', fondo: '#3a2a20', fila: 2 },
+      { l: 3, w: 'volvió', texto: 'EL AGUA VOLVIÓ', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
-export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
+// los episodios de lugares reales esperan a que carguen el relieve y la foto de satélite
+export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = (p) => {
+  const listo = useSitios([...new Set((p.ep?.lugares ?? []).flatMap((q) => (q ? [q.k] : [])))]);
+  return listo ? <TacanaEscena {...p} /> : <AbsoluteFill style={{ background: '#05060a' }} />;
+};
+const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, palabras, ep }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
@@ -3105,6 +3274,8 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   const izapa = esc === 16;
   const costa = esc === 17;
   const tributo = esc === 18;
+  // lugares reales (relieve + satélite)
+  const parada = esc === 19 ? ep?.lugares?.[li] ?? null : null;
   const t0li = li === 0 ? 0 : inicios[li] ?? 0;
   // sol de Izapa: en las líneas del mediodía sube hasta quedar justo encima
   const cenit = izapa ? (li === 0 ? k(t0li + 1, (inicios[1] ?? 12) - 2) : li === 5 ? k(W('cabeza', t0li, t0li + 9) - 1, W('cabeza', t0li, t0li + 9) + 1.5) : 0) : 0;
@@ -3137,6 +3308,7 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
+  if (parada) cielo = cieloEntre('dia', parada.ceniza ? 'atardecer' : 'dia', parada.ceniza ? 0.35 : 0);
 
   // momentos clave
   const tMagma = W('magma', s[3], s[3] + 5);
@@ -3220,6 +3392,13 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
     const xr = li === 1 && ep?.rebobinar ? Easing.in(Easing.cubic)(k(t0li + 0.2, t1 - 0.1)) : x;
     pos = lerp(P(pa[0], pa[1], pa[2]), P(pb[0], pb[1], pb[2]), xr);
     mira = lerp(P(ma[0], ma[1], ma[2]), P(mb[0], mb[1], mb[2]), xr);
+  } else if (parada) {
+    const c = camaraLugar(parada, Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li)));
+    if (c) {
+      pos = c.pos;
+      mira = c.mira;
+    }
+    fovE = 42;
   } else if (tributo) {
     const t1 = inicios[li + 1] ?? t0li + 8;
     const x = Easing.inOut(Easing.sin)(k(t0li, t1));
@@ -3367,14 +3546,16 @@ export const Tacana: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pa
           castShadow={!izapa && !costa && !tributo}
           shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
           shadow-bias={izapa ? -0.0004 : 0}
-          shadow-normalBias={izapa ? 0.03 : 0}
-          shadow-camera-left={izapa ? -18 : -5}
-          shadow-camera-right={izapa ? 18 : 5}
-          shadow-camera-top={izapa ? 18 : 5}
-          shadow-camera-bottom={izapa ? -18 : -5}
+          shadow-normalBias={izapa ? 0.03 : parada ? 0.05 : 0}
+          shadow-camera-left={izapa ? -18 : parada ? -15 : -5}
+          shadow-camera-right={izapa ? 18 : parada ? 15 : 5}
+          shadow-camera-top={izapa ? 18 : parada ? 15 : 5}
+          shadow-camera-bottom={izapa ? -18 : parada ? -15 : -5}
           shadow-camera-far={izapa ? 80 : 500}
         />
         <directionalLight position={[15, 6, -12]} intensity={0.9} color="#ffb08a" />
+        {parada && <fog attach="fog" args={[parada.ceniza ? '#b8a898' : '#cfdfe8', 13, 40]} />}
+        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}

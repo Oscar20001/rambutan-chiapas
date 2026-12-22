@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana47",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Wikipedia Sumidero Canyon (walls up to 1,000 m; 13 km narrow passage; Grijalva; ~35 million years, like the Grand Canyon; limestone with marine fossils; American crocodile; 195 bird species in a 2005 study)",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este es el Cañón del Sumidero, en Chiapas. [pause] ¿Cuántos metros miden sus paredes más altas? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Hasta mil metros! [amazed] Un kilómetro de pura roca.",
+    "[warm] Y abajo, corre el río Grijalva. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

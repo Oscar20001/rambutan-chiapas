@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana48",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Wikipedia Sumidero Canyon (walls up to 1,000 m; 13 km narrow passage; Grijalva; ~35 million years, like the Grand Canyon; limestone with marine fossils; American crocodile; 195 bird species in a 2005 study)",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En el fondo de este cañón de Chiapas, vive un reptil gigante. [pause] ¿Cuál es? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El cocodrilo! [amazed] Nada en el río Grijalva, en el Cañón del Sumidero.",
+    "[warm] Si vas en lancha, abre bien los ojos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

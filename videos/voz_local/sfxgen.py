@@ -261,6 +261,20 @@ S["cortoTacana41"] = lambda: corto("amb:aves", None, "negra", 2, [*CUENTA()])
 S["cortoTacana42"] = lambda: corto("amb:selva", None, "tres", 2, [*CUENTA()])
 S["cortoTacana43"] = lambda: corto("amb:aves", None, "dos", 2, [*CUENTA()])
 S["cortoTacana44"] = lambda: corto("amb:aves", None, "ciento", 2, [*CUENTA()])
+# Chiapas desde el cielo
+def cielo(clave0, medios, amb="amb:viento"):
+    return [["whoosh-slow-soft", 0.3, -18], ["amb:suspenso", 0, -22, L(1)], ["boom-hit-soft", w(clave0, 0, -0.05), -14],
+        [amb, L(1), -20, L(8)], *medios,
+        ["amb:suspenso", L(8), -20, L(N)], ["cinematic-drum-massive", w("parte", 8, -0.05), -14], ["sting-warm-long", L(N), -9]]
+S["cielo1"] = lambda: cielo("volcán", [IMP("chichón", 1), TAM("marzo", 2), ["cinematic-slam-big", w("explosiones", 3, -0.05), -12], ["amb:fuego", L(3), -18, L(4)], TAM("tierra", 5), IMP("cráter", 6), BRI("selva", 7)])
+S["cielo2"] = lambda: cielo("montaña", [IMP("sumidero", 1), BRI("grijalva", 2), TAM("millones", 3), BRI("fósiles", 4), IMP("cocodrilos", 5), BRI("serpiente", 6)], "amb:agua")
+S["cielo3"] = lambda: cielo("turquesa", [BRI("azul", 1), IMP("roca", 2), BRI("minerales", 3), IMP("escalones", 4), TAM("noviembre", 5), BRI("volvió", 6)], "amb:agua")
+S["cortoTacana45"] = lambda: corto("amb:viento", None, "chichón", 2, [*CUENTA()])
+S["cortoTacana46"] = lambda: corto("amb:viento", None, "tres", 2, [*CUENTA()])
+S["cortoTacana47"] = lambda: corto("amb:agua", None, "mil", 2, [*CUENTA()])
+S["cortoTacana48"] = lambda: corto("amb:agua", None, "cocodrilo", 2, [*CUENTA()])
+S["cortoTacana49"] = lambda: corto("amb:agua", None, "minerales", 2, [*CUENTA()])
+S["cortoTacana50"] = lambda: corto("amb:agua", None, "azul", 2, [*CUENTA()])
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

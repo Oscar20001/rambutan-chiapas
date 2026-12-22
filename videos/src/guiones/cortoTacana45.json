@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana45",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Smithsonian Global Volcanism Program, El Chichón (28 mar 1982 23:32 local; explosions 3-4 April; 1-km-wide, 300-m-deep crater with acidic lake; death counts vary from 187 to more than 1,000); Wikipedia El Chichón (cloud circled the Earth in about three weeks; 9 villages destroyed)",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este lago turquesa está dentro de un volcán de Chiapas. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El Chichón! [amazed] Su cráter mide un kilómetro de ancho.",
+    "[warm] Nació con la erupción de mil novecientos ochenta y dos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
