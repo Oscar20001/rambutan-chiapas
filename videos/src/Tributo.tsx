@@ -5,7 +5,7 @@ import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda } from './Paisaje';
 import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra } from './Antiguos';
-import { Arbol } from './Racimo';
+import { Arbol, hojaGeo } from './Racimo';
 import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
 import { Colmenas, Floracion } from './Abejas';
@@ -722,35 +722,65 @@ const Canon: React.FC<{ position: [number, number, number]; giro?: number }> = (
 );
 
 /** chimalli: escudo redondo con plumas, caído en el pasto */
-const chimalliTex = lienzo(256, 256, (g) => {
-  g.fillStyle = '#d9c38a';
-  g.beginPath();
-  g.arc(128, 128, 126, 0, Math.PI * 2);
-  g.fill();
-  g.fillStyle = '#1d4f8a';
-  g.beginPath();
-  g.arc(128, 128, 80, 0, Math.PI * 2);
-  g.fill();
-  g.strokeStyle = '#e8e0c8';
-  g.lineWidth = 10;
-  for (let i = 0; i < 4; i++) {
+const chimalliTex = lienzo(512, 512, (g) => {
+  // tejido de carrizo en anillos, con una greca pintada y el uso de los años
+  g.fillStyle = '#b89a62';
+  g.fillRect(0, 0, 512, 512);
+  g.lineWidth = 5;
+  for (let r = 6; r < 256; r += 6) {
+    const pintado = r > 60 && r < 84 ? ['#7a2417', '#8c2c1c'] : r > 150 && r < 174 ? ['#1c4a55', '#235a66'] : ['#b8995f', '#9c7c46'];
+    for (let k = 0; k < 90; k++) {
+      const a = (k / 90) * Math.PI * 2;
+      g.strokeStyle = pintado[(k + r / 6) % 2 | 0];
+      g.globalAlpha = 0.75 + 0.25 * rnd(k * 3 + r);
+      g.beginPath();
+      g.arc(256, 256, r, a, a + 0.075);
+      g.stroke();
+    }
+  }
+  g.globalAlpha = 0.85;
+  g.fillStyle = '#e0d2ae';
+  for (let k = 0; k < 12; k++) {
+    g.save();
+    g.translate(256, 256);
+    g.rotate((k / 12) * Math.PI * 2);
+    [[-22, 92, 44, 12], [-22, 92, 12, 44], [-2, 112, 12, 24], [-2, 124, 26, 12]].forEach(([x, y, w, h]) => g.fillRect(x, y, w, h));
+    g.restore();
+  }
+  g.globalAlpha = 1;
+  for (let k = 0; k < 500; k++) {
+    g.fillStyle = `rgba(40,24,10,${0.05 + rnd(k) * 0.12})`;
     g.beginPath();
-    g.arc(128, 128, 40 + i * 12, 0.3 + i, 2.2 + i);
-    g.stroke();
+    g.arc(rnd(k * 1.7) * 512, rnd(k * 2.9) * 512, 2 + rnd(k * 4.3) * 9, 0, 7);
+    g.fill();
   }
 });
+const PLUMAS = ['#1c6b45', '#2a8a5c', '#174f3a', '#9a241c'].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 0.45, side: THREE.DoubleSide }));
 const Chimalli: React.FC<{ position: [number, number, number]; giro?: number }> = ({ position, giro = 0 }) => (
   <group position={position} rotation={[-Math.PI / 2 + 0.25, 0, giro]}>
-    <mesh castShadow>
-      <circleGeometry args={[0.38, 32]} />
-      <meshStandardMaterial map={chimalliTex} roughness={0.8} side={THREE.DoubleSide} />
+    <mesh castShadow receiveShadow>
+      <circleGeometry args={[0.38, 48]} />
+      <meshStandardMaterial map={chimalliTex} bumpMap={chimalliTex} bumpScale={1.5} roughness={0.9} side={THREE.DoubleSide} />
     </mesh>
-    {Array.from({ length: 14 }, (_, i) => (
-      <mesh key={i} position={[Math.cos(-0.4 - i * 0.17) * 0.4, Math.sin(-0.4 - i * 0.17) * 0.4, 0]} rotation={[0, 0, -0.4 - i * 0.17 - Math.PI / 2]}>
-        <coneGeometry args={[0.035, 0.22, 4]} />
-        <meshStandardMaterial color={i % 2 ? '#1f8a5a' : '#c33'} roughness={0.5} />
-      </mesh>
-    ))}
+    <mesh castShadow>
+      <torusGeometry args={[0.38, 0.018, 8, 48]} />
+      <meshStandardMaterial color="#6a4426" roughness={0.8} />
+    </mesh>
+    {Array.from({ length: 44 }, (_, i) => {
+      const a = -0.25 - (i / 43) * 2.65;
+      const r = i % 2 ? 0.36 : 0.33;
+      return (
+        <mesh
+          key={i}
+          geometry={hojaGeo}
+          material={PLUMAS[i % 7 === 3 ? 3 : i % 3]}
+          position={[Math.cos(a) * r, Math.sin(a) * r, -0.004 - (i % 3) * 0.004]}
+          rotation={[0, 0, a - Math.PI / 2 + (rnd(i * 3) - 0.5) * 0.25]}
+          scale={[0.07, 0.17 + rnd(i * 7) * 0.07, 0.07]}
+          castShadow
+        />
+      );
+    })}
   </group>
 );
 
@@ -2254,7 +2284,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
               <ArbolSombra key={`q${i}`} position={[Lx + x, 0, Lz + z]} semilla={i * 2.9 + 3} escala={e} />
             ))}
             <mesh geometry={volcanGeo} position={[Lx + 8, -1, Lz - 120]}>
-              <meshStandardMaterial vertexColors roughness={1} />
+              <meshStandardMaterial vertexColors color="#9fae8c" roughness={1} envMapIntensity={0.1} onBeforeCompile={conBosque} customProgramCacheKey={() => 'bosque'} />
             </mesh>
             {(li === 0 || li >= 5) && li !== 8 && li !== 9 && (
               <group position={[suelo[0], 0.04 + (1 - chimalliCae) * 0.9, suelo[2]]} rotation={[0, 0, (1 - chimalliCae) * 1.2]}>
@@ -2264,12 +2294,15 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
             {(li === 0 || li === 6) && (() => {
               // baja en espiral y llega al escudo justo cuando termina la frase
               const v = k(t0 + 0.2, t1);
-              const q = 1 - v * v * (3 - 2 * v);
-              const a = 1.2 + q * 3.4;
-              const R = 0.15 + 2.6 * q;
+              const donde = (x: number) => {
+                const q = 1 - x * x * (3 - 2 * x);
+                return new THREE.Vector3(suelo[0] + 1.25 * q * Math.sin(1 + x * 6), 0.72 + 1.75 * q, suelo[2] - 2.6 * q);
+              };
+              const p = donde(v);
+              const d = donde(Math.min(1, v + 0.02)).sub(donde(Math.max(0, v - 0.02)));
               return (
                 <>
-                  <QuetzalVuela t={t} position={[suelo[0] + Math.sin(a) * R, 0.75 + 2.7 * q, suelo[2] + Math.cos(a) * R]} rumbo={a - Math.PI / 2} escala={1.5} />
+                  <QuetzalVuela t={t} position={[p.x, p.y, p.z]} rumbo={Math.atan2(d.x, d.z + 0.02)} escala={1.1} />
                   <pointLight position={[suelo[0], 0.9, suelo[2] + 0.4]} color="#ff3a20" intensity={3 * v * v} distance={3} />
                 </>
               );
@@ -2447,13 +2480,13 @@ export const TOMAS_RUTA: Record<number, [number[], number[], number[], number[]]
 };
 const LL = ZONAS.llano;
 export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[LL.x + 1.6, 1.0, LL.z - 0.4], [LL.x + 0.9, 0.9, LL.z - 1.4], [LL.x - 1.5, 1.4, LL.z - 5], [LL.x, 0.45, LL.z - 3]],
+  0: [[LL.x + 0.9, 1.1, LL.z + 0.9], [LL.x + 0.6, 1.0, LL.z - 0.5], [LL.x, 1.7, LL.z - 5], [LL.x, 0.6, LL.z - 3]],
   1: [[LL.x + 3.6, 1.3, LL.z - 1.2], [LL.x + 3.2, 1.5, LL.z - 2.0], [LL.x + 1.4, 1.2, LL.z - 4.5], [LL.x + 1.4, 1.35, LL.z - 4.5]],
   2: [[LL.x + 1.9, 1.3, LL.z - 2], [LL.x + 1.5, 1.7, LL.z - 3], [LL.x, 1.5, LL.z - 14], [LL.x, 1.4, LL.z - 9]],
   3: [[LL.x + 2.4, 0.9, LL.z - 2.2], [LL.x + 1.2, 1.5, LL.z - 2.9], [LL.x + 0.2, 1.1, LL.z - 6.5], [LL.x + 0.2, 1.75, LL.z - 6.3]],
   4: [[LL.x + 2.8, 1.2, LL.z - 1.6], [LL.x + 2.2, 1.5, LL.z - 2.4], [LL.x - 0.4, 1.3, LL.z - 6], [LL.x - 0.4, 1.1, LL.z - 6]],
   5: [[LL.x + 1.7, 0.8, LL.z - 0.6], [LL.x + 1.5, 1.1, LL.z - 1], [LL.x - 1, 1.4, LL.z - 14], [LL.x - 0.8, 1.1, LL.z - 4]],
-  6: [[LL.x + 0.8, 1.0, LL.z - 0.2], [LL.x + 0.5, 0.8, LL.z - 1.3], [LL.x + 2.4, 2.8, LL.z - 5.9], [LL.x, 0.45, LL.z - 3]],
+  6: [[LL.x - 0.9, 1.1, LL.z + 0.9], [LL.x - 0.5, 1.0, LL.z - 0.6], [LL.x, 1.7, LL.z - 5], [LL.x, 0.6, LL.z - 3]],
   7: [[LL.x + 3.4, 1.3, LL.z - 1.5], [LL.x + 3.2, 1.5, LL.z - 2.6], [LL.x + 1, 0.8, LL.z - 4], [LL.x + 1.2, 1.2, LL.z - 4.4]],
   8: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
   9: [[LL.x, 3, LL.z + 6], [LL.x, 3.6, LL.z], [LL.x, 3, LL.z - 60], [LL.x + 4, 6, LL.z - 80]],
