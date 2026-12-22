@@ -2249,10 +2249,10 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
             <Pasto n={7000} radio={9} alto={0.3} centro={[Lx - 10.2, 0, Lz - 6]} hueco={0} />
             <Pasto n={7000} radio={9} alto={0.3} centro={[Lx + 10.2, 0, Lz - 6]} hueco={0} />
             {/* la vereda de tierra donde quedan las huellas */}
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[Lx, 0.012, Lz - 7]} receiveShadow>
-              <planeGeometry args={[2.6, 22]} />
-              <meshStandardMaterial color="#9a7a56" roughness={1} />
-            </mesh>
+            <Vereda position={[Lx, 0.014, Lz - 12]} ancho={4.4} largo={44} color="#c9a67c" />
+            {[[-8, -17, 0.8], [9, -15, 0.7], [-14, -26, 1], [15, -28, 1.1], [-5, -34, 1]].map(([x, z, e], i) => (
+              <ArbolSombra key={`q${i}`} position={[Lx + x, 0, Lz + z]} semilla={i * 2.9 + 3} escala={e} />
+            ))}
             <mesh geometry={volcanGeo} position={[Lx + 8, -1, Lz - 120]}>
               <meshStandardMaterial vertexColors roughness={1} />
             </mesh>
@@ -2261,7 +2261,32 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
                 <Chimalli position={[0, 0.1, 0]} giro={0.3} />
               </group>
             )}
-            {(li === 0 || li === 6 || li === 7) && <Quetzal t={t} position={[pq.x, pq.y + (u >= 1 ? 0.14 : 0), pq.z]} giro={li === 6 ? (u >= 1 ? 1.45 : -1.7) : u >= 1 ? 1.45 : 0.9} aleteo={u < 1 ? 1 : 0} rojo={rojo} escala={1.6} />}
+            {(li === 0 || li === 6) && (() => {
+              // baja en espiral y llega al escudo justo cuando termina la frase
+              const v = k(t0 + 0.2, t1);
+              const q = 1 - v * v * (3 - 2 * v);
+              const a = 1.2 + q * 3.4;
+              const R = 0.15 + 2.6 * q;
+              return (
+                <>
+                  <QuetzalVuela t={t} position={[suelo[0] + Math.sin(a) * R, 0.75 + 2.7 * q, suelo[2] + Math.cos(a) * R]} rumbo={a - Math.PI / 2} escala={1.5} />
+                  <pointLight position={[suelo[0], 0.9, suelo[2] + 0.4]} color="#ff3a20" intensity={3 * v * v} distance={3} />
+                </>
+              );
+            })()}
+            {/* los caballos que los quichés nunca habían visto */}
+            {li === 2 &&
+              ([['caballero', 0.3, 0], ['caballero', -0.9, -3.2], ['caballo', 0.8, -5.4], ['caballero', -0.3, -8]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => {
+                const u = (t - t0) * 1.3;
+                return <Caballo key={i} tipo={tipo} paso="paso" ciclo={u / 1.6 + i * 0.33} t={t + i} position={[Lx + dx, 0, Lz - 17 + dz + u]} />;
+              })}
+            {li === 3 && <Caballo tipo="caballero" paso="quieto" ciclo={0} t={t} position={[Lx + 0.2, 0, Lz - 6.5]} giro={0.5 - 0.25 * k(t0, t1)} />}
+            {li === 4 && <Caballo tipo="caballo" paso="quieto" ciclo={0} alza={k(t0 + 1.2, t0 + 2) * (1 - k(t0 + 3.6, t0 + 4.4))} t={t} position={[Lx - 0.4, 0, Lz - 6]} giro={0.9} />}
+            {li === 4 && <Polvareda centro={[Lx - 0.4, 0, Lz - 6]} fuerza={k(t0 + 1.2, t0 + 2.2) * (1 - k(t0 + 4, t0 + 7))} t={t} />}
+            {li === 5 && (() => {
+              const d = (t - t0) * 4.4;
+              return <Caballo tipo="caballero" paso="galope" ciclo={d / 3.2} t={t} position={[Lx - 1.1, 0, Lz - 20 + d]} />;
+            })()}
             {li === 1 || li === 7 ? <Penacho t={t} position={[Lx + 1.4, 0, Lz - 4.5]} giro={-0.4} /> : null}
             {(li === 2 || li === 3 || li === 4) && (
               <>
@@ -2424,10 +2449,10 @@ const LL = ZONAS.llano;
 export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number[]]> = {
   0: [[LL.x + 1.6, 1.0, LL.z - 0.4], [LL.x + 0.9, 0.9, LL.z - 1.4], [LL.x - 1.5, 1.4, LL.z - 5], [LL.x, 0.45, LL.z - 3]],
   1: [[LL.x + 3.6, 1.3, LL.z - 1.2], [LL.x + 3.2, 1.5, LL.z - 2.0], [LL.x + 1.4, 1.2, LL.z - 4.5], [LL.x + 1.4, 1.35, LL.z - 4.5]],
-  2: [[LL.x, 1.4, LL.z + 3], [LL.x, 2.2, LL.z + 1], [LL.x, 2, LL.z - 30], [LL.x, 6, LL.z - 80]],
-  3: [[LL.x + 0.2, 1.3, LL.z + 1.2], [LL.x, 0.9, LL.z - 1.5], [LL.x, 0, LL.z - 3], [LL.x, 0, LL.z - 7]],
-  4: [[LL.x + 1.5, 1.2, LL.z - 3], [LL.x + 1, 1.6, LL.z - 5], [LL.x, 1, LL.z - 12], [LL.x, 2, LL.z - 12]],
-  5: [[LL.x + 2.2, 1.2, LL.z - 0.8], [LL.x + 1.8, 1.0, LL.z - 1.6], [LL.x + 0.3, 0.6, LL.z - 3.2], [LL.x + 0.1, 0.3, LL.z - 3]],
+  2: [[LL.x + 1.9, 1.3, LL.z - 2], [LL.x + 1.5, 1.7, LL.z - 3], [LL.x, 1.5, LL.z - 14], [LL.x, 1.4, LL.z - 9]],
+  3: [[LL.x + 2.4, 0.9, LL.z - 2.2], [LL.x + 1.2, 1.5, LL.z - 2.9], [LL.x + 0.2, 1.1, LL.z - 6.5], [LL.x + 0.2, 1.75, LL.z - 6.3]],
+  4: [[LL.x + 2.8, 1.2, LL.z - 1.6], [LL.x + 2.2, 1.5, LL.z - 2.4], [LL.x - 0.4, 1.3, LL.z - 6], [LL.x - 0.4, 1.1, LL.z - 6]],
+  5: [[LL.x + 1.7, 0.8, LL.z - 0.6], [LL.x + 1.5, 1.1, LL.z - 1], [LL.x - 1, 1.4, LL.z - 14], [LL.x - 0.8, 1.1, LL.z - 4]],
   6: [[LL.x + 0.8, 1.0, LL.z - 0.2], [LL.x + 0.5, 0.8, LL.z - 1.3], [LL.x + 2.4, 2.8, LL.z - 5.9], [LL.x, 0.45, LL.z - 3]],
   7: [[LL.x + 3.4, 1.3, LL.z - 1.5], [LL.x + 3.2, 1.5, LL.z - 2.6], [LL.x + 1, 0.8, LL.z - 4], [LL.x + 1.2, 1.2, LL.z - 4.4]],
   8: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
