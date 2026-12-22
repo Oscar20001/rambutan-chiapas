@@ -182,6 +182,10 @@ def main():
                 sim = difflib.SequenceMatcher(None, norm(limpio), norm(oido)).ratio()
                 if a.motor == "chatter" and re.search(r"\bis+h?chel\b", norm(oido)):
                     sim = difflib.SequenceMatcher(None, norm(limpio), re.sub(r"\bis+h?chel\b", "ixchel", norm(oido))).ratio()
+                # el producto y el pueblo se tienen que oír perfectos ("Cambután" pasaba con 0.98)
+                for clave in ("rambut", "tuxtla", "soconusc"):
+                    if len(re.findall(r"\b" + clave, norm(limpio))) > len(re.findall(r"\b" + clave, norm(oido).replace("soconuzc", "soconusc"))):
+                        sim -= 0.15
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
