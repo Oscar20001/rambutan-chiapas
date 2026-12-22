@@ -3251,6 +3251,7 @@ export const EPISODIOS: Episodio[] = [
       { l: 1, w: 'tacaná', texto: 'VOLCÁN TACANÁ', big: true, color: '#ffd84d' },
       { l: 1, w: 'segunda', texto: 'EL 2.º MÁS ALTO DE CENTROAMÉRICA', fondo: '#133621', fila: 2 },
       { l: 2, w: 'tajumulco', texto: 'EL 1.º: TAJUMULCO', fondo: '#3a2a20' },
+      { l: 2, w: 'frontera', texto: 'UN VOLCÁN, DOS PAÍSES', big: true, color: '#ffd84d' },
       { l: 3, w: 'mayo', texto: 'MAYO DE 1986', big: true, color: '#ffd84d' },
       { l: 3, w: 'erupción', texto: 'ERUPCIÓN PEQUEÑA', fondo: '#9b1c23', fila: 2 },
       { l: 4, w: 'doscientas', texto: 'MÁS DE 250,000 PERSONAS', fondo: '#133621' },

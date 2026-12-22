@@ -192,7 +192,7 @@ def main():
                     marca = "Ixchel" in limpio  # Chatterbox lee "Michel"; escrito "Ishchel" lo dice bien
                     if marca:
                         torch.manual_seed(21 + 97 * intento)
-                    w = m.generate(limpio.replace("Ixchel", "Ishchel"), language_id="es", audio_prompt_path=f"{a.salida}/ref.wav", exaggeration=0.5, cfg_weight=0.5)
+                    w = m.generate(limpio.replace("Ixchel", "Ishchel").replace("Yaxchilán", "Yashchilán"), language_id="es", audio_prompt_path=f"{a.salida}/ref.wav", exaggeration=0.5, cfg_weight=0.5)
                     x = recorta(librosa.resample(w.squeeze().numpy(), orig_sr=m.sr, target_sr=SR))
                 else:
                     x = recorta(m.generate(**kw)[0])
