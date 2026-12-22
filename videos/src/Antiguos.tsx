@@ -1,3 +1,4 @@
+import { Modelo } from './ModelosReales';
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -282,18 +283,10 @@ export const ArbolCacao: React.FC<{ position: [number, number, number]; semilla:
 );
 
 // árbol grande de sombra (el cacao se cultiva bajo sombra)
-export const ArbolSombra: React.FC<{ position: [number, number, number]; semilla: number; escala?: number }> = ({ position, semilla, escala = 1 }) => (
-  <group position={position} scale={escala}>
-    <mesh position={[0, 3, 0]} material={troncoMat} castShadow>
-      <cylinderGeometry args={[0.22, 0.4, 6, 9]} />
-    </mesh>
-    {Array.from({ length: 9 }, (_, j) => (
-      <mesh key={j} position={[Math.cos(j * 2.4 + semilla) * 2.2, 6.6 + Math.sin(j * 1.3) * 0.7, Math.sin(j * 2.4 + semilla) * 2.2]} material={copaMat} castShadow>
-        <icosahedronGeometry args={[1.6 + rnd(semilla * 7 + j) * 0.6, 2]} />
-      </mesh>
-    ))}
-  </group>
-);
+export const ArbolSombra: React.FC<{ position: [number, number, number]; semilla: number; escala?: number }> = ({ position, semilla, escala = 1 }) => {
+  const A = rnd(semilla * 13) < 0.5;
+  return <Modelo tipo={A ? 'arbolA' : 'arbolB'} position={[position[0], position[1] - 0.4 * escala, position[2]]} giro={semilla * 2.4} escala={escala * (A ? 1.75 : 2.5)} />;
+};
 
 // ---------- canasto, metate y fogón ----------
 const tejidoMat = new THREE.MeshStandardMaterial({ map: tejidoTex, roughness: 0.95, side: THREE.DoubleSide });

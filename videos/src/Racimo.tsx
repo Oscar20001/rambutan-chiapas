@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { Tronco } from './ModelosReales';
 import { Rambutan } from './Anuncio3D';
 import { conViento, relojViento } from './Realismo';
 
@@ -17,7 +18,7 @@ export const hojaGeo = (() => {
   f.moveTo(0, 0);
   f.bezierCurveTo(0.32, 0.25, 0.36, 0.95, 0, 1.45);
   f.bezierCurveTo(-0.36, 0.95, -0.32, 0.25, 0, 0);
-  const g = new THREE.ShapeGeometry(f, 16);
+  const g = new THREE.ShapeGeometry(f, 6);
   const pos = g.attributes.position;
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i);
@@ -27,7 +28,44 @@ export const hojaGeo = (() => {
   g.computeVertexNormals();
   return g;
 })();
-export const hojaMat = conViento(new THREE.MeshPhysicalMaterial({ color: '#2f6b2a', roughness: 0.35, clearcoat: 0.6, clearcoatRoughness: 0.2, side: THREE.DoubleSide }), 0.05, 'hoja', 2.2);
+// nervaduras y tono desigual de la hoja (antes era un verde liso que brillaba como metal)
+const hojaTex = (() => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 256;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#d4dcc8';
+  g.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < 900; i++) {
+    g.fillStyle = `rgba(${rnd(i) < 0.5 ? '90,110,60' : '250,255,225'},0.07)`;
+    g.beginPath();
+    g.arc(rnd(i * 2.1) * 256, rnd(i * 3.3) * 256, 3 + rnd(i * 4.7) * 12, 0, 7);
+    g.fill();
+  }
+  g.strokeStyle = 'rgba(255,255,215,0.75)';
+  g.lineWidth = 7;
+  g.beginPath();
+  g.moveTo(128, 0);
+  g.lineTo(128, 256);
+  g.stroke();
+  g.lineWidth = 2.5;
+  for (let y = 10; y < 256; y += 22)
+    for (const l of [-1, 1]) {
+      g.beginPath();
+      g.moveTo(128, y);
+      g.quadraticCurveTo(128 + l * 60, y - 14, 128 + l * 120, y - 44);
+      g.stroke();
+    }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  // la forma usa sus coordenadas como UV: x de -0.29 a 0.29, y de 0 a 1.45
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(1.7, 0.69);
+  t.offset.set(0.5, 0);
+  t.anisotropy = 4;
+  return t;
+})();
+export const hojaMat = conViento(new THREE.MeshStandardMaterial({ color: '#4f8a3a', map: hojaTex, roughness: 0.5, side: THREE.DoubleSide }), 0.05, 'hoja', 2.2);
 const ramaMat = new THREE.MeshStandardMaterial({ color: '#7a5a3a', roughness: 0.85 });
 
 const Tallo: React.FC<{ de: THREE.Vector3; a: THREE.Vector3; r?: number }> = ({ de, a, r = 0.025 }) => {
@@ -81,7 +119,7 @@ export const Racimo: React.FC<{ n?: number; semilla?: number; pelos?: number; po
 
 // árbol: tronco, ramas y copa hecha de muchas hojas, con racimos colgando por fuera
 const N_HOJAS = 9000;
-export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: number; escala?: number }> = ({ position = [0, 0, 0], racimos = 7, escala = 1 }) => {
+export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: number; escala?: number; frente?: boolean }> = ({ position = [0, 0, 0], racimos = 7, escala = 1, frente = false }) => {
   const copa = useMemo(() => {
     const m = new THREE.InstancedMesh(hojaGeo, hojaMat, N_HOJAS);
     const centros = [new THREE.Vector3(0, 4.6, 0), new THREE.Vector3(-1.6, 4.0, 0.4), new THREE.Vector3(1.6, 4.1, -0.3), new THREE.Vector3(0.3, 5.6, -0.4), new THREE.Vector3(-0.6, 4.3, 1.4), new THREE.Vector3(0.9, 4.0, 1.2)];
@@ -119,10 +157,9 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
   );
   return (
     <group position={position} scale={escala}>
-      <mesh position={[0, 1.7, 0]}>
-        <cylinderGeometry args={[0.22, 0.38, 3.4, 16]} />
-        <meshStandardMaterial color="#5b4330" roughness={0.95} />
-      </mesh>
+      <group position={[0, 1.7, 0]}>
+        <Tronco alto={3.4} arriba={0.2} abajo={0.3} />
+      </group>
       {[0, 1, 2, 3].map((i) => (
         <mesh key={i} position={[Math.cos(i * 1.6) * 0.6, 3.6, Math.sin(i * 1.6) * 0.6]} rotation={[Math.sin(i * 1.6) * 0.7, 0, -Math.cos(i * 1.6) * 0.7]}>
           <cylinderGeometry args={[0.07, 0.13, 1.8, 8]} />
@@ -133,6 +170,7 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
         <group position={[0, -2.6, 0]}>
           <primitive object={copa} />
           {lugares.map((p, i) => {
+            if (frente && p.x + p.z < -0.6) return null; // los de atrás los tapa la copa
             const v = relojViento.value * 1.6 + i * 1.7 + position[0];
             return <Racimo key={i} n={11} semilla={i + 3} pelos={70} escala={0.42} position={[p.x, p.y, p.z]} rotation={[Math.sin(v) * 0.06, -Math.atan2(p.z, p.x), Math.cos(v * 0.8) * 0.07]} hojas={false} />;
           })}

@@ -1,8 +1,8 @@
 #!/bin/bash
 # uso: qac.sh N  -> espera render del cortoTacanaN, QA, voz, tira, copia celular
 cd /home/user/sc; id=cortoTacana$1
-for i in $(seq 1 57); do grep -q "RENDER4_$id\|$id FAIL" cadena4.log && break; sleep 10; done
-grep "RENDER4_$id\|$id FAIL" cadena4.log || { echo PENDIENTE; exit 0; }
+for i in $(seq 1 57); do grep -q "RENDER4_$id\|$id FAIL" ${2:-cadena7.log} && break; sleep 10; done
+grep "RENDER4_$id\|$id FAIL" ${2:-cadena7.log} || { echo PENDIENTE; exit 0; }
 bash /home/user/rambutan-chiapas/videos/qa.sh v4_$id.mp4 2>&1 | tail -3
 python3 -c "
 import json;d=json.load(open('vn4_$id/lineas.json'))

@@ -4,6 +4,7 @@ import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra } from './Antiguos';
 import { Arbol } from './Racimo';
+import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
@@ -587,6 +588,26 @@ const Nopal: React.FC<{ position: [number, number, number]; semilla?: number; es
 };
 
 // barco de 1524 (silueta de nao con velas)
+// la selva del Soconusco alrededor del árbol de rambután (modelos reales; la cámara entra por +x +z)
+const PLANTAS = ['helechoA', 'helechoB', 'calateaA', 'arbustoA', 'pachiraC', 'helechoA', 'arbustoB', 'calateaB', 'pachiraD', 'helechoB'];
+const Sotobosque: React.FC = () => (
+  <group>
+    {Array.from({ length: 34 }, (_, i) => {
+      const a = Math.PI * (0.95 + rnd(i * 3.7) * 0.95);
+      const d = 1.6 + rnd(i * 5.3) * 5.5;
+      const tipo = PLANTAS[i % PLANTAS.length];
+      const e = tipo.startsWith('pachira') ? 1.3 : tipo.startsWith('arbusto') ? 0.9 : 1.7;
+      return <Modelo key={i} tipo={tipo} position={[4.5 + Math.cos(a) * d, 0, 0.5 + Math.sin(a) * d]} giro={i * 2.1} escala={e * (0.8 + rnd(i) * 0.5)} />;
+    })}
+    {[[2.6, -0.6, 0.5], [6.6, -1.4, 0.6], [3.4, 2.0, 0.28], [6.2, 1.2, 0.25]].map(([x, z, e], i) => (
+      <Modelo key={`p${i}`} tipo={`piedra${'ABC'[i % 3]}`} position={[x, 0, z]} giro={i * 1.7} escala={e} />
+    ))}
+    {Array.from({ length: 6 }, (_, i) => (
+      <ArbolSombra key={`a${i}`} position={[-7.5 + i * 3.4 + rnd(i) * 1.5, 0, -7 - rnd(i * 3) * 7]} semilla={i * 1.7 + 0.4} escala={0.95 + rnd(i * 7) * 0.5} />
+    ))}
+  </group>
+);
+
 const Nao: React.FC<{ position: [number, number, number]; t: number; escala?: number }> = ({ position, t, escala = 1 }) => (
   <group position={[position[0], position[1] + Math.sin(t * 1.1 + position[0]) * 0.15, position[2]]} rotation={[Math.sin(t * 0.9) * 0.03, 0.4, Math.sin(t * 0.7 + 1) * 0.04]} scale={escala}>
     <mesh position={[0, 0.6, 0]} castShadow>
@@ -2077,10 +2098,13 @@ export const ZONAS = {
 export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number; ruta?: boolean; leyenda?: boolean; capital?: boolean; iximche?: boolean; lago?: boolean; pipil?: boolean; final?: boolean }> = ({ t, li, t0, t1, ruta = false, leyenda = false, capital = false, iximche = false, lago = false, pipil = false, final = false }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const M = ZONAS.mesa;
+  // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
+  const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li === 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
   return (
     <group>
       <SueloReal radio={220} rep={60} color="#c8c0a0" />
+      <group visible={!enRambutan}>
       <Pasto n={22000} radio={30} alto={0.35} centro={[0, 0, 0]} hueco={5} />
       <Pasto n={6000} radio={10} alto={0.3} centro={[-42, 0, -30]} hueco={0} />
       <Pasto n={6000} radio={9} alto={0.3} centro={[-10, 0, -28]} hueco={0} />
@@ -2104,6 +2128,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       {Array.from({ length: 8 }, (_, i) => (
         <Cacaxtle key={i} position={[-3.5 + i * 1.0, 0, -2.4 - (i % 2) * 0.3]} giro={Math.PI + (rnd(i) - 0.5) * 0.3} />
       ))}
+      </group>
       {/* la bandera mexica en la loma */}
       <mesh position={[ZONAS.bandera.x, -1.2, ZONAS.bandera.z]} receiveShadow>
         <sphereGeometry args={[3, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
@@ -2234,12 +2259,14 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       <mesh geometry={caminoGeo} receiveShadow>
         <meshStandardMaterial color="#8a6a48" roughness={1} />
       </mesh>
+      <group visible={!enRambutan}>
       <Huellas t={t} avance={li === 6 ? k(t0, t1 - 0.5) : li > 6 ? 1 : 0} />
       {Array.from({ length: 16 }, (_, i) => {
         const p = CAMINO.getPointAt(0.1 + i * 0.05);
         const lado = i % 2 ? 1 : -1;
         return <ArbolSombra key={`c${i}`} position={[p.x + lado * (7 + rnd(i * 3) * 5), 0, p.z + (rnd(i * 5) - 0.5) * 3]} semilla={i * 2.3 + 1} escala={0.9 + rnd(i) * 0.5} />;
       })}
+      </group>
       {!ruta && [0.08, 0.2, 0.33].map((u, i) => {
         const p = CAMINO.getPointAt(u);
         return <Cacaxtle key={i} position={[p.x + 1.8, 0, p.z]} giro={1.2 + i} inclina={0.5} />;
@@ -2248,10 +2275,18 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
 
       {/* la tuna agria: Xoconochco */}
       <group position={[ZONAS.nopal.x, 0, ZONAS.nopal.z]}>
-        <Nopal position={[0, 0, 0]} semilla={1} escala={1.6} />
-        <Nopal position={[1.6, 0, -1]} semilla={4} escala={1.2} />
-        <Nopal position={[-1.4, 0, -0.6]} semilla={7} escala={1.3} />
-        <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={7} />
+        {(ruta || leyenda) && (
+          <>
+            <Nopal position={[0, 0, 0]} semilla={1} escala={1.6} />
+            <Nopal position={[1.6, 0, -1]} semilla={4} escala={1.2} />
+            <Nopal position={[-1.4, 0, -0.6]} semilla={7} escala={1.3} />
+          </>
+        )}
+        <group visible={enRambutan}>
+          <Sotobosque />
+          <Pasto n={9000} radio={9} alto={0.22} centro={[4.5, 0, 0.5]} hueco={0.5} />
+        </group>
+        <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : 22} frente />
       </group>
 
       {/* el mar y los barcos de 1524 */}
