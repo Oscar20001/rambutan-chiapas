@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana54",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mexicodesconocido.com.mx Yaxchilan: Usumacinta river, only by boat from Frontera Corozal (45-60 min), 124 texts, Escudo Jaguar II ~60 years, peak 600-800, abandoned shortly after 800",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] El rey maya Escudo Jaguar gobernó muchos años. [pause] ¿Cuántos fueron? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Cerca de sesenta! [amazed] Casi toda una vida.",
+    "[warm] Su ciudad fue Yaxchilán, junto al río Usumacinta. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

@@ -3151,6 +3151,206 @@ export const EPISODIOS: Episodio[] = [
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
     ],
   },
+  // índice 83 · Chiapas desde el cielo, parte 4 (montebello)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'montebello', toma: 1 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 0, giro: -1 }, { k: 'montebello', toma: 2 }, { k: 'montebello', toma: 3 }, { k: 'montebello', toma: 1, giro: -1 }, { k: 'montebello', toma: 2, giro: -1 }, { k: 'montebello', toma: 3, giro: -1 }, { k: 'montebello', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'colores', texto: '¿POR QUÉ TANTOS COLORES?', big: true, color: '#ffd84d' },
+      { l: 1, w: 'montebello', texto: 'LAGUNAS DE MONTEBELLO', big: true, color: '#ffd84d' },
+      { l: 2, w: 'cincuenta', texto: '59 LAGOS', big: true, color: '#ffd84d' },
+      { l: 2, w: 'verdes', texto: 'VERDES, TURQUESAS, AZULES…', fondo: '#12405a', fila: 2 },
+      { l: 3, w: 'minerales', texto: 'LOS MINERALES', big: true, color: '#ffd84d' },
+      { l: 4, w: 'mil', texto: 'DE 1,500 A 1,800 METROS', fondo: '#133621' },
+      { l: 5, w: 'mil', texto: 'AÑO 1959', big: true, color: '#ffd84d' },
+      { l: 5, w: 'primer', texto: 'PRIMER PARQUE NACIONAL DE CHIAPAS', fondo: '#133621', fila: 2 },
+      { l: 6, w: 'color', texto: 'PIERDEN SU COLOR', big: true, color: '#ffd84d' },
+      { l: 6, w: 'sucia', texto: 'AGUA SUCIA Y TALA', fondo: '#9b1c23', fila: 2 },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
+      { l: 8, w: 'parte', texto: 'PARTE 4 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: LA CIUDAD MAYA DEL RÍO', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 84 · Chiapas desde el cielo, parte 5 (yaxchilan)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2 }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
+    rotulos: [
+      { l: 0, w: 'ciudad', texto: 'UNA CIUDAD MAYA ESCONDIDA', big: true, color: '#ffd84d' },
+      { l: 1, w: 'yaxchilán', texto: 'YAXCHILÁN', big: true, color: '#ffd84d' },
+      { l: 2, w: 'usumacinta', texto: 'RÍO USUMACINTA', big: true, color: '#ffd84d' },
+      { l: 2, w: 'guatemala', texto: 'ENFRENTE: GUATEMALA', fondo: '#12405a', fila: 2 },
+      { l: 3, w: 'lancha', texto: 'SE LLEGA EN LANCHA', big: true, color: '#ffd84d' },
+      { l: 4, w: 'cien', texto: 'MÁS DE 100 TEXTOS', big: true, color: '#ffd84d' },
+      { l: 4, w: 'grabados', texto: 'GRABADOS EN PIEDRA', fondo: '#3a2a20', fila: 2 },
+      { l: 5, w: 'escudo', texto: 'ESCUDO JAGUAR', big: true, color: '#ffd84d' },
+      { l: 5, w: 'sesenta', texto: 'CERCA DE 60 AÑOS DE REY', fondo: '#133621', fila: 2 },
+      { l: 6, w: 'abandonada', texto: 'ABANDONADA', big: true, color: '#ffd84d' },
+      { l: 6, w: 'selva', texto: 'LA SELVA LA CUBRIÓ', fondo: '#133621', fila: 2 },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d' },
+      { l: 8, w: 'parte', texto: 'PARTE 5 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: LA TUMBA SECRETA', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 85 · Chiapas desde el cielo, parte 6 (palenque)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'palenque', toma: 1 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 3, giro: -1 }, { k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 5, giro: -1 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'rey', texto: 'AQUÍ DURMIÓ UN REY', big: true, color: '#ffd84d' },
+      { l: 1, w: 'palenque', texto: 'PALENQUE', big: true, color: '#ffd84d' },
+      { l: 2, w: 'escalera', texto: 'UNA ESCALERA LLENA DE PIEDRAS', fondo: '#3a2a20' },
+      { l: 3, w: 'tres', texto: 'MÁS DE 3 AÑOS', big: true, color: '#ffd84d' },
+      { l: 4, w: 'junio', texto: 'JUNIO DE 1952', big: true, color: '#ffd84d' },
+      { l: 4, w: 'tumba', texto: '¡APARECIÓ UNA TUMBA!', fondo: '#9b1c23', fila: 2 },
+      { l: 5, w: 'pakal', texto: 'EL REY PAKAL', big: true, color: '#ffd84d' },
+      { l: 5, w: 'jade', texto: 'MÁSCARA DE JADE', fondo: '#133621', fila: 2 },
+      { l: 6, w: 'doce', texto: 'REY A LOS 12 AÑOS', big: true, color: '#ffd84d' },
+      { l: 7, w: 'conoces', texto: '¿YA LO CONOCES?', fondo: '#12405a' },
+      { l: 7, w: 'comentarios', texto: 'CUÉNTAME 👇', big: true, color: '#ffd84d', fila: 2 },
+      { l: 8, w: 'parte', texto: 'PARTE 6 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'mañana', texto: 'MAÑANA: EL GRAN FINAL', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 86 · Chiapas desde el cielo, parte 7 (tacana)
+  {
+    orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
+    lugares: [{ k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 1, giro: -1 }, { k: 'tacana', toma: 0, giro: -1 }, { k: 'tacana', toma: 3 }, { k: 'tacana', toma: 3, giro: -1 }, { k: 'tacana', toma: 2, giro: -1 }, { k: 'tacana', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'cuatro', texto: 'MÁS DE 4,000 METROS', big: true, color: '#ffd84d' },
+      { l: 1, w: 'tacaná', texto: 'VOLCÁN TACANÁ', big: true, color: '#ffd84d' },
+      { l: 1, w: 'segunda', texto: 'EL 2.º MÁS ALTO DE CENTROAMÉRICA', fondo: '#133621', fila: 2 },
+      { l: 2, w: 'tajumulco', texto: 'EL 1.º: TAJUMULCO', fondo: '#3a2a20' },
+      { l: 3, w: 'mayo', texto: 'MAYO DE 1986', big: true, color: '#ffd84d' },
+      { l: 3, w: 'erupción', texto: 'ERUPCIÓN PEQUEÑA', fondo: '#9b1c23', fila: 2 },
+      { l: 4, w: 'doscientas', texto: 'MÁS DE 250,000 PERSONAS', fondo: '#133621' },
+      { l: 5, w: 'ríos', texto: 'AQUÍ BAJAN LOS RÍOS', big: true, color: '#ffd84d' },
+      { l: 6, w: 'rambután', texto: 'TIERRA DE RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 7, w: 'cuál', texto: '¿CUÁL TE GUSTÓ MÁS?', big: true, color: '#ffd84d' },
+      { l: 8, w: 'parte', texto: 'PARTE 7 DE 7', big: true, color: '#ffd84d' },
+      { l: 8, w: 'gracias', texto: 'GRACIAS POR VOLAR CON NOSOTROS', fondo: '#3a2a20', fila: 2 },
+    ],
+  },
+  // índice 87 · corto 51
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'montebello', toma: 1 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 2 }],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '¿CUÁNTOS LAGOS HAY?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cincuenta', texto: '¡59 LAGOS!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'minerales', texto: 'EL COLOR: SUS MINERALES', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 88 · corto 52
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'montebello', toma: 2 }, { k: 'montebello', toma: 3 }, { k: 'montebello', toma: 0 }, { k: 'montebello', toma: 1 }],
+    rotulos: [
+      { l: 0, w: 'primer', texto: '¿CUÁL FUE EL PRIMER PARQUE NACIONAL?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'montebello', texto: '¡MONTEBELLO!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'guatemala', texto: 'CERCA DE GUATEMALA', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 89 · corto 53
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'yaxchilan', toma: 0 }, { k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 2 }, { k: 'yaxchilan', toma: 3 }],
+    rotulos: [
+      { l: 0, w: 'cómo', texto: '¿CÓMO SE LLEGA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'lancha', texto: '¡EN LANCHA!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'yaxchilán', texto: 'YAXCHILÁN, CHIAPAS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 90 · corto 54
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS FUE REY?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'sesenta', texto: '¡CERCA DE 60!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'yaxchilán', texto: 'YAXCHILÁN, CHIAPAS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 91 · corto 55
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0, mascara: true, giro: -1 }, { k: 'palenque', toma: 5 }],
+    rotulos: [
+      { l: 0, w: 'piedra', texto: '¿DE QUÉ PIEDRA ERA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'jade', texto: '¡DE JADE!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'palenque', texto: 'PALENQUE, 1952', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 92 · corto 56
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'palenque', toma: 3 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 5, giro: -1 }],
+    rotulos: [
+      { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS TENÍA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'doce', texto: '¡12 AÑOS!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'palenque', texto: 'PALENQUE, CHIAPAS', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 93 · corto 57
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'tacana', toma: 0 }, { k: 'tacana', toma: 1 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 3 }],
+    rotulos: [
+      { l: 0, w: 'cuánto', texto: '¿CUÁNTO MIDE?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'cuatro', texto: '¡MÁS DE 4,000 METROS!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'rambután', texto: 'TIERRA DE RAMBUTÁN', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
+  // índice 94 · corto 58
+  {
+    orden: [19, 19, 19, 19, 11],
+    lugares: [{ k: 'tacana', toma: 2 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }],
+    rotulos: [
+      { l: 0, w: 'año', texto: '¿EN QUÉ AÑO FUE?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
+      { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
+      { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
+      { l: 2, w: 'ochenta', texto: '¡EN 1986!', big: true, color: '#ffd84d' },
+      { l: 3, w: 'vigilan', texto: 'HOY LO VIGILAN', fondo: '#133621' },
+      { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
+    ],
+  },
 ];
 
 // los episodios de lugares reales esperan a que carguen el relieve y la foto de satélite
@@ -3539,10 +3739,10 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0, transform: `scale(${zoomPunch})` }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
-        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : parada ? (parada.noche ? 0.7 : 0.55) : 1.1]} />
+        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : parada ? (parada.mascara ? 0.12 : parada.noche ? 0.7 : 0.55) : 1.1]} />
         <directionalLight
           position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
-          intensity={diorama ? 2.2 : izapa || costa || tributo ? 0.25 : parada ? (parada.noche ? 0.7 : 2) : 2.6}
+          intensity={diorama ? 2.2 : izapa || costa || tributo ? 0.25 : parada ? (parada.mascara ? 0.15 : parada.noche ? 0.7 : 2) : 2.6}
           color={diorama ? '#fff1dd' : cielo.luz}
           castShadow={!izapa && !costa && !tributo}
           shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
@@ -3554,9 +3754,9 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
           shadow-camera-bottom={izapa ? -18 : parada ? -15 : -5}
           shadow-camera-far={izapa ? 80 : 500}
         />
-        <directionalLight position={[15, 6, -12]} intensity={parada ? 0.35 : 0.9} color="#ffb08a" />
+        <directionalLight position={[15, 6, -12]} intensity={parada ? (parada.mascara ? 0 : 0.35) : 0.9} color="#ffb08a" />
         {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', 13, 40]} />}
-        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} />}
+        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} mascara={parada.mascara} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}

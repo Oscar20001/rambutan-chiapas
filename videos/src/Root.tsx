@@ -91,6 +91,18 @@ import cortoTacana47 from './guiones/cortoTacana47.json';
 import cortoTacana48 from './guiones/cortoTacana48.json';
 import cortoTacana49 from './guiones/cortoTacana49.json';
 import cortoTacana50 from './guiones/cortoTacana50.json';
+import cielo4 from './guiones/cielo4.json';
+import cielo5 from './guiones/cielo5.json';
+import cielo6 from './guiones/cielo6.json';
+import cielo7 from './guiones/cielo7.json';
+import cortoTacana51 from './guiones/cortoTacana51.json';
+import cortoTacana52 from './guiones/cortoTacana52.json';
+import cortoTacana53 from './guiones/cortoTacana53.json';
+import cortoTacana54 from './guiones/cortoTacana54.json';
+import cortoTacana55 from './guiones/cortoTacana55.json';
+import cortoTacana56 from './guiones/cortoTacana56.json';
+import cortoTacana57 from './guiones/cortoTacana57.json';
+import cortoTacana58 from './guiones/cortoTacana58.json';
 import cortoTacana23 from './guiones/cortoTacana23.json';
 import cortoTacana24 from './guiones/cortoTacana24.json';
 import cortoTacana25 from './guiones/cortoTacana25.json';
@@ -108,7 +120,7 @@ const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPIS
 // los cortos ocupan los lugares 7 y 8 de EPISODIOS; la parte 8 va después
 const SECRETO_COMP = SECRETOS.map((_, i) => Secreto([0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 16, 17, 18, 23][i]));
 // cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
-const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38], [rambutan3, 39], [rambutan4, 40], [rambutan5, 41], [cortoTacana23, 42], [cortoTacana24, 43], [cortoTacana25, 44], [cortoTacana26, 45], [cortoTacana27, 46], [cortoTacana28, 47], [rambutan6, 48], [rambutan7, 49], [rambutan8, 50], [rambutan9, 51], [cortoTacana29, 52], [cortoTacana30, 53], [cortoTacana31, 54], [cortoTacana32, 55], [cortoTacana33, 56], [cortoTacana34, 57], [rambutan10, 58], [cortoTacana35, 59], [cortoTacana36, 60], [rambutan11, 61], [cortoTacana37, 62], [cortoTacana38, 63], [rambutan12, 64], [rambutan13, 65], [cortoTacana39, 66], [cortoTacana40, 67], [cortoTacana41, 68], [cortoTacana42, 69], [rambutan14, 70], [rambutan15, 71], [cortoTacana43, 72], [cortoTacana44, 73], [cielo1, 74], [cielo2, 75], [cielo3, 76], [cortoTacana45, 77], [cortoTacana46, 78], [cortoTacana47, 79], [cortoTacana48, 80], [cortoTacana49, 81], [cortoTacana50, 82]];
+const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38], [rambutan3, 39], [rambutan4, 40], [rambutan5, 41], [cortoTacana23, 42], [cortoTacana24, 43], [cortoTacana25, 44], [cortoTacana26, 45], [cortoTacana27, 46], [cortoTacana28, 47], [rambutan6, 48], [rambutan7, 49], [rambutan8, 50], [rambutan9, 51], [cortoTacana29, 52], [cortoTacana30, 53], [cortoTacana31, 54], [cortoTacana32, 55], [cortoTacana33, 56], [cortoTacana34, 57], [rambutan10, 58], [cortoTacana35, 59], [cortoTacana36, 60], [rambutan11, 61], [cortoTacana37, 62], [cortoTacana38, 63], [rambutan12, 64], [rambutan13, 65], [cortoTacana39, 66], [cortoTacana40, 67], [cortoTacana41, 68], [cortoTacana42, 69], [rambutan14, 70], [rambutan15, 71], [cortoTacana43, 72], [cortoTacana44, 73], [cielo1, 74], [cielo2, 75], [cielo3, 76], [cortoTacana45, 77], [cortoTacana46, 78], [cortoTacana47, 79], [cortoTacana48, 80], [cortoTacana49, 81], [cortoTacana50, 82], [cielo4, 83], [cielo5, 84], [cielo6, 85], [cielo7, 86], [cortoTacana51, 87], [cortoTacana52, 88], [cortoTacana53, 89], [cortoTacana54, 90], [cortoTacana55, 91], [cortoTacana56, 92], [cortoTacana57, 93], [cortoTacana58, 94]];
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';

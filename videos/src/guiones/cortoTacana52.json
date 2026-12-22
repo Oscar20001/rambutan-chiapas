@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana52",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia Lagunas de Montebello NP: 59 lakes, colours by mineral content (emerald, turquoise, dark green, purple, reddish black), first national park of Chiapas 1959, 1,500-1,800 m, near Guatemala; some losing colour (wastewater, runoff, deforestation)",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] ¿Cuál fue el primer parque nacional de Chiapas? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Las Lagunas de Montebello! [amazed] Desde mil novecientos cincuenta y nueve.",
+    "[warm] Están muy cerca de Guatemala. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

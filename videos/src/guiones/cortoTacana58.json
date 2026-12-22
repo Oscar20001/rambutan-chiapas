@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana58",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia Volcan Tacana: second-highest peak in Central America, border Mexico-Guatemala, 4,060 m, small phreatic eruption May 1986, >250,000 people around",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] El volcán Tacaná sigue activo. [pause] ¿En qué año fue su erupción más reciente? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En mil novecientos ochenta y seis! [amazed] Fue una erupción pequeña.",
+    "[warm] Hoy los científicos lo vigilan. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
