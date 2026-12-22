@@ -130,7 +130,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {nubeTex &&
         bruma.map((q, i) => (
           <sprite key={i} position={[((q.x + t * 0.12 + LADO * 0.6) % (LADO * 1.2)) - LADO * 0.6, q.y, q.z]} scale={[q.s * 1.5, q.s * 0.8, 1]}>
-            <spriteMaterial map={nubeTex} transparent opacity={nubes * 0.75} depthWrite={false} />
+            <spriteMaterial map={nubeTex} transparent opacity={nubes * 0.75 * Math.min(1, Math.max(0, (Math.hypot(((q.x + t * 0.12 + LADO * 0.6) % (LADO * 1.2)) - LADO * 0.6, q.z) - 6.5) / 3))} depthWrite={false} />
           </sprite>
         ))}
     </group>
@@ -154,7 +154,7 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);

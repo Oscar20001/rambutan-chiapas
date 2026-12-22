@@ -2991,7 +2991,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 74 · Chiapas desde el cielo, parte 1 (El Chichón)
   {
     orden: [19, 19, 19, 19, 19, 19, 19, 19, 19, 11],
-    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }, { k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 0, vapor: 1, giro: -1 }, { k: 'chichon', toma: 1, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 2, giro: -1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }],
+    lugares: [{ k: 'chichon', toma: 2 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1, noche: true }, { k: 'chichon', toma: 3, ceniza: 1 }, { k: 'chichon', toma: 1, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 0, ceniza: 1, giro: -1 }, { k: 'chichon', toma: 2, giro: -1 }, { k: 'chichon', toma: 0 }, { k: 'chichon', toma: 1 }],
     rotulos: [
       { l: 0, w: 'turquesa', texto: '🌋 UN LAGO EN UN VOLCÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'chiapas', texto: 'CHIAPAS, MÉXICO', fondo: '#133621', fila: 2 },
@@ -3308,7 +3308,8 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
-  if (parada) cielo = cieloEntre('dia', parada.ceniza ? 'atardecer' : 'dia', parada.ceniza ? 0.35 : 0);
+  if (parada?.noche) estrellas = 0.7;
+  if (parada) cielo = parada.noche ? cieloEntre('noche', 'noche', 0) : cieloEntre('dia', parada.ceniza ? 'atardecer' : 'dia', parada.ceniza ? 0.35 : 0);
 
   // momentos clave
   const tMagma = W('magma', s[3], s[3] + 5);
@@ -3538,10 +3539,10 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0, transform: `scale(${zoomPunch})` }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
-        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : 1.1]} />
+        <hemisphereLight args={[cielo.amb, '#2c3a1e', diorama ? 0.9 : izapa || costa || tributo ? 0.45 : parada ? (parada.noche ? 0.7 : 0.55) : 1.1]} />
         <directionalLight
           position={izapa ? [-14 * (1 - cenit) + 0.2, 16 + 14 * cenit, 9 * (1 - cenit) + 0.2] : [-12, 14, 10]}
-          intensity={diorama ? 2.2 : izapa || costa || tributo ? 0.25 : 2.6}
+          intensity={diorama ? 2.2 : izapa || costa || tributo ? 0.25 : parada ? (parada.noche ? 0.7 : 2) : 2.6}
           color={diorama ? '#fff1dd' : cielo.luz}
           castShadow={!izapa && !costa && !tributo}
           shadow-mapSize={izapa ? [4096, 4096] : [2048, 2048]}
@@ -3553,8 +3554,8 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
           shadow-camera-bottom={izapa ? -18 : parada ? -15 : -5}
           shadow-camera-far={izapa ? 80 : 500}
         />
-        <directionalLight position={[15, 6, -12]} intensity={0.9} color="#ffb08a" />
-        {parada && <fog attach="fog" args={[parada.ceniza ? '#b8a898' : '#cfdfe8', 13, 40]} />}
+        <directionalLight position={[15, 6, -12]} intensity={parada ? 0.35 : 0.9} color="#ffb08a" />
+        {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', 13, 40]} />}
         {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
