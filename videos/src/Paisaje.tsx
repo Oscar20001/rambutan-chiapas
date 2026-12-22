@@ -74,41 +74,46 @@ export const Cerro: React.FC<{ position: [number, number, number]; radio?: numbe
   );
 };
 
-// arena o tierra con orillas irregulares que se pierden en el pasto
-const arena = lienzo(512, (g) => {
-  g.clearRect(0, 0, 512, 512);
-  const im = g.createImageData(512, 512);
-  for (let y = 0; y < 512; y++)
-    for (let x = 0; x < 512; x++) {
-      const i = (y * 512 + x) * 4;
-      const w = (2 * Math.PI * y) / 512; // se repite a lo largo
-      const orilla = 0.12 + 0.05 * Math.sin(w * 3 + 1) + 0.035 * Math.sin(w * 7) + 0.02 * Math.sin(w * 17 + 2);
-      const orilla2 = 0.12 + 0.05 * Math.sin(w * 2 + 4) + 0.035 * Math.sin(w * 9 + 1) + 0.02 * Math.sin(w * 19);
-      const u = x / 512;
-      const a = Math.min(1, Math.max(0, Math.min((u - orilla) / 0.12, (1 - u - orilla2) / 0.12)));
-      const huella = 0.06 * Math.exp(-(((u - 0.36) / 0.06) ** 2)) + 0.06 * Math.exp(-(((u - 0.64) / 0.06) ** 2));
-      const n = 0.86 + 0.16 * rnd(x * 1.37 + y * 7.91) + 0.06 * Math.sin(x * 0.09 + 3 * Math.sin(w * 4)) - huella;
-      im.data[i] = 214 * n;
-      im.data[i + 1] = 188 * n;
-      im.data[i + 2] = 148 * n;
-      im.data[i + 3] = 255 * a * (0.75 + 0.25 * rnd(x * 3.1 + y * 1.7));
-    }
-  g.putImageData(im, 0, 0);
-});
+// arena o tierra: la orilla la dibuja un ruido que no se repite, con pasto que se mete y granos sueltos
 export const Vereda: React.FC<{ position: [number, number, number]; ancho: number; largo: number; color?: string; giro?: number }> = ({ position, ancho, largo, color = '#ffffff', giro = 0 }) => {
-  const map = useMemo(() => {
-    const x = arena?.clone() ?? null;
-    if (x) {
-      x.wrapT = THREE.RepeatWrapping;
-      x.repeat.set(1, largo / (ancho * 1.6));
-      x.anisotropy = 8;
-    }
-    return x;
+  const mat = useMemo(() => {
+    const m = new THREE.MeshStandardMaterial({ color, transparent: true, depthWrite: false, roughness: 1, envMapIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -1 });
+    m.onBeforeCompile = (s) => {
+      s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vV;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvV = position.xy;');
+      s.fragmentShader = s.fragmentShader
+        .replace(
+          '#include <common>',
+          `#include <common>
+varying vec2 vV;
+float hv(vec2 p){ p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }
+float nv(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hv(i), hv(i+vec2(1,0)), f.x), mix(hv(i+vec2(0,1)), hv(i+vec2(1,1)), f.x), f.y); }
+float fv(vec2 p){ return 0.5 * nv(p) + 0.28 * nv(p * 2.1 + 7.0) + 0.15 * nv(p * 4.3 + 3.0) + 0.07 * nv(p * 9.1); }`,
+        )
+        .replace(
+          '#include <color_fragment>',
+          `#include <color_fragment>
+vec2 q = vV + 200.0;
+float fino = clamp(1.0 - length(fwidth(vV)) * 6.0, 0.0, 1.0);
+float medio = ${(ancho / 2).toFixed(2)};
+float curva = (nv(vec2(q.y * 0.13, 3.0)) - 0.5) * ${(ancho * 0.16).toFixed(2)};
+float borde = medio - abs(vV.x + curva) - (fv(q * 0.9) - 0.25) * 1.1;
+float a = smoothstep(0.0, 0.4, borde + (nv(q * 7.0) - 0.5) * 0.5 * fino);
+float punta = 1.0 - smoothstep(${(largo / 2 - 3).toFixed(2)}, ${(largo / 2).toFixed(2)}, abs(vV.y));
+float tono = 0.72 + 0.42 * fv(q * 0.45) + 0.16 * (fv(q * 2.6) - 0.5);
+float huella = exp(-pow((abs(vV.x + curva) - ${(ancho * 0.16).toFixed(2)}) / ${(ancho * 0.07).toFixed(2)}, 2.0));
+float piedra = smoothstep(0.84, 0.92, nv(q * 27.0)) * fino;
+float grano = (hv(floor(q * 55.0)) - 0.5) * 0.12 * fino;
+diffuseColor.rgb *= vec3(0.80, 0.66, 0.47) * (tono + grano - 0.07 * huella);
+diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.17, 0.13, 0.09) * (0.7 + 0.5 * nv(q * 40.0)), piedra * 0.45);
+diffuseColor.a *= a * punta;`,
+        );
+    };
+    m.customProgramCacheKey = () => `vereda${ancho}|${largo}`;
+    return m;
   }, []);
   return (
-    <mesh rotation={[-Math.PI / 2, 0, giro]} position={position} receiveShadow>
+    <mesh rotation={[-Math.PI / 2, 0, giro]} position={position} receiveShadow material={mat}>
       <planeGeometry args={[ancho, largo]} />
-      <meshStandardMaterial map={map} color={color} transparent depthWrite={false} roughness={1} envMapIntensity={0.1} polygonOffset polygonOffsetFactor={-1} />
     </mesh>
   );
 };

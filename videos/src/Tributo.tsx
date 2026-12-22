@@ -32,6 +32,15 @@ const lienzo = (w: number, h: number, pinta: (g: CanvasRenderingContext2D) => vo
   return t;
 };
 
+const repetida = (x: THREE.Texture | null, u: number, v: number) => {
+  if (!x) return null;
+  const y = x.clone();
+  y.wrapS = y.wrapT = THREE.RepeatWrapping;
+  y.repeat.set(u, v);
+  y.anisotropy = 8;
+  return y;
+};
+
 // ---------- granos de cacao ----------
 const granoGeo = (() => {
   const g = new THREE.SphereGeometry(1, 10, 8);
@@ -213,8 +222,9 @@ const Bandera: React.FC<{ t: number; position: [number, number, number]; alza: n
   geo.computeVertexNormals();
   return (
     <group position={position} scale={[1, alza, 1]} rotation={[0, 0, -cae * 1.1]}>
-      <mesh position={[0, 1.6, 0]} material={maderaMat} castShadow>
-        <cylinderGeometry args={[0.035, 0.045, 3.2, 8]} />
+      {/* el origen queda a media asta: el palo baja hasta el suelo */}
+      <mesh position={[0, 0.7, 0]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.03, 0.05, 5, 10]} />
       </mesh>
       <mesh geometry={geo} position={[0.47, 2.5, 0]} castShadow>
         <meshStandardMaterial map={tex} roughness={0.9} side={THREE.DoubleSide} />
@@ -471,18 +481,46 @@ const LluviaGranos: React.FC<{ t: number; centro: [number, number, number]; n?: 
   );
 };
 
+// ---------- huellas hundidas en la tierra ----------
+/** huella con la orilla suave, el fondo oscuro y el borde levantado que agarra la luz */
+const huellaTex = (bota: boolean) =>
+  lienzo(128, 256, (g) => {
+    const dentro = (x: number, y: number) => {
+      const u = (x / 128) * 2 - 1;
+      const v = 1 - (y / 256) * 2; // v = 1 en la punta
+      const d = bota
+        ? Math.min(Math.hypot((u - 0.03) / 0.5, (v - 0.3) / 0.58) - 1, Math.max(Math.abs(u) / 0.36, Math.abs(v + 0.62) / 0.24) - 1)
+        : Math.abs(u) / (0.4 + 0.14 * Math.sin((v + 0.15) * 1.6)) - Math.sqrt(Math.max(0, 1 - Math.abs(v / 0.88) ** 5));
+      const e = Math.min(1, Math.max(0, 0.5 - (d + (rnd(x * 1.9 + y * 5.3) - 0.5) * 0.1) * 2.2));
+      return e * e * (3 - 2 * e);
+    };
+    const im = g.createImageData(128, 256);
+    for (let y = 0; y < 256; y++)
+      for (let x = 0; x < 128; x++) {
+        const h = dentro(x, y);
+        const luz = dentro(x - 4, y - 5) - dentro(x + 4, y + 5); // rasante, desde arriba a la izquierda
+        const i = (y * 128 + x) * 4;
+        const claro = luz > 0.05;
+        const c = claro ? [222, 190, 140] : [58, 38, 22];
+        const suela = bota && Math.floor(y / 14) % 2 ? 0.82 : 1;
+        im.data[i] = c[0];
+        im.data[i + 1] = c[1];
+        im.data[i + 2] = c[2];
+        im.data[i + 3] = 255 * Math.min(0.85, claro ? luz * 0.75 : h * 0.42 * suela + Math.max(0, -luz) * 0.6);
+      }
+    g.putImageData(im, 0, 0);
+  });
+const huellaMat = (bota: boolean) => new THREE.MeshStandardMaterial({ map: huellaTex(bota), transparent: true, depthWrite: false, roughness: 1, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2 });
+const [caiteMat, botaMat] = [huellaMat(false), huellaMat(true)];
+const pisada = (ancho: number, largo: number) => new THREE.PlaneGeometry(ancho, largo).rotateX(-Math.PI / 2); // la punta mira a -z
+
 // ---------- camino con huellas ----------
 const CAMINO = new THREE.CatmullRomCurve3([P(-20, 0, -6), P(-26, 0, -18), P(-22, 0, -32), P(-30, 0, -48), P(-26, 0, -66), P(-34, 0, -86), P(-30, 0, -110)]);
-const huellaGeo = (() => {
-  const g = new THREE.CircleGeometry(0.1, 14);
-  g.scale(0.85, 1.6, 1);
-  g.rotateX(-Math.PI / 2);
-  return g;
-})();
+const huellaGeo = pisada(0.24, 0.42).rotateY(Math.PI); // el camino avanza hacia +z local
 const Huellas: React.FC<{ t: number; avance: number }> = ({ avance }) => {
   const n = 560;
   const m = useMemo(() => {
-    const im = new THREE.InstancedMesh(huellaGeo, new THREE.MeshStandardMaterial({ color: '#2e1e12', roughness: 1, transparent: true, opacity: 0.85 }), n);
+    const im = new THREE.InstancedMesh(huellaGeo, caiteMat, n);
     im.receiveShadow = true;
     im.frustumCulled = false;
     return im;
@@ -1087,18 +1125,11 @@ const volcanGeo = (() => {
 })();
 
 /** huellas de sandalia (caites) */
-const caiteGeo = (() => {
-  const g = new THREE.CircleGeometry(0.06, 12);
-  g.scale(0.7, 1.9, 1);
-  g.rotateX(-Math.PI / 2);
-  return g;
-})();
+const caiteGeo = pisada(0.15, 0.3).rotateY(Math.PI);
 const Caites: React.FC<{ centro: [number, number, number] }> = ({ centro }) => (
   <group position={centro}>
     {Array.from({ length: 26 }, (_, i) => (
-      <mesh key={i} geometry={caiteGeo} position={[(i % 2 ? 0.12 : -0.12) + Math.sin(i * 0.4) * 0.3, 0.022, -i * 0.38]} rotation={[0, Math.PI + Math.sin(i * 0.4) * 0.2, 0]}>
-        <meshStandardMaterial color="#2e1e12" roughness={1} transparent opacity={0.85} />
-      </mesh>
+      <mesh key={i} geometry={caiteGeo} material={caiteMat} position={[(i % 2 ? 0.12 : -0.12) + Math.sin(i * 0.4) * 0.3, 0.022, -i * 0.38]} rotation={[0, Math.PI + Math.sin(i * 0.4) * 0.2, 0]} />
     ))}
   </group>
 );
@@ -1131,11 +1162,75 @@ const mesetaGeo = (() => {
   return g;
 })();
 
-/** bosque de pinos (instanciado): tronco + dos conos */
+/** una rama de pino: vara y manojos de agujas largas, con transparencia */
+const ramaPinoTex = lienzo(512, 256, (g) => {
+  g.lineCap = 'round';
+  const punto = (u: number) => [20 + u * 440, 128 + Math.sin(u * 3) * 14] as const;
+  g.strokeStyle = '#4a3422';
+  g.lineWidth = 7;
+  g.beginPath();
+  g.moveTo(...punto(0));
+  for (let u = 0; u <= 1; u += 0.1) g.lineTo(...punto(u));
+  g.stroke();
+  for (let i = 0; i < 1500; i++) {
+    const u = 0.12 + 0.88 * Math.sqrt(rnd(i * 1.3));
+    const [x, y] = punto(u);
+    const lado = rnd(i * 2.1) < 0.5 ? -1 : 1;
+    const a = lado * (0.25 + rnd(i * 3.7) * 1.15);
+    const l = (52 + 55 * rnd(i * 5.9)) * (0.6 + 0.6 * Math.sin(Math.PI * Math.min(1, u * 0.85)));
+    const v = rnd(i * 7.3);
+    g.strokeStyle = `rgb(${42 + v * 62},${78 + v * 66},${34 + v * 30})`;
+    g.lineWidth = 1.6 + rnd(i) * 1.4;
+    g.beginPath();
+    g.moveTo(x, y);
+    g.quadraticCurveTo(x + Math.cos(a) * l * 0.6, y + Math.sin(a) * l * 0.55, x + Math.cos(a) * l, y + Math.sin(a) * l * 0.8);
+    g.stroke();
+  }
+});
+const pinoGeos = (() => {
+  const p: number[] = [];
+  const n: number[] = [];
+  const uv: number[] = [];
+  const c: number[] = [];
+  const o = new THREE.Object3D();
+  const v = new THREE.Vector3();
+  for (let i = 0; i < 74; i++) {
+    const h = i / 74; // de abajo hacia la punta
+    const y = 1.7 + h * 4.4;
+    const largo = (1.75 * Math.pow(1 - h, 0.72) + 0.3) * (0.75 + rnd(i * 3.1) * 0.45);
+    const a = i * 2.4;
+    for (const giro of [0.35, -1.15]) {
+      o.position.set(0, y, 0);
+      o.rotation.set(0, a, 0);
+      o.rotateZ(-0.1 + h * 0.75 + (rnd(i * 5) - 0.5) * 0.3);
+      o.rotateX(giro);
+      o.updateMatrix();
+      const an = largo * 0.36;
+      const q = [[0, -an], [largo, -an], [largo, an], [0, -an], [largo, an], [0, an]];
+      for (const [x, w] of q) {
+        v.set(x, -0.16 * largo * (x / largo) ** 2, w).applyMatrix4(o.matrix);
+        p.push(v.x, v.y, v.z);
+        const m = Math.hypot(v.x, v.z) || 1; // normales hacia afuera: la copa se sombrea como un volumen
+        n.push((v.x / m) * 0.75, 0.6, (v.z / m) * 0.75);
+        uv.push(x / largo, w > 0 ? 1 : 0);
+        const luz = 0.5 + 0.5 * Math.min(1, x / largo + 0.15) + 0.12 * h;
+        c.push(luz, luz, luz);
+      }
+    }
+  }
+  const copa = new THREE.BufferGeometry();
+  copa.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  copa.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3));
+  copa.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  copa.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+  return [new THREE.CylinderGeometry(0.03, 0.17, 6, 8).translate(0, 3, 0), copa];
+})();
+const pinoMat = new THREE.MeshStandardMaterial({ map: ramaPinoTex, vertexColors: true, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 1, envMapIntensity: 0.4 });
+/** bosque de pinos (instanciado): tronco y ramas con agujas */
 const Pinos: React.FC<{ puntos: [number, number, number, number][] }> = ({ puntos }) => {
-  const refs = [React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null)];
-  const geos = useMemo(() => [new THREE.CylinderGeometry(0.12, 0.18, 2, 6).translate(0, 1, 0), new THREE.ConeGeometry(1.3, 3.2, 9).translate(0, 3.2, 0), new THREE.ConeGeometry(0.9, 2.6, 9).translate(0, 4.8, 0)], []);
-  const mats = useMemo(() => [maderaMat, new THREE.MeshStandardMaterial({ color: '#1f3a24', roughness: 1 }), new THREE.MeshStandardMaterial({ color: '#2a4a2c', roughness: 1 })], []);
+  const refs = [React.useRef<THREE.InstancedMesh>(null), React.useRef<THREE.InstancedMesh>(null)];
+  const geos = pinoGeos;
+  const mats = [maderaMat, pinoMat];
   React.useLayoutEffect(() => {
     const o = new THREE.Object3D();
     refs.forEach((r) => {
@@ -1197,6 +1292,30 @@ const musgoMat = new THREE.MeshStandardMaterial({ color: '#5a6a3a', roughness: 1
 const quemadoMat = new THREE.MeshStandardMaterial({ color: '#2a2420', roughness: 1 });
 
 /** pirámide escalonada con escalinata y templo arriba (ruina: más baja, gris, con musgo) */
+// techo de palma: hebras que bajan, en capas
+const palmaMat = new THREE.MeshStandardMaterial({
+  map: repetida(
+    lienzo(512, 256, (g) => {
+      g.fillStyle = '#6e5630';
+      g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 5200; i++) {
+        const v = rnd(i * 3.3);
+        g.strokeStyle = `rgba(${90 + v * 110},${70 + v * 90},${36 + v * 50},0.75)`;
+        g.lineWidth = 1 + rnd(i) * 1.6;
+        const [x, y, l] = [rnd(i * 1.7) * 512, rnd(i * 2.9) * 256 - 30, 30 + rnd(i * 5.1) * 60];
+        g.beginPath();
+        g.moveTo(x, y);
+        g.lineTo(x + (rnd(i * 7) - 0.5) * 12, y + l);
+        g.stroke();
+      }
+    }),
+    4,
+    1,
+  ),
+  roughness: 1,
+  envMapIntensity: 0.3,
+  side: THREE.DoubleSide,
+});
 const Templo: React.FC<{ position: [number, number, number]; base?: number; pisos?: number; giro?: number; redondo?: boolean; ruina?: boolean; quemado?: number }> = ({ position, base = 8, pisos = 4, giro = 0, redondo = false, ruina = false, quemado = 0 }) => {
   const alto = ruina ? 0.55 : 1.4;
   const m = ruina ? ruinaMat : quemado > 0.5 ? quemadoMat : estucoMat;
@@ -1251,15 +1370,33 @@ const Templo: React.FC<{ position: [number, number, number]; base?: number; piso
           <mesh position={[0, 0.9, 0]} material={quemado > 0.5 ? quemadoMat : rojoMat} castShadow>
             <boxGeometry args={[base * 0.32, 1.8, base * 0.28]} />
           </mesh>
-          <mesh position={[0, 0.7, base * 0.141]}>
-            <planeGeometry args={[0.6, 1.1]} />
+          <mesh position={[0, 0.6, base * 0.141]}>
+            <planeGeometry args={[0.6, 1.2]} />
             <meshBasicMaterial color="#120a06" />
           </mesh>
-          {quemado < 0.5 && (
-            <mesh position={[0, 2.25, 0]} castShadow>
-              <coneGeometry args={[base * 0.24, 1.2, 4]} />
-              <meshStandardMaterial color="#8a7044" roughness={1} />
+          {/* marco de la puerta y friso del templo */}
+          {[-0.37, 0.37].map((x) => (
+            <mesh key={x} position={[x, 0.62, base * 0.143]} material={quemado > 0.5 ? quemadoMat : estucoMat} castShadow>
+              <boxGeometry args={[0.15, 1.24, 0.14]} />
             </mesh>
+          ))}
+          <mesh position={[0, 1.3, base * 0.143]} material={quemado > 0.5 ? quemadoMat : estucoMat} castShadow>
+            <boxGeometry args={[0.98, 0.16, 0.18]} />
+          </mesh>
+          <mesh position={[0, 1.6, 0]} material={quemado > 0.5 ? quemadoMat : estucoMat} castShadow>
+            <boxGeometry args={[base * 0.335, 0.14, base * 0.295]} />
+          </mesh>
+          {quemado < 0.5 && (
+            <group position={[0, 1.66, 0]}>
+              {[0, 1, 2, 3].map((i) => (
+                <mesh key={i} position={[0, 0.42 + i * 0.44, 0]} rotation={[0, Math.PI / 4, 0]} material={palmaMat} castShadow>
+                  <cylinderGeometry args={[base * (0.2 - i * 0.055), base * (0.275 - i * 0.055), 0.62, 4, 1, i < 3]} />
+                </mesh>
+              ))}
+              <mesh position={[0, 2.06, 0]} material={palmaMat} castShadow>
+                <boxGeometry args={[base * 0.075, 0.16, base * 0.06]} />
+              </mesh>
+            </group>
           )}
         </group>
       )}
@@ -1390,7 +1527,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
       {/* la plaza encalada en la cima */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, H + 0.02, Z]} receiveShadow>
         <circleGeometry args={[23, 64]} />
-        <meshStandardMaterial color={ruina ? '#7a8a50' : '#b4a88e'} roughness={1} />
+        {ruina ? <meshStandardMaterial color="#7a8a50" roughness={1} /> : <primitive object={estucoMat} attach="material" />}
       </mesh>
       {ruina && <Pasto n={9000} radio={22} alto={0.35} centro={[X, H, Z]} hueco={0} />}
       {/* la única entrada: una calzada angosta que sube desde el llano */}
@@ -1712,46 +1849,80 @@ export const TOMAS_LAGO: Record<number, [number[], number[], number[], number[]]
 
 // ---------- parte 14: los pipiles en la costa de Acajutla (sin personas) ----------
 export const COSTA_P = P(-100, 0, 46);
-const algodonTex = lienzo(256, 256, (g) => {
-  g.fillStyle = '#efe8d8';
-  g.fillRect(0, 0, 256, 256);
-  g.strokeStyle = 'rgba(120,100,70,0.55)';
-  g.lineWidth = 3;
-  for (let i = 0; i <= 256; i += 32) {
-    g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke();
-    g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke();
+/** algodón acolchado: rombos cosidos que se hunden en la costura; [color, relieve] */
+const acolchado = (relieve: boolean) =>
+  lienzo(512, 512, (g) => {
+    const im = g.createImageData(512, 512);
+    for (let y = 0; y < 512; y++)
+      for (let x = 0; x < 512; x++) {
+        const a = Math.abs(((((x + y) / 64) % 1) + 1) % 1 - 0.5) * 2;
+        const b = Math.abs(((((x - y) / 64) % 1) + 1) % 1 - 0.5) * 2;
+        const c = 1 - Math.max(a, b) ** 6; // 1 en el centro del cojín, 0 en la costura
+        const hilo = 0.03 * Math.sin(x * 1.6) + 0.03 * Math.sin(y * 1.6) + (rnd(x * 1.3 + y * 7.7) - 0.5) * 0.06;
+        const mugre = 0.1 * Math.sin(x * 0.0245 + 2 * Math.sin(y * 0.0123)) ** 2;
+        const v = relieve ? 255 * (0.25 + 0.7 * c + hilo) : 255 * (0.66 + 0.24 * c + hilo - mugre);
+        const i = (y * 512 + x) * 4;
+        im.data[i] = v;
+        im.data[i + 1] = relieve ? v : v * 0.93;
+        im.data[i + 2] = relieve ? v : v * 0.78;
+        im.data[i + 3] = 255;
+      }
+    g.putImageData(im, 0, 0);
+  });
+const [acolchadoTex, acolchadoRel] = [acolchado(false), acolchado(true)];
+const telaMat = new THREE.MeshStandardMaterial({ map: repetida(acolchadoTex, 3, 1.5), bumpMap: repetida(acolchadoRel, 3, 1.5), bumpScale: 5, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.35 });
+const mangaMat = new THREE.MeshStandardMaterial({ map: repetida(acolchadoTex, 1.5, 0.5), bumpMap: repetida(acolchadoRel, 1.5, 0.5), bumpScale: 5, roughness: 1, side: THREE.DoubleSide, envMapIntensity: 0.35 });
+const ribeteMat = new THREE.MeshStandardMaterial({ color: '#7c2a1c', roughness: 0.95, envMapIntensity: 0.3 });
+// perfil del peto: falda abierta, cintura, pecho, hombros que caen y cuello
+const PERFIL = [[0.37, 0], [0.345, 0.12], [0.31, 0.27], [0.3, 0.36], [0.325, 0.5], [0.345, 0.62], [0.335, 0.7], [0.285, 0.765], [0.2, 0.81], [0.125, 0.835], [0.12, 0.88]];
+const petoGeo = (() => {
+  const g = new THREE.LatheGeometry(new THREE.SplineCurve(PERFIL.map(([r, y]) => new THREE.Vector2(r, y))).getPoints(36), 48);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)];
+    const a = Math.atan2(z, x);
+    const cae = Math.max(0, 1 - y / 0.35); // la falda hace pliegues suaves
+    p.setXYZ(i, x * (1 + 0.05 * cae * Math.sin(a * 5 + 1)), y, z * 0.6 * (1 + 0.09 * cae * Math.sin(a * 5 + 1)));
   }
-  for (let i = 0; i < 900; i++) {
-    g.fillStyle = `rgba(160,140,110,${rnd(i) * 0.12})`;
-    g.fillRect(rnd(i * 2) * 256, rnd(i * 3) * 256, 3, 3);
-  }
-});
+  g.computeVertexNormals();
+  return g;
+})();
+const elipse = (r: number, y: number, grueso: number) => (
+  <mesh position={[0, y, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.6, 1]} material={ribeteMat} castShadow>
+    <torusGeometry args={[r, grueso, 8, 48]} />
+  </mesh>
+);
 /** armadura de algodón acolchado (ichcahuipilli) en su soporte de palos, con su lanza larga */
 const Armadura: React.FC<{ position: [number, number, number]; giro?: number; caida?: number }> = ({ position, giro = 0, caida = 0 }) => (
   <group position={position} rotation={[0, giro, 0]}>
     <group rotation={[-caida * 1.45, 0, 0]} position={[0, 0, caida * 0.2]}>
-      <mesh position={[0, 0.7, 0]} material={maderaMat} castShadow>
-        <cylinderGeometry args={[0.04, 0.05, 1.4, 6]} />
+      <mesh position={[0, 0.74, 0]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.03, 0.045, 1.48, 8]} />
       </mesh>
-      <mesh position={[0, 1.15, 0]} rotation={[0, 0, Math.PI / 2]} material={maderaMat}>
-        <cylinderGeometry args={[0.03, 0.03, 0.8, 6]} />
+      <mesh position={[0, 1.22, 0]} rotation={[0, 0, Math.PI / 2]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.02, 0.02, 1.02, 8]} />
       </mesh>
-      <mesh position={[0, 0.96, 0]} scale={[1, 1, 0.55]} castShadow>
-        <cylinderGeometry args={[0.3, 0.34, 0.74, 20]} />
-        <meshStandardMaterial map={algodonTex} roughness={1} />
+      <group position={[0, 0.5, 0]}>
+        <mesh geometry={petoGeo} material={telaMat} castShadow receiveShadow />
+        {elipse(0.372, 0.005, 0.016)}
+        {elipse(0.122, 0.88, 0.014)}
+        {[-1, 1].map((s) => (
+          <group key={s} position={[s * 0.36, 0.63, 0]} rotation={[0, 0, s * 0.62]}>
+            <mesh material={mangaMat} scale={[1, 1, 0.8]} castShadow receiveShadow>
+              <cylinderGeometry args={[0.115, 0.145, 0.27, 24, 1, true]} />
+            </mesh>
+            <mesh position={[0, -0.135, 0]} rotation={[Math.PI / 2, 0, 0]} scale={[1, 0.8, 1]} material={ribeteMat}>
+              <torusGeometry args={[0.145, 0.012, 8, 32]} />
+            </mesh>
+          </group>
+        ))}
+      </group>
+      <mesh position={[0.62, 1.2, 0.1]} rotation={[0.05, 0, -0.08]} material={maderaMat} castShadow>
+        <cylinderGeometry args={[0.018, 0.022, 3.6, 8]} />
       </mesh>
-      {[-1, 1].map((s) => (
-        <mesh key={s} position={[s * 0.33, 1.22, 0]} rotation={[0, 0, s * -0.5]} scale={[1, 1, 0.6]} castShadow>
-          <sphereGeometry args={[0.13, 12, 8]} />
-          <meshStandardMaterial map={algodonTex} roughness={1} />
-        </mesh>
-      ))}
-      <mesh position={[0.55, 1.2, 0.1]} rotation={[0.05, 0, -0.08]} material={maderaMat} castShadow>
-        <cylinderGeometry args={[0.022, 0.022, 3.6, 6]} />
-      </mesh>
-      <mesh position={[0.55 - 0.14, 3.05, 0.19]} rotation={[0.05, 0, -0.08]}>
-        <coneGeometry args={[0.05, 0.3, 4]} />
-        <meshStandardMaterial color="#1a1a1e" roughness={0.3} metalness={0.3} />
+      <mesh position={[0.62 - 0.14, 3.05, 0.19]} rotation={[0.05, 0, -0.08]} scale={[1, 1, 0.3]} castShadow>
+        <coneGeometry args={[0.055, 0.34, 6]} />
+        <meshStandardMaterial color="#1a1a1e" roughness={0.18} metalness={0.2} />
       </mesh>
     </group>
   </group>
@@ -1781,6 +1952,26 @@ const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number }> = ({ a
     </group>
   );
 };
+const botaGeo = pisada(0.26, 0.52);
+const arrastreGeo = pisada(0.1, 0.5);
+const arrastreMat = new THREE.MeshStandardMaterial({
+  map: lienzo(64, 256, (g) => {
+    const im = g.createImageData(64, 256);
+    for (let y = 0; y < 256; y++)
+      for (let x = 0; x < 64; x++) {
+        const u = Math.abs(x / 32 - 1);
+        const i = (y * 64 + x) * 4;
+        [im.data[i], im.data[i + 1], im.data[i + 2]] = [58, 38, 22];
+        im.data[i + 3] = 255 * 0.4 * Math.max(0, 1 - u * 1.3) * Math.sin((Math.PI * y) / 256) * (0.6 + 0.4 * rnd(x * 5.1));
+      }
+    g.putImageData(im, 0, 0);
+  }),
+  transparent: true,
+  depthWrite: false,
+  roughness: 1,
+  polygonOffset: true,
+  polygonOffsetFactor: -2,
+});
 /** huellas de bota de un hombre que cojea: un paso largo y uno corto, y la marca arrastrada */
 const HuellasCojo: React.FC<{ centro: [number, number, number]; n: number }> = ({ centro, n }) => (
   <group position={centro}>
@@ -1788,16 +1979,8 @@ const HuellasCojo: React.FC<{ centro: [number, number, number]; n: number }> = (
       const z = -Math.floor(i / 2) * 1.05 - (i % 2) * 0.32;
       return (
         <group key={i} position={[(i % 2 ? 0.16 : -0.16), 0.021, z]}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} scale={[0.11, 0.27, 1]}>
-            <circleGeometry args={[1, 14]} />
-            <meshStandardMaterial color="#5a4a36" roughness={1} />
-          </mesh>
-          {i % 2 === 1 && (
-            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.001, 0.32]} scale={[0.05, 0.22, 1]}>
-              <circleGeometry args={[1, 10]} />
-              <meshStandardMaterial color="#6a5a44" roughness={1} />
-            </mesh>
-          )}
+          <mesh geometry={botaGeo} material={botaMat} scale={[i % 2 ? 1 : -1, 1, 1]} rotation={[0, (i % 2 ? -0.12 : 0.1) + (rnd(i * 3) - 0.5) * 0.12, 0]} receiveShadow />
+          {i % 2 === 1 && <mesh geometry={arrastreGeo} material={arrastreMat} position={[0.01, -0.001, 0.36]} rotation={[0, (rnd(i) - 0.5) * 0.2, 0]} receiveShadow />}
         </group>
       );
     })}
