@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { continueRender, delayRender, staticFile } from 'remotion';
 import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
+import { Pieza, PiezaMaya, Quetzal, TemploCruz, camaraPieza, traePieza } from './Piezas';
 import { Cascadas, camaraCascada } from './Cascadas';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
@@ -84,7 +85,9 @@ const trae = (k: Lugar) =>
     const [d, tex] = await Promise.all([datos, new THREE.TextureLoader().loadAsync(staticFile(`relieves/${k}.jpg`))]);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.anisotropy = 8;
-    if (k === 'palenque' || k === 'yaxchilan') await traePiedra();
+    if (k === 'palenque') await Promise.all([traePiedra(), traePieza('pakal'), traePieza('cruz')]);
+    if (k === 'yaxchilan') await Promise.all([traePiedra(), traePieza('dintel24'), traePieza('jaguar'), traePieza('dintel25')]);
+    if (k === 'tacana') await traePieza('quetzal');
     return (listos[k] = arma(d[k], k, tex));
   })());
 // piedra de los templos (solo Palenque la usa)
@@ -333,13 +336,14 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
   );
 };
 
-export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1 }) => {
+export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null }> = ({ t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave }) => {
   const s = sitio(lugar);
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
   if (!s) return null;
   relojRio.value = t;
   if (cascada >= 0) return <Cascadas t={t} agua={cascada} nube={nubeTex} />;
+  if (pieza && piedra && pasto) return <PiezaMaya t={t} pieza={pieza} x={avance} fondo={piedra} pasto={pasto} />;
   return (
     <group>
       <mesh geometry={s.geo} castShadow receiveShadow>
@@ -351,6 +355,8 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
         </mesh>
       )}
       {lugar === 'palenque' && piedra && pasto && <CiudadPalenque piedra={piedra} pasto={pasto} p={plaza!} altura={s.altura} />}
+      {lugar === 'palenque' && <TemploCruz position={[plaza!.x + 1.9, s.altura(plaza!.x + 1.9, plaza!.z - 2.6) - 0.05, plaza!.z - 2.6]} giro={0} alto={1.15} />}
+      {ave && <Quetzal t={t} x={avance} pos={ave.pos} mira={ave.mira} />}
       {lancha >= 0 && s.cauce && <Lancha cauce={s.cauce} x={lancha} t={t} />}
       {lugar === 'yaxchilan' && piedra && <CiudadYaxchilan piedra={piedra} p={plaza!} altura={s.altura} />}
       {lugar === 'palenque' && piedra && mascara && <MascaraJade t={t} piedra={piedra} />}
@@ -383,12 +389,13 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number] };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; pieza?: Pieza; quetzal?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number] };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);
   if (!s) return null;
   if (q.cascada !== undefined) return camaraCascada(q.cascada, x, q.giro);
+  if (q.pieza) return camaraPieza(q.pieza, x, q.giro);
   if (q.mascara) {
     const b = (q.giro ?? 1) * (x - 0.5) * 0.7;
     const r = 6.3 - 0.9 * x;

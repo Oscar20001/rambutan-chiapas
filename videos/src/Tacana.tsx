@@ -3198,7 +3198,7 @@ export const EPISODIOS: Episodio[] = [
   {
     orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
     tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
-    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 1 }, null, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
+    lugares: [{ k: 'yaxchilan', toma: 1 }, { k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 0, giro: -1 }, { k: 'yaxchilan', toma: 2, lancha: true }, { k: 'yaxchilan', toma: 0, mascara: true, pieza: 'dintel25' }, { k: 'yaxchilan', toma: 0, mascara: true, pieza: 'dintel24' }, { k: 'yaxchilan', toma: 1, pieza: 'jaguar' }, null, { k: 'yaxchilan', toma: 2, giro: -1 }, { k: 'yaxchilan', toma: 3 }],
     rotulos: [
       { l: 0, w: 'ciudad', texto: 'UNA CIUDAD MAYA ESCONDIDA', big: true, color: '#ffd84d' },
       { l: 1, w: 'yaxchilán', texto: 'YAXCHILÁN', big: true, color: '#ffd84d' },
@@ -3222,7 +3222,7 @@ export const EPISODIOS: Episodio[] = [
   {
     orden: [19, 19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
     tomas: [0, 1, 2, 3, 4, 5, 6, 9, 8, 9],
-    lugares: [{ k: 'palenque', toma: 1 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 3, giro: -1 }, { k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 5, giro: -1 }, null, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0 }],
+    lugares: [{ k: 'palenque', toma: 1 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 3, giro: -1 }, { k: 'palenque', toma: 0, mascara: true }, { k: 'palenque', toma: 0, mascara: true, pieza: 'pakal' }, null, { k: 'palenque', toma: 3 }, { k: 'palenque', toma: 0 }],
     rotulos: [
       { l: 0, w: 'rey', texto: 'AQUÍ DURMIÓ UN REY', big: true, color: '#ffd84d' },
       { l: 1, w: 'palenque', texto: 'PALENQUE', big: true, color: '#ffd84d' },
@@ -3245,7 +3245,7 @@ export const EPISODIOS: Episodio[] = [
   {
     orden: [19, 19, 19, 19, 19, 19, 18, 19, 19, 11],
     tomas: [0, 1, 2, 3, 4, 5, 9, 7, 8],
-    lugares: [{ k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 1, giro: -1 }, { k: 'tacana', toma: 0, giro: -1 }, { k: 'tacana', toma: 3 }, { k: 'tacana', toma: 3, giro: -1 }, { k: 'tacana', toma: 2, giro: -1 }, { k: 'tacana', toma: 0 }],
+    lugares: [{ k: 'tacana', toma: 1 }, { k: 'tacana', toma: 0 }, { k: 'tacana', toma: 2 }, { k: 'tacana', toma: 1, giro: -1 }, { k: 'tacana', toma: 0, giro: -1 }, { k: 'tacana', toma: 3 }, { k: 'tacana', toma: 3, giro: -1 }, { k: 'tacana', toma: 2, giro: -1 }, { k: 'tacana', toma: 0, quetzal: true }],
     rotulos: [
       { l: 0, w: 'cuatro', texto: 'MÁS DE 4,000 METROS', big: true, color: '#ffd84d' },
       { l: 1, w: 'tacaná', texto: 'VOLCÁN TACANÁ', big: true, color: '#ffd84d' },
@@ -3317,7 +3317,7 @@ export const EPISODIOS: Episodio[] = [
   {
     orden: [19, 19, 19, 19, 18, 11],
     tomas: [0, 1, 2, 3, 9],
-    lugares: [{ k: 'yaxchilan', toma: 3 }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 3, giro: -1 }, { k: 'yaxchilan', toma: 0 }],
+    lugares: [{ k: 'yaxchilan', toma: 0, mascara: true, pieza: 'dintel24' }, { k: 'yaxchilan', toma: 4 }, { k: 'yaxchilan', toma: 0, mascara: true, pieza: 'dintel24', giro: -1 }, { k: 'yaxchilan', toma: 0 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS FUE REY?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -3351,7 +3351,7 @@ export const EPISODIOS: Episodio[] = [
   {
     orden: [19, 19, 19, 19, 18, 11],
     tomas: [0, 1, 2, 3, 9],
-    lugares: [{ k: 'palenque', toma: 3 }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 4 }, { k: 'palenque', toma: 5, giro: -1 }],
+    lugares: [{ k: 'palenque', toma: 0, mascara: true, pieza: 'pakal' }, { k: 'palenque', toma: 5 }, { k: 'palenque', toma: 0, mascara: true, pieza: 'pakal', giro: -1 }, { k: 'palenque', toma: 5, giro: -1 }],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '¿CUÁNTOS AÑOS TENÍA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -3803,7 +3803,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         />
         <directionalLight position={[15, 6, -12]} intensity={parada ? (parada.mascara ? 0 : 0.35) : 0.9} color="#ffb08a" />
         {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', parada.cascada === undefined ? 13 : 16, parada.cascada === undefined ? 40 : 75]} />}
-        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} mascara={parada.mascara} lancha={parada.lancha ? Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li)) : -1} cascada={parada.cascada === undefined ? -1 : parada.agua ? parada.agua[0] + (parada.agua[1] - parada.agua[0]) * k(t0li + 0.8, (inicios[li + 1] ?? t0li + 7) - 1) : 1} />}
+        {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} pieza={parada.pieza} ave={parada.quetzal ? { pos, mira } : null} avance={Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li))} mascara={parada.mascara} lancha={parada.lancha ? Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li)) : -1} cascada={parada.cascada === undefined ? -1 : parada.agua ? parada.agua[0] + (parada.agua[1] - parada.agua[0]) * k(t0li + 0.8, (inicios[li + 1] ?? t0li + 7) - 1) : 1} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
         {costa && <fog attach="fog" args={[lt === 7 ? '#3a2a30' : lt === 0 || lt === 5 ? '#e8cfa8' : '#cfd8d0', lt === 0 || lt === 5 ? 50 : 35, lt === 0 || lt === 5 ? 200 : 150]} />}
