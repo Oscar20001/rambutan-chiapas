@@ -187,13 +187,13 @@ def main():
                     if len(re.findall(r"\b" + clave, norm(limpio))) > len(re.findall(r"\b" + clave, norm(oido).replace("soconuzc", "soconusc"))):
                         sim -= 0.15
                 caida, huecos = estabilidad(x)
-                huecos = max(0, huecos - len(re.findall(r"[.?!…:;]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
+                huecos = max(0, huecos - len(re.findall(r"[.?!…:;,]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
                 nota = 3 * sim - 0.01 * max(0.0, -caida - 4) - 0.03 * huecos
                 print(f"L{li}.{fi} intento {intento} sim {sim:.2f} caida {caida:+.1f} huecos {huecos} | {oido.strip()}", file=sys.stderr, flush=True)
                 if mejor is None or nota > mejor[3]:
                     mejor = (sim, x, oido, nota)
-                if sim >= umbral and caida > -5 and huecos == 0:
+                if sim >= umbral and caida > -8.5 and huecos == 0:
                     break
             sim, x, oido, _ = mejor
             x = nivela(x)
