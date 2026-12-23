@@ -1,20 +1,20 @@
 {
-  "id": "rambutan4",
-  "voz": "omnivoice-voz3",
-  "modelo": "omnivoice",
-  "fuentes": [
-    "Wikipedia (es): Nephelium lappaceum (árbol perenne de 12 a 20 m, copa de 8-10 m, sol pleno, puede dar sombra al cacao; hasta 400 kg de fruta al año por árbol adulto; racimos de 10 a 20 frutos de 3-6 cm; empieza a producir a los 4-6 años). Avendaño-Arrazate et al.: frutos de 17 a 45 g."
-  ],
-  "lineas": [
-    "[mysterious] En los huertos del Soconusco hay un gigante… [pause] y es rojo.",
-    "[curious] El árbol de rambután puede medir de doce a veinte metros de alto. Como un edificio de cinco pisos.",
-    "[serious] Su copa se abre de ocho a diez metros de lado a lado. Por eso cada árbol necesita su espacio.",
-    "[warm] Le encanta el sol pleno… [pause] y da una sombra tan grande que puede cubrir al cacao.",
-    "[curious] Es un árbol que nunca se queda pelón: tiene hojas verdes todo el año.",
-    "[amazed] Y cuando llega la temporada, ese gigante verde se llena de racimos rojos.",
-    "[warm] Aquí, en Tuxtla Chico, crecen bajo el calor y la humedad del Soconusco.",
-    "[curious] ¿Habías visto un árbol de rambután de cerca? Cuéntame en los comentarios.",
-    "[warm] Esto es Secretos del rambután, parte cuatro de quince. Mañana: los clones nacidos en Tuxtla Chico.",
-    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
-  ]
+ "id": "rambutan4",
+ "voz": "omnivoice-voz3",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum (árbol perenne de 12 a 20 m, copa de 8-10 m, sol pleno, puede dar sombra al cacao; hasta 400 kg de fruta al año por árbol adulto; racimos de 10 a 20 frutos de 3-6 cm; empieza a producir a los 4-6 años). Avendaño-Arrazate et al.: frutos de 17 a 45 g."
+ ],
+ "lineas": [
+  "[mysterious] En los huertos del Soconusco hay un gigante… [pause] y es rojo.",
+  "[curious] El árbol de rambután puede medir de doce a veinte metros de alto. Como un edificio de cinco pisos.",
+  "[serious] Su copa se abre de ocho a diez metros de lado a lado. Por eso cada árbol necesita su espacio.",
+  "[warm] Le encanta el sol pleno… [pause] y da una sombra tan grande que puede cubrir al cacao.",
+  "[curious] Es un árbol que nunca se queda pelón: tiene hojas verdes todo el año.",
+  "[amazed] Y cuando llega la temporada, ese gigante verde se llena de racimos rojos.",
+  "[warm] Aquí, en Tuxtla Chico, crecen bajo el calor y la humedad del Soconusco.",
+  "[curious] ¿Habías visto un árbol de rambután de cerca? Cuéntame en los comentarios.",
+  "[warm] Esto es Secretos del rambután, parte cuatro de quince. Mañana: los clones nacidos en Tuxtla Chico.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+ ]
 }

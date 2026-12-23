@@ -2013,7 +2013,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 9 (18:00): ¿cuándo empieza la venta? (anuncio de temporada, mundo del tributo)
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 0],
+    tomas: [31, 30, 26, 35],
     rotulos: [
       { l: 0, w: 'negocio', texto: '🏪 ¿TIENES NEGOCIO DE FRUTA?', fondo: '#133621', fila: 0 },
       { l: 0, w: 'mes', texto: '¿EN QUÉ MES EMPIEZA LA VENTA? 🤔', big: true, color: '#ffd84d' },
@@ -2135,7 +2135,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 14 (13:00): ¿de dónde viene?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [6, 0, 9, 9],
+    tomas: [21, 30, 20, 35],
     rotulos: [
       { l: 0, w: 'aquí', texto: '🌎 NO NACIÓ AQUÍ', fondo: '#133621', fila: 2 },
       { l: 0, w: 'viene', texto: '¿DE DÓNDE VIENE? 🤔', big: true, color: '#ffd84d' },
@@ -2152,7 +2152,7 @@ export const EPISODIOS: Episodio[] = [
   // corto 15 (13:00): ¿cuánto mide el árbol?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [6, 0, 9, 9],
+    tomas: [32, 30, 27, 21],
     rotulos: [
       { l: 0, w: 'cuidado', texto: '🌳 UN ÁRBOL BIEN CUIDADO', fondo: '#133621', fila: 2 },
       { l: 0, w: 'medir', texto: '¿CUÁNTO MIDE? 🤔', big: true, color: '#ffd84d' },
@@ -2196,7 +2196,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 31 · corto 16 (vie 25, 13:00): ¿cuántos años para la primera cosecha?
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 0, 9, 9],
+    tomas: [17, 21, 28, 32],
     rotulos: [
       { l: 0, w: 'arbolito', texto: '🌱 SIEMBRAS UN ARBOLITO', fondo: '#133621', fila: 2 },
       { l: 0, w: 'cosecha', texto: '¿CUÁNTOS AÑOS? 🤔', big: true, color: '#ffd84d' },
@@ -2213,7 +2213,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 32 · Secretos del rambután, parte 2: árboles macho y hembra (sáb 26 dic 10:00)
   {
     orden: [18, 18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
-    tomas: [6, 9, 6, 9, 0, 6, 9, 9, 9, 6, 9],
+    tomas: [41, 42, 10, 32, 28, 18, 21, 35, 42, 31],
     vuelo: [null, null, null, null, null, null, null, 'soconusco', null, null, null],
     rotulos: [
       { l: 0, w: 'jamás', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2239,7 +2239,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 33 · corto 17
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [22, 30, 23, 37],
     rotulos: [
       { l: 0, w: 'semillas', texto: '🌰 ¿CUÁNTAS SEMILLAS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2255,7 +2255,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 34 · corto 18
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [31, 32, 30, 22],
     rotulos: [
       { l: 0, w: 'pican', texto: '🔴 ¿PICAN SUS PELITOS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2271,7 +2271,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 35 · corto 19
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [31, 21, 29, 32],
     rotulos: [
       { l: 0, w: 'color', texto: '🎨 ¿HAY DE OTRO COLOR?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2287,7 +2287,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 36 · corto 20
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 21, 25, 32],
     rotulos: [
       { l: 0, w: 'centímetros', texto: '📏 ¿CUÁNTOS CENTÍMETROS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2303,7 +2303,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 37 · corto 21
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [30, 21, 22, 37],
     rotulos: [
       { l: 0, w: 'pulpa', texto: '🤍 ¿DE QUÉ COLOR LA PULPA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2319,7 +2319,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 38 · corto 22
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [21, 32, 36, 35],
     rotulos: [
       { l: 0, w: 'produce', texto: '🌏 ¿QUIÉN PRODUCE MÁS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2334,9 +2334,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 39 · Secretos del rambután, parte 3
   {
-    orden: [18, 18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
-    tomas: [9, 9, 9, 9, 0, 6, 9, 9, 9, 6, 9],
-    vuelo: [null, null, null, null, null, null, null, 'soconusco', null, null, null],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [21, 31, 25, 9, 28, 35, 32, 26, 37, 27],
+    vuelo: [null, null, null, null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'árbol', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'año', texto: '⚖️ ¿CUÁNTA FRUTA EN UN AÑO?', fondo: '#3a2a20', fila: 2 },
@@ -2361,7 +2361,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 40 · Secretos del rambután, parte 4
   {
     orden: [18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
-    tomas: [6, 9, 9, 9, 6, 9, 9, 9, 6, 9],
+    tomas: [32, 27, 21, 41, 35, 9, 30, 32, 24],
     vuelo: [null, null, null, null, null, null, 'soconusco', null, null, null],
     rotulos: [
       { l: 0, w: 'gigante', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2384,7 +2384,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 41 · Secretos del rambután, parte 5
   {
     orden: [18, 15, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [9, 6, 0, 0, 9, 9, 9, 9, 6, 9],
+    tomas: [35, 17, 16, 42, 18, 31, 26, 30, 22],
     vuelo: [null, 'soconusco', null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'nombre', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2408,7 +2408,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 42 · corto 23
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [38, 21, 39, 32],
     rotulos: [
       { l: 0, w: 'madura', texto: '🟢 ¿MADURA DESPUÉS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2424,7 +2424,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 43 · corto 24
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [32, 31, 30, 9],
     rotulos: [
       { l: 0, w: 'llaman', texto: '🔴 ¿CÓMO SE LLAMAN SUS PELITOS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2440,7 +2440,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 44 · corto 25
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [30, 21, 33, 31],
     rotulos: [
       { l: 0, w: 'científico', texto: '🔬 ¿SU NOMBRE CIENTÍFICO?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2456,7 +2456,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 45 · corto 26
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [32, 21, 35, 26],
     rotulos: [
       { l: 0, w: 'veces', texto: '📅 ¿CUÁNTAS VECES AL AÑO?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2472,7 +2472,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 46 · corto 27
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [32, 30, 9, 31],
     rotulos: [
       { l: 0, w: 'semanas', texto: '⏳ ¿CUÁNTAS SEMANAS DURA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2488,7 +2488,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 47 · corto 28
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [23, 30, 40, 37],
     rotulos: [
       { l: 0, w: 'comer', texto: '🌰 ¿SE COME LA SEMILLA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2504,7 +2504,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 48 · Secretos del rambután, parte 6
   {
     orden: [18, 18, 18, 18, 15, 18, 18, 18, 18, 11],
-    tomas: [9, 9, 6, 9, 6, 9, 9, 9, 6, 9],
+    tomas: [22, 34, 30, 23, 21, 37, 43, 31, 9],
     vuelo: [null, null, null, null, 'soconusco', null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'huele', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
@@ -2527,9 +2527,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 49 · Secretos del rambután, parte 7
   {
-    orden: [18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
-    tomas: [9, 9, 9, 6, 9, 9, 9, 9, 6, 9],
-    vuelo: [null, null, null, null, null, null, 'soconusco', null, null, null],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [30, 37, 39, 21, 32, 31, 26, 9, 33],
+    vuelo: [null, null, null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'secreto', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'delicada', texto: '⚠️ UNA FRUTA DELICADA', fondo: '#3a2a20', fila: 2 },
@@ -2550,9 +2550,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 50 · Secretos del rambután, parte 8
   {
-    orden: [18, 15, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [9, 9, 6, 9, 6, 9, 9, 9, 6, 9],
-    vuelo: [null, 'soconusco', null, null, null, null, null, null, null, null],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [33, 21, 47, 44, 45, 46, 48, 33, 35],
+    vuelo: [null, null, null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'solo', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'primos', texto: '👨‍👩‍👧 SUS PRIMOS FAMOSOS', fondo: '#3a2a20', fila: 2 },
@@ -2599,7 +2599,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 52 · corto 29
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [9, 21, 32, 31],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '🍒 ¿CUÁNTOS POR RACIMO?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2615,7 +2615,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 53 · corto 30
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 6, 9, 9],
+    tomas: [32, 30, 31, 21],
     rotulos: [
       { l: 0, w: 'cuántos', texto: '🌳 ¿CUÁNTOS FRUTOS DA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -3557,7 +3557,10 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   else if (tributo && em?.iximche) cielo = lt === 7 ? cieloEntre('atardecer', 'noche', 0.4) : lt === 9 ? cieloEntre('dia', 'atardecer', 0.8) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
   else if (tributo && em?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
   else if (tributo && em?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
-  else if (tributo) cielo = em?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
+  else if (tributo && lt >= 20) {
+    cielo = lt === 20 || lt === 36 ? cieloEntre('noche', 'noche', 0) : lt === 35 ? cieloEntre('dia', 'atardecer', 0.6) : cieloEntre('dia', 'dia', 0);
+    if (lt === 20 || lt === 36) estrellas = 0.9;
+  } else if (tributo) cielo = em?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
@@ -3873,7 +3876,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         {tributo && (
           <group>
             <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!em?.ruta} leyenda={!!em?.leyenda} capital={!!em?.capital} iximche={!!em?.iximche} lago={!!em?.lago} pipil={!!em?.pipil} final={!!em?.final} />
-            <LuzSol position={em?.lago ? [-16, 13, 9] : lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt >= 2 && lt <= 5 && !em?.lago ? 4 : 30} mapa={4096} />
+            <LuzSol position={em?.lago ? [-16, 13, 9] : lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={(lt >= 2 && lt <= 5 && !em?.lago) || [22, 23, 24, 25, 29, 30, 33, 34].includes(lt) ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
         )}

@@ -65,10 +65,23 @@ export const pelitoGeo = (() => {
 })();
 export const pelitoMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 });
 
-const Pelitos: React.FC<{ semilla: number; mitad?: 'arriba' | 'abajo'; n?: number }> = ({ semilla, mitad, n = 620 }) => {
+// la misma piel y los mismos pelitos en otro color (fruta verde, amarilla o naranja)
+const tenidas: Record<string, THREE.BufferGeometry> = {};
+const tenida = (g: THREE.BufferGeometry, clave: string, color: string) =>
+  (tenidas[clave + color] ??= (() => {
+    const n = g.clone();
+    const a = n.attributes.color;
+    const c = new THREE.Color(color);
+    for (let i = 0; i < a.count; i++) {
+      const v = 0.3 + 0.95 * a.getX(i);
+      a.setXYZ(i, c.r * v, c.g * v, c.b * v);
+    }
+    return n;
+  })());
+const Pelitos: React.FC<{ semilla: number; mitad?: 'arriba' | 'abajo'; n?: number; color?: string }> = ({ semilla, mitad, n = 620, color }) => {
   const mesh = useMemo(() => {
     const pts = fibo(n).filter((p) => (mitad === 'arriba' ? p.y > 0.02 : mitad === 'abajo' ? p.y < -0.02 : true));
-    const m = new THREE.InstancedMesh(pelitoGeo, pelitoMat, pts.length);
+    const m = new THREE.InstancedMesh(color ? tenida(pelitoGeo, 'pelo', color) : pelitoGeo, pelitoMat, pts.length);
     const q = new THREE.Quaternion();
     const giro = new THREE.Quaternion();
     const up = new THREE.Vector3(0, 1, 0);
@@ -81,7 +94,7 @@ const Pelitos: React.FC<{ semilla: number; mitad?: 'arriba' | 'abajo'; n?: numbe
       m.setMatrixAt(i, mat);
     });
     return m;
-  }, [semilla, mitad, n]);
+  }, [semilla, mitad, n, color]);
   return <primitive object={mesh} />;
 };
 
@@ -249,13 +262,15 @@ export const Rambutan: React.FC<{
   position?: [number, number, number];
   rotation?: [number, number, number];
   escala?: number;
-}> = ({ semilla = 1, abierto = 0, parte = 0, explota = 0, pelos = 620, position = [0, 0, 0], rotation = [0, 0, 0], escala = 1 }) => {
+  color?: string; // solo la fruta cerrada
+  sinTapa?: boolean; // no dibuja la mitad de cáscara que se quitó
+}> = ({ color, sinTapa, semilla = 1, abierto = 0, parte = 0, explota = 0, pelos = 620, position = [0, 0, 0], rotation = [0, 0, 0], escala = 1 }) => {
   const piel = <meshStandardMaterial vertexColors roughness={0.55} metalness={0.02} />;
   if (abierto <= 0)
     return (
       <group position={position} rotation={rotation} scale={escala}>
-        <mesh geometry={pelos <= 150 ? pielBaja : pielGeo}>{piel}</mesh>
-        <Pelitos semilla={semilla} n={pelos} />
+        <mesh geometry={color ? tenida(pielGeo, 'piel', color) : pelos <= 150 ? pielBaja : pielGeo}>{piel}</mesh>
+        <Pelitos semilla={semilla} n={pelos} color={color} />
       </group>
     );
   return (
@@ -267,7 +282,7 @@ export const Rambutan: React.FC<{
         <Pelitos semilla={semilla} mitad="abajo" />
       </group>
       {/* mitad de arriba que se va */}
-      <group position={[abierto * 2.3 * (1 - explota), abierto * 0.9 * (1 - explota) + explota * 2.3, abierto * 0.8 * (1 - explota)]} rotation={[0, 0, -abierto * 1.6 * (1 - explota)]}>
+      <group visible={!sinTapa} position={[abierto * 2.3 * (1 - explota), abierto * 0.9 * (1 - explota) + explota * 2.3, abierto * 0.8 * (1 - explota)]} rotation={[0, 0, -abierto * 1.6 * (1 - explota)]}>
         <Cascara arriba />
         <Pelitos semilla={semilla} mitad="arriba" />
       </group>

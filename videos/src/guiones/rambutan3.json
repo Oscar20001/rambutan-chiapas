@@ -1,21 +1,21 @@
 {
-  "id": "rambutan3",
-  "voz": "omnivoice-voz3",
-  "modelo": "omnivoice",
-  "fuentes": [
-    "Wikipedia (es): Nephelium lappaceum (árbol perenne de 12 a 20 m, copa de 8-10 m, sol pleno, puede dar sombra al cacao; hasta 400 kg de fruta al año por árbol adulto; racimos de 10 a 20 frutos de 3-6 cm; empieza a producir a los 4-6 años). Avendaño-Arrazate et al.: frutos de 17 a 45 g."
-  ],
-  "lineas": [
-    "[curious] Un solo árbol de rambután… [pause] ¿cuánta fruta crees que da en un año?",
-    "[amazed] Un árbol adulto puede dar hasta cuatrocientos kilos de fruta. ¡Cuatrocientos!",
-    "[curious] Y cada rambután pesa apenas de diecisiete a cuarenta y cinco gramos.",
-    "[serious] Haz la cuenta: son miles de frutos colgando de un mismo árbol, en racimos de diez a veinte.",
-    "[warm] Pero hay que tener paciencia: el árbol tarda de cuatro a seis años en dar su primera cosecha.",
-    "[serious] Y cada año que pasa crece más… y da más.",
-    "[amazed] Por eso, cuando llega la temporada, las ramas se doblan con tanto peso rojo.",
-    "[warm] Y por eso aquí vendemos por tonelada: desde cinco toneladas.",
-    "[curious] ¿Cuántos kilos te comerías tú? Cuéntame en los comentarios.",
-    "[warm] Esto es Secretos del rambután, parte tres de quince. Mañana: el gigante del huerto.",
-    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
-  ]
+ "id": "rambutan3",
+ "voz": "omnivoice-voz3",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (es): Nephelium lappaceum (árbol perenne de 12 a 20 m, copa de 8-10 m, sol pleno, puede dar sombra al cacao; hasta 400 kg de fruta al año por árbol adulto; racimos de 10 a 20 frutos de 3-6 cm; empieza a producir a los 4-6 años). Avendaño-Arrazate et al.: frutos de 17 a 45 g."
+ ],
+ "lineas": [
+  "[curious] Un solo árbol de rambután… [pause] ¿cuánta fruta crees que da en un año?",
+  "[amazed] Un árbol adulto puede dar hasta cuatrocientos kilos de fruta. ¡Cuatrocientos!",
+  "[curious] Y cada rambután pesa apenas de diecisiete a cuarenta y cinco gramos.",
+  "[serious] Haz la cuenta: son miles de frutos colgando de un mismo árbol, en racimos de diez a veinte.",
+  "[warm] Pero hay que tener paciencia: el árbol tarda de cuatro a seis años en dar su primera cosecha.",
+  "[serious] Y cada año que pasa crece más… y da más.",
+  "[amazed] Por eso, cuando llega la temporada, las ramas se doblan con tanto peso rojo.",
+  "[warm] Y por eso aquí vendemos por tonelada: desde cinco toneladas.",
+  "[curious] ¿Cuántos kilos te comerías tú? Cuéntame en los comentarios.",
+  "[warm] Esto es Secretos del rambután, parte tres de quince. Mañana: el gigante del huerto.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+ ]
 }

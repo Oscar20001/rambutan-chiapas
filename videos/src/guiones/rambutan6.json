@@ -1,20 +1,20 @@
 {
-  "id": "rambutan6",
-  "voz": "omnivoice-voz3",
-  "modelo": "omnivoice",
-  "fuentes": [
-    "Wikipedia (en): Rambutan (sweet fruit; wild rambutans more acidic; 78% water; aroma compounds include vanillin; eaten raw by splitting the peel; jam in Malaysia with sugar and cloves)"
-  ],
-  "lineas": [
-    "[mysterious] Abres un rambután… [pause] y huele a algo que conoces muy bien.",
-    "[curious] En su aroma hay vainillina: la misma molécula que le da su olor a la vainilla.",
-    "[serious] Y no está sola: su perfume viene de muchos compuestos naturales que se mezclan.",
-    "[warm] ¿Y el sabor? La pulpa es dulce y jugosa: casi setenta y ocho por ciento es agua.",
-    "[curious] Los rambutanes silvestres son más ácidos. Los del huerto, cuidados año con año, son los que llegan dulces.",
-    "[amazed] Se come fresco, nada más abriendo la cáscara con los dedos.",
-    "[warm] Y en Malasia hasta hacen mermelada de rambután, con azúcar y clavo.",
-    "[curious] ¿Y tú cómo lo comes? Cuéntame en los comentarios.",
-    "[warm] Esto es Secretos del rambután, parte seis de quince. Mañana: cómo se cosecha una fruta tan delicada.",
-    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. O al nueve, seis, dos… dos, seis, nueve… nueve, seis, uno, uno. Preséntate con tu nombre, tu negocio y tu ciudad. Y escríbenos a ventas ixchel frutas, arroba gmail punto com. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
-  ]
+ "id": "rambutan6",
+ "voz": "omnivoice-voz3",
+ "modelo": "omnivoice",
+ "fuentes": [
+  "Wikipedia (en): Rambutan (sweet fruit; wild rambutans more acidic; 78% water; aroma compounds include vanillin; eaten raw by splitting the peel; jam in Malaysia with sugar and cloves)"
+ ],
+ "lineas": [
+  "[mysterious] Abres un rambután… [pause] y huele a algo que conoces muy bien.",
+  "[curious] En su aroma hay vainillina: la misma molécula que le da su olor a la vainilla.",
+  "[serious] Y no está sola: su perfume viene de muchos compuestos naturales que se mezclan.",
+  "[warm] ¿Y el sabor? La pulpa es dulce y jugosa: casi setenta y ocho por ciento es agua.",
+  "[curious] Los rambutanes silvestres son más ácidos. Los del huerto, cuidados año con año, son los que llegan dulces.",
+  "[amazed] Se come fresco, nada más abriendo la cáscara con los dedos.",
+  "[warm] Y en Malasia hasta hacen mermelada de rambután, con azúcar y clavo.",
+  "[curious] ¿Y tú cómo lo comes? Cuéntame en los comentarios.",
+  "[warm] Esto es Secretos del rambután, parte seis de quince. Mañana: cómo se cosecha una fruta tan delicada.",
+  "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+ ]
 }
