@@ -174,6 +174,20 @@ S["secreto13"] = lambda: [
     ["amb:suspenso", L(9), -19, L(N)], ["cinematic-drum-massive", w("continuará", 9, -0.05), -14],
     ["sting-warm-long", L(N), -9],
 ]
+S["secreto10"] = lambda: [
+    ["whoosh-slow-soft", w("pájaro", 0, -0.4), -14], ["amb:viento", 0, -22, L(1)], ["amb:suspenso", 0, -23, L(2)],
+    ["shimmer-medium-soft", w("quetzal", 0, -0.1), -13],
+    ["cinematic-drum-big", w("tecún", 1, -0.05), -11], ["amb:tambores", L(1), -24, L(4)],
+    ["impact-medium-firm", w("alvarado", 2, -0.05), -16], ["amb:galope", L(2) + 1.5, -21, L(3)],
+    ["fx:relincho", w("caballo", 3, 0.1), -14], ["riser-4s-soft", w("solo", 3, -4.0), -17], ["boom-hit-soft", w("solo", 3, -0.05), -14],
+    ["amb:galope", L(4) + 0.1, -18, w("cayó", 4)], ["cinematic-slam-big", w("cayó", 4, -0.05), -12],
+    ["whoosh-slow-soft", w("lanza", 5, -0.3), -13], ["impact-heavy-soft", w("alcanzó", 5, -0.05), -13], ["amb:suspenso", L(5), -21, L(7)],
+    ["whoosh-slow-soft", w("quetzal", 6, -0.4), -15], ["shimmer-medium-soft", w("rojo", 6, -0.1), -12], ["amb:viento", L(6), -22, L(7)],
+    ["amb:selva", L(7), -21, L(8)], ["cinematic-drum-big", w("héroe", 7, -0.05), -13],
+    ["amb:aves", L(8), -18, L(9)], ["shimmer-medium-soft", w("rambután", 8, -0.1), -14],
+    ["amb:suspenso", L(9), -20, L(N)], ["cinematic-drum-massive", w("leyenda", 9, -0.05), -14],
+    ["sting-warm-long", L(N), -9],
+]
 S["secreto14"] = lambda: [
     ["whoosh-slow-soft", w("flecha", 0, -0.3), -15], ["amb:olas", 0, -21, L(N)], ["amb:suspenso", 0, -23, L(1)],
     ["boom-hit-soft", w("conquistador", 0, -0.05), -14],
