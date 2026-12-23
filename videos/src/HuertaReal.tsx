@@ -16,6 +16,8 @@ import { Nubes, Pasto, SueloReal } from './Realismo';
 // 29 rojo, amarillo y naranja · 30 los pelitos de cerca · 31 montaña de fruta · 32 bajo la copa · 33 los primos · 34 vainilla · 35 la huerta al atardecer
 // 36 globo en Tailandia · 37 fruta lista para comer · 38 fruta verde cortada · 39 madura en el árbol · 40 la semilla sola · 41 árbol sin fruta
 // 42 árbol macho y árbol con fruta · 43 mermelada · 44 lichi · 45 longan · 46 guaya · 47 frutos que hacen jabón · 48 maple · 49 globo: a dónde ha volado
+// 50 globo: la franja del ecuador · 51 la misma franja, sobre el Soconusco · 52 corte del mar al volcán: hasta 500 m · 53 ahí, Tuxtla Chico a 320 m
+// 54 el suelo por dentro · 55 ocho de cada diez · 56 huertas hasta el horizonte · 57 el mensaje de WhatsApp
 type P3 = [number, number, number];
 const k01 = (x: number) => Math.min(1, Math.max(0, x));
 const suave = (x: number) => x * x * (3 - 2 * x);
@@ -532,10 +534,419 @@ const madurez = (u: number) => {
 };
 const MAPLES = [[0, -12, 1.5], [-9, -20, 1.4], [9.5, -19, 1.5], [-17, -27, 1.6], [18, -28, 1.5], [1, -30, 1.7]];
 
+// ---------- lo que pide el rambután: franja, altura y suelo ----------
+const letrero = (texto: string, color: string, fondo: string) => {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = fondo;
+  g.beginPath();
+  g.roundRect(4, 14, 504, 100, 22);
+  g.fill();
+  g.fillStyle = color;
+  g.font = '700 74px "Bebas Neue", "Arial Narrow", Arial';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.fillText(texto, 256, 68, 480);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+};
+const Letrero: React.FC<{ texto: string; p: P3; e?: number; color?: string; fondo?: string; o?: number }> = ({ texto, p, e = 1, color = '#ffffff', fondo = '#133621', o = 1 }) => {
+  const m = useMemo(() => letrero(texto, color, fondo), [texto, color, fondo]);
+  return o <= 0 ? null : (
+    <sprite position={p} scale={[2 * e, 0.5 * e, 1]} renderOrder={5}>
+      <spriteMaterial map={m} transparent opacity={o} depthTest={false} fog={false} toneMapped={false} />
+    </sprite>
+  );
+};
+/** la franja de 15° al norte y al sur del ecuador; `aqui` centra el Soconusco */
+const GloboFranja: React.FC<{ t: number; va: number; aqui: boolean }> = ({ t, va, aqui }) => {
+  const ok = useCarga(() => !!tierra, traeTierra);
+  const cara = enGlobo(aqui ? -112 + 20 * suave(k01(va * 1.6)) : 60 + 70 * va, 0);
+  const abre = aqui ? 1 : suave(k01((va - 0.12) / 0.4));
+  const g15 = (15 * Math.PI) / 180;
+  return ok ? (
+    <group rotation={[((aqui ? 13 : 8) * Math.PI) / 180, 0, 0]}>
+      <group rotation={[0, -Math.atan2(cara.x, cara.z), 0]}>
+        <mesh>
+          <sphereGeometry args={[R, 128, 80]} />
+          <meshStandardMaterial map={tierra} emissive="#ffffff" emissiveMap={tierra} emissiveIntensity={0.6} roughness={0.75} fog={false} envMapIntensity={0.3} />
+        </mesh>
+        <mesh rotation={[0, t * 0.012, 0]}>
+          <sphereGeometry args={[R * 1.006, 96, 64]} />
+          <meshStandardMaterial map={nubesT} transparent opacity={0.3} depthWrite={false} fog={false} roughness={1} blending={THREE.AdditiveBlending} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[R * 1.012, 128, 16, 0, Math.PI * 2, Math.PI / 2 - g15 * Math.max(0.01, abre), 2 * g15 * Math.max(0.01, abre)]} />
+          <meshBasicMaterial color="#7dff6a" transparent opacity={0.27 + 0.05 * Math.sin(t * 3)} depthWrite={false} fog={false} toneMapped={false} />
+        </mesh>
+        {[-1, 0, 1].map((l) => (
+          <mesh key={l} position={[0, Math.sin(g15 * l * abre) * R * 1.014, 0]} rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[Math.cos(g15 * l * abre) * R * 1.014, l ? 0.011 : 0.018, 8, 200]} />
+            <meshBasicMaterial color={l ? '#b6ff9c' : '#ffd84d'} fog={false} toneMapped={false} />
+          </mesh>
+        ))}
+        {aqui && <Pin p={SOCO} t={t} o={k01(va * 6)} color="#ff4055" />}
+      </group>
+      <mesh scale={1.045}>
+        <sphereGeometry args={[R, 64, 48]} />
+        <meshBasicMaterial color="#6fb4ff" transparent opacity={0.16} side={THREE.BackSide} fog={false} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
+    </group>
+  ) : null;
+};
+
+// maqueta del mar al volcán. 1 unidad de alto = 250 m; el largo va comprimido para que quepa en la pantalla
+const M = (m: number) => m / 250;
+const perfil = (x: number) => M(x < -2.6 ? 0 : 640 * ((x + 2.6) / 4.2) ** 2.1 + (x > 1.6 ? 620 * ((x - 1.6) / 1.9) ** 1.2 : 0));
+const corteGeo = (() => {
+  const g = new THREE.PlaneGeometry(6.6, 3.2, 150, 60);
+  g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  const col = new Float32Array(p.count * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const [x, z] = [p.getX(i) + 0.2, p.getZ(i)];
+    const lomas = x > -2.6 ? (Math.sin(x * 5 + z * 3) + Math.sin(z * 6.1 - x * 2.3)) * 0.035 * Math.min(1, (x + 2.6) * 0.8) : 0;
+    const y = perfil(x) * (1 - 0.1 * ((z + 0.4) / 1.6) ** 2 * (0.3 + 1.3 * k01((x - 1.6) / 0.9))) + lomas;
+    p.setXYZ(i, x, Math.max(0, y), z);
+    const r = rnd(i);
+    if (x < -2.45) c.set('#d9c08a');
+    else if (y < M(520)) c.setHSL(0.27, 0.5, 0.2 + r * 0.07);
+    else if (y < M(1500)) c.setHSL(0.31, 0.42, 0.14 + r * 0.05);
+    else c.setHSL(0.09, 0.22, 0.26 + r * 0.07);
+    c.toArray(col, i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  return g;
+})();
+const caraGeo = (() => {
+  const f = new THREE.Shape();
+  f.moveTo(-3.1, -0.55);
+  const p = corteGeo.attributes.position;
+  for (let i = 60 * 151; i < 61 * 151; i++) f.lineTo(p.getX(i), p.getY(i));
+  f.lineTo(3.5, -0.55);
+  return new THREE.ShapeGeometry(f);
+})();
+const matitas = (() => {
+  // arbolitos solo por debajo de los 500 m, donde el rambután crece bien
+  const r: number[][] = [];
+  for (let i = 0; r.length < 60 && i < 900; i++) {
+    const [x, z] = [-1.9 + rnd(i * 3) * 2.6, -1.45 + rnd(i * 7) * 2.85];
+    if (perfil(x) > M(470) || r.some(([a, , b]) => Math.hypot(a - x, b - z) < 0.27)) continue;
+    r.push([x, perfil(x), z]);
+  }
+  return r;
+})();
+const Altura: React.FC<{ t: number; va: number; aqui: boolean }> = ({ t, va, aqui }) => {
+  const raya = aqui ? 1 : suave(k01((va - 0.1) / 0.35));
+  const xT = -2.6 + 4.2 * (320 / 640) ** (1 / 2.1);
+  const brinca = Math.abs(Math.sin(t * 2.4)) * 0.08;
+  return (
+    <group position={[0, 0.7, 0]}>
+      <mesh geometry={corteGeo} castShadow receiveShadow>
+        <meshStandardMaterial vertexColors roughness={1} color="#a8b09a" envMapIntensity={0.15} />
+      </mesh>
+      <mesh geometry={caraGeo} position={[0, 0, 1.6]}>
+        <meshStandardMaterial color="#7a5230" roughness={1} map={tierraCorte} />
+      </mesh>
+      {/* el mar */}
+      <mesh position={[-3.55, -0.29, 0]} receiveShadow>
+        <boxGeometry args={[1.9, 0.5 + Math.sin(t * 1.6) * 0.015, 3.2]} />
+        <meshPhysicalMaterial color="#1c7fb0" roughness={0.12} clearcoat={1} />
+      </mesh>
+      <ArbolitosLejos puntos={matitas.map(([x, y, z]) => [x, y, z, 0.075 * k01(va * 5 - (x + 2) * 0.6 + (aqui ? 9 : 0))])} />
+      {/* la raya de los 500 m */}
+      <mesh position={[-2.6 + raya * 3.05, M(500), 1.63]} scale={[raya, 1, 1]}>
+        <boxGeometry args={[6.1, 0.035, 0.03]} />
+        <meshBasicMaterial color="#ffd84d" toneMapped={false} />
+      </mesh>
+      <mesh position={[-0.55, M(250), 1.61]}>
+        <planeGeometry args={[4.1, M(500)]} />
+        <meshBasicMaterial color="#7dff6a" transparent opacity={0.13 * raya} depthWrite={false} toneMapped={false} />
+      </mesh>
+      <Letrero texto="500 M" p={[-2.15, M(500) + 0.45, 1.7]} e={0.95} color="#1a1408" fondo="#ffd84d" o={k01(raya * 3 - 1.6)} />
+      <Letrero texto="NIVEL DEL MAR" p={[-2.75, -0.3, 1.7]} e={0.95} fondo="#135a82" />
+      {aqui && (
+        <group position={[xT, M(320) + 0.05 + brinca, 1.35]} scale={k01(va * 6)}>
+          <mesh position={[0, 0.17, 0]} rotation={[Math.PI, 0, 0]} castShadow>
+            <coneGeometry args={[0.13, 0.34, 24]} />
+            <meshStandardMaterial color="#e0263c" roughness={0.35} />
+          </mesh>
+          <mesh position={[0, 0.38, 0]} castShadow>
+            <sphereGeometry args={[0.17, 28, 20]} />
+            <meshStandardMaterial color="#e0263c" roughness={0.35} />
+          </mesh>
+          <Letrero texto="320 M" p={[0, 0.9, 0.2]} e={0.72} fondo="#9b1c23" />
+        </group>
+      )}
+    </group>
+  );
+};
+// tierra en corte: granos, piedritas y vetas
+const tierraCorte = (() => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#c8b8a4';
+  g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 5200; i++) {
+    const v = rnd(i * 5);
+    g.fillStyle = v > 0.55 ? `rgba(255,240,215,${0.05 + rnd(i) * 0.16})` : `rgba(30,16,8,${0.06 + rnd(i) * 0.2})`;
+    g.beginPath();
+    g.ellipse(rnd(i * 3) * 512, rnd(i * 7) * 512, 1 + rnd(i * 11) * (v > 0.97 ? 12 : 4), 1 + rnd(i * 13) * (v > 0.97 ? 8 : 3), v * 6, 0, 7);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.repeat.set(0.45, 0.45);
+  return t;
+})();
+
+// copa hecha de hojas, ya fundida en una malla: sirve para ver muchísimos árboles a la vez
+const copaGeo = (() => {
+  const piezas: THREE.BufferGeometry[] = [];
+  const o = new THREE.Object3D();
+  const up = new THREE.Vector3(0, 1, 0);
+  const c = new THREE.Color();
+  const pinta = (g: THREE.BufferGeometry) => {
+    const n = g.attributes.position.count;
+    const a = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) c.toArray(a, i * 3);
+    g.setAttribute('color', new THREE.BufferAttribute(a, 3));
+    g.deleteAttribute('uv');
+    piezas.push(g.index ? g.toNonIndexed() : g);
+  };
+  for (let i = 0; i < 420; i++) {
+    const y = 1 - (i / 420) * 1.35;
+    const s = Math.sqrt(Math.max(0, 1 - y * y));
+    const d = new THREE.Vector3(Math.cos(i * 2.4) * s, y, Math.sin(i * 2.4) * s);
+    o.position.set(d.x * 2.5, 4 + d.y * 1.7, d.z * 2.5).multiplyScalar(1).add(new THREE.Vector3((rnd(i) - 0.5) * 0.5, (rnd(i * 3) - 0.5) * 0.5, (rnd(i * 5) - 0.5) * 0.5));
+    o.quaternion.setFromUnitVectors(up, d.clone().add(new THREE.Vector3(0, -0.7, 0)).normalize());
+    o.scale.setScalar(0.56 + rnd(i * 7) * 0.28);
+    o.updateMatrix();
+    c.setHSL(0.27 + rnd(i * 9) * 0.05, 0.48, 0.13 + rnd(i * 11) * 0.1 + d.y * 0.045);
+    pinta(hojaLejos.clone().applyMatrix4(o.matrix));
+  }
+  c.set('#12210c');
+  pinta(new THREE.IcosahedronGeometry(1, 2).scale(2.35, 1.5, 2.35).translate(0, 4, 0));
+  c.set('#5a4632');
+  pinta(new THREE.CylinderGeometry(0.18, 0.3, 3.4, 7).translate(0, 1.5, 0));
+  for (let i = 0; i < 34; i++) {
+    const a = Math.floor(i / 3) * 2.4;
+    const y = -0.25 + rnd(Math.floor(i / 3) * 7) * 0.75;
+    const s = Math.sqrt(1 - y * y);
+    c.setHSL(0.985, 0.78, 0.36 + rnd(i) * 0.08);
+    pinta(new THREE.IcosahedronGeometry(0.2, 1).translate(Math.cos(a) * s * 2.75 + (i % 3) * 0.24, 4 + y * 1.8 - (i % 2) * 0.22, Math.sin(a) * s * 2.75));
+  }
+  return mergeGeometries(piezas)!;
+})();
+const copaMat = new THREE.MeshStandardMaterial({ vertexColors: true, color: '#93a586', envMapIntensity: 0.2, fog: false, roughness: 0.9, side: THREE.DoubleSide });
+const ArbolitosLejos: React.FC<{ puntos: number[][] }> = ({ puntos }) => {
+  const m = useMemo(() => {
+    const q = new THREE.InstancedMesh(copaGeo, copaMat, puntos.length);
+    q.frustumCulled = false;
+    q.castShadow = q.receiveShadow = true;
+    return q;
+  }, [puntos.length]);
+  const o = new THREE.Object3D();
+  puntos.forEach(([x, y, z, e], i) => {
+    o.position.set(x, y, z);
+    o.rotation.set(0, i * 2.4, 0);
+    o.scale.setScalar(Math.max(0.0001, e));
+    o.updateMatrix();
+    m.setMatrixAt(i, o.matrix);
+  });
+  m.instanceMatrix.needsUpdate = true;
+  return <primitive object={m} />;
+};
+const HORIZONTE = (() => {
+  const r: number[][] = [];
+  for (let f = 0; f < 30; f++)
+    for (let c = -17; c <= 17; c++) {
+      const z = 2 - f * 6.6;
+      if ((c + 21) % 8 === 0 || Math.abs(c) > 6 + f * 0.7) continue; // brechas entre las huertas; lo que no se ve, no se dibuja
+      r.push([c * 6.2 + (rnd(c * 3 + f) - 0.5) * 0.7, 0, z + (rnd(c + f * 5) - 0.5) * 0.7, 0.92 + rnd(c * 7 + f * 3) * 0.22]);
+    }
+  return r;
+})();
+
+// el suelo por dentro: capa oscura con materia orgánica, tierra honda, raíces y agua que se filtra
+const RAICES = Array.from({ length: 13 }, (_, i) => {
+  const l = i % 2 ? 1 : -1;
+  const lejos = 0.15 + (i / 13) * 1.7;
+  const hondo = 1.95 - (i / 13) * 1.05 + rnd(i) * 0.25;
+  const c = new THREE.CatmullRomCurve3(Array.from({ length: 6 }, (_, j) => {
+    const u = j / 5;
+    return new THREE.Vector3(l * (0.08 + lejos * u ** 0.8) + Math.sin(u * 9 + i) * 0.06, 0.05 - hondo * u ** 1.25, 1.02 + Math.sin(u * 5 + i * 2) * 0.03);
+  }));
+  const g = new THREE.TubeGeometry(c, 50, 1, 8);
+  const p = g.attributes.position;
+  for (let a = 0; a <= 50; a++) {
+    const q = c.getPointAt(a / 50);
+    const e = 0.085 * (1 - a / 50) ** 0.8 + 0.008;
+    for (let b = 0; b <= 8; b++) {
+      const k = a * 9 + b;
+      p.setXYZ(k, q.x + (p.getX(k) - q.x) * e, q.y + (p.getY(k) - q.y) * e, q.z + (p.getZ(k) - q.z) * e);
+    }
+  }
+  g.computeVertexNormals();
+  return g;
+});
+const CAPAS: [string, number, number][] = [['#4a3222', 0, 0.62], ['#94663f', 0.62, 1.55], ['#c08c58', 1.55, 2.5]];
+const Suelo: React.FC<{ t: number; va: number }> = ({ t, va }) => (
+  <group position={[0, 2.6, 0]}>
+    {CAPAS.map(([color, a, b], i) => (
+      <mesh key={i} position={[0, -(a + b) / 2, 0]} receiveShadow>
+        <boxGeometry args={[4.6, b - a, 2]} />
+        <meshStandardMaterial color={color} map={tierraCorte2} bumpMap={tierraCorte2} bumpScale={3} roughness={1} />
+      </mesh>
+    ))}
+    <Pasto n={2600} radio={1.05} alto={0.13} centro={[-1.2, 0, 0]} hueco={0} />
+    <Pasto n={2600} radio={1.05} alto={0.13} centro={[1.2, 0, 0]} hueco={0} />
+    <mesh position={[0, 0.004, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow>
+      <planeGeometry args={[4.6, 2]} />
+      <meshStandardMaterial color="#4c6a2a" roughness={1} />
+    </mesh>
+    <Arbol tupido position={[0, 0, 0.35]} escala={0.42} racimos={14} />
+    {RAICES.map((g, i) => (
+      <mesh key={i} geometry={g} castShadow>
+        <meshStandardMaterial color={i % 3 ? '#cfae84' : '#b8946a'} roughness={0.9} />
+      </mesh>
+    ))}
+    {/* hojas secas que se vuelven tierra */}
+    {Array.from({ length: 26 }, (_, i) => (
+      <mesh key={i} geometry={hojaGeo} position={[-2.1 + rnd(i * 3) * 4.2, -0.06 - rnd(i * 7) * 0.45, 1.012]} rotation={[0, 0, rnd(i * 5) * 6]} scale={0.1 + rnd(i) * 0.06}>
+        <meshStandardMaterial color={['#8a5a26', '#6e421c', '#a3712f'][i % 3]} roughness={1} side={THREE.DoubleSide} />
+      </mesh>
+    ))}
+    {/* el agua se va hacia abajo, no se queda encharcada */}
+    {Array.from({ length: 46 }, (_, i) => {
+      const l = (t * 0.22 + rnd(i * 3)) % 1;
+      return (
+        <mesh key={i} position={[-2.1 + rnd(i * 11) * 4.2 + Math.sin(l * 9 + i) * 0.04, 0.05 - l * 2.45, 1.06]} scale={[1, 1.55, 1]}>
+          <sphereGeometry args={[0.034 * k01(va * 4) * Math.min(1, (1 - l) * 6), 12, 10]} />
+          <meshPhysicalMaterial color="#4db8f0" emissive="#1c7fc0" emissiveIntensity={0.6} roughness={0.08} clearcoat={1} />
+        </mesh>
+      );
+    })}
+  </group>
+);
+const tierraCorte2 = (() => {
+  if (!tierraCorte) return null;
+  const t = tierraCorte.clone();
+  t.repeat.set(2, 0.5);
+  t.needsUpdate = true;
+  return t;
+})();
+
+// el mensaje de WhatsApp con el que un comprador se presenta (datos de ejemplo, inventados)
+const PASOS = ['Hola, me interesa el rambután 🌱', 'Me llamo Juan Pérez', 'Mi negocio: Frutería La Central', 'Ciudad: Monterrey, N. L.'];
+const Telefono: React.FC<{ va: number; t: number }> = ({ va, t }) => {
+  const n = Math.min(PASOS.length, Math.floor(k01((va - 0.06) / 0.72) * PASOS.length + 0.35));
+  const tex = useMemo(() => {
+    const c = document.createElement('canvas');
+    c.width = 720;
+    c.height = 1440;
+    const g = c.getContext('2d')!;
+    g.fillStyle = '#e9e0d3';
+    g.fillRect(0, 0, 720, 1440);
+    g.fillStyle = '#0b6b57';
+    g.fillRect(0, 0, 720, 210);
+    g.fillStyle = '#d8313f';
+    g.beginPath();
+    g.arc(105, 130, 48, 0, 7);
+    g.fill();
+    g.fillStyle = '#fff';
+    g.font = '700 52px Arial';
+    g.fillText('Ixchel Frutas', 178, 126);
+    g.font = '400 32px Arial';
+    g.fillText('en línea', 180, 172);
+    let y = 270;
+    PASOS.slice(0, n).forEach((m) => {
+      g.font = '400 43px Arial';
+      const lineas = m.length > 27 ? [m.slice(0, m.lastIndexOf(' ', 26)), m.slice(m.lastIndexOf(' ', 26) + 1)] : [m];
+      const w = Math.max(...lineas.map((l) => g.measureText(l).width)) + 64;
+      const h = 60 + lineas.length * 54;
+      g.fillStyle = 'rgba(0,0,0,0.13)';
+      g.beginPath();
+      g.roundRect(690 - w, y + 5, w, h, 26);
+      g.fill();
+      g.fillStyle = '#d5f7c4';
+      g.beginPath();
+      g.roundRect(690 - w, y, w, h, 26);
+      g.fill();
+      g.fillStyle = '#17221a';
+      lineas.forEach((l, j) => g.fillText(l, 690 - w + 32, y + 62 + j * 54));
+      y += h + 28;
+    });
+    const x = new THREE.CanvasTexture(c);
+    x.colorSpace = THREE.SRGBColorSpace;
+    x.anisotropy = 8;
+    return x;
+  }, [n]);
+  return (
+    <group position={[0, ALTO + 0.63, 0.1]} rotation={[-0.12, Math.sin(t * 0.8) * 0.07, 0]}>
+      <mesh castShadow>
+        <boxGeometry args={[0.66, 1.26, 0.05]} />
+        <meshStandardMaterial color="#17191c" metalness={0.7} roughness={0.25} />
+      </mesh>
+      <mesh position={[0, 0, 0.027]}>
+        <planeGeometry args={[0.61, 1.21]} />
+        <meshBasicMaterial map={tex} toneMapped={false} />
+      </mesh>
+    </group>
+  );
+};
+const palomita = (() => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#24a148';
+  g.beginPath();
+  g.arc(64, 64, 58, 0, 7);
+  g.fill();
+  g.strokeStyle = '#fff';
+  g.lineWidth = 15;
+  g.lineCap = g.lineJoin = 'round';
+  g.beginPath();
+  g.moveTo(34, 66);
+  g.lineTo(56, 88);
+  g.lineTo(95, 43);
+  g.stroke();
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
+
 export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
   const x = k01((t - t0) / Math.max(0.5, t1 - t0));
   const u = t - t0;
   if (li === 49) return <GloboExporta t={t} va={x} />;
+  if (li === 50 || li === 51) return <GloboFranja t={t} va={x} aqui={li === 51} />;
+  if (li === 52 || li === 53)
+    return (
+      <group>
+        <SueloReal radio={220} rep={60} color="#b9b48c" />
+        <Altura t={t} va={x} aqui={li === 53} />
+        <Nubes t={t} n={6} altura={34} dist={120} ancho={220} opacidad={0.7} tam={1} />
+      </group>
+    );
+  if (li === 56)
+    return (
+      <group>
+        <SueloReal radio={320} rep={90} color="#a9b27c" />
+        <Sierra />
+        <ArbolitosLejos puntos={HORIZONTE} />
+        <Nubes t={t} n={6} altura={40} dist={120} ancho={220} opacidad={0.7} tam={1} />
+      </group>
+    );
   if (li === 20 || li === 36) return <Globo t={t} va={x} tailandia={li === 36} />;
   const primos = li === 33 || (li >= 44 && li <= 46);
   const filas = li === 21 || li === 26 || li === 32 || li === 35;
@@ -681,6 +1092,35 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Entera p={[-0.72, 0, -0.34]} e={0.18} s={18} />
         </>
       )}
+      {li === 54 && <Suelo t={t} va={x} />}
+      {li === 55 && (
+        <>
+          <Mesa hojas={false} />
+          {Array.from({ length: 10 }, (_, i) => {
+            const [a, b] = [-0.68 + (i % 5) * 0.34, i < 5 ? -0.3 : 0.24];
+            const buena = i < 8;
+            return (
+              <group key={i}>
+                <Entera p={[a, 0, b]} e={0.145} s={i + 50} color={buena ? undefined : '#8a7a4a'} pelos={420} />
+                {buena && palomita && (
+                  <sprite position={[a + 0.09, ALTO + 0.4, b + 0.1]} scale={0.15 * suave(k01((x - 0.12 - i * 0.055) * 14))} renderOrder={4}>
+                    <spriteMaterial map={palomita} depthTest={false} fog={false} toneMapped={false} />
+                  </sprite>
+                )}
+              </group>
+            );
+          })}
+        </>
+      )}
+      {li === 57 && (
+        <>
+          <Mesa />
+          <Telefono va={x} t={t} />
+          <Entera p={[-0.6, 0, 0.12]} e={0.18} s={61} />
+          <Entera p={[0.62, 0, 0.05]} e={0.18} s={62} />
+          <Entera p={[0.5, 0, 0.45]} e={0.16} s={63} />
+        </>
+      )}
       {li === 41 && <Arbol tupido position={[0, 0, -4]} escala={1.05} racimos={0} />}
       {li === 42 && (
         <>
@@ -799,5 +1239,13 @@ export const TOMAS_HUERTA: Record<number, [number[], number[], number[], number[
   46: [[0.4, Y + 0.6, 1.5], [0.95, Y + 0.5, 1.35], [0.74, Y + 0.12, 0.05], [0.75, Y + 0.12, 0.05]],
   47: [[-0.7, Y + 1.15, 3.0], [0.5, Y + 1.05, 2.8], [-0.05, Y + 0.12, 0], [0.05, Y + 0.14, 0]],
   48: [[1.8, 1.5, 6], [-1.6, 2.4, 3], [0, 4.6, -12], [0, 5.6, -12]],
+  50: [[0, 0.6, 13.5], [0, 0.3, 11.8], [0, 0.2, 0], [0, 0.2, 0]],
+  51: [[0, 0.6, 12.5], [0, 0.6, 9], [0, 0.2, 0], [0, 0.45, 0]],
+  52: [[-2.4, 6.8, 21], [0.6, 5.4, 18], [-0.35, 3.9, 0], [-0.35, 3.5, 0]],
+  53: [[0.6, 5.4, 18], [-1.0, 3.9, 13], [-0.35, 3.5, 0], [-0.55, 3.0, 0.8]],
+  54: [[-1.2, 3.6, 10.5], [0.8, 2.6, 8.2], [0, 2.5, 0], [0, 1.9, 0.6]],
+  55: [[-0.6, Y + 2.6, 5.2], [0.3, Y + 2.5, 4.7], [0, Y + 0.25, 0], [0, Y + 0.2, 0]],
+  56: [[-5, 17, 32], [4, 33, 24], [0, 4, -24], [0, 1, -44]],
+  57: [[-0.7, Y + 1.0, 4.1], [0.3, Y + 0.9, 3.5], [0, Y + 0.85, 0], [0, Y + 0.85, 0]],
   35: [[3, 11, 22], [-2, 7.5, 12], [0, 2, -16], [0, 3, -26]],
 };
