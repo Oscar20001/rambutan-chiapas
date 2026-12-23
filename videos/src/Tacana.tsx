@@ -1903,9 +1903,10 @@ export const EPISODIOS: Episodio[] = [
   },
   // parte 13: el lago de Atitlán y las 300 canoas (sin personas)
   {
-    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    orden: [18, 19, 18, 18, 18, 18, 18, 18, 18, 18, 11],
     tomas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
     lago: true,
+    lugares: [null, { k: 'atitlan', toma: 0 }],
     rotulos: [
       { l: 0, w: 'canoas', texto: '🛶 300 CANOAS', big: true, color: '#ffd84d' },
       { l: 0, w: 'tarde', texto: '…PERO LLEGARON TARDE 🤔', fondo: '#9b1c23', fila: 2 },
@@ -1977,6 +1978,7 @@ export const EPISODIOS: Episodio[] = [
     orden: [18, 18, 18, 18, 11],
     tomas: [3, 1, 5, 8],
     lago: true,
+    lugares: [null, null, null, { k: 'atitlan', toma: 0 }],
     rotulos: [
       { l: 0, w: 'atitlán', texto: 'LAGO DE ATITLÁN, 1524', fondo: '#1d4f8a', fila: 2 },
       { l: 0, w: 'escaparon', texto: '¿CÓMO ESCAPARON? 🤔', big: true, color: '#ffd84d' },
@@ -3871,7 +3873,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         {tributo && (
           <group>
             <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!em?.ruta} leyenda={!!em?.leyenda} capital={!!em?.capital} iximche={!!em?.iximche} lago={!!em?.lago} pipil={!!em?.pipil} final={!!em?.final} />
-            <LuzSol position={lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt >= 2 && lt <= 5 ? 4 : 30} mapa={4096} />
+            <LuzSol position={em?.lago ? [-16, 13, 9] : lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={lt >= 2 && lt <= 5 && !em?.lago ? 4 : 30} mapa={4096} />
             <Sombras />
           </group>
         )}

@@ -10,12 +10,12 @@ import { Agaves, Chepe, DesdeElMar, IglesiaSanJuan, Ofrendas, Semaforo, Teleferi
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
 
-export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga' | 'silla' | 'popo' | 'orizaba' | 'tequila' | 'barrancas' | 'nevado' | 'paricutin' | 'izta' | 'colima' | 'malinche' | 'pinacate' | 'luminarias';
+export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga' | 'silla' | 'popo' | 'orizaba' | 'tequila' | 'barrancas' | 'nevado' | 'paricutin' | 'izta' | 'colima' | 'malinche' | 'pinacate' | 'luminarias' | 'atitlan';
 type Dato = { n: number; km: number; min: number; max: number; alt: string; rio?: number[][] };
-export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; cauce: THREE.CatmullRomCurve3 | null; km: number };
+export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; cauce: THREE.CatmullRomCurve3 | null; km: number; detalle: (sh: THREE.WebGLProgramParametersWithUniforms) => void };
 
 export const LADO = 24; // unidades por lado de cada maqueta
-const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2, silla: 1.5, popo: 1.2, orizaba: 1.2, tequila: 1.4, barrancas: 1.3, nevado: 1.4, paricutin: 1.7, izta: 1.7, colima: 1.2, malinche: 1.35, pinacate: 2.4, luminarias: 2.4 };
+const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2, silla: 1.5, popo: 1.2, orizaba: 1.2, tequila: 1.4, barrancas: 1.3, nevado: 1.4, paricutin: 1.7, izta: 1.7, colima: 1.2, malinche: 1.35, pinacate: 2.4, luminarias: 2.4, atitlan: 1.5 };
 
 const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
   const { n } = d;
@@ -74,7 +74,7 @@ const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
     rio.computeVertexNormals();
   }
   const cauce = d.rio ? new THREE.CatmullRomCurve3(d.rio.map(([u, v, m]) => new THREE.Vector3((u - 0.5) * LADO, alto(m), (v - 0.5) * LADO))) : null;
-  return { geo, tex, altura, punto, rio, cauce, km: d.km };
+  return { geo, tex, altura, punto, rio, cauce, km: d.km, detalle: conDetalle(k) };
 };
 
 const listos: Partial<Record<Lugar, Sitio>> = {};
@@ -455,5 +455,7 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   pinacate: [[0.49, 0.53, 0, -1.6, 4.4, 6], [0.49, 0.53, -0.1, 1.6, 1.9, 3], [0.49, 0.53, 0, 5.2, 2.6, -3.6]],
   luminarias: [[0.4, 0.62, 0, 0.5, 9, 8], [0.21, 0.27, 0, 1.8, 2.8, 3.8], [0.21, 0.22, 0, -3.6, 3, -4.6]],
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
+  // norte arriba: la cámara mira al sur, con San Pedro a la derecha y Tolimán y Atitlán al centro
+  atitlan: [[0.45, 0.6, -0.4, 2.5, 7, -17], [0.5, 0.6, 0, -6, 3, -7]],
   tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7]],
 };

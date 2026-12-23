@@ -9,7 +9,7 @@ import { rnd } from './Naturaleza';
 
 const TEJA = 0.34; // unidades de mundo que cubre una repetición de la piedra
 // bloque con talud (arriba más angosto), piedra a escala del mundo y sombra suave hacia la base
-const bloque = (w: number, h: number, d: number, x: number, y: number, z: number, talud = 0, tono = 1) => {
+export const bloque = (w: number, h: number, d: number, x: number, y: number, z: number, talud = 0, tono = 1) => {
   const g = new THREE.BoxGeometry(w, h, d).toNonIndexed();
   const p = g.attributes.position;
   const n = g.attributes.normal;

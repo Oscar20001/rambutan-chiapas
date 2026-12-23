@@ -4,7 +4,8 @@ import { Caballo, Montura } from './Caballos';
 import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda, tierraMat } from './Paisaje';
 import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
-import { ArbolCacao, ArbolSombra } from './Antiguos';
+import { ArbolCacao, ArbolSombra, Casa } from './Antiguos';
+import { AguaLago, Calzada, Flota, PuebloLago, TemploLago, Tules, VolcanesAtitlan } from './Atitlan';
 import { Arbol, hojaGeo } from './Racimo';
 import { Modelo } from './ModelosReales';
 import { CamionReal } from './Camion3D';
@@ -1714,33 +1715,6 @@ function H_(y: number) {
 
 // ---------- parte 13: el lago de Atitlán (sin personas: canoas, islas, calzada, huellas) ----------
 export const LAGO = P(150, 0, -40);
-const canoaGeo = (() => {
-  const g = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-  g.scale(1.7, 0.42, 0.34);
-  g.translate(0, 0.3, 0);
-  return g;
-})();
-const canoaMat = new THREE.MeshStandardMaterial({ color: '#5a3a22', roughness: 0.9, side: THREE.DoubleSide });
-/** las 300 canoas kaqchikeles (instanciadas), avanzan sobre el lago */
-const Canoas: React.FC<{ t: number; avance: number; n?: number }> = ({ t, avance, n = 300 }) => {
-  const ref = React.useRef<THREE.InstancedMesh>(null);
-  React.useLayoutEffect(() => {
-    if (!ref.current) return;
-    const o = new THREE.Object3D();
-    for (let i = 0; i < n; i++) {
-      const fila = Math.floor(i / 20);
-      const col = i % 20;
-      o.position.set(LAGO.x - 66 + avance * 40 + fila * 3.6 + rnd(i) * 1.5, 0.12 + Math.sin(t * 2 + i) * 0.03, LAGO.z - 18 + col * 1.9 + rnd(i * 3) * 0.8);
-      o.rotation.set(Math.sin(t * 1.5 + i) * 0.04, (rnd(i * 5) - 0.5) * 0.12, 0);
-      o.scale.setScalar(1);
-      o.updateMatrix();
-      ref.current.setMatrixAt(i, o.matrix);
-    }
-    ref.current.instanceMatrix.needsUpdate = true;
-  }, [t, avance, n]);
-  return <instancedMesh ref={ref} args={[canoaGeo, canoaMat, n]} castShadow frustumCulled={false} />;
-};
-const aguaMat = new THREE.MeshStandardMaterial({ color: '#2c5f6e', roughness: 0.12, metalness: 0.35 });
 /** ondas en el agua (los que se lanzaron a nadar) */
 const Ondas: React.FC<{ t: number; centro: [number, number, number]; n?: number }> = ({ t, centro, n = 8 }) => (
   <group position={centro}>
@@ -1755,100 +1729,100 @@ const Ondas: React.FC<{ t: number; centro: [number, number, number]; n?: number 
     })}
   </group>
 );
-const Isla: React.FC<{ position: [number, number, number]; r: number; casas?: number }> = ({ position, r, casas = 0 }) => (
-  <group position={position}>
-    <mesh position={[0, -r * 0.55, 0]} receiveShadow castShadow>
-      <sphereGeometry args={[r, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2]} />
-      <meshStandardMaterial color="#5a6a3a" roughness={1} />
-    </mesh>
-    {Array.from({ length: casas }, (_, i) => {
-      const a = (i / casas) * Math.PI * 2;
-      return <Templo key={i} position={[Math.cos(a) * r * 0.5, r * 0.3, Math.sin(a) * r * 0.5]} base={2} pisos={2} giro={-a + Math.PI / 2} />;
-    })}
-  </group>
-);
-
 const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const X = LAGO.x;
   const Z = LAGO.z;
+  const u = t - t0;
+  // un pulso que sube y baja suave (el caballo se para de manos)
+  const pulso = (a: number, b: number) => Math.sin(Math.PI * k(t0 + a, t0 + b)) ** 0.7;
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[X, 0.08, Z]} material={aguaMat} receiveShadow>
-        <circleGeometry args={[42, 96]} />
-      </mesh>
-      {/* los tres volcanes */}
-      {[[-30, -70, 0.9], [8, -82, 1.1], [42, -66, 0.8]].map(([x, z, e], i) => (
-        <mesh key={i} geometry={volcanGeo} position={[X + x, -1, Z + z]} scale={[e, e * 0.95, e]}>
-          <meshStandardMaterial vertexColors roughness={1} />
-        </mesh>
+      <VolcanesAtitlan position={[X, 0, Z + 10]} />
+      <AguaLago t={t} position={[X, 0.08, Z + 42.6]} ancho={600} fondo={420} />
+      {/* la isla poblada y la otra isla, adonde escaparon nadando */}
+      <Cerro position={[X, 0, Z + 14]} radio={9.5} cima={1.5} arboles={4} matas={26} />
+      <TemploLago position={[X, 1.1, Z + 13.5]} />
+      <Casa position={[X - 5.4, 0.62, Z + 15.5]} giro={0.5} escala={0.62} />
+      <Casa position={[X + 5.4, 0.62, Z + 15]} giro={-0.5} escala={0.62} />
+      <Cerro position={[X - 27, 0, Z - 5]} radio={8} cima={1.8} arboles={7} matas={24} />
+      <Casa position={[X - 25, 1.25, Z - 3]} giro={0.7} escala={0.62} />
+      <Calzada position={[X, 0.3, Z + 33]} largo={20} />
+      <Tules puntos={tulesLago} t={t} />
+      {/* tierra firme: playa, pasto y el pueblo de la orilla */}
+      <Vereda position={[X, 0.016, Z + 44]} ancho={4.5} largo={150} giro={Math.PI / 2} color="#c9b58e" />
+      <Pasto n={11000} radio={15} alto={0.3} centro={[X, 0, Z + 60]} hueco={0} />
+      {(li === 7 || li === 8) && <PuebloLago position={[X + 27, 0, Z + 53]} giro={-0.69} />}
+      {([[-16, 60, 1.1], [-23, 53, 1.3], [52, 60, 1.2], [-13, 70, 1.2], [44, 52, 1.4], [-33, 50, 1.2]] as number[][]).map(([x, z, e], i) => (
+        <ArbolSombra key={i} position={[X + x, 0, Z + z]} semilla={i * 3.3 + 1} escala={e} />
       ))}
-      <Isla position={[X, 0, Z + 16]} r={5.5} casas={3} />
-      <Isla position={[X - 16, 0, Z + 4]} r={4} />
-      {/* la calzada angosta */}
-      <mesh position={[X, 0.18, Z + 30]} receiveShadow castShadow>
-        <boxGeometry args={[1.1, 0.25, 20]} />
-        <meshStandardMaterial color="#7a6a52" roughness={1} />
-      </mesh>
-      {/* Tecpan Atitlan en la orilla */}
-      {[[24, 20], [28, 14], [21, 26]].map(([x, z], i) => (
-        <Templo key={i} position={[X + x, 0, Z + z]} base={3.2} pisos={3} giro={-0.9} />
-      ))}
-      <Pinos puntos={pinosLago} />
-      <Pasto n={9000} radio={14} alto={0.3} centro={[X, 0, Z + 50]} hueco={0} />
-      {(li === 0 || li === 6) && <Canoas t={t} avance={li === 0 ? k(t0, t1) : k(t0 + 2, t1) * 0.6} />}
-      {(li === 2 || li === 3 || li === 4 || li === 9) && (
-        <group position={[X - 3, 0, Z + 46]}>
-          <Bandera t={t} position={[0, 1.6, 0]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />
-          {Array.from({ length: 26 }, (_, i) => (
-            <mesh key={i} geometry={herraduraGeo} material={herraduraMat} renderOrder={1} position={[3 + (i % 2) * 0.18, 0.022, 14 - i * 0.5]} rotation={[0, Math.PI, 0]} />
-          ))}
-        </group>
-      )}
-      {(li === 3 || li === 5) &&
-        [[-1.6, 0.3, 0.4], [1.2, -0.6, 2], [0.4, 1.4, -0.8]].map(([x, z, g], i) => <Chimalli key={i} position={[X + x, 0.5, Z + 20.5 + z]} giro={g} />)}
-      {li === 4 && <Caites centro={[X + 0.1, 0.3, Z + 37]} />}
-      {li === 5 && <Ondas t={t} centro={[X - 8, 0, Z + 10]} />}
-      {li === 7 && <Humo t={t} position={[X + 25, 0, Z + 20]} n={10} color="#a09a90" />}
-      {(li === 1 || li === 8) &&
-        [0, 1, 2].map((i) => {
-          const a = t * 0.25 + i * 2.1;
-          return <Quetzal key={i} t={t + i} position={[X + Math.cos(a) * (10 + i * 3), 6 + i, Z + 30 + Math.sin(a) * 6]} giro={-a} aleteo={1} rojo={1} escala={1.4} />;
+      {li === 0 && <Flota t={t} position={[X + 14, 0.08, Z - 17]} metros={u * 1.5} />}
+      {li === 6 && <Flota t={t} position={[X - 40, 0.08, Z - 22]} metros={u * 1.5} />}
+      {/* la columna de Alvarado llega por la orilla */}
+      {li === 2 &&
+        ([['caballero', 0, 0], ['caballo', -2.9, 1.5], ['caballero', -3.5, -1], ['caballero', -6.6, 0.6]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => (
+          <Caballo key={i} tipo={tipo} paso="paso" ciclo={(u * 1.35) / 1.6 + i * 0.37} t={t + i} position={[X - 5 + dx + u * 1.35, 0, Z + 48 + dz]} giro={Math.PI / 2} />
+        ))}
+      {(li === 2 || li === 9) && <Bandera t={t} position={[X + 4.5, 1.6, Z + 46.5]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />}
+      {li === 5 && <Bandera t={t} position={[X + 2.5, 2.4, Z + 19]} alza={Math.max(0.02, k(t0 + 0.6, t0 + 2.4))} tex={borgonaTex} penacho={false} />}
+      {/* la pelea en la orilla: escudos de la isla y flechas que cruzan el agua */}
+      {(li === 3 || li === 5) && [[-1.7, 0.3, 0.4], [1.5, -0.6, 2], [0.7, 1.3, -0.8], [-3, -1.2, 1.1]].map(([x, z, g], i) => <Chimalli key={i} position={[X + x, 0.42, Z + 21.6 + z]} giro={g} />)}
+      {li === 3 &&
+        Array.from({ length: 14 }, (_, i) => {
+          const s = 1.2 + i * 0.42;
+          const f = k(t0 + s, t0 + s + 1.5);
+          return f > 0 ? <Flecha key={i} a={new THREE.Vector3(X - 5 + rnd(i) * 10, 2.4, Z + 18)} b={new THREE.Vector3(X - 4 + rnd(i * 3) * 6, 0.35, Z + 39 + rnd(i * 5) * 5)} u={f} escala={1.5} /> : null;
         })}
-      {li === 8 && (
-        <group position={[X + 6, 0, Z + 52]}>
-          <Arbol position={[0, 0, 0]} escala={0.8} racimos={8} />
-        </group>
+      {/* los caballos no caben: uno se para de manos en la entrada de la calzada */}
+      {li === 4 && (
+        <>
+          <Caballo tipo="caballero" paso="quieto" ciclo={0} alza={0.85 * Math.max(pulso(0.2, 2.2), 0.7 * pulso(2.4, 3.9))} t={t} position={[X, 0.02, Z + 45.2]} giro={Math.PI} />
+          <Caballo tipo="caballo" paso="quieto" ciclo={0} t={t + 2} position={[X - 2.7, 0, Z + 46.6]} giro={2.5} />
+          <Caites centro={[X + 0.1, 0.34, Z + 42]} />
+        </>
       )}
-      <Nubes t={t} n={6} altura={34} dist={90} ancho={140} opacidad={0.75} tam={0.9} />
+      {/* se lanzan al agua: salpicaduras que avanzan de una isla a la otra */}
+      {li === 5 &&
+        Array.from({ length: 9 }, (_, i) => {
+          const f = k(t0 + 2.2 + i * 0.22, t1 + 1.5 + i * 0.3);
+          return f > 0 ? <Ondas key={i} t={t + i * 0.7} centro={[X - 8.5 - f * 10 + (rnd(i) - 0.5) * 3, 0.02, Z + 10 - f * 9 + (rnd(i * 3) - 0.5) * 5]} n={4} /> : null;
+        })}
+      {li === 7 && <Humo t={t} position={[X + 22, 0, Z + 57]} n={9} color="#b4aca0" />}
+      {(li === 1 || li === 8) &&
+        [0, 1].map((i) => {
+          const a = t * 0.3 + i * 2.6;
+          const R = 9 + i * 3;
+          return <QuetzalVuela key={i} t={t + i * 0.37} position={[X + Math.cos(a) * R, 6 + i, Z + 48 + Math.sin(a) * 6]} rumbo={Math.atan2(-Math.sin(a) * R, Math.cos(a) * 6)} escala={1.6} />;
+        })}
+      {li === 8 && <Arbol position={[X + 6, 0, Z + 52]} escala={0.8} racimos={14} frente />}
+      {li === 9 &&
+        ([['caballero', 0, 0], ['caballero', 3.1, -1.1], ['caballo', 5.8, 0.4]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => (
+          <Caballo key={i} tipo={tipo} paso="paso" ciclo={(u * 1.35) / 1.6 + i * 0.37} t={t + i} position={[X + 0.5 + dx - u * 1.35, 0, Z + 48.5 + dz]} giro={-Math.PI / 2} />
+        ))}
+      <Nubes t={t} n={6} altura={44} dist={130} ancho={220} opacidad={0.75} tam={1.1} />
     </group>
   );
 };
-const pinosLago: [number, number, number, number][] = (() => {
-  const r: [number, number, number, number][] = [];
-  for (let i = 0; i < 180; i++) {
-    const a = rnd(i * 2.9) * Math.PI * 2;
-    const d = 45 + rnd(i * 1.3) * 25;
-    const x = Math.cos(a) * d;
-    const z = Math.sin(a) * d;
-    if (z > 35 && Math.abs(x) < 22) continue;
-    r.push([LAGO.x + x, 0, LAGO.z + z, 0.9 + rnd(i * 5) * 0.7]);
-  }
-  return r;
-})();
+const tulesLago: [number, number][] = Array.from({ length: 150 }, (_, i) => {
+  const q = i % 3;
+  const a = rnd(i * 3) * Math.PI * 2;
+  if (q === 0) return [LAGO.x + Math.cos(a) * (9.4 + rnd(i) * 0.8), LAGO.z + 14 + Math.sin(a) * (9.4 + rnd(i) * 0.8)];
+  if (q === 1) return [LAGO.x + (rnd(i) > 0.5 ? 1 : -1) * (1.5 + rnd(i * 7) * 0.7), LAGO.z + 24 + rnd(i * 5) * 17];
+  return [LAGO.x + (rnd(i) > 0.5 ? 1 : -1) * (4 + rnd(i * 7) * 30), LAGO.z + 41.6 + rnd(i * 5) * 0.9];
+}).filter(([x, z]) => Math.abs(x - LAGO.x) > 1.4 || z < LAGO.z + 22 ? !(Math.abs(x - LAGO.x) < 2 && z > LAGO.z + 20 && z < LAGO.z + 26) : false) as [number, number][];
 const LX = LAGO.x;
 const LZ = LAGO.z;
 export const TOMAS_LAGO: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[LX - 30, 3, LZ + 30], [LX - 20, 4, LZ + 26], [LX - 40, 0, LZ - 4], [LX - 10, 0, LZ - 4]],
-  1: [[LX + 10, 26, LZ + 75], [LX - 6, 14, LZ + 58], [LX, 6, LZ - 40], [LX, 10, LZ - 60]],
-  2: [[LX + 2, 1.6, LZ + 64], [LX, 2.2, LZ + 58], [LX - 2, 1.4, LZ + 46], [LX, 2, LZ + 20]],
-  3: [[LX + 6, 3, LZ + 44], [LX + 3, 2.4, LZ + 38], [LX, 1, LZ + 20], [LX, 1.2, LZ + 18]],
-  4: [[LX + 1.2, 1.3, LZ + 41.5], [LX + 0.8, 1.5, LZ + 38], [LX, 0.3, LZ + 37], [LX, 1, LZ + 22]],
-  5: [[LX + 10, 7, LZ + 36], [LX + 4, 8, LZ + 33], [LX, 1, LZ + 16], [LX - 8, 0, LZ + 10]],
-  6: [[LX - 4, 5, LZ + 34], [LX - 10, 6, LZ + 30], [LX - 30, 0, LZ + 2], [LX - 20, 0, LZ + 0]],
-  7: [[LX + 8, 4, LZ + 46], [LX + 12, 5, LZ + 42], [LX + 25, 1.5, LZ + 20], [LX + 25, 2.5, LZ + 18]],
-  8: [[LX + 30, 30, LZ + 70], [LX + 9, 2.2, LZ + 58], [LX, 4, LZ - 30], [LX + 6, 2.4, LZ + 52]],
-  9: [[LX - 2, 3.2, LZ + 58], [LX + 1, 3.6, LZ + 56], [LX, 0.2, LZ + 52], [LX - 3, 2, LZ + 46]],
+  0: [[LX + 7, 1.9, LZ - 9], [LX + 1, 3.6, LZ - 10], [LX - 7, 1.6, LZ - 34], [LX - 9, 4.6, LZ - 42]],
+  1: [[LX + 10, 14, LZ + 66], [LX - 4, 8, LZ + 54], [LX - 4, 4, LZ - 10], [LX - 8, 6, LZ - 30]],
+  2: [[LX + 4.5, 1.5, LZ + 55], [LX + 5.5, 1.9, LZ + 54], [LX - 3, 1.7, LZ + 46], [LX + 1.5, 1.9, LZ + 44]],
+  3: [[LX + 5.5, 2.8, LZ + 48], [LX + 3, 2.3, LZ + 40], [LX, 2.2, LZ + 18], [LX - 0.5, 2, LZ + 16]],
+  4: [[LX + 4.6, 1.5, LZ + 52], [LX + 4.2, 2, LZ + 51], [LX - 0.6, 1.7, LZ + 44.6], [LX - 0.3, 1.5, LZ + 41]],
+  5: [[LX + 7, 4, LZ + 34], [LX - 9, 5.4, LZ + 27], [LX, 2.4, LZ + 14], [LX - 18.5, 0.4, LZ + 2]],
+  6: [[LX - 2, 3, LZ + 6], [LX - 8, 4.2, LZ + 2], [LX - 34, 1, LZ - 24], [LX - 34, 1.5, LZ - 32]],
+  7: [[LX + 5, 2.4, LZ + 78], [LX + 9, 4, LZ + 74], [LX + 26, 3, LZ + 53], [LX + 28, 4, LZ + 50]],
+  8: [[LX + 26, 26, LZ + 84], [LX + 9, 2.2, LZ + 58], [LX - 6, 6, LZ - 30], [LX + 6, 2.4, LZ + 52]],
+  9: [[LX + 5, 1.6, LZ + 55.5], [LX + 4.4, 2.3, LZ + 56.5], [LX - 2, 1.6, LZ + 48], [LX - 5, 2.4, LZ + 44]],
 };
 
 // ---------- parte 14: los pipiles en la costa de Acajutla (sin personas) ----------
@@ -1932,14 +1906,14 @@ const Armadura: React.FC<{ position: [number, number, number]; giro?: number; ca
   </group>
 );
 /** una flecha que vuela de a hacia b mientras u va de 0 a 1 */
-const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number }> = ({ a, b, u }) => {
+const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number; escala?: number }> = ({ a, b, u, escala = 3.2 }) => {
   const p = a.clone().lerp(b, u);
   p.y += Math.sin(u * Math.PI) * 1.2;
   const dir = b.clone().sub(a).normalize();
   const giro = Math.atan2(dir.x, dir.z);
   const caida = -Math.cos(u * Math.PI) * 0.35;
   return (
-    <group position={p} rotation={[caida, giro, 0]} scale={3.2}>
+    <group position={p} rotation={[caida, giro, 0]} scale={escala}>
       <mesh rotation={[Math.PI / 2, 0, 0]} material={maderaMat}>
         <cylinderGeometry args={[0.012, 0.012, 0.9, 5]} />
       </mesh>
@@ -2412,6 +2386,14 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
   const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
+  // el lago trae su propio paisaje: nada de lo demás queda a la vista
+  if (lago)
+    return (
+      <group>
+        <SueloReal radio={330} rep={90} color="#c8c0a0" />
+        <Lago t={t} li={li} t0={t0} t1={t1} />
+      </group>
+    );
   return (
     <group>
       <SueloReal radio={220} rep={60} color="#c8c0a0" />
@@ -2447,7 +2429,6 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
       </mesh>
       {final && <Final t={t} li={li} t0={t0} />}
       {pipil && <Pipiles t={t} li={li} t0={t0} t1={t1} />}
-      {lago && <Lago t={t} li={li} t0={t0} t1={t1} />}
       {capital && <Capital t={t} li={li} t0={t0} t1={t1} iximche={iximche} />}
       {leyenda && (() => {
         const Lx = ZONAS.llano.x;
