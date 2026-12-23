@@ -163,7 +163,9 @@ def main():
     for li, linea in enumerate(lineas):
         inicio = t
         revis = []
-        for fi, fr in enumerate(frases(linea)):
+        # un respiro a media línea parte la frase ahí, para que no suene antes de la línea completa
+        trozos = linea.split(" [pause] [breath] ") if a.actuada else [linea]
+        for fi, fr in enumerate(f for k, tr in enumerate(trozos) for f in frases(("[breath] " if k else "") + tr)):
             limpio = TAGS.sub("", fr).strip()
             for tg in TAGS.findall(fr):
                 if tg[1:-1] in ESTILO or tg[1:-1] in ACTUA:
