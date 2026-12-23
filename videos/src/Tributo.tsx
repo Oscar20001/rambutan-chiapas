@@ -2504,7 +2504,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
                   <React.Fragment key={l}>
                     <EstandarteMaya t={t + l} v={l > 0 ? 1 : 0} position={[Lx + l * (cerca ? 1.75 : 3.6), 0, Lz - (cerca ? 6.6 : 11)]} giro={-l * 0.2} escala={0.9} />
                     <DiscoPlumas t={t + l * 2} v={l > 0 ? 2 : 0} position={[Lx + l * (cerca ? 2.7 : 4.4), 0, Lz - (cerca ? 8.6 : 13)]} giro={-l * 0.2} />
-                    <Guardia v={l > 0 ? 1 : 2} position={[Lx + l * (cerca ? 1.5 : 3.2), 0, Lz - (cerca ? 5.2 : 9.5)]} giro={-l * 0.35} />
+                    <Gente mov="guardia" compases={2} ciclo={t / 3} quienes={[0, 1, 2].map((i) => ({ p: [Lx + l * ((cerca ? 2.3 : 3.2) + i * 0.75), 0, Lz - (cerca ? 6.9 : 9.5) + i * 0.7 + rnd(i + l) * 0.3], giro: -l * (cerca ? 0.35 : 0.9), fase: ((i + (l > 0 ? 1 : 0)) % 2) / 2 }))} />
                   </React.Fragment>
                 ))}
               </>
@@ -2543,7 +2543,10 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
               const d = (t - t0) * 4.4;
               return <Caballo tipo="caballero" paso="galope" ciclo={d / 3.2} t={t} position={[Lx - 1.1, 0, Lz - 20 + d]} />;
             })()}
-            {li === 1 || li === 7 ? <Penacho t={t} position={[Lx + 1.4, 0, Lz - 4.5]} giro={-0.4} /> : null}
+            {/* Tecún Umán: se presenta (1 y 7), frente al jinete (3), y con los suyos contra el caballo (4) */}
+            {(li === 1 || li === 7) && <Gente mov="guardia" compases={1} lod={0} ciclo={t / 3} quienes={[{ p: [Lx + 1.4, 0, Lz - 4.5], giro: 0.55, escala: 1.06 }]} />}
+            {li === 3 && <Gente mov="guardia" compases={1} lod={0} ciclo={t / 3} quienes={[{ p: [Lx + 1.35, 0, Lz - 5], giro: -2.55, escala: 1.06 }]} />}
+            {li === 4 && <Gente mov="marcha" compases={3} ciclo={(Math.min(t - t0, 2.6) * 1.2) / 1.35} quienes={[[1.1, -8], [-2.5, -5.4], [-3.2, -6.7]].map(([x, z], i) => { const d = Math.min(t - t0, 2.6) * 0.42; return { p: [Lx + x - d * (x + 0.4) * 0.35, 0, Lz + z - d * (z + 6) * 0.35] as [number, number, number], giro: Math.atan2(-0.4 - x, -6 - z), fase: i / 3 }; })} />}
             {(li === 2 || li === 3 || li === 4) && (
               <>
                 <Bandera t={t} position={[Lx - 4, 1.6, Lz - 14]} alza={1} tex={borgonaTex} penacho={false} />
