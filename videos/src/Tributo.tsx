@@ -2011,7 +2011,7 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
   const vuela = li === 0 || li === 6 ? (t - suelta) / VUELO : li === 7 ? ((((t - suelta) / TIRO_P) % 1) * TIRO_P) / VUELO : -1;
   return (
     <group>
-      <Cerro position={[X - 12, 0, Z - 16]} radio={13} cima={6.6} />
+      <Cerro position={[X - 12, 0, Z - 16]} radio={13} cima={6.6} matas={li === 0 ? 0 : 40} arboles={li === 0 ? 0 : 7} />
       {/* pasto a los dos lados de una vereda de arena: ahí caen la flecha y quedan las huellas */}
       <Pasto n={7000} radio={12} alto={0.3} centro={[X - 11.7, 0, Z]} hueco={0} />
       <Pasto n={7000} radio={12} alto={0.3} centro={[X + 14.9, 0, Z]} hueco={0} />
@@ -2088,8 +2088,8 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
 const PX = COSTA_P.x;
 const PZ = COSTA_P.z;
 export const TOMAS_PIPIL: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[PX - 13.2, 8.4, PZ - 17.6], [PX + 6, 2.6, PZ + 1.6], [PX - 7, 4.4, PZ - 6], [PX + 1.4, 1.35, PZ + 5.9]],
-  1: [[PX - 8, 7, PZ - 2], [PX - 2, 5, PZ + 4], [PX + 6, 1, PZ + 16], [PX + 6, 0.5, PZ + 34]],
+  0: [[PX - 13.2, 8.4, PZ - 17.6], [PX + 6, 2.6, PZ + 1.6], [PX - 3.5, 3.6, PZ + 0.5], [PX + 1.4, 1.35, PZ + 5.9]],
+  1: [[PX - 6, 5, PZ + 1], [PX - 1, 3.2, PZ + 6], [PX + 10.5, 1.6, PZ + 16], [PX + 6.5, 1.8, PZ + 18]],
   2: [[PX + 6, 1.6, PZ - 2], [PX + 9, 1.8, PZ - 4], [PX + 12, 1.2, PZ - 9], [PX + 14, 1.4, PZ - 10]],
   3: [[PX - 9, 6.5, PZ - 5], [PX - 11, 6.2, PZ - 6.5], [PX - 14, 5, PZ - 10], [PX - 14, 5.2, PZ - 10]],
   4: [[PX + 8, 2.2, PZ + 16], [PX + 4, 3, PZ + 14], [PX + 3, 0.5, PZ + 6], [PX - 8, 3, PZ - 6]],
