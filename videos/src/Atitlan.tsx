@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { Persona, Tropa } from './Gente';
 import { DiscoPlumas, EscudoMaya, EstandarteMaya } from './EquipoMaya';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { staticFile } from 'remotion';
@@ -179,7 +180,7 @@ const canoaGeo = (() => {
   const carga = new THREE.SphereGeometry(0.24, 12, 8);
   carga.scale(1.5, 0.75, 1);
   carga.translate(-1.1, 0.33, 0);
-  return mergeGeometries([f, d, borde, remo(0.5, 0.1, 0.1), remo(0.9, -0.12, -0.14), tinta(carga, [1.5, 1.35, 0.95])])!;
+  return mergeGeometries([f, d, borde, tinta(carga, [1.5, 1.35, 0.95])])!;
 })();
 const canoaMat = new THREE.MeshStandardMaterial({ map: vetas, vertexColors: true, roughness: 0.85, side: THREE.DoubleSide, envMapIntensity: 0.4 });
 const estela = (() => {
@@ -202,9 +203,13 @@ const estela = (() => {
 const estelaGeo = new THREE.PlaneGeometry(6, 2.6).rotateX(-Math.PI / 2).translate(-3.6, 0.03, 0);
 const estelaMat = new THREE.MeshBasicMaterial({ map: estela, transparent: true, depthWrite: false, opacity: 0.8 });
 /** Flota que avanza hacia +x: 12 filas de 25; `metros` es lo que ya recorrió. */
-export const Flota: React.FC<{ t: number; position: [number, number, number]; metros: number; n?: number }> = ({ t, position, metros, n = 300 }) => {
+export const Flota: React.FC<{ t: number; position: [number, number, number]; metros: number; n?: number; ojo?: THREE.Vector3[] }> = ({ t, position, metros, n = 300, ojo }) => {
   const [cascos, aguas] = useMemo(() => [new THREE.InstancedMesh(canoaGeo, canoaMat, n), new THREE.InstancedMesh(estelaGeo, estelaMat, n)], [n]);
   const o = new THREE.Object3D();
+  // remeros: por compás (4), lado (2) y detalle (3, según lo cerca que pasa la cámara: `ojo` son su inicio y su final)
+  const remeros: Persona[][] = Array.from({ length: 24 }, () => []);
+  const camara = ojo ? new THREE.Line3(ojo[0], ojo[1]) : null;
+  const aqui = new THREE.Vector3();
   const abanderadas: { p: [number, number, number]; r: [number, number, number]; i: number }[] = [];
   for (let i = 0; i < n; i++) {
     const fila = i % 12;
@@ -219,6 +224,15 @@ export const Flota: React.FC<{ t: number; position: [number, number, number]; me
     o.rotation.set(Math.sin(t * 1.3 + i * 1.7) * 0.05, o.rotation.y, Math.sin(t * 1.9 + i) * 0.018);
     o.updateMatrix();
     cascos.setMatrixAt(i, o.matrix);
+    aqui.copy(o.position).add(new THREE.Vector3(...position));
+    const lejos = camara ? camara.closestPointToPoint(aqui, true, new THREE.Vector3()).distanceTo(aqui) : 20;
+    const lod = lejos < 6 ? 0 : lejos < 17 ? 1 : 2;
+    [1.75, 0.85, -0.1, -1.95].forEach((x, j) => {
+      if (lod === 2 && lejos > 45 && j === 2) return;
+      const lado = (i + j) % 2;
+      const m = o.matrix.clone().multiply(new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(x, 0.08, lado ? 0.05 : -0.05));
+      remeros[(i % 4) * 6 + lado * 3 + lod].push({ m, tono: Math.floor(rnd(i * 4 + j) * 4) });
+    });
     // una de cada cinco canoas de adelante lleva estandarte o disco de plumas
     if (i % 5 === 3 && i < 110) abanderadas.push({ p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], i });
   }
@@ -232,6 +246,9 @@ export const Flota: React.FC<{ t: number; position: [number, number, number]; me
     <group position={position}>
       <primitive object={cascos} />
       <primitive object={aguas} />
+      {remeros.map((g, q) => (
+        <Tropa key={q} mov="rema" lod={(q % 3) as 0 | 1 | 2} espejo={q % 6 > 2} ciclo={t / 1.9 + Math.floor(q / 6) * 0.23} gente={g} />
+      ))}
       {abanderadas.map(({ p, r, i }) => (
         <group key={i} position={p} rotation={r}>
           {i % 2 ? <EstandarteMaya t={t + i} v={i % 4 === 1 ? 1 : 0} position={[-1.1, 0.1, 0]} giro={0.5} escala={0.6} /> : <DiscoPlumas t={t + i} v={(i % 3) as 0 | 1 | 2} position={[-1.1, 0.1, 0]} giro={0.5} escala={0.6} />}

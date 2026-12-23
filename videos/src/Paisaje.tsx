@@ -27,14 +27,16 @@ const traePasto = () =>
   });
 
 const PLANTAS = ['arbustoA', 'helechoB', 'arbustoB', 'calateaA', 'helechoA'];
+/** Altura del cerro en un punto medido desde su centro (para plantar encima gente y objetos) */
+export const alturaCerro = (x: number, z: number, radio: number, cima: number) => {
+  const r = Math.hypot(x, z);
+  const f = Math.max(-0.4, Math.cos(Math.min(1.25, r / radio) * Math.PI * 0.5));
+  return cima * f * (0.96 + 0.05 * Math.sin(x * 0.55 + 1) * Math.cos(z * 0.48)) + 0.16 * Math.sin(x * 1.7 + z * 0.9) * Math.sin(z * 1.9);
+};
 /** Cerro con relieve irregular, pasto real, matas y árboles en la cima. `altura` = cima; la base queda bajo el suelo. */
 export const Cerro: React.FC<{ position: [number, number, number]; radio?: number; cima?: number; arboles?: number; matas?: number }> = ({ position, radio = 12, cima = 7, arboles = 7, matas = 40 }) => {
   const ok = useCarga(() => !!pasto, traePasto);
-  const h = (x: number, z: number) => {
-    const r = Math.hypot(x, z);
-    const f = Math.max(-0.4, Math.cos(Math.min(1.25, r / radio) * Math.PI * 0.5));
-    return cima * f * (0.96 + 0.05 * Math.sin(x * 0.55 + 1) * Math.cos(z * 0.48)) + 0.16 * Math.sin(x * 1.7 + z * 0.9) * Math.sin(z * 1.9);
-  };
+  const h = (x: number, z: number) => alturaCerro(x, z, radio, cima);
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(radio * 2.5, radio * 2.5, 110, 110);
     g.rotateX(-Math.PI / 2);

@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { Gente, SUELTA } from './Gente';
 import { Caballo, Montura } from './Caballos';
-import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda, tierraMat } from './Paisaje';
+import { Cerro, Mar, Objeto, Polvareda, QuetzalVuela, Vereda, tierraMat, alturaCerro } from './Paisaje';
 import { rnd } from './Naturaleza';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { ArbolCacao, ArbolSombra, Casa } from './Antiguos';
@@ -1730,8 +1731,8 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
       {([[-16, 60, 1.1], [-23, 53, 1.3], [52, 60, 1.2], [-13, 70, 1.2], [44, 52, 1.4], [-33, 50, 1.2]] as number[][]).map(([x, z, e], i) => (
         <ArbolSombra key={i} position={[X + x, 0, Z + z]} semilla={i * 3.3 + 1} escala={e} />
       ))}
-      {li === 0 && <Flota t={t} position={[X + 14, 0.08, Z - 17]} metros={u * 1.5} />}
-      {li === 6 && <Flota t={t} position={[X - 40, 0.08, Z - 22]} metros={u * 1.5} />}
+      {li === 0 && <Flota t={t} position={[X + 14, 0.08, Z - 17]} metros={u * 1.5} ojo={ojoLago(0)} />}
+      {li === 6 && <Flota t={t} position={[X - 40, 0.08, Z - 22]} metros={u * 1.5} ojo={ojoLago(6)} />}
       {/* la columna de Alvarado llega por la orilla */}
       {li === 2 &&
         ([['caballero', 0, 0], ['caballo', -2.9, 1.5], ['caballero', -3.5, -1], ['caballero', -6.6, 0.6]] as [Montura, number, number][]).map(([tipo, dx, dz], i) => (
@@ -1740,7 +1741,6 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
       {(li === 2 || li === 9) && <Bandera t={t} position={[X + 4.5, 1.6, Z + 46.5]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />}
       {li === 5 && <Bandera t={t} position={[X + 2.5, 2.4, Z + 19]} alza={Math.max(0.02, k(t0 + 0.6, t0 + 2.4))} tex={borgonaTex} penacho={false} />}
       {/* la pelea en la orilla: escudos de la isla y flechas que cruzan el agua */}
-      {(li === 3 || li === 5) && [[-2.9, 0.1, -0.35], [-1.5, 0.7, -0.15], [1.4, 0.7, 0.15], [2.8, 0.1, 0.35], [4.2, -0.8, 0.5], [-4.3, -0.8, -0.5]].map(([x, z, g], i) => <Guardia key={i} v={i} position={[X + x, 0.24, Z + 21.4 + z]} giro={g} />)}
       {/* estandartes y discos de plumas de los tz'utujiles, de pie junto al templo y en la orilla */}
       {li !== 2 && li !== 4 && li !== 9 && ([[-3.7, 19.2, 0.12], [3.7, 19.2, -0.12]] as number[][]).map(([x, z, g], i) => <EstandarteMaya key={`e${i}`} t={t} v={i ? 1 : 0} position={[X + x, 0.55, Z + z]} giro={g} />)}
       {(li === 3 || li === 5 || li === 0) && ([[-6, 18, 0.3], [6, 18, -0.3]] as number[][]).map(([x, z, g], i) => <DiscoPlumas key={`d${i}`} t={t + i} v={i ? 2 : 0} position={[X + x, 0.4, Z + z]} giro={g} />)}
@@ -1751,12 +1751,39 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
           <Armero t={t} position={[-1.2, 0, 11.5]} giro={0.15} />
         </group>
       )}
+      {/* los arqueros tz'utujiles tiran desde la orilla: cada flecha sale de un arco en el momento en que suelta */}
       {li === 3 &&
-        Array.from({ length: 14 }, (_, i) => {
-          const s = 1.2 + i * 0.42;
-          const f = k(t0 + s, t0 + s + 1.5);
-          return f > 0 ? <Flecha key={i} a={new THREE.Vector3(X - 5 + rnd(i) * 10, 2.4, Z + 18)} b={new THREE.Vector3(X - 4 + rnd(i * 3) * 6, 0.35, Z + 39 + rnd(i * 5) * 5)} u={f} escala={1.5} /> : null;
+        ARQUEROS_LAGO.map(([x, z, fase], i) => {
+          const pie = new THREE.Vector3(X + x, alturaCerro(x, z - 14, 9.5, 1.5), Z + z);
+          const giro = -0.42 - x * 0.02;
+          const c = u / TIRO + fase - SUELTA;
+          const f = ((c - Math.floor(c)) * TIRO) / 1.15;
+          const tiro = Math.floor(c);
+          const b = new THREE.Vector3(X + x - 8.5 + (rnd(i * 3 + tiro) - 0.5) * 3, 0.1, Z + 39 + rnd(i * 5 + tiro * 2) * 5);
+          return (
+            <React.Fragment key={i}>
+              <Gente mov="flecha" compases={1} ciclo={u / TIRO + fase} quienes={[{ p: [pie.x, pie.y, pie.z], giro }]} />
+              {f < 1 && <Flecha a={pie.clone().add(new THREE.Vector3(Math.sin(giro) * 0.75, 1.42, Math.cos(giro) * 0.75))} b={b} u={f} escala={1.15} />}
+            </React.Fragment>
+          );
         })}
+      {/* los que pelearon en la orilla se repliegan por la calzada */}
+      {li === 3 && <Gente mov="marcha" ciclo={(u * 1.7) / 1.35} quienes={[0, 1, 2, 3, 4].map((i) => ({ p: [X + (i % 2 ? 0.3 : -0.3), 0.3, Z + 41 - i * 1.7 - u * 1.7], giro: Math.PI }))} />}
+      {/* la guardia de la isla, y los guerreros kaqchikeles que marchan con Alvarado */}
+      {[0, 1, 3, 4, 5].includes(li) && <Gente mov="guardia" compases={2} ciclo={t / 3} quienes={(li === 5 ? [[-3.4, 21.6], [-1.3, 22], [1.3, 22], [3.4, 21.6], [-1.9, 18.7], [1.9, 18.7]] : [[-1.9, 18.7], [1.9, 18.7], [-1.2, 21.8], [1.2, 21.8]]).map(([x, z]) => ({ p: [X + x, alturaCerro(x, z - 14, 9.5, 1.5), Z + z], giro: x * 0.06 }))} />}
+      {(li === 2 || li === 9) && (
+        <Gente
+          mov="marcha"
+          ciclo={(u * 1.35) / 1.35}
+          quienes={Array.from({ length: li === 2 ? 15 : 8 }, (_, i) => {
+            const s = li === 2 ? 1 : -1;
+            const f = Math.floor(i / 3);
+            const x = li === 2 ? (i < 6 ? -10 + i * 1.7 : -10.5 - (f - 2) * 1.6) : 8 + f * 1.6;
+            const z = li === 2 && i < 6 ? 45.2 + rnd(i) * 0.25 : 47 + (i % 3) * 1.1 + rnd(i) * 0.3;
+            return { p: [X + x + s * u * 1.35, 0.01, Z + z], giro: (s * Math.PI) / 2 };
+          })}
+        />
+      )}
       {/* los caballos no caben: uno se para de manos en la entrada de la calzada */}
       {li === 4 && (
         <>
@@ -1769,7 +1796,13 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
       {li === 5 &&
         Array.from({ length: 9 }, (_, i) => {
           const f = k(t0 + 2.2 + i * 0.22, t1 + 1.5 + i * 0.3);
-          return f > 0 ? <Ondas key={i} t={t + i * 0.7} centro={[X - 8.5 - f * 10 + (rnd(i) - 0.5) * 3, 0.02, Z + 10 - f * 9 + (rnd(i * 3) - 0.5) * 5]} n={4} /> : null;
+          const [x, z] = [X - 8.5 - f * 10 + (rnd(i) - 0.5) * 3, Z + 10 - f * 9 + (rnd(i * 3) - 0.5) * 5];
+          return f > 0 ? (
+            <React.Fragment key={i}>
+              <Ondas t={t + i * 0.7} centro={[x, 0.02, z]} n={2} />
+              <Gente mov="nada" compases={1} ciclo={t / 1.5 + rnd(i * 9)} quienes={[{ p: [x, 0.1, z], giro: -Math.PI + Math.atan2(10, 9) }]} />
+            </React.Fragment>
+          ) : null;
         })}
       {li === 7 && <Humo t={t} position={[X + 22, 0, Z + 57]} n={9} color="#b4aca0" />}
       {(li === 1 || li === 8) &&
@@ -1787,6 +1820,10 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
     </group>
   );
 };
+/** arqueros de la orilla: x, z y en qué momento del tiro empieza cada uno */
+const ARQUEROS_LAGO = [[-4.6, 21.2, 0.1], [-2.5, 22.2, 0.62], [1.7, 22.6, 0.34], [2.9, 22, 0.85], [4.3, 21.3, 0.48], [5.6, 20.4, 0]];
+const TIRO = 2.6; // segundos entre una flecha y la siguiente
+const ojoLago = (li: number) => [0, 1].map((i) => new THREE.Vector3(...(TOMAS_LAGO[li][i] as [number, number, number])));
 const tulesLago: [number, number][] = Array.from({ length: 150 }, (_, i) => {
   const q = i % 3;
   const a = rnd(i * 3) * Math.PI * 2;
@@ -1800,7 +1837,7 @@ export const TOMAS_LAGO: Record<number, [number[], number[], number[], number[]]
   0: [[LX + 7, 1.9, LZ - 9], [LX + 1, 3.6, LZ - 10], [LX - 7, 1.6, LZ - 34], [LX - 9, 4.6, LZ - 42]],
   1: [[LX + 10, 14, LZ + 66], [LX - 4, 8, LZ + 54], [LX - 4, 4, LZ - 10], [LX - 8, 6, LZ - 30]],
   2: [[LX + 4.5, 1.5, LZ + 55], [LX + 5.5, 1.9, LZ + 54], [LX - 3, 1.7, LZ + 46], [LX + 1.5, 1.9, LZ + 44]],
-  3: [[LX + 5.5, 2.8, LZ + 48], [LX + 3, 2.3, LZ + 40], [LX, 2.2, LZ + 18], [LX - 0.5, 2, LZ + 16]],
+  3: [[LX + 6, 2.6, LZ + 45], [LX + 5.4, 1.7, LZ + 31.5], [LX, 2.2, LZ + 18], [LX + 1.6, 1.7, LZ + 18]],
   4: [[LX + 4.6, 1.5, LZ + 52], [LX + 4.2, 2, LZ + 51], [LX - 0.6, 1.7, LZ + 44.6], [LX - 0.3, 1.5, LZ + 41]],
   5: [[LX + 7, 4, LZ + 34], [LX - 9, 5.4, LZ + 27], [LX, 2.4, LZ + 14], [LX - 18.5, 0.4, LZ + 2]],
   6: [[LX - 2, 3, LZ + 6], [LX - 8, 4.2, LZ + 2], [LX - 34, 1, LZ - 24], [LX - 34, 1.5, LZ - 32]],
@@ -1950,13 +1987,20 @@ const HuellasCojo: React.FC<{ centro: [number, number, number]; n: number }> = (
   </group>
 );
 
+const TIRO_P = 3.4; // segundos por tiro del arquero pipil
 const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
   const k = (a: number, b: number) => Math.min(1, Math.max(0, (t - a) / (b - a)));
   const X = COSTA_P.x;
   const Z = COSTA_P.z;
-  const cerro = new THREE.Vector3(X - 12, 4, Z - 14);
-  const blanco = new THREE.Vector3(X + 1.5, 1.0, Z + 6);
-  const vuela = li === 0 ? k(t0 + 0.8, t0 + 3.2) : li === 6 ? k(t0 + 0.4, t0 + 2.6) : -1;
+  // el arquero en el cerro (0) o al pie, junto al cacaotal (6 y 7), y el muslo de Alvarado, a caballo
+  const arquero = li === 0 ? new THREE.Vector3(X - 10.4, alturaCerro(1.6, 3.6, 13, 6.6), Z - 12.4) : new THREE.Vector3(X + 6.5, 0, Z - 5);
+  const jinete: [number, number, number] = li === 0 ? [X + 1.5, 0, Z + 6] : [X + 3.2, 0, Z + 2.6];
+  const blanco = new THREE.Vector3(jinete[0] + (li === 0 ? -0.32 : 0.32), 1.3, jinete[2] + 0.1);
+  const haciaBlanco = Math.atan2(blanco.x - arquero.x, blanco.z - arquero.z);
+  const arco = arquero.clone().add(new THREE.Vector3(Math.sin(haciaBlanco) * 0.75, 1.42, Math.cos(haciaBlanco) * 0.75));
+  const suelta = t0 + (li === 0 ? 1 : 1.5);
+  const VUELO = li === 0 ? 1.7 : 0.9;
+  const vuela = li === 0 || li === 6 ? (t - suelta) / VUELO : li === 7 ? ((((t - suelta) / TIRO_P) % 1) * TIRO_P) / VUELO : -1;
   return (
     <group>
       <Cerro position={[X - 12, 0, Z - 16]} radio={13} cima={6.6} />
@@ -1974,19 +2018,30 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
       {Array.from({ length: 10 }, (_, i) => (
         <ArbolSombra key={`s${i}`} position={[X - 30 + i * 7, 0, Z - 30 - rnd(i) * 8]} semilla={i * 1.9} escala={1.2 + rnd(i) * 0.4} />
       ))}
-      {/* las armaduras de algodón: en el cerro (3), bajando (4) y caídas (5) */}
-      {Array.from({ length: 9 }, (_, i) => {
-        const baja = li === 4 ? k(t0 + 3, t1 - 0.5) : li >= 5 && li !== 8 ? 1 : 0;
-        const px = X - 16 + (i % 3) * 2.2 + rnd(i) * 0.6;
-        const pz = Z - 12 + Math.floor(i / 3) * 1.6;
-        const y = 4.8 - Math.hypot(px - (X - 12), pz - (Z - 16)) * 0.08;
-        return (
-          <Armadura key={i} position={[px + baja * 8, Math.max(0, y * (1 - baja)), pz + baja * 9]} giro={0.5} caida={li === 5 ? 0.13 * k(t0 + 0.8 + i * 0.25, t0 + 1.6 + i * 0.25) : 0} t={t + i} v={(i % 3) as 0 | 1 | 2} />
-        );
-      })}
+      {/* guerreros pipiles con su armadura de algodón: en el cerro, bajando (4) y tropezando por el peso (5) */}
+      {li !== 8 &&
+        [0, 1, 2].map((g) => {
+          const baja = li === 4 ? k(t0 + 3, t1 - 0.3) : li === 5 ? 1 : 0;
+          const anda = li === 5 ? (t - t0) * 0.35 : 0;
+          const quienes = Array.from({ length: 9 }, (_, i) => i)
+            .filter((i) => i % 3 === g)
+            .map((i) => {
+              const x = -16 + (i % 3) * 2.2 + rnd(i) * 0.6 + baja * 8 + anda * 0.66;
+              const z = -12 + Math.floor(i / 3) * 1.6 + baja * 9 + anda * 0.75;
+              // con el peso del algodón se van de lado, y dos ya no se levantan
+              const cae = li === 5 ? ([1, 5].includes(i) ? 1.38 * k(t0 + 0.5 + i * 0.25, t0 + 1.2 + i * 0.25) ** 2 : 0.2 + 0.1 * Math.sin(t * 2.4 + i * 2)) : 0;
+              return { p: [X + x, Math.max(0, alturaCerro(x + 12, z + 16, 13, 6.6)) + (cae > 1 ? 0.16 : 0), Z + z] as [number, number, number], giro: li === 3 ? 0.35 + rnd(i) * 0.4 : 0.73, fase: 0, cae };
+            });
+          const corre = li === 5 || (baja > 0 && baja < 1);
+          return <Gente key={g} mov={corre ? 'marcha' : 'guardia'} compases={1} lod={li === 3 ? 0 : 1} ciclo={(corre ? (li === 5 ? t / 1.5 : (baja * 12) / 1.7) : t / 3) + g * 0.31} quienes={quienes} />;
+        })}
+      {li === 2 && <Gente mov="guardia" compases={2} ciclo={t / 3} quienes={[{ p: [X + 12.2, 0, Z - 7.1], giro: -0.7, fase: 0 }, { p: [X + 9.6, 0, Z - 8], giro: -0.3, fase: 0.5 }]} />}
+      {/* el arquero: suelta la flecha que alcanza a Alvarado (0 y 6); la tradición lo llama Atonal (7) */}
+      {(li === 0 || li === 6 || li === 7) && <Gente mov="flecha" compases={1} lod={li === 7 ? 0 : 1} ciclo={(t - suelta) / TIRO_P + SUELTA} quienes={[{ p: [arquero.x, arquero.y, arquero.z], giro: haciaBlanco, escala: 1 }]} />}
+      {(li === 0 || li === 6) && <Caballo tipo="caballero" paso="quieto" ciclo={0} alza={0.45 * Math.sin(Math.PI * k(suelta + VUELO, suelta + VUELO + 1.6))} t={t} position={jinete} giro={Math.PI} />}
       {/* sus estandartes y discos de plumas, clavados en el cerro y al pie */}
       {((li === 3 ? [[-19, -14.6, 3.6, 0.6], [-14.6, -15.6, 5.6, 0.6]] : [[-15.5, -8.6, 2.9, 0.5], [-11.5, -8.2, 3.0, 0.5]]) as number[][]).map(([x, z, y, g], i) => <EstandarteMaya key={`e${i}`} t={t} v={i ? 1 : 0} position={[X + x, y, Z + z]} giro={g} />)}
-      {li !== 3 && ([[-9.5, -1.6, 0.6], [-3.6, -4.4, 0.4]] as number[][]).map(([x, z, g], i) => <DiscoPlumas key={`d${i}`} t={t + i} v={i ? 2 : 0} position={[X + x, 0, Z + z]} giro={g} />)}
+      {li !== 3 && li !== 0 && ([[-9.5, -1.6, 0.6], [-3.6, -4.4, 0.4]] as number[][]).map(([x, z, g], i) => <DiscoPlumas key={`d${i}`} t={t + i} v={i ? 2 : 0} position={[X + x, 0, Z + z]} giro={g} />)}
       {/* la retirada fingida: herraduras que se alejan y regresan */}
       {(li === 4 || li === 1) &&
         Array.from({ length: 36 }, (_, i) => (
@@ -2009,16 +2064,8 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         })}
       {li === 9 && <Caballo tipo="caballo" paso="quieto" ciclo={0} t={t} position={[X + 4.2, 0, Z + 13.4]} giro={0.9} />}
       {(li === 1 || li === 9) && <Bandera t={t} position={[X + 6, 1.6, Z + 14]} alza={li === 1 ? Math.max(0.02, k(t0 + 1.5, t0 + 3.5)) : 1} tex={borgonaTex} penacho={false} />}
-      {vuela >= 0 && vuela < 1 && <Flecha a={cerro} b={blanco} u={vuela} />}
-      {li === 0 && vuela >= 1 && <Flecha a={cerro} b={new THREE.Vector3(X + 1.5, 0.6, Z + 6)} u={1} />}
-      {(li === 6 || li === 7) && (
-        <group>
-          <mesh position={[blanco.x, 0.05, blanco.z]} rotation={[0, 0.4, 0.9]} material={maderaMat}>
-            <cylinderGeometry args={[0.012, 0.012, 0.9, 5]} />
-          </mesh>
-          <HuellasCojo centro={[X + 1.6, 0, Z + 5.4]} n={li === 6 ? k(t0 + 3.5, t1) * 22 : 22} />
-        </group>
-      )}
+      {vuela >= 0 && (vuela < 1 || li !== 7) && <Flecha a={arco} b={blanco} u={Math.min(1, vuela)} escala={1.3} />}
+      {li === 7 && <HuellasCojo centro={[X + 1.6, 0, Z + 5.4]} n={22} />}
       {li === 2 && <Jicaras position={[X + 9, 0, Z - 6]} n={6} />}
       {li === 8 && <Arbol position={[X + 6, 0, Z - 4]} escala={0.8} racimos={8} />}
       {(li === 1 || li === 8) &&
@@ -2033,14 +2080,14 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
 const PX = COSTA_P.x;
 const PZ = COSTA_P.z;
 export const TOMAS_PIPIL: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[PX - 11, 8.6, PZ - 17], [PX + 7, 2.8, PZ + 2.2], [PX - 4, 3, PZ - 3], [PX + 1.2, 0.6, PZ + 5.6]],
+  0: [[PX - 13.2, 8.4, PZ - 17.6], [PX + 6, 2.6, PZ + 1.6], [PX - 7, 4.4, PZ - 6], [PX + 1.4, 1.35, PZ + 5.9]],
   1: [[PX - 8, 7, PZ - 2], [PX - 2, 5, PZ + 4], [PX + 6, 1, PZ + 16], [PX + 6, 0.5, PZ + 34]],
   2: [[PX + 6, 1.6, PZ - 2], [PX + 9, 1.8, PZ - 4], [PX + 12, 1.2, PZ - 9], [PX + 14, 1.4, PZ - 10]],
   3: [[PX - 9, 6.5, PZ - 5], [PX - 11, 6.2, PZ - 6.5], [PX - 14, 5, PZ - 10], [PX - 14, 5.2, PZ - 10]],
   4: [[PX + 8, 2.2, PZ + 16], [PX + 4, 3, PZ + 14], [PX + 3, 0.5, PZ + 6], [PX - 8, 3, PZ - 6]],
   5: [[PX - 1, 1.8, PZ + 4], [PX - 3, 2.2, PZ + 3], [PX - 6, 0.4, PZ - 2], [PX - 7, 0.3, PZ - 3]],
-  6: [[PX + 3.4, 1.2, PZ + 8.6], [PX + 3, 1.6, PZ + 9.4], [PX + 1.5, 0.6, PZ + 6], [PX + 1.7, 0, PZ + 1]],
-  7: [[PX + 2.6, 1.2, PZ + 7], [PX + 2.2, 2, PZ + 8], [PX + 1.7, 0, PZ + 2], [PX + 1.7, 0, PZ - 2]],
+  6: [[PX + 9, 2, PZ - 10], [PX + 7.4, 1.6, PZ - 2.4], [PX + 5.4, 1.4, PZ - 1], [PX + 3.2, 1.4, PZ + 2.6]],
+  7: [[PX + 3.2, 1.7, PZ + 0.8], [PX + 4.4, 1.4, PZ - 1.4], [PX + 6.4, 1.35, PZ - 5], [PX + 6.4, 1.45, PZ - 5]],
   8: [[PX + 4, 3, PZ + 6], [PX + 9, 2.2, PZ + 1], [PX + 12, 1, PZ - 8], [PX + 6, 2.4, PZ - 4]],
   9: [[PX + 10, 2.4, PZ + 20], [PX + 8, 2.8, PZ + 22], [PX + 6, 2, PZ + 14], [PX - 12, 6, PZ - 16]],
 };
