@@ -214,6 +214,9 @@ def main():
                 for clave in ("rambut", "tuxtla", "soconusc"):
                     if len(re.findall(r"\b" + clave, norm(limpio))) > len(re.findall(r"\b" + clave, norm(oido).replace("soconuzc", "soconusc"))):
                         sim -= 0.15
+                # la rr floja cambia la palabra ("cerro" sonaba "cero" con 0.98)
+                if any(p not in norm(oido).split() for p in norm(limpio).split() if "rr" in p):
+                    sim -= 0.15
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;,]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
