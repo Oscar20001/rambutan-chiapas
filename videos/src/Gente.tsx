@@ -7,7 +7,7 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada';
+export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga';
 type Trozo = [number, number]; // desplazamiento en bytes y cantidad
 type Clip = { N: number; nr: number; p: Trozo; n: Trozo; rp: Trozo; rn: Trozo; rc: Trozo; ru: Trozo; ri: Trozo; lod: Trozo[] };
 type Datos = { cuerpo: { n: number; uv: Trozo; i: Trozo; lod: Trozo[] }; clips: Record<Movimiento, Clip> };

@@ -311,7 +311,34 @@ def nada(u):
         c=u+(0 if s>0 else .5);h=P.en('upperarm01.'+l);q=interp(c,[(0,(.02,-.05,.62)),(.18,(.05,-.32,.42)),(.36,(.02,-.45,.02)),(.52,(.10,-.10,-.42)),(.66,(.24,.26,-.20)),(.82,(.18,.30,.30))])
         P.brazo(l,h+np.array([q[0]*s,q[1],q[2]]),(s*.8,1 if c%1>.5 else .3,0),np.array([s*1.,0,0.05]),.12)
     return P,None
-CLIPS=dict(rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'))
+def bulto(c,g,w=.21,h=.30,d=.15):
+    # carga envuelta en petate sobre un armazón de palos (cacaxtle), amarrada con mecate
+    k,N=20,11;P=[];C=[];I=[]
+    for j in range(N):
+        y=-1+2*j/(N-1);r=(1-abs(y)**4)**.25 if abs(y)<1 else .0
+        for i in range(k):
+            a=i*2*pi/k;x,z=cos(a),sin(a);e=(abs(x)**3+abs(z)**3)**(-1/3);am=.93 if j in(3,7) else 1
+            P.append(c+g@np.array([w*x*e*r*am,h*y,d*z*e*r*am]));C.append(MAD if j in(3,7) else np.array(CREMA)*(.80 if (i+j)%2 else .62)*np.array([1,.86,.60]))
+            if j:a0,b0=(j-1)*k+i,(j-1)*k+(i+1)%k;I+=[[a0,a0+k,b0],[b0,a0+k,b0+k]]
+    z=[(np.array(P),np.array(C),I)]
+    for s in(-1,1):z.append(varilla(c+g@np.array([s*.17,-.48,.17]),c+g@np.array([s*.17,.42,.17]),.014,.012,MAD,7))
+    for y in(-.40,.0,.36):z.append(varilla(c+g@np.array([-.2,y,.18]),c+g@np.array([.2,y,.18]),.011,.011,MAD,6))
+    return z
+def carga(u):
+    # cargador: el bulto va a la espalda y cuelga de la frente con el mecapal
+    f=u*2*pi;P=Pose((0,-SUELO-.045+.016*cos(2*f),0),RY(.09*sin(f))@RX(.12));P.columna(RY(-.08*sin(f))@RX(.34),None,RX(.16))
+    for l,s in(('L',1),('R',-1)):
+        c=(u+(0 if s>0 else .5))%1
+        if c<.6:z=.30-.60*c/.6;y=.0;p=.0 if c<.42 else (c-.42)/.18*.5;p=-.25*(1-c/.08) if c<.08 else p
+        else:x=(c-.6)/.4;z=-.30+.60*sm(x);y=.11*sin(pi*x);p=.5*(1-x)-.25*x
+        P.pierna(l,[s*.09,.072+y+max(p,0)*.10,z],[s*.12,.2,1],RX(p)@RY(s*.08))
+    n=P.en('neck01');g=RY(-.04*sin(f))@RX(.30);c=n+g@np.array([0,-.24,-.36]);h=P.en('head');z=bulto(c,g);fr=h+np.array([0,.115,.115])
+    for s in(1,-1):
+        si=h+np.array([s*.088,.10,.02]);ab=c+g@np.array([s*.17,.20,.17]);z+=[varilla(fr+np.array([s*.035,0,0]),si,.011,.011,ROJO,6),varilla(si,ab,.010,.009,CREMA,6)]
+        m=h+np.array([s*.135,.03,.03]);P.brazo('L' if s>0 else 'R',m,(s*1,-1,.5),(0,.5,-1.),1)
+    z.append(varilla(fr-np.array([.036,0,0]),fr+np.array([.036,0,0]),.012,.012,ROJO,6))
+    return P,junta(z)
+CLIPS=dict(rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'),carga=(carga,32,'remero'))
 if __name__=='__main__':
     sal=sys.argv[1];meta=dict(escala=1e-4,cuerpo={},ropa={},clips={});bl=[];off=0
     def pon(a):

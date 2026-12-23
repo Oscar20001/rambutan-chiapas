@@ -524,6 +524,7 @@ const pisada = (ancho: number, largo: number) => new THREE.PlaneGeometry(ancho, 
 
 // ---------- camino con huellas ----------
 const CAMINO = new THREE.CatmullRomCurve3([P(-20, 0, -6), P(-26, 0, -18), P(-22, 0, -32), P(-30, 0, -48), P(-26, 0, -66), P(-34, 0, -86), P(-30, 0, -110)]);
+const CAMINO_LARGO = CAMINO.getLength();
 const huellaGeo = pisada(0.24, 0.42).rotateY(Math.PI); // el camino avanza hacia +z local
 const Huellas: React.FC<{ t: number; avance: number }> = ({ avance }) => {
   const n = 560;
@@ -1596,6 +1597,13 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
             <meshStandardMaterial vertexColors roughness={1} />
           </mesh>
         ))}
+      {/* Alvarado llega a la plaza y los guerreros kaqchikeles forman a los lados */}
+      {iximche && li === 5 && (
+        <>
+          <Caballo tipo="caballero" paso="quieto" ciclo={0} t={t} position={[X + 2.7, H, Z + 1.6]} giro={0.35} />
+          <Gente mov="guardia" compases={3} ciclo={t / 3} quienes={[1, 1.9, 2.8, 3.7, 4.6, 5.5].map((x, i) => ({ p: [X + x, H, Z - 1.2 + x * 0.12], giro: 0.25 - x * 0.05, fase: (i % 3) / 3 }))} />
+        </>
+      )}
       {/* el campamento de Alvarado en el llano */}
       {!iximche && (li === 4 || li === 5 || li === 9) && (
         <group position={[X - 9, 0, Z + 70]}>
@@ -1678,7 +1686,7 @@ export const TOMAS_IXIMCHE: Record<number, [number[], number[], number[], number
   2: [[CX - 30, H_(3), CZ + 26], [CX - 35, H_(7), CZ + 30], [CX - 16, H_(4), CZ + 6], [CX - 10, H_(3), CZ - 2]],
   3: [[CX + 26, H_(24), CZ + 30], [CX - 22, H_(22), CZ + 28], [CX, H_(0), CZ + 2], [CX - 2, H_(0), CZ - 6]],
   4: [[CX - 4, 1.8, CZ + 80], [CX - 6, 2.6, CZ + 83], [CX - 7, 2, CZ + 70], [CX - 4, 6, CZ + 40]],
-  5: [[CX + 3, H_(1.6), CZ + 12], [CX + 2, H_(1.4), CZ + 9], [CX, H_(2.2), CZ + 4], [CX, H_(2.6), CZ + 4]],
+  5: [[CX + 4.2, H_(1.7), CZ + 12], [CX + 3.6, H_(1.5), CZ + 9], [CX + 1.9, H_(1.9), CZ + 3], [CX + 2, H_(1.9), CZ + 3]],
   6: [[CX + 4.2, 1.6, CZ + 71.5], [CX + 3, 2.6, CZ + 73], [CX + 3, 0.05, CZ + 68], [CX - 0.5, 0.2, CZ + 62]],
   7: [[CX + 30, 6, CZ + 85], [CX + 14, 8, CZ + 70], [CX, 10, CZ], [CX, 12, CZ]],
   8: [[CX + 34, 32, CZ + 62], [CX + 9, 2.2, CZ + 80], [CX, 9, CZ], [CX + 6, 2.4, CZ + 74]],
@@ -2631,6 +2639,21 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         return <ArbolSombra key={`c${i}`} position={[p.x + lado * (7 + rnd(i * 3) * 5), 0, p.z + (rnd(i * 5) - 0.5) * 3]} semilla={i * 2.3 + 1} escala={0.9 + rnd(i) * 0.5} />;
       })}
       </group>
+      {/* la gente se va con su carga a la espalda, sostenida de la frente con el mecapal */}
+      {li === 6 && !ruta && !leyenda && !capital && !pipil && !final && (
+        <Gente
+          mov="carga"
+          compases={3}
+          ciclo={(t - t0) / 1.05}
+          quienes={Array.from({ length: 9 }, (_, i) => {
+            const d = Math.min(1, (3 + i * 2.3 + rnd(i) * 0.8 + (t - t0) * 1.1) / CAMINO_LARGO);
+            const p = CAMINO.getPointAt(d);
+            const g = CAMINO.getTangentAt(d);
+            const l = (i % 2 ? 0.5 : -0.5) + (rnd(i * 3) - 0.5) * 0.3;
+            return { p: [p.x + g.z * l, 0.02, p.z - g.x * l] as [number, number, number], giro: Math.atan2(g.x, g.z), fase: rnd(i * 5) };
+          })}
+        />
+      )}
       {!ruta && [0.08, 0.2, 0.33].map((u, i) => {
         const p = CAMINO.getPointAt(u);
         return <Cacaxtle key={i} position={[p.x + 1.8, 0, p.z]} giro={1.2 + i} inclina={0.5} />;
