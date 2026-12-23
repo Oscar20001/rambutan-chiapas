@@ -285,7 +285,7 @@ const Sierra: React.FC = () => (
     <meshBasicMaterial vertexColors fog={false} />
   </mesh>
 );
-const Campo: React.FC<{ t: number; filas?: boolean }> = ({ t, filas = false }) => (
+const Campo: React.FC<{ t: number; filas?: boolean; racimos?: number }> = ({ t, filas = false, racimos = 16 }) => (
   <group>
     <SueloReal radio={220} rep={60} color="#c8c0a0" />
     <Sierra />
@@ -295,7 +295,7 @@ const Campo: React.FC<{ t: number; filas?: boolean }> = ({ t, filas = false }) =
         <Vereda position={[0, 0.02, -34]} ancho={4.2} largo={96} color="#cdb086" />
         <Lejanos puntos={FILAS} fruta />
         {[[-5.4, 1], [5.4, 1], [-5.4, -7.2], [5.4, -7.2]].map(([x, z], i) => (
-          <Arbol tupido key={i} position={[x, 0, z]} escala={0.95} racimos={16} />
+          <Arbol tupido key={i} position={[x, 0, z]} escala={0.95} racimos={racimos} />
         ))}
       </>
     ) : (
@@ -550,7 +550,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Nubes t={t} n={6} altura={34} dist={120} ancho={220} opacidad={0.7} tam={1} />
         </>
       ) : (
-        <Campo t={t} filas={filas} />
+        <Campo t={t} filas={filas} racimos={li === 32 ? 40 : 18} />
       )}
       {li === 22 && (
         <>
