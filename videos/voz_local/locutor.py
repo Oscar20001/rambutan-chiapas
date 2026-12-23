@@ -118,6 +118,7 @@ def main():
     ap.add_argument("--umbral", type=float, default=0.86, help="parecido mínimo con el texto (Whisper)")
     ap.add_argument("--intentos", type=int, default=4)
     ap.add_argument("--emocion", action="store_true", help="cambia ritmo, tono y fuerza según la etiqueta [excited], [sad]… de cada frase")
+    ap.add_argument("--actuada", action="store_true", help="chatter: cada etiqueta cambia la expresión de la voz (sin efectos); [breath] pone un respiro antes de la frase")
     ap.add_argument("--motor", choices=["omni", "chatter"], default="omni", help="chatter = Chatterbox Multilingual v3 (requiere --ref)")
     ap.add_argument("--banco", default=None, help="carpeta de frases ya aprobadas (se reutilizan si el texto se repite)")
     ap.add_argument("--ref", default=None, help="voz de referencia (wav) a clonar; su texto en el .json del mismo nombre")
@@ -153,6 +154,11 @@ def main():
         "dramatic": (0.95, -0.5, 1.5), "mysterious": (0.9, -1.1, -1.5), "whispers": (0.88, -0.9, -3.0),
         "sad": (0.88, -1.4, -1.5), "warm": (1.02, 0.5, 0.5), "serious": (0.96, -0.6, 0.0),
     }
+    ACTUA = {  # (exaggeration, cfg_weight, temperature, dB)
+        "excited": (0.85, 0.35, 0.8, 1.0), "amazed": (0.95, 0.35, 0.9, 1.0), "curious": (0.6, 0.35, 0.8, 0.0),
+        "dramatic": (0.75, 0.3, 0.8, 0.5), "mysterious": (0.65, 0.25, 0.8, -1.5), "whispers": (0.6, 0.25, 0.8, -3.0),
+        "sad": (0.6, 0.3, 0.8, -1.0), "warm": (0.6, 0.4, 0.8, 0.0), "serious": (0.5, 0.45, 0.8, 0.0), "laughs": (0.9, 0.35, 0.9, 0.0),
+    }
     tag = "warm"
     for li, linea in enumerate(lineas):
         inicio = t
@@ -160,8 +166,9 @@ def main():
         for fi, fr in enumerate(frases(linea)):
             limpio = TAGS.sub("", fr).strip()
             for tg in TAGS.findall(fr):
-                if tg[1:-1] in ESTILO:
+                if tg[1:-1] in ESTILO or tg[1:-1] in ACTUA:
                     tag = tg[1:-1]
+            ex, cfg, temp, fuerza = ACTUA.get(tag, ACTUA["warm"]) if a.actuada else (0.5, 0.5, 0.8, 0.0)
             rit, semi, gdb = ESTILO[tag] if a.emocion else (1.0, 0.0, 0.0)
             dur = max(1.4, len(norm(fr)) * a.ritmo + fr.count("…") * 0.35) / rit
             mejor = None
@@ -172,7 +179,7 @@ def main():
             if a.banco and clon is not None:  # misma frase (p. ej. el cierre) ya grabada bien con esta voz: se reutiliza
                 import hashlib
                 os.makedirs(a.banco, exist_ok=True)
-                glob = f"{a.banco}/" + hashlib.md5((("" if a.motor == "omni" else a.motor) + open(f"{a.salida}/ref.json").read() + limpio).encode()).hexdigest()[:16]
+                glob = f"{a.banco}/" + hashlib.md5((("" if a.motor == "omni" else a.motor) + open(f"{a.salida}/ref.json").read() + (tag if a.actuada else "") + limpio).encode()).hexdigest()[:16]
                 if not os.path.exists(cache + ".wav") and os.path.exists(glob + ".wav"):
                     import shutil
                     shutil.copy(glob + ".wav", cache + ".wav"); shutil.copy(glob + ".json", cache + ".json")
@@ -189,10 +196,11 @@ def main():
                     kw["voice_clone_prompt"] = clon
                 if a.motor == "chatter":
                     import librosa
+                    baja = min(1.0, max(0, intento - 1) / 3)  # si una palabra sale mal, menos emoción en cada intento hasta la voz normal
                     marca = "Ixchel" in limpio  # Chatterbox lee "Michel"; escrito "Ishchel" lo dice bien
                     if marca:
                         torch.manual_seed(21 + 97 * intento)
-                    w = m.generate(limpio.replace("Ixchel", "Ishchel").replace("Yaxchilán", "Yashchilán"), language_id="es", audio_prompt_path=f"{a.salida}/ref.wav", exaggeration=0.5, cfg_weight=0.5)
+                    w = m.generate(limpio.replace("Ixchel", "Ishchel").replace("Yaxchilán", "Yashchilán"), language_id="es", audio_prompt_path=f"{a.salida}/ref.wav", exaggeration=ex + (0.5 - ex) * baja, cfg_weight=cfg + (0.5 - cfg) * baja, temperature=temp)
                     x = recorta(librosa.resample(w.squeeze().numpy(), orig_sr=m.sr, target_sr=SR))
                 else:
                     x = recorta(m.generate(**kw)[0])
@@ -214,7 +222,8 @@ def main():
                 if sim >= umbral and caida > -8.5 and huecos == 0:
                     break
             sim, x, oido, _ = mejor
-            x = nivela(x)
+            x = nivela(x) * (1.0 if mejor[3] == 9.0 else 10 ** (fuerza / 20))
+            x = np.clip(x, -0.97, 0.97).astype(np.float32)
             # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
@@ -225,6 +234,9 @@ def main():
                 sf.write(f"{a.salida}/ref.wav", x, SR)
                 json.dump({"texto": limpio}, open(f"{a.salida}/ref.json", "w"), ensure_ascii=False)
                 clon = m.create_voice_clone_prompt(ref_audio=f"{a.salida}/ref.wav", ref_text=limpio)
+            if a.actuada and "[breath]" in fr:  # respiro humano grabado (Freesound 151919, CC0), muy bajito
+                r = sf.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), "respiro.flac"), dtype="float32")[0]
+                pista.append(r); t += len(r) / SR
             pista.append(x)
             hueco = 0.42 if fr.rstrip().endswith("…") else 0.26
             pista.append(np.zeros(int(hueco * SR), dtype=np.float32))

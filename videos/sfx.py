@@ -57,7 +57,7 @@ for cue in lista:
 tmp = tempfile.NamedTemporaryFile(suffix='.wav', delete=False).name
 sf.write(tmp, bed, SR)
 subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', base, '-i', tmp, '-filter_complex',
-                '[0:a]aresample=48000[v];[1:a]volume=1.0[s];[v][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]',
+                '[0:a]aresample=48000[v];[1:a]volume=1.0[s];[v][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.87[a]',
                 '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], check=True)
 os.unlink(tmp)
 print('ok', out)
