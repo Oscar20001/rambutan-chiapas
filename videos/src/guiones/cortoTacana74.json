@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana74",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Iztaccihuatl: 5,230 m, third highest, white woman, sleeping woman, legend; eluniversal.com.mx: mujer dormida, cabeza, pecho y pies",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Según la leyenda, la princesa Iztaccíhuatl amaba a un guerrero. [pause] ¿En qué volcán se convirtió él? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En el Popocatépetl! [amazed] Es su vecino, y todavía echa humo.",
+    "[warm] Los dos están muy cerca de la Ciudad de México. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

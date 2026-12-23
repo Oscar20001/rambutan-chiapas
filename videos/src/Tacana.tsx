@@ -3400,7 +3400,7 @@ export const EPISODIOS: Episodio[] = [
       { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
   },
-  // índices 95-112 · México desde el cielo (6 partes y cortos 59-70): los escribe voz_local/mexico.py
+  // índices 95-112 · México desde el cielo (6 partes y cortos 59-70); 113-130 · Volcanes de México (6 partes y cortos 71-82): los escribe voz_local/mexico.py
   ...(mexico as Episodio[]),
 ];
 

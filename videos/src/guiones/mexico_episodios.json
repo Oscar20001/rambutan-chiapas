@@ -2354,5 +2354,2386 @@
     "color": "#ffd84d"
    }
   ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "paricutin",
+    "toma": 0
+   },
+   {
+    "k": "paricutin",
+    "toma": 1
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "paricutin",
+    "toma": 2
+   },
+   {
+    "k": "paricutin",
+    "toma": 1,
+    "giro": -1
+   },
+   {
+    "k": "paricutin",
+    "toma": 3,
+    "detalle": true
+   },
+   {
+    "k": "paricutin",
+    "toma": 0
+   },
+   null,
+   {
+    "k": "paricutin",
+    "toma": 1
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "volcán",
+    "texto": "🌋 NACIÓ EN UNA MILPA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "parícutin",
+    "texto": "PARÍCUTIN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "michoacán",
+    "texto": "MICHOACÁN",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "febrero",
+    "texto": "20 DE FEBRERO DE 1943",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "dionisio",
+    "texto": "DIONISIO PULIDO LO VIO NACER",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "treinta",
+    "texto": "+30 METROS EN UN DÍA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "dos",
+    "texto": "CUBRIÓ 2 PUEBLOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "todos",
+    "texto": "TODOS SALIERON A TIEMPO",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "torre",
+    "texto": "LA TORRE SIGUE EN PIE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "apagó",
+    "texto": "SE APAGÓ EN 1952",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "cuatrocientos",
+    "texto": "424 METROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "crece",
+    "texto": "EN TIERRA DE VOLCÁN 🌋",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 1 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA MUJER DORMIDA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "izta",
+    "toma": 0
+   },
+   {
+    "k": "izta",
+    "toma": 1
+   },
+   {
+    "k": "izta",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "izta",
+    "toma": 0,
+    "detalle": true
+   },
+   {
+    "k": "izta",
+    "toma": 1,
+    "giro": -1
+   },
+   {
+    "k": "izta",
+    "toma": 2,
+    "giro": -1
+   },
+   {
+    "k": "izta",
+    "toma": 2,
+    "detalle": true
+   },
+   null,
+   {
+    "k": "izta",
+    "toma": 2,
+    "giro": -1,
+    "detalle": true
+   },
+   {
+    "k": "izta",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "mujer",
+    "texto": "¿VES A UNA MUJER?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "iztaccíhuatl",
+    "texto": "IZTACCÍHUATL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "blanca",
+    "texto": "“MUJER BLANCA”",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "cabeza",
+    "texto": "CABEZA · PECHO · PIES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cinco",
+    "texto": "UNOS 5,200 METROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tercera",
+    "texto": "LA 3.ª MÁS ALTA DE MÉXICO",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "leyenda",
+    "texto": "LA LEYENDA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "tristeza",
+    "texto": "MURIÓ DE TRISTEZA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "montañas",
+    "texto": "LOS VOLVIERON MONTAÑAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "popocatépetl",
+    "texto": "ÉL ES EL POPOCATÉPETL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "crece",
+    "texto": "JUNTO AL TACANÁ 🌋",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 2 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL VOLCÁN DE FUEGO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "colima",
+    "toma": 0
+   },
+   {
+    "k": "colima",
+    "toma": 1
+   },
+   {
+    "k": "colima",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "colima",
+    "toma": 1,
+    "giro": -1,
+    "detalle": true
+   },
+   {
+    "k": "colima",
+    "toma": 2,
+    "detalle": true
+   },
+   {
+    "k": "colima",
+    "toma": 2,
+    "giro": -1
+   },
+   {
+    "k": "colima",
+    "toma": 0
+   },
+   null,
+   {
+    "k": "colima",
+    "toma": 1
+   },
+   {
+    "k": "colima",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cuarenta",
+    "texto": "🌋 +40 ERUPCIONES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "fuego",
+    "texto": "EL VOLCÁN DE FUEGO",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "colima",
+    "texto": "VOLCÁN DE COLIMA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "jalisco",
+    "texto": "¡ESTÁ EN JALISCO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tres",
+    "texto": "+3,800 METROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "hermano",
+    "texto": "SU HERMANO MAYOR",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "nevado",
+    "texto": "NEVADO DE COLIMA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "mil",
+    "texto": "ERUPCIÓN DE 1913",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "cima",
+    "texto": "LE VOLÓ LA CIMA",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "lava",
+    "texto": "LA LAVA LLENÓ EL CRÁTER",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "crece",
+    "texto": "FRUTA DE TIERRA FÉRTIL",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 3 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL DE LA FALDA AZUL",
+    "fondo": "#3a2a20",
+    "fila": 2
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "malinche",
+    "toma": 0
+   },
+   {
+    "k": "malinche",
+    "toma": 1
+   },
+   {
+    "k": "malinche",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "malinche",
+    "toma": 2
+   },
+   {
+    "k": "malinche",
+    "toma": 1,
+    "giro": -1
+   },
+   {
+    "k": "malinche",
+    "toma": 2,
+    "giro": -1
+   },
+   {
+    "k": "malinche",
+    "toma": 0
+   },
+   null,
+   {
+    "k": "malinche",
+    "toma": 1
+   },
+   {
+    "k": "malinche",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "dos",
+    "texto": "UN VOLCÁN, 2 NOMBRES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "malinche",
+    "texto": "LA MALINCHE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tlaxcala",
+    "texto": "TLAXCALA Y PUEBLA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "matlalcueye",
+    "texto": "MATLALCUEYE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "falda",
+    "texto": "LA DE LA FALDA AZUL",
+    "fondo": "#12405a",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "lluvia",
+    "texto": "🌧️ DIOSA DE LA LLUVIA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "intérprete",
+    "texto": "LA INTÉRPRETE DE CORTÉS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "cuatro",
+    "texto": "+4,400 METROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "tres",
+    "texto": "3,100 AÑOS DORMIDA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "tuxtla",
+    "texto": "GRACIAS A LA LLUVIA 🌧️",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 4 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL CRÁTER DE LOS ASTRONAUTAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "pinacate",
+    "toma": 0
+   },
+   {
+    "k": "pinacate",
+    "toma": 1
+   },
+   {
+    "k": "pinacate",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "pinacate",
+    "toma": 2
+   },
+   {
+    "k": "pinacate",
+    "toma": 1,
+    "giro": -1
+   },
+   {
+    "k": "pinacate",
+    "toma": 2,
+    "giro": -1
+   },
+   {
+    "k": "pinacate",
+    "toma": 0
+   },
+   null,
+   {
+    "k": "pinacate",
+    "toma": 1
+   },
+   {
+    "k": "pinacate",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "luna",
+    "texto": "🌙 PARECE LA LUNA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "astronautas",
+    "texto": "👨‍🚀 AQUÍ PRACTICARON",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "pinacate",
+    "texto": "EL PINACATE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "sonora",
+    "texto": "DESIERTO DE SONORA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "apolo",
+    "texto": "PROGRAMA APOLO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "elegante",
+    "texto": "CRÁTER EL ELEGANTE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "kilómetro",
+    "texto": "1.5 KM DE ANCHO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "doscientos",
+    "texto": "250 METROS DE HONDO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "estalló",
+    "texto": "💥 AGUA + MAGMA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "treinta",
+    "texto": "HACE 32,000 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "crece",
+    "texto": "DONDE SÍ LLUEVE 🌧️",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 5 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: SIETE CRÁTERES JUNTOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   19,
+   18,
+   19,
+   19,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   9,
+   8,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "luminarias",
+    "toma": 0
+   },
+   {
+    "k": "luminarias",
+    "toma": 1
+   },
+   {
+    "k": "luminarias",
+    "toma": 0,
+    "giro": -1
+   },
+   {
+    "k": "luminarias",
+    "toma": 2
+   },
+   {
+    "k": "luminarias",
+    "toma": 1,
+    "giro": -1
+   },
+   {
+    "k": "luminarias",
+    "toma": 2,
+    "giro": -1
+   },
+   {
+    "k": "luminarias",
+    "toma": 0
+   },
+   null,
+   {
+    "k": "luminarias",
+    "toma": 1
+   },
+   {
+    "k": "luminarias",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "siete",
+    "texto": "7 CRÁTERES EN UN VALLE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "luminarias",
+    "texto": "SIETE LUMINARIAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "guanajuato",
+    "texto": "GUANAJUATO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "explosiones",
+    "texto": "💥 NACIERON DE EXPLOSIONES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "túnel",
+    "texto": "SE ENTRA POR UN TÚNEL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "parangueo",
+    "texto": "RINCÓN DE PARANGUEO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "lago",
+    "texto": "TENÍA UN LAGO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "secó",
+    "texto": "SE SECÓ",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "blanco",
+    "texto": "SU FONDO ES BLANCO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "monumento",
+    "texto": "MONUMENTO NATURAL DESDE 1997",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "crece",
+    "texto": "GRACIAS A LA LLUVIA 🌧️",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "comentarios",
+    "texto": "CUÉNTAME 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 6 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "paricutin",
+    "toma": 0
+   },
+   {
+    "k": "paricutin",
+    "toma": 1
+   },
+   {
+    "k": "paricutin",
+    "toma": 2
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cómo",
+    "texto": "🌋 ¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "parícutin",
+    "texto": "¡PARÍCUTIN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mil",
+    "texto": "NACIÓ EN 1943",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "paricutin",
+    "toma": 3,
+    "detalle": true
+   },
+   {
+    "k": "paricutin",
+    "toma": 2
+   },
+   {
+    "k": "paricutin",
+    "toma": 3,
+    "giro": -1,
+    "detalle": true
+   },
+   {
+    "k": "paricutin",
+    "toma": 1,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "qué",
+    "texto": "¿QUÉ QUEDÓ DE PIE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "torre",
+    "texto": "¡LA TORRE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "parícutin",
+    "texto": "PARÍCUTIN, MICHOACÁN",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "izta",
+    "toma": 0
+   },
+   {
+    "k": "izta",
+    "toma": 1
+   },
+   {
+    "k": "izta",
+    "toma": 2
+   },
+   {
+    "k": "izta",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cómo",
+    "texto": "¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "iztaccíhuatl",
+    "texto": "¡IZTACCÍHUATL!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cinco",
+    "texto": "UNOS 5,200 METROS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "izta",
+    "toma": 0,
+    "detalle": true
+   },
+   {
+    "k": "izta",
+    "toma": 2
+   },
+   {
+    "k": "izta",
+    "toma": 2,
+    "detalle": true
+   },
+   {
+    "k": "izta",
+    "toma": 2,
+    "giro": -1,
+    "detalle": true
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "qué",
+    "texto": "¿EN QUÉ VOLCÁN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "popocatépetl",
+    "texto": "¡POPOCATÉPETL!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cerca",
+    "texto": "CERCA DE LA CDMX",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "colima",
+    "toma": 0
+   },
+   {
+    "k": "colima",
+    "toma": 1
+   },
+   {
+    "k": "colima",
+    "toma": 2
+   },
+   {
+    "k": "colima",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "estado",
+    "texto": "🤔 ¿EN QUÉ ESTADO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "jalisco",
+    "texto": "¡EN JALISCO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "activos",
+    "texto": "DE LOS MÁS ACTIVOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "colima",
+    "toma": 1
+   },
+   {
+    "k": "colima",
+    "toma": 2
+   },
+   {
+    "k": "colima",
+    "toma": 0
+   },
+   {
+    "k": "colima",
+    "toma": 1,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cómo",
+    "texto": "🌋 ¿CÓMO LE DICEN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "fuego",
+    "texto": "¡VOLCÁN DE FUEGO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tres",
+    "texto": "+3,800 METROS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "malinche",
+    "toma": 0
+   },
+   {
+    "k": "malinche",
+    "toma": 1
+   },
+   {
+    "k": "malinche",
+    "toma": 2
+   },
+   {
+    "k": "malinche",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cómo",
+    "texto": "¿CÓMO SE LLAMA HOY?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "malinche",
+    "texto": "¡LA MALINCHE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cuatro",
+    "texto": "+4,400 METROS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "malinche",
+    "toma": 1
+   },
+   {
+    "k": "malinche",
+    "toma": 2
+   },
+   {
+    "k": "malinche",
+    "toma": 0
+   },
+   {
+    "k": "malinche",
+    "toma": 1,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "maíz",
+    "texto": "🌽 ¿MAÍZ O LLUVIA? 🌧️",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "lluvia",
+    "texto": "¡DE LA LLUVIA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "malinche",
+    "texto": "LA MALINCHE",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "pinacate",
+    "toma": 0
+   },
+   {
+    "k": "pinacate",
+    "toma": 1
+   },
+   {
+    "k": "pinacate",
+    "toma": 2
+   },
+   {
+    "k": "pinacate",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "estado",
+    "texto": "👨‍🚀 ¿EN QUÉ ESTADO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "sonora",
+    "texto": "¡EN SONORA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "kilómetro",
+    "texto": "1.5 KM DE ANCHO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "pinacate",
+    "toma": 1
+   },
+   {
+    "k": "pinacate",
+    "toma": 2
+   },
+   {
+    "k": "pinacate",
+    "toma": 0
+   },
+   {
+    "k": "pinacate",
+    "toma": 1,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cómo",
+    "texto": "🎩 ¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "elegante",
+    "texto": "¡EL ELEGANTE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "doscientos",
+    "texto": "250 METROS DE HONDO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "luminarias",
+    "toma": 0
+   },
+   {
+    "k": "luminarias",
+    "toma": 1
+   },
+   {
+    "k": "luminarias",
+    "toma": 2
+   },
+   {
+    "k": "luminarias",
+    "toma": 0,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "tres",
+    "texto": "🤔 ¿3, 5 O 7?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "siete",
+    "texto": "¡SIETE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "valle",
+    "texto": "VALLE DE SANTIAGO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   19,
+   19,
+   19,
+   19,
+   18,
+   11
+  ],
+  "tomas": [
+   0,
+   1,
+   2,
+   3,
+   9
+  ],
+  "lugares": [
+   {
+    "k": "luminarias",
+    "toma": 1
+   },
+   {
+    "k": "luminarias",
+    "toma": 2
+   },
+   {
+    "k": "luminarias",
+    "toma": 0
+   },
+   {
+    "k": "luminarias",
+    "toma": 1,
+    "giro": -1
+   }
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "dónde",
+    "texto": "¿POR DÓNDE SE ENTRA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "túnel",
+    "texto": "¡POR UN TÚNEL!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "parangueo",
+    "texto": "RINCÓN DE PARANGUEO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
  }
 ]

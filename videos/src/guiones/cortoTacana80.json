@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana80",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/El_Elegante_Crater: 1.5 km wide, ~250 m deep, 32,000 years, groundwater met magma; eol.jsc.nasa.gov Pinacates: early training site for Apollo astronauts in the 1960s",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este cráter gigante de Sonora tiene un nombre muy fino. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El Elegante! [amazed] Está en El Pinacate.",
+    "[warm] Tiene unos doscientos cincuenta metros de hondo. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

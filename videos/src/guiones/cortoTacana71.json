@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana71",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "gaceta.unam.mx paricutin: born 20 Feb 1943, Dionisio Pulido, 424 m, two towns buried, no deaths; volcanoes.sdsu.edu/Paricutin: ended 1952, 50 m in 24 h, only the church towers stood above the lava",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Un volcán de México nació en medio de una milpa. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Parícutin! [amazed] Nació en Michoacán.",
+    "[warm] Fue en mil novecientos cuarenta y tres. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

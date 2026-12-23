@@ -394,3 +394,87 @@ export const Semaforo: React.FC<{ s: Sitio; t: number }> = ({ s, t }) => {
     </group>
   );
 };
+
+// la torre de San Juan Parangaricutiro, de pie entre la lava del Parícutin
+export const IglesiaSanJuan: React.FC<{ s: Sitio; piedra: THREE.Texture }> = ({ s, piedra }) => {
+  const p = useMemo(() => s.punto(0.46, 0.167), [s]);
+  const muro = useMemo(() => {
+    const t = piedra.clone();
+    t.repeat.set(0.9, 0.9);
+    t.needsUpdate = true;
+    return new THREE.MeshStandardMaterial({ map: t, bumpMap: t, bumpScale: 1.4, color: '#c3b19a', roughness: 1, envMapIntensity: 0.1 });
+  }, [piedra]);
+  const hueco = useMemo(() => new THREE.MeshStandardMaterial({ color: '#0c0a09', roughness: 1 }), []);
+  const lava = useMemo(() => new THREE.MeshStandardMaterial({ map: piedra, color: '#4d4542', roughness: 1, envMapIntensity: 0.08, flatShading: true }), [piedra]);
+  const rocas = useMemo(() => {
+    // bloques de lava "aa": piedras quebradas, más altas lejos de la torre
+    const g: THREE.BufferGeometry[] = [];
+    for (let i = 0; i < 3200; i++) {
+      const a = rnd(i * 3) * 6.283;
+      const d = 0.2 + Math.sqrt(rnd(i * 5)) * 2.6;
+      const x = Math.cos(a) * d;
+      const z = Math.sin(a) * d;
+      if (Math.abs(x) < 0.34 && z < 0.95 && z > -0.36) continue;
+      const e = (0.035 + 0.075 * Math.pow(rnd(i * 7), 2)) * (0.8 + 0.25 * d);
+      const b = new THREE.IcosahedronGeometry(e, 1);
+      const q = b.attributes.position;
+      for (let j = 0; j < q.count; j++) {
+        const k = 0.72 + 0.5 * rnd(Math.round(q.getX(j) * 900) * 3.1 + Math.round(q.getY(j) * 900) * 7.7 + Math.round(q.getZ(j) * 900) * 1.3 + i);
+        q.setXYZ(j, q.getX(j) * k, q.getY(j) * k, q.getZ(j) * k);
+      }
+      g.push(b.translate(x, s.altura(p.x + x, p.z + z) - p.y + e * 0.2 + 0.05 * rnd(i * 11), z));
+    }
+    const m = mergeGeometries(g);
+    m.computeVertexNormals();
+    return m;
+  }, [s]);
+  const C: React.FC<{ q: [number, number, number]; e: [number, number, number]; m?: THREE.Material }> = ({ q, e, m = muro }) => {
+    const g = useMemo(() => {
+      const b = new THREE.BoxGeometry(...e);
+      const u = b.attributes.uv;
+      const n = b.attributes.normal;
+      const a = b.attributes.position;
+      for (let i = 0; i < u.count; i++) u.setXY(i, Math.abs(n.getX(i)) > 0.5 ? a.getZ(i) + q[2] : a.getX(i) + q[0], Math.abs(n.getY(i)) > 0.5 ? a.getZ(i) : a.getY(i) + q[1]);
+      return b;
+    }, []);
+    return <mesh geometry={g} position={q} material={m} castShadow receiveShadow />;
+  };
+  const arco = (x: number, y: number, z: number, w: number, h: number, giro = 0) => (
+    <group position={[x, y, z]} rotation={[0, giro, 0]}>
+      <mesh material={hueco}>
+        <boxGeometry args={[w, h, 0.012]} />
+      </mesh>
+      <mesh material={hueco} position={[0, h / 2, 0]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[w / 2, w / 2, 0.012, 28]} />
+      </mesh>
+    </group>
+  );
+  return (
+    <group position={p}>
+      <mesh geometry={rocas} material={lava} castShadow receiveShadow />
+      {/* fachada y torre miran al norte, hacia la cámara */}
+      <C q={[0, 0.32, -0.12]} e={[0.62, 0.7, 0.14]} />
+      <C q={[0, 0.69, -0.12]} e={[0.68, 0.035, 0.19]} />
+      {arco(0, 0.18, -0.194, 0.17, 0.34)}
+      {arco(0, 0.54, -0.194, 0.09, 0.1)}
+      {[-0.17, 0.17].map((x) => <C key={x} q={[x, 0.34, -0.2]} e={[0.035, 0.66, 0.03]} />)}
+      <C q={[-0.44, 0.42, -0.1]} e={[0.3, 0.9, 0.3]} />
+      <C q={[-0.44, 0.88, -0.1]} e={[0.35, 0.035, 0.35]} />
+      <C q={[-0.44, 1.04, -0.1]} e={[0.26, 0.3, 0.26]} />
+      <C q={[-0.44, 1.2, -0.1]} e={[0.31, 0.03, 0.31]} />
+      <C q={[-0.44, 1.29, -0.1]} e={[0.19, 0.17, 0.19]} />
+      <C q={[-0.44, 1.385, -0.1]} e={[0.23, 0.025, 0.23]} />
+      <mesh position={[-0.44, 1.44, -0.1]} rotation={[0, Math.PI / 4, 0]} material={muro} castShadow>
+        <coneGeometry args={[0.12, 0.12, 4]} />
+      </mesh>
+      {arco(-0.44, 1.03, -0.235, 0.09, 0.13)}
+      {arco(-0.575, 1.03, -0.1, 0.09, 0.13, Math.PI / 2)}
+      {arco(-0.305, 1.03, -0.1, 0.09, 0.13, Math.PI / 2)}
+      {arco(-0.44, 1.28, -0.2, 0.06, 0.07)}
+      {arco(-0.44, 0.62, -0.254, 0.06, 0.09)}
+      {/* la otra torre quedó a medias */}
+      <C q={[0.42, 0.3, -0.1]} e={[0.26, 0.6, 0.28]} />
+      <C q={[0.38, 0.63, -0.1]} e={[0.16, 0.1, 0.24]} />
+    </group>
+  );
+};

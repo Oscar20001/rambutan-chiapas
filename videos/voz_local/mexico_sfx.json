@@ -172,5 +172,179 @@
  "cortoTacana67": "chihuahua",
  "cortoTacana68": "chepe",
  "cortoTacana69": "sol",
- "cortoTacana70": "tláloc"
+ "cortoTacana70": "tláloc",
+ "volcan1": [
+  "volcán",
+  [
+   "parícutin",
+   1
+  ],
+  [
+   "humo",
+   2
+  ],
+  [
+   "treinta",
+   3
+  ],
+  [
+   "lava",
+   4
+  ],
+  [
+   "torre",
+   5
+  ],
+  [
+   "apagó",
+   6
+  ]
+ ],
+ "volcan2": [
+  "mujer",
+  [
+   "iztaccíhuatl",
+   1
+  ],
+  [
+   "cabeza",
+   2
+  ],
+  [
+   "cinco",
+   3
+  ],
+  [
+   "tristeza",
+   4
+  ],
+  [
+   "montañas",
+   5
+  ],
+  [
+   "humo",
+   6
+  ]
+ ],
+ "volcan3": [
+  "erupción",
+  [
+   "colima",
+   1
+  ],
+  [
+   "jalisco",
+   2
+  ],
+  [
+   "tres",
+   3
+  ],
+  [
+   "hermano",
+   4
+  ],
+  [
+   "erupción",
+   5
+  ],
+  [
+   "lava",
+   6
+  ]
+ ],
+ "volcan4": [
+  "mujer",
+  [
+   "malinche",
+   1
+  ],
+  [
+   "matlalcueye",
+   2
+  ],
+  [
+   "lluvia",
+   3
+  ],
+  [
+   "cortés",
+   4
+  ],
+  [
+   "cuatro",
+   5
+  ],
+  [
+   "dormida",
+   6
+  ]
+ ],
+ "volcan5": [
+  "luna",
+  [
+   "pinacate",
+   1
+  ],
+  [
+   "apolo",
+   2
+  ],
+  [
+   "elegante",
+   3
+  ],
+  [
+   "hondo",
+   4
+  ],
+  [
+   "estalló",
+   5
+  ],
+  [
+   "treinta",
+   6
+  ]
+ ],
+ "volcan6": [
+  "cráteres",
+  [
+   "luminarias",
+   1
+  ],
+  [
+   "explosiones",
+   2
+  ],
+  [
+   "túnel",
+   3
+  ],
+  [
+   "lago",
+   4
+  ],
+  [
+   "blanco",
+   5
+  ],
+  [
+   "monumento",
+   6
+  ]
+ ],
+ "cortoTacana71": "parícutin",
+ "cortoTacana72": "torre",
+ "cortoTacana73": "iztaccíhuatl",
+ "cortoTacana74": "popocatépetl",
+ "cortoTacana75": "jalisco",
+ "cortoTacana76": "fuego",
+ "cortoTacana77": "malinche",
+ "cortoTacana78": "lluvia",
+ "cortoTacana79": "sonora",
+ "cortoTacana80": "elegante",
+ "cortoTacana81": "siete",
+ "cortoTacana82": "túnel"
 }

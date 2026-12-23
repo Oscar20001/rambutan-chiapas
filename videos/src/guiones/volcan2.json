@@ -1,0 +1,22 @@
+{
+  "id": "volcan2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Iztaccihuatl: 5,230 m, third highest, white woman, sleeping woman, legend; eluniversal.com.mx: mujer dormida, cabeza, pecho y pies",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[mysterious] Mira bien esta montaña. [pause] ¿Ves a una mujer dormida?",
+    "[excited] Es el Iztaccíhuatl. En náhuatl quiere decir: mujer blanca.",
+    "[curious] Sus picos tienen nombre de cuerpo: la Cabeza, el Pecho y los Pies.",
+    "[amazed] Mide unos cinco mil doscientos metros. Es la tercera montaña más alta de México.",
+    "[dramatic] Cuenta la leyenda que era una princesa. Le dijeron que su guerrero había muerto… y murió de tristeza.",
+    "[warm] Pero él regresó, se arrodilló a su lado, y los dioses los volvieron montañas.",
+    "[amazed] Él es el Popocatépetl, su vecino, que todavía echa humo.",
+    "[warm] En Chiapas también vivimos junto a un volcán, el Tacaná. Ahí crece nuestro rambután.",
+    "[curious] ¿Ya conocías la leyenda? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte dos de seis. Y mañana: el volcán de fuego.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana75",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "volcanodiscovery.com colima: active cone ~3,850 m, Nevado is the high point, 1913 eruption VEI 4; en.wikipedia.org Volcán de Colima: more than 40 eruptions since 1576, most of it lies in Jalisco",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] El volcán de Colima tiene un secreto. [pause] ¿En qué estado está casi todo? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En Jalisco! [amazed] Aunque se llame Colima.",
+    "[warm] Es uno de los volcanes más activos de México. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

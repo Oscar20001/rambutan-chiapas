@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana78",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Malinche_(volcano): 4,461 m, Matlalcueitl lady of the blue skirt, rain goddess, dormant ~3,100 years, name Malinche after the interpreter of Cortés",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] Este volcán era la casa de una diosa. [pause] ¿Era la diosa del maíz, o la de la lluvia? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De la lluvia! [amazed] Se llamaba Matlalcueye.",
+    "[warm] Hoy el volcán se llama La Malinche. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y en el sur de México, en Chiapas, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

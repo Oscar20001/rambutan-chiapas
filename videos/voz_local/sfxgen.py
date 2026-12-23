@@ -297,7 +297,7 @@ def mexico(cues):
     golpes = [IMP, TAM, BRI, TAM, IMP, BRI]
     return cielo(cues[0], [golpes[i](*c) for i, c in enumerate(cues[1:])])
 for id_, c_ in MEX.items():
-    S[id_] = (lambda c_=c_: mexico(c_)) if id_.startswith("mexico") else (lambda c_=c_: corto("amb:viento", None, c_, 2, [*CUENTA()]))
+    S[id_] = (lambda c_=c_: mexico(c_)) if id_.startswith(("mexico", "volcan")) else (lambda c_=c_: corto("amb:viento", None, c_, 2, [*CUENTA()]))
 c = S[ID]()
 json.dump(c, open(sys.argv[3], "w"))
 print(len(c), "cues")

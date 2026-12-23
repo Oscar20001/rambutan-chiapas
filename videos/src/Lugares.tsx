@@ -5,17 +5,17 @@ import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
 import { Pieza, PiezaMaya, Quetzal, TemploCruz, camaraPieza, traePieza } from './Piezas';
 import { Cascadas, camaraCascada } from './Cascadas';
-import { Agaves, Chepe, DesdeElMar, Ofrendas, Semaforo, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
+import { Agaves, Chepe, DesdeElMar, IglesiaSanJuan, Ofrendas, Semaforo, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
 
-export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga' | 'silla' | 'popo' | 'orizaba' | 'tequila' | 'barrancas' | 'nevado';
+export type Lugar = 'chichon' | 'sumidero' | 'palenque' | 'aguaazul' | 'montebello' | 'yaxchilan' | 'tacana' | 'almolonga' | 'silla' | 'popo' | 'orizaba' | 'tequila' | 'barrancas' | 'nevado' | 'paricutin' | 'izta' | 'colima' | 'malinche' | 'pinacate' | 'luminarias';
 type Dato = { n: number; km: number; min: number; max: number; alt: string; rio?: number[][] };
 export type Sitio = { geo: THREE.BufferGeometry; tex: THREE.Texture; altura: (x: number, z: number) => number; punto: (u: number, v: number) => THREE.Vector3; rio: THREE.BufferGeometry | null; cauce: THREE.CatmullRomCurve3 | null; km: number };
 
 export const LADO = 24; // unidades por lado de cada maqueta
-const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2, silla: 1.5, popo: 1.2, orizaba: 1.2, tequila: 1.4, barrancas: 1.3, nevado: 1.4 };
+const EXAG: Record<Lugar, number> = { chichon: 1.5, sumidero: 1.35, palenque: 1.6, aguaazul: 1.6, montebello: 2, yaxchilan: 2, tacana: 1.15, almolonga: 1.2, silla: 1.5, popo: 1.2, orizaba: 1.2, tequila: 1.4, barrancas: 1.3, nevado: 1.4, paricutin: 1.7, izta: 1.7, colima: 1.2, malinche: 1.35, pinacate: 2.4, luminarias: 2.4 };
 
 const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
   const { n } = d;
@@ -89,7 +89,7 @@ const trae = (k: Lugar) =>
     if (k === 'palenque') await Promise.all([traePiedra(), traePieza('pakal'), traePieza('cruz')]);
     if (k === 'yaxchilan') await Promise.all([traePiedra(), traePieza('dintel24'), traePieza('jaguar'), traePieza('dintel25')]);
     if (k === 'tacana') await traePieza('quetzal');
-    if (k === 'nevado') await traePiedra();
+    if (k === 'nevado' || k === 'paricutin') await traePiedra();
     return (listos[k] = arma(d[k], k, tex));
   })());
 // piedra de los templos (solo Palenque la usa)
@@ -368,6 +368,9 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {detalle && lugar === 'tequila' && <Agaves s={s} />}
       {detalle && lugar === 'barrancas' && <Chepe s={s} x={avance} />}
       {detalle && lugar === 'popo' && <Semaforo s={s} t={t} />}
+      {lugar === 'izta' && <Ceniza t={t * 0.7} desde={s.punto(0.527, 0.845)} o={0.2} />}
+      {lugar === 'colima' && <Ceniza t={t * 0.6} desde={s.punto(0.49, 0.68)} o={0.16} />}
+      {detalle && lugar === 'paricutin' && <IglesiaSanJuan s={s} piedra={piedra!} />}
       {detalle && lugar === 'orizaba' && <DesdeElMar t={t} x={avance} />}
       {detalle && lugar === 'nevado' && piedra && <Ofrendas s={s} t={t} nube={nubeTex} piedra={piedra} />}
       {/* la fumarola del Popocatépetl, siempre encendida */}
@@ -445,6 +448,12 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7], [0.78, 0.22, 0.75, 2.2, 0.12, -1.85]],
   barrancas: [[0.6, 0.6, 0, -2, 8, 11], [0.62, 0.45, 0, -3, 3.8, 6], [0.55, 0.72, 0, 4, 4, 6]],
   nevado: [[0.5, 0.49, -0.4, -4, 4.6, 11], [0.49, 0.485, 0, 1.5, 3.6, 4.6], [0.5, 0.49, -0.8, 9, 2.4, 6], [0.488, 0.515, 0.12, 0.4, 1.7, 2.3]],
+  paricutin: [[0.435, 0.565, -0.2, -3.5, 3.4, 8.5], [0.435, 0.565, 0, 2.2, 2.6, 3.6], [0.435, 0.565, -0.2, 7.5, 2.2, -4.5], [0.452, 0.167, 0.66, 1.1, 0.5, -3.5]],
+  izta: [[0.474, 0.235, -0.9, -10.5, 1.3, 0], [0.48, 0.24, 0, -4, 2.2, -3], [0.51, 0.55, 0.9, -1.6, 2.6, -12.5]],
+  colima: [[0.5, 0.6, -0.8, -10, 3, 8], [0.49, 0.68, 0, 2.6, 2.8, 4.2], [0.515, 0.55, 0.6, 3.4, 2.2, 11]],
+  malinche: [[0.5, 0.5, -1.2, -5, 3, 11.5], [0.5, 0.5, 0, 3.4, 2.4, -5], [0.5, 0.5, -1.4, -11, 1.6, -5]],
+  pinacate: [[0.49, 0.53, 0, -1.6, 4.4, 6], [0.49, 0.53, -0.1, 1.6, 1.9, 3], [0.49, 0.53, 0, 5.2, 2.6, -3.6]],
+  luminarias: [[0.4, 0.62, 0, 0.5, 9, 8], [0.21, 0.27, 0, 1.8, 2.8, 3.8], [0.21, 0.22, 0, -3.6, 3, -4.6]],
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
   tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7]],
 };

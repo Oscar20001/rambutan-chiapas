@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana73",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Iztaccihuatl: 5,230 m, third highest, white woman, sleeping woman, legend; eluniversal.com.mx: mujer dormida, cabeza, pecho y pies",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] A esta montaña de México le dicen la Mujer Dormida. [pause] ¿Cómo se llama? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Iztaccíhuatl! [amazed] Quiere decir mujer blanca.",
+    "[warm] Mide unos cinco mil doscientos metros. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

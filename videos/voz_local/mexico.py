@@ -107,30 +107,128 @@ CORTOS = [
  ("nevado", "Adentro de este volcán hay dos lagunas con nombres del cielo. [pause] ¿Cómo se llaman?", ("cómo", "¿CÓMO SE LLAMAN?"), "¡Del Sol y de la Luna! [amazed] Están en el Nevado de Toluca.", ("sol", "¡DEL SOL Y DE LA LUNA!"), "Mide más de cuatro mil seiscientos metros.", ("cuatro", "MÁS DE 4,600 METROS")),
  ("nevado", "En las lagunas de este volcán había trece cetros de madera. [pause] ¿Para qué dios eran?", ("dios", "¿PARA QUÉ DIOS ERAN?"), "¡Para Tláloc! [amazed] El dios de la lluvia.", ("tláloc", "¡PARA TLÁLOC!"), "Los encontraron buzos en el Nevado de Toluca.", ("buzos", "LOS HALLARON BUZOS 🤿")),
 ]
+# segunda serie: "Volcanes de México" (6 partes y cortos 71-82)
+VOLCANES = [
+ ("paricutin", "gaceta.unam.mx paricutin: born 20 Feb 1943, Dionisio Pulido, 424 m, two towns buried, no deaths; volcanoes.sdsu.edu/Paricutin: ended 1952, 50 m in 24 h, only the church towers stood above the lava", [
+  "[mysterious] Este volcán nació de un día para otro… en medio de una milpa.",
+  "[excited] Es el Parícutin, en Michoacán.",
+  "[curious] Era el veinte de febrero de mil novecientos cuarenta y tres. El campesino Dionisio Pulido vio salir humo de su propia tierra.",
+  "[amazed] En un solo día, ya medía más de treinta metros de alto.",
+  "[serious] La lava cubrió dos pueblos. Todos alcanzaron a salir a tiempo.",
+  "[mysterious] De San Juan quedó la torre de su iglesia, de pie, en medio de la piedra negra.",
+  "[warm] Se apagó en mil novecientos cincuenta y dos. Hoy mide cuatrocientos veinticuatro metros."],
+  "[warm] La tierra de volcán es muy fértil. En la nuestra, cerca del Tacaná, crece el rambután.",
+  "[curious] ¿Qué harías si un volcán naciera en tu terreno? Cuéntame en los comentarios.", "la mujer que duerme en la montaña.",
+  [B(0, "volcán", "🌋 NACIÓ EN UNA MILPA"), B(1, "parícutin", "PARÍCUTIN"), S(1, "michoacán", "MICHOACÁN"), B(2, "febrero", "20 DE FEBRERO DE 1943"), S(2, "dionisio", "DIONISIO PULIDO LO VIO NACER"), B(3, "treinta", "+30 METROS EN UN DÍA"),
+   B(4, "dos", "CUBRIÓ 2 PUEBLOS", ), S(4, "todos", "TODOS SALIERON A TIEMPO", VERDE), B(5, "torre", "LA TORRE SIGUE EN PIE"), S(6, "apagó", "SE APAGÓ EN 1952"), B(6, "cuatrocientos", "424 METROS")], "LA MUJER DORMIDA",
+  ["volcán", ("parícutin", 1), ("humo", 2), ("treinta", 3), ("lava", 4), ("torre", 5), ("apagó", 6)], "EN TIERRA DE VOLCÁN 🌋"),
+ ("izta", "en.wikipedia.org/wiki/Iztaccihuatl: 5,230 m, third highest, white woman, sleeping woman, legend; eluniversal.com.mx: mujer dormida, cabeza, pecho y pies", [
+  "[mysterious] Mira bien esta montaña. [pause] ¿Ves a una mujer dormida?",
+  "[excited] Es el Iztaccíhuatl. En náhuatl quiere decir: mujer blanca.",
+  "[curious] Sus picos tienen nombre de cuerpo: la Cabeza, el Pecho y los Pies.",
+  "[amazed] Mide unos cinco mil doscientos metros. Es la tercera montaña más alta de México.",
+  "[dramatic] Cuenta la leyenda que era una princesa. Le dijeron que su guerrero había muerto… y murió de tristeza.",
+  "[warm] Pero él regresó, se arrodilló a su lado, y los dioses los volvieron montañas.",
+  "[amazed] Él es el Popocatépetl, su vecino, que todavía echa humo."],
+  "[warm] En Chiapas también vivimos junto a un volcán, el Tacaná. Ahí crece nuestro rambután.",
+  "[curious] ¿Ya conocías la leyenda? Cuéntame en los comentarios.", "el volcán de fuego.",
+  [B(0, "mujer", "¿VES A UNA MUJER?"), B(1, "iztaccíhuatl", "IZTACCÍHUATL"), S(1, "blanca", "“MUJER BLANCA”"), B(2, "cabeza", "CABEZA · PECHO · PIES"), B(3, "cinco", "UNOS 5,200 METROS"), S(3, "tercera", "LA 3.ª MÁS ALTA DE MÉXICO", VERDE),
+   S(4, "leyenda", "LA LEYENDA"), B(4, "tristeza", "MURIÓ DE TRISTEZA"), B(5, "montañas", "LOS VOLVIERON MONTAÑAS"), B(6, "popocatépetl", "ÉL ES EL POPOCATÉPETL")], "EL VOLCÁN DE FUEGO",
+  ["mujer", ("iztaccíhuatl", 1), ("cabeza", 2), ("cinco", 3), ("tristeza", 4), ("montañas", 5), ("humo", 6)], "JUNTO AL TACANÁ 🌋"),
+ ("colima", "volcanodiscovery.com colima: active cone ~3,850 m, Nevado is the high point, 1913 eruption VEI 4; en.wikipedia.org Volcán de Colima: more than 40 eruptions since 1576, most of it lies in Jalisco", [
+  "[mysterious] Este volcán ha hecho erupción más de cuarenta veces. [pause] Y le dicen el Volcán de Fuego.",
+  "[excited] Es el volcán de Colima, uno de los más activos de México.",
+  "[curious] Y aquí viene lo curioso: casi todo el volcán está en Jalisco.",
+  "[amazed] Mide más de tres mil ochocientos metros.",
+  "[warm] A su lado tiene un hermano mayor, ya dormido: el Nevado de Colima.",
+  "[serious] En mil novecientos trece, una gran erupción le voló la cima.",
+  "[mysterious] Con los años, la lava volvió a llenar el cráter, poco a poco."],
+  "[warm] Los volcanes también regalan vida: en su tierra se da muy bien la fruta, como nuestro rambután.",
+  "[curious] ¿Has visto un volcán de cerca? Cuéntame en los comentarios.", "el volcán de la falda azul.",
+  [B(0, "cuarenta", "🌋 +40 ERUPCIONES"), S(0, "fuego", "EL VOLCÁN DE FUEGO", ROJO), B(1, "colima", "VOLCÁN DE COLIMA"), B(2, "jalisco", "¡ESTÁ EN JALISCO!"), B(3, "tres", "+3,800 METROS"), B(4, "hermano", "SU HERMANO MAYOR"), S(4, "nevado", "NEVADO DE COLIMA"),
+   B(5, "mil", "ERUPCIÓN DE 1913"), S(5, "cima", "LE VOLÓ LA CIMA", ROJO), S(6, "lava", "LA LAVA LLENÓ EL CRÁTER")], "EL DE LA FALDA AZUL",
+  ["erupción", ("colima", 1), ("jalisco", 2), ("tres", 3), ("hermano", 4), ("erupción", 5), ("lava", 6)], "FRUTA DE TIERRA FÉRTIL"),
+ ("malinche", "en.wikipedia.org/wiki/Malinche_(volcano): 4,461 m, Matlalcueitl lady of the blue skirt, rain goddess, dormant ~3,100 years, name Malinche after the interpreter of Cortés", [
+  "[curious] Este volcán tiene nombre de mujer. [pause] Y no uno: tiene dos.",
+  "[excited] Hoy le decimos La Malinche. Está entre Tlaxcala y Puebla.",
+  "[mysterious] Pero los tlaxcaltecas la llamaban Matlalcueye: la señora de la falda azul.",
+  "[amazed] Era la diosa de la lluvia, y la montaña era su casa.",
+  "[serious] Años después le pusieron Malinche, como a la mujer que fue intérprete de Hernán Cortés.",
+  "[amazed] Mide más de cuatro mil cuatrocientos metros.",
+  "[serious] Lleva unos tres mil cien años dormida."],
+  "[warm] Aquí en el Soconusco también le debemos todo a la lluvia: con ella crece nuestro rambután.",
+  "[curious] ¿Cuál de los dos nombres te gusta más? Cuéntame en los comentarios.", "el cráter donde practicaron para ir a la Luna.",
+  [B(0, "dos", "UN VOLCÁN, 2 NOMBRES"), B(1, "malinche", "LA MALINCHE"), S(1, "tlaxcala", "TLAXCALA Y PUEBLA"), B(2, "matlalcueye", "MATLALCUEYE"), S(2, "falda", "LA DE LA FALDA AZUL", AZUL), B(3, "lluvia", "🌧️ DIOSA DE LA LLUVIA"), S(4, "intérprete", "LA INTÉRPRETE DE CORTÉS"),
+   B(5, "cuatro", "+4,400 METROS"), S(6, "tres", "3,100 AÑOS DORMIDA")], "EL CRÁTER DE LOS ASTRONAUTAS",
+  ["mujer", ("malinche", 1), ("matlalcueye", 2), ("lluvia", 3), ("cortés", 4), ("cuatro", 5), ("dormida", 6)], "GRACIAS A LA LLUVIA 🌧️"),
+ ("pinacate", "en.wikipedia.org/wiki/El_Elegante_Crater: 1.5 km wide, ~250 m deep, 32,000 years, groundwater met magma; eol.jsc.nasa.gov Pinacates: early training site for Apollo astronauts in the 1960s", [
+  "[mysterious] Este lugar se parece tanto a la Luna… que aquí practicaron los astronautas.",
+  "[excited] Es El Pinacate, en el desierto de Sonora.",
+  "[amazed] En los años sesenta, los astronautas del programa Apolo entrenaron en esta tierra.",
+  "[curious] Este cráter se llama El Elegante, y mide un kilómetro y medio de ancho.",
+  "[amazed] Tiene unos doscientos cincuenta metros de hondo.",
+  "[serious] Se formó cuando el agua del subsuelo tocó el magma… y todo estalló en vapor.",
+  "[warm] Eso pasó hace unos treinta y dos mil años."],
+  "[warm] Allá casi no llueve. En cambio, en Tuxtla Chico, Chiapas, llueve muchísimo, y por eso se da el rambután.",
+  "[curious] ¿Te imaginas caminar por ahí? Cuéntame en los comentarios.", "siete cráteres en un solo valle.",
+  [B(0, "luna", "🌙 PARECE LA LUNA"), S(0, "astronautas", "👨‍🚀 AQUÍ PRACTICARON"), B(1, "pinacate", "EL PINACATE"), S(1, "sonora", "DESIERTO DE SONORA"), B(2, "apolo", "PROGRAMA APOLO"), B(3, "elegante", "CRÁTER EL ELEGANTE"), S(3, "kilómetro", "1.5 KM DE ANCHO"),
+   B(4, "doscientos", "250 METROS DE HONDO"), B(5, "estalló", "💥 AGUA + MAGMA"), S(6, "treinta", "HACE 32,000 AÑOS")], "SIETE CRÁTERES JUNTOS",
+  ["luna", ("pinacate", 1), ("apolo", 2), ("elegante", 3), ("hondo", 4), ("estalló", 5), ("treinta", 6)], "DONDE SÍ LLUEVE 🌧️"),
+ ("luminarias", "en.wikipedia.org/wiki/Siete_Luminarias: seven maars near Valle de Santiago, Guanajuato, natural monument 1997, four held lakes dried by over-extraction; mexicodesconocido.com.mx: Rincón de Parangueo, tunnel", [
+  "[mysterious] En este valle hay siete cráteres… muy cerca uno del otro.",
+  "[excited] Son las Siete Luminarias, en Valle de Santiago, Guanajuato.",
+  "[curious] Nacieron de explosiones: el magma tocó el agua del subsuelo.",
+  "[amazed] Al cráter Rincón de Parangueo se entra a pie… por un túnel que cruza la montaña.",
+  "[serious] Adentro había un lago. Se secó, porque se sacó demasiada agua del subsuelo.",
+  "[mysterious] Hoy su fondo es blanco, casi como otro planeta.",
+  "[warm] Desde mil novecientos noventa y siete, el lugar es monumento natural."],
+  "[warm] Cuidar el agua es cuidar la tierra. En el Soconusco, la lluvia hace crecer nuestro rambután.",
+  "[curious] ¿Qué volcán te gustó más? Cuéntame en los comentarios.", None,
+  [B(0, "siete", "7 CRÁTERES EN UN VALLE"), B(1, "luminarias", "SIETE LUMINARIAS"), S(1, "guanajuato", "GUANAJUATO"), B(2, "explosiones", "💥 NACIERON DE EXPLOSIONES"), B(3, "túnel", "SE ENTRA POR UN TÚNEL"), S(3, "parangueo", "RINCÓN DE PARANGUEO"), B(4, "lago", "TENÍA UN LAGO"), S(4, "secó", "SE SECÓ", ROJO),
+   B(5, "blanco", "SU FONDO ES BLANCO"), S(6, "monumento", "MONUMENTO NATURAL DESDE 1997", VERDE)], None,
+  ["cráteres", ("luminarias", 1), ("explosiones", 2), ("túnel", 3), ("lago", 4), ("blanco", 5), ("monumento", 6)], "GRACIAS A LA LLUVIA 🌧️"),
+]
+CORTOS_V = [
+ ("paricutin", "Un volcán de México nació en medio de una milpa. [pause] ¿Cómo se llama?", ("cómo", "🌋 ¿CÓMO SE LLAMA?"), "¡Parícutin! [amazed] Nació en Michoacán.", ("parícutin", "¡PARÍCUTIN!"), "Fue en mil novecientos cuarenta y tres.", ("mil", "NACIÓ EN 1943")),
+ ("paricutin", "La lava de este volcán cubrió un pueblo entero. [pause] ¿Qué quedó de pie?", ("qué", "¿QUÉ QUEDÓ DE PIE?"), "¡La torre de la iglesia! [amazed] Sigue ahí, entre la lava.", ("torre", "¡LA TORRE!"), "Es el Parícutin, en Michoacán.", ("parícutin", "PARÍCUTIN, MICHOACÁN")),
+ ("izta", "A esta montaña de México le dicen la Mujer Dormida. [pause] ¿Cómo se llama?", ("cómo", "¿CÓMO SE LLAMA?"), "¡Iztaccíhuatl! [amazed] Quiere decir mujer blanca.", ("iztaccíhuatl", "¡IZTACCÍHUATL!"), "Mide unos cinco mil doscientos metros.", ("cinco", "UNOS 5,200 METROS")),
+ ("izta", "Según la leyenda, la princesa Iztaccíhuatl amaba a un guerrero. [pause] ¿En qué volcán se convirtió él?", ("qué", "¿EN QUÉ VOLCÁN?"), "¡En el Popocatépetl! [amazed] Es su vecino, y todavía echa humo.", ("popocatépetl", "¡POPOCATÉPETL!"), "Los dos están muy cerca de la Ciudad de México.", ("cerca", "CERCA DE LA CDMX")),
+ ("colima", "El volcán de Colima tiene un secreto. [pause] ¿En qué estado está casi todo?", ("estado", "🤔 ¿EN QUÉ ESTADO?"), "¡En Jalisco! [amazed] Aunque se llame Colima.", ("jalisco", "¡EN JALISCO!"), "Es uno de los volcanes más activos de México.", ("activos", "DE LOS MÁS ACTIVOS")),
+ ("colima", "Este volcán ha hecho erupción más de cuarenta veces. [pause] ¿Cómo le dicen?", ("cómo", "🌋 ¿CÓMO LE DICEN?"), "¡Volcán de Fuego! [amazed] Es el volcán de Colima.", ("fuego", "¡VOLCÁN DE FUEGO!"), "Mide más de tres mil ochocientos metros.", ("tres", "+3,800 METROS")),
+ ("malinche", "Los tlaxcaltecas llamaban a este volcán la señora de la falda azul. [pause] ¿Cómo le decimos hoy?", ("cómo", "¿CÓMO SE LLAMA HOY?"), "¡La Malinche! [amazed] Está entre Tlaxcala y Puebla.", ("malinche", "¡LA MALINCHE!"), "Mide más de cuatro mil cuatrocientos metros.", ("cuatro", "+4,400 METROS")),
+ ("malinche", "Este volcán era la casa de una diosa. [pause] ¿Era la diosa del maíz, o la de la lluvia?", ("maíz", "🌽 ¿MAÍZ O LLUVIA? 🌧️"), "¡De la lluvia! [amazed] Se llamaba Matlalcueye.", ("lluvia", "¡DE LA LLUVIA!"), "Hoy el volcán se llama La Malinche.", ("malinche", "LA MALINCHE")),
+ ("pinacate", "Los astronautas del Apolo practicaron en un desierto de México. [pause] ¿En qué estado?", ("estado", "👨‍🚀 ¿EN QUÉ ESTADO?"), "¡En Sonora! [amazed] En El Pinacate.", ("sonora", "¡EN SONORA!"), "Este cráter mide un kilómetro y medio de ancho.", ("kilómetro", "1.5 KM DE ANCHO")),
+ ("pinacate", "Este cráter gigante de Sonora tiene un nombre muy fino. [pause] ¿Cómo se llama?", ("cómo", "🎩 ¿CÓMO SE LLAMA?"), "¡El Elegante! [amazed] Está en El Pinacate.", ("elegante", "¡EL ELEGANTE!"), "Tiene unos doscientos cincuenta metros de hondo.", ("doscientos", "250 METROS DE HONDO")),
+ ("luminarias", "En un valle de Guanajuato hay varios cráteres juntos. [pause] ¿Son tres, cinco o siete?", ("tres", "🤔 ¿3, 5 O 7?"), "¡Siete! [amazed] Les dicen las Siete Luminarias.", ("siete", "¡SIETE!"), "Están en Valle de Santiago.", ("valle", "VALLE DE SANTIAGO")),
+ ("luminarias", "Para entrar a este cráter de Guanajuato no se sube. [pause] ¿Por dónde se entra?", ("dónde", "¿POR DÓNDE SE ENTRA?"), "¡Por un túnel! [amazed] Cruza la montaña de lado a lado.", ("túnel", "¡POR UN TÚNEL!"), "Se llama Rincón de Parangueo.", ("parangueo", "RINCÓN DE PARANGUEO")),
+]
 CAM = [(0, 1), (1, 1), (0, -1), (2, 1), (1, -1), (2, -1), (0, 1), None, (1, 1), (0, -1)]
 eps, sfx = [], {}
 def guarda(id_, fuentes, lineas): json.dump({"id": id_, "voz": "", "modelo": "chatterbox", "fuentes": [fuentes, RELIEVE], "lineas": lineas}, open(f"src/guiones/{id_}.json", "w"), ensure_ascii=False, indent=2)
 # lo que nombra la voz, línea por línea: teleférico (silla), agaves (tequila) y el Chepe (barrancas)
-DET = {("silla", 4): (3, 1), ("silla", 5): (4, 1), ("tequila", 5): (3, 1), ("tequila", 6): (3, -1), ("barrancas", 5): (0, 1), ("barrancas", 8): (0, 1), ("orizaba", 4): (0, 1), ("popo", 5): (3, 1), ("nevado", 3): (3, 1), ("nevado", 4): (3, -1), ("nevado", 5): (3, 1)}
-DETC = {60: {0: (3, 1), 2: (4, 1), 3: (3, -1)}, 65: {2: (3, 1)}, 68: {0: (0, 1), 2: (0, 1)}, 64: {2: (0, 1)}, 70: {0: (3, 1), 2: (3, -1)}}
+DET = {("silla", 4): (3, 1), ("silla", 5): (4, 1), ("tequila", 5): (3, 1), ("tequila", 6): (3, -1), ("barrancas", 5): (0, 1), ("barrancas", 8): (0, 1), ("orizaba", 4): (0, 1), ("popo", 5): (3, 1), ("nevado", 3): (3, 1), ("nevado", 4): (3, -1), ("nevado", 5): (3, 1), ("paricutin", 5): (3, 1), ("izta", 3): (0, 1), ("izta", 6): (2, 1), ("izta", 8): (2, -1), ("colima", 4): (2, 1), ("colima", 3): (1, -1)}
+DETC = {60: {0: (3, 1), 2: (4, 1), 3: (3, -1)}, 65: {2: (3, 1)}, 68: {0: (0, 1), 2: (0, 1)}, 64: {2: (0, 1)}, 70: {0: (3, 1), 2: (3, -1)}, 72: {0: (3, 1), 2: (3, -1)}, 74: {0: (0, 1), 2: (2, 1), 3: (2, -1)}}
 def con(k, c, det): return {**parada(k, det), "detalle": True} if det else parada(k, c)
 def parada(k, c): return None if c is None else {"k": k, "toma": c[0], **({"giro": -1} if c[1] < 0 else {})}
-for n, (k, f, li, ram, preg, man, rot, rman, cues, rram) in enumerate(PARTES, 1):
-    nueve = f"[warm] Esta es la parte {NUM[n]} de seis. Y mañana: {man}" if man else "[warm] Esta es la parte seis, la última de México desde el cielo."
-    guarda(f"mexico{n}", f, [*li, ram, preg, nueve, LARGO])
-    r = [*rot, B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), S(7, "crece" if n not in (4,) else "tuxtla", rram, VERDE), B(8, "comentarios", "CUÉNTAME 👇", fila=2), B(9, "parte", f"PARTE {n} DE 6")]
-    if rman: r.append(S(9, "mañana", "MAÑANA: " + rman))
-    eps.append({"orden": [19] * 7 + [18, 19, 19, 11], "tomas": [0, 1, 2, 3, 4, 5, 6, 9, 8, 9], "lugares": [con(k, c, DET.get((k, i))) for i, c in enumerate(CAM)], "rotulos": r})
-    sfx[f"mexico{n}"] = cues
-for n, (k, q, rq, a, ra, d, rd) in enumerate(CORTOS, 59):
-    id_ = f"cortoTacana{n}"
-    guarda(id_, next(p[1] for p in PARTES if p[0] == k), [f"[curious] {q} Tienes tres segundos.", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste? Cuéntame en los comentarios.", RAMB[n % 2], BREVE])
-    cam = [(0, 1), (1, 1), (2, 1), (0, -1)] if n % 2 else [(1, 1), (2, 1), (0, 1), (1, -1)]
-    eps.append({"orden": [19, 19, 19, 19, 18, 11], "tomas": [0, 1, 2, 3, 9], "lugares": [con(k, c, DETC.get(n, {}).get(i)) for i, c in enumerate(cam)], "rotulos": [
-        B(0, *rq), {"l": 0, "w": "segundos", "texto": "⏱️ TIENES 3 SEGUNDOS", "fondo": ROJO, "fila": 3, "giro": 2},
-        *[{"l": 1, "w": w, "texto": x, "big": True, "color": c, "fila": 2, "gigante": True} for w, x, c in (("tres", "3", "#fff"), ("dos", "2", "#fff"), ("uno", "1", "#ffb070"))],
-        B(2, *ra), S(3, *rd, VERDE, 0), B(3, "comentarios", "¿LE ATINASTE? 👇", fila=2), B(4, "rambután", "🔴 NUESTRO RAMBUTÁN")]})
-    sfx[id_] = ra[0]
+def serie(pref, titulo, partes, cortos, ini):
+    for n, (k, f, li, ram, preg, man, rot, rman, cues, rram) in enumerate(partes, 1):
+        nueve = f"[warm] Esta es la parte {NUM[n]} de seis. Y mañana: {man}" if man else f"[warm] Esta es la parte seis, la última de {titulo}."
+        guarda(f"{pref}{n}", f, [*li, ram, preg, nueve, LARGO])
+        r = [*rot, B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), S(7, "crece" if n not in (4,) else "tuxtla", rram, VERDE), B(8, "comentarios", "CUÉNTAME 👇", fila=2), B(9, "parte", f"PARTE {n} DE 6")]
+        if rman: r.append(S(9, "mañana", "MAÑANA: " + rman))
+        eps.append({"orden": [19] * 7 + [18, 19, 19, 11], "tomas": [0, 1, 2, 3, 4, 5, 6, 9, 8, 9], "lugares": [con(k, c, DET.get((k, i))) for i, c in enumerate(CAM)], "rotulos": r})
+        sfx[f"{pref}{n}"] = cues
+    for n, (k, q, rq, a, ra, d, rd) in enumerate(cortos, ini):
+        id_ = f"cortoTacana{n}"
+        guarda(id_, next(p[1] for p in partes if p[0] == k), [f"[curious] {q} Tienes tres segundos.", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste? Cuéntame en los comentarios.", RAMB[n % 2], BREVE])
+        cam = [(0, 1), (1, 1), (2, 1), (0, -1)] if n % 2 else [(1, 1), (2, 1), (0, 1), (1, -1)]
+        eps.append({"orden": [19, 19, 19, 19, 18, 11], "tomas": [0, 1, 2, 3, 9], "lugares": [con(k, c, DETC.get(n, {}).get(i)) for i, c in enumerate(cam)], "rotulos": [
+            B(0, *rq), {"l": 0, "w": "segundos", "texto": "⏱️ TIENES 3 SEGUNDOS", "fondo": ROJO, "fila": 3, "giro": 2},
+            *[{"l": 1, "w": w, "texto": x, "big": True, "color": c, "fila": 2, "gigante": True} for w, x, c in (("tres", "3", "#fff"), ("dos", "2", "#fff"), ("uno", "1", "#ffb070"))],
+            B(2, *ra), S(3, *rd, VERDE, 0), B(3, "comentarios", "¿LE ATINASTE? 👇", fila=2), B(4, "rambután", "🔴 NUESTRO RAMBUTÁN")]})
+        sfx[id_] = ra[0]
+serie("mexico", "México desde el cielo", PARTES, CORTOS, 59)
+serie("volcan", "Volcanes de México", VOLCANES, CORTOS_V, 71)
 json.dump(eps, open("src/guiones/mexico_episodios.json", "w"), ensure_ascii=False, indent=1)
 json.dump(sfx, open("voz_local/mexico_sfx.json", "w"), ensure_ascii=False, indent=1)
 print(len(eps), "episodios")

@@ -109,6 +109,24 @@ import mexico3 from './guiones/mexico3.json';
 import mexico4 from './guiones/mexico4.json';
 import mexico5 from './guiones/mexico5.json';
 import mexico6 from './guiones/mexico6.json';
+import volcan1 from './guiones/volcan1.json';
+import volcan2 from './guiones/volcan2.json';
+import volcan3 from './guiones/volcan3.json';
+import volcan4 from './guiones/volcan4.json';
+import volcan5 from './guiones/volcan5.json';
+import volcan6 from './guiones/volcan6.json';
+import cortoTacana71 from './guiones/cortoTacana71.json';
+import cortoTacana72 from './guiones/cortoTacana72.json';
+import cortoTacana73 from './guiones/cortoTacana73.json';
+import cortoTacana74 from './guiones/cortoTacana74.json';
+import cortoTacana75 from './guiones/cortoTacana75.json';
+import cortoTacana76 from './guiones/cortoTacana76.json';
+import cortoTacana77 from './guiones/cortoTacana77.json';
+import cortoTacana78 from './guiones/cortoTacana78.json';
+import cortoTacana79 from './guiones/cortoTacana79.json';
+import cortoTacana80 from './guiones/cortoTacana80.json';
+import cortoTacana81 from './guiones/cortoTacana81.json';
+import cortoTacana82 from './guiones/cortoTacana82.json';
 import cortoTacana59 from './guiones/cortoTacana59.json';
 import cortoTacana60 from './guiones/cortoTacana60.json';
 import cortoTacana61 from './guiones/cortoTacana61.json';
@@ -138,7 +156,7 @@ const Secreto = (i: number): React.FC<Tiempos> => (p) => <Tacana {...p} ep={EPIS
 // los cortos ocupan los lugares 7 y 8 de EPISODIOS; la parte 8 va después
 const SECRETO_COMP = SECRETOS.map((_, i) => Secreto([0, 1, 2, 3, 4, 5, 6, 9, 10, 11, 13, 16, 17, 18, 23][i]));
 // cortos de 15-25 s con el mismo mundo 3D: [guion, índice del episodio]
-const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38], [rambutan3, 39], [rambutan4, 40], [rambutan5, 41], [cortoTacana23, 42], [cortoTacana24, 43], [cortoTacana25, 44], [cortoTacana26, 45], [cortoTacana27, 46], [cortoTacana28, 47], [rambutan6, 48], [rambutan7, 49], [rambutan8, 50], [rambutan9, 51], [cortoTacana29, 52], [cortoTacana30, 53], [cortoTacana31, 54], [cortoTacana32, 55], [cortoTacana33, 56], [cortoTacana34, 57], [rambutan10, 58], [cortoTacana35, 59], [cortoTacana36, 60], [rambutan11, 61], [cortoTacana37, 62], [cortoTacana38, 63], [rambutan12, 64], [rambutan13, 65], [cortoTacana39, 66], [cortoTacana40, 67], [cortoTacana41, 68], [cortoTacana42, 69], [rambutan14, 70], [rambutan15, 71], [cortoTacana43, 72], [cortoTacana44, 73], [cielo1, 74], [cielo2, 75], [cielo3, 76], [cortoTacana45, 77], [cortoTacana46, 78], [cortoTacana47, 79], [cortoTacana48, 80], [cortoTacana49, 81], [cortoTacana50, 82], [cielo4, 83], [cielo5, 84], [cielo6, 85], [cielo7, 86], [cortoTacana51, 87], [cortoTacana52, 88], [cortoTacana53, 89], [cortoTacana54, 90], [cortoTacana55, 91], [cortoTacana56, 92], [cortoTacana57, 93], [cortoTacana58, 94], [mexico1, 95], [mexico2, 96], [mexico3, 97], [mexico4, 98], [mexico5, 99], [mexico6, 100], [cortoTacana59, 101], [cortoTacana60, 102], [cortoTacana61, 103], [cortoTacana62, 104], [cortoTacana63, 105], [cortoTacana64, 106], [cortoTacana65, 107], [cortoTacana66, 108], [cortoTacana67, 109], [cortoTacana68, 110], [cortoTacana69, 111], [cortoTacana70, 112]];
+const CORTOS_TACANA: [typeof cortoTacana1, number][] = [[cortoTacana1, 7], [cortoTacana2, 8], [cortoTacana3, 12], [cortoTacana4, 14], [cortoTacana5, 15], [cortoTacana6, 19], [cortoTacana7, 20], [cortoTacana8, 21], [cortoTacana9, 22], [cortoTacana10, 24], [cortoTacana11, 25], [cortoTacana12, 26], [cortoTacana13, 27], [cortoTacana14, 28], [cortoTacana15, 29], [rambutan1, 30], [cortoTacana16, 31], [rambutan2, 32], [cortoTacana17, 33], [cortoTacana18, 34], [cortoTacana19, 35], [cortoTacana20, 36], [cortoTacana21, 37], [cortoTacana22, 38], [rambutan3, 39], [rambutan4, 40], [rambutan5, 41], [cortoTacana23, 42], [cortoTacana24, 43], [cortoTacana25, 44], [cortoTacana26, 45], [cortoTacana27, 46], [cortoTacana28, 47], [rambutan6, 48], [rambutan7, 49], [rambutan8, 50], [rambutan9, 51], [cortoTacana29, 52], [cortoTacana30, 53], [cortoTacana31, 54], [cortoTacana32, 55], [cortoTacana33, 56], [cortoTacana34, 57], [rambutan10, 58], [cortoTacana35, 59], [cortoTacana36, 60], [rambutan11, 61], [cortoTacana37, 62], [cortoTacana38, 63], [rambutan12, 64], [rambutan13, 65], [cortoTacana39, 66], [cortoTacana40, 67], [cortoTacana41, 68], [cortoTacana42, 69], [rambutan14, 70], [rambutan15, 71], [cortoTacana43, 72], [cortoTacana44, 73], [cielo1, 74], [cielo2, 75], [cielo3, 76], [cortoTacana45, 77], [cortoTacana46, 78], [cortoTacana47, 79], [cortoTacana48, 80], [cortoTacana49, 81], [cortoTacana50, 82], [cielo4, 83], [cielo5, 84], [cielo6, 85], [cielo7, 86], [cortoTacana51, 87], [cortoTacana52, 88], [cortoTacana53, 89], [cortoTacana54, 90], [cortoTacana55, 91], [cortoTacana56, 92], [cortoTacana57, 93], [cortoTacana58, 94], [mexico1, 95], [mexico2, 96], [mexico3, 97], [mexico4, 98], [mexico5, 99], [mexico6, 100], [cortoTacana59, 101], [cortoTacana60, 102], [cortoTacana61, 103], [cortoTacana62, 104], [cortoTacana63, 105], [cortoTacana64, 106], [cortoTacana65, 107], [cortoTacana66, 108], [cortoTacana67, 109], [cortoTacana68, 110], [cortoTacana69, 111], [cortoTacana70, 112], [volcan1, 113], [volcan2, 114], [volcan3, 115], [volcan4, 116], [volcan5, 117], [volcan6, 118], [cortoTacana71, 119], [cortoTacana72, 120], [cortoTacana73, 121], [cortoTacana74, 122], [cortoTacana75, 123], [cortoTacana76, 124], [cortoTacana77, 125], [cortoTacana78, 126], [cortoTacana79, 127], [cortoTacana80, 128], [cortoTacana81, 129], [cortoTacana82, 130]];
 const CORTO_COMP = CORTOS_TACANA.map(([, i]) => Secreto(i));
 import { Vitrina, DURA_VITRINA } from './Modelos';
 import { IzapaVida, DURA_IZAPA } from './Antiguos';

@@ -1,0 +1,22 @@
+{
+  "id": "volcan3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "volcanodiscovery.com colima: active cone ~3,850 m, Nevado is the high point, 1913 eruption VEI 4; en.wikipedia.org Volcán de Colima: more than 40 eruptions since 1576, most of it lies in Jalisco",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[mysterious] Este volcán ha hecho erupción más de cuarenta veces. [pause] Y le dicen el Volcán de Fuego.",
+    "[excited] Es el volcán de Colima, uno de los más activos de México.",
+    "[curious] Y aquí viene lo curioso: casi todo el volcán está en Jalisco.",
+    "[amazed] Mide más de tres mil ochocientos metros.",
+    "[warm] A su lado tiene un hermano mayor, ya dormido: el Nevado de Colima.",
+    "[serious] En mil novecientos trece, una gran erupción le voló la cima.",
+    "[mysterious] Con los años, la lava volvió a llenar el cráter, poco a poco.",
+    "[warm] Los volcanes también regalan vida: en su tierra se da muy bien la fruta, como nuestro rambután.",
+    "[curious] ¿Has visto un volcán de cerca? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte tres de seis. Y mañana: el volcán de la falda azul.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

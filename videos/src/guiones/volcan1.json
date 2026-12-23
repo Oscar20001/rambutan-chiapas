@@ -1,0 +1,22 @@
+{
+  "id": "volcan1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "gaceta.unam.mx paricutin: born 20 Feb 1943, Dionisio Pulido, 424 m, two towns buried, no deaths; volcanoes.sdsu.edu/Paricutin: ended 1952, 50 m in 24 h, only the church towers stood above the lava",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[mysterious] Este volcán nació de un día para otro… en medio de una milpa.",
+    "[excited] Es el Parícutin, en Michoacán.",
+    "[curious] Era el veinte de febrero de mil novecientos cuarenta y tres. El campesino Dionisio Pulido vio salir humo de su propia tierra.",
+    "[amazed] En un solo día, ya medía más de treinta metros de alto.",
+    "[serious] La lava cubrió dos pueblos. Todos alcanzaron a salir a tiempo.",
+    "[mysterious] De San Juan quedó la torre de su iglesia, de pie, en medio de la piedra negra.",
+    "[warm] Se apagó en mil novecientos cincuenta y dos. Hoy mide cuatrocientos veinticuatro metros.",
+    "[warm] La tierra de volcán es muy fértil. En la nuestra, cerca del Tacaná, crece el rambután.",
+    "[curious] ¿Qué harías si un volcán naciera en tu terreno? Cuéntame en los comentarios.",
+    "[warm] Esta es la parte uno de seis. Y mañana: la mujer que duerme en la montaña.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

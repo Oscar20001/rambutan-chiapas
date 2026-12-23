@@ -1,0 +1,17 @@
+{
+  "id": "cortoTacana81",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Siete_Luminarias: seven maars near Valle de Santiago, Guanajuato, natural monument 1997, four held lakes dried by over-extraction; mexicodesconocido.com.mx: Rincón de Parangueo, tunnel",
+    "Relief: AWS Terrain Tiles. Photo: Copernicus Sentinel-2"
+  ],
+  "lineas": [
+    "[curious] En un valle de Guanajuato hay varios cráteres juntos. [pause] ¿Son tres, cinco o siete? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Siete! [amazed] Les dicen las Siete Luminarias.",
+    "[warm] Están en Valle de Santiago. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y al otro extremo del país, crece nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}
