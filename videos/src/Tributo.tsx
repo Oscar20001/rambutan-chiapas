@@ -805,34 +805,6 @@ const chimalliTex = lienzo(512, 512, (g) => {
   }
 });
 const PLUMAS = ['#1c6b45', '#2a8a5c', '#174f3a', '#9a241c'].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 0.45, side: THREE.DoubleSide }));
-const Chimalli: React.FC<{ position: [number, number, number]; giro?: number }> = ({ position, giro = 0 }) => (
-  <group position={position} rotation={[-Math.PI / 2 + 0.25, 0, giro]}>
-    <mesh castShadow receiveShadow>
-      <circleGeometry args={[0.38, 48]} />
-      <meshStandardMaterial map={chimalliTex} bumpMap={chimalliTex} bumpScale={1.5} roughness={0.9} side={THREE.DoubleSide} />
-    </mesh>
-    <mesh castShadow>
-      <torusGeometry args={[0.38, 0.018, 8, 48]} />
-      <meshStandardMaterial color="#6a4426" roughness={0.8} />
-    </mesh>
-    {Array.from({ length: 44 }, (_, i) => {
-      const a = -0.25 - (i / 43) * 2.65;
-      const r = i % 2 ? 0.36 : 0.33;
-      return (
-        <mesh
-          key={i}
-          geometry={hojaGeo}
-          material={PLUMAS[i % 7 === 3 ? 3 : i % 3]}
-          position={[Math.cos(a) * r, Math.sin(a) * r, -0.004 - (i % 3) * 0.004]}
-          rotation={[0, 0, a - Math.PI / 2 + (rnd(i * 3) - 0.5) * 0.25]}
-          scale={[0.07, 0.17 + rnd(i * 7) * 0.07, 0.07]}
-          castShadow
-        />
-      );
-    })}
-  </group>
-);
-
 /** humo que sube, en capas suaves */
 const humoTex = lienzo(128, 128, (g) => {
   const r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
@@ -2454,10 +2426,10 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         const baja = li === 0 || li === 6;
         const u = baja ? k(t0 + (li === 0 ? 0.4 : 2.5), t0 + (li === 0 ? 4.0 : 6.5)) : 1;
         const suelo: [number, number, number] = [Lx, 0.2, Lz - 3];
+        const cerca = li < 2 || li > 5; // con los jinetes en cuadro, los estandartes se hacen a un lado
         const de = li === 6 ? new THREE.Vector3(Lx + 3, 3.5, Lz - 6.5) : new THREE.Vector3(Lx - 3, 3.5, Lz - 6);
         const pq = de.clone().lerp(new THREE.Vector3(...suelo), 1 - (1 - u) * (1 - u));
         const rojo = baja ? k(t0 + (li === 0 ? 5.0 : 7.0), t0 + (li === 0 ? 7.5 : 9.5)) : li > 6 || li === 1 ? 1 : 0;
-        const chimalliCae = li === 5 ? k(t0 + 1.5, t0 + 2.3) : li >= 6 || li === 0 ? 1 : 0;
         return (
           <group>
             <Pasto n={7000} radio={9} alto={0.3} centro={[Lx - 10.2, 0, Lz - 6]} hueco={0} />
@@ -2470,9 +2442,21 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
             <mesh geometry={volcanGeo} position={[Lx + 8, -1, Lz - 120]}>
               <meshStandardMaterial vertexColors color="#9fae8c" roughness={1} envMapIntensity={0.1} onBeforeCompile={conBosque} customProgramCacheKey={() => 'bosque'} />
             </mesh>
+            {/* los estandartes y las armas del pueblo quiché, siempre de pie */}
+            {li !== 8 && li !== 9 && (
+              <>
+                {[-1, 1].map((l) => (
+                  <React.Fragment key={l}>
+                    <EstandarteMaya t={t + l} v={l > 0 ? 1 : 0} position={[Lx + l * (cerca ? 1.75 : 3.6), 0, Lz - (cerca ? 6.6 : 11)]} giro={-l * 0.2} escala={0.9} />
+                    <DiscoPlumas t={t + l * 2} v={l > 0 ? 2 : 0} position={[Lx + l * (cerca ? 2.7 : 4.4), 0, Lz - (cerca ? 8.6 : 13)]} giro={-l * 0.2} />
+                    <Guardia v={l > 0 ? 1 : 2} position={[Lx + l * (cerca ? 1.5 : 3.2), 0, Lz - (cerca ? 5.2 : 9.5)]} giro={-l * 0.35} />
+                  </React.Fragment>
+                ))}
+              </>
+            )}
             {(li === 0 || li >= 5) && li !== 8 && li !== 9 && (
-              <group position={[suelo[0], 0.04 + (1 - chimalliCae) * 0.9, suelo[2]]} rotation={[0, 0, (1 - chimalliCae) * 1.2]}>
-                <Chimalli position={[0, 0.1, 0]} giro={0.3} />
+              <group position={[suelo[0], 0, suelo[2] - 0.1]} rotation={[0, 0, li === 5 ? Math.sin((t - t0 - 1.5) * 9) * 0.07 * Math.exp(-Math.max(0, t - t0 - 1.5) * 1.6) * (t > t0 + 1.5 ? 1 : 0) : 0]}>
+                <Guardia position={[0, 0, 0]} />
               </group>
             )}
             {(li === 0 || li === 6) && (() => {
@@ -2480,14 +2464,14 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
               const v = k(t0 + 0.2, t1);
               const donde = (x: number) => {
                 const q = 1 - x * x * (3 - 2 * x);
-                return new THREE.Vector3(suelo[0] + 1.25 * q * Math.sin(1 + x * 6), 0.72 + 1.75 * q, suelo[2] - 2.6 * q);
+                return new THREE.Vector3(suelo[0] + 1.25 * q * Math.sin(1 + x * 6), 1.74 + 1.4 * q, suelo[2] + 0.28 - 2.88 * q);
               };
               const p = donde(v);
               const d = donde(Math.min(1, v + 0.02)).sub(donde(Math.max(0, v - 0.02)));
               return (
                 <>
                   <QuetzalVuela t={t} position={[p.x, p.y, p.z]} rumbo={Math.atan2(d.x, d.z + 0.02)} escala={1.1} />
-                  <pointLight position={[suelo[0], 0.9, suelo[2] + 0.4]} color="#ff3a20" intensity={3 * v * v} distance={3} />
+                  <pointLight position={[suelo[0], 1.9, suelo[2] + 0.5]} color="#ff3a20" intensity={3 * v * v} distance={3} />
                 </>
               );
             })()}
@@ -2660,13 +2644,13 @@ export const TOMAS_RUTA: Record<number, [number[], number[], number[], number[]]
 };
 const LL = ZONAS.llano;
 export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number[]]> = {
-  0: [[LL.x + 0.9, 1.1, LL.z + 0.9], [LL.x + 0.6, 1.0, LL.z - 0.5], [LL.x, 1.7, LL.z - 5], [LL.x, 0.6, LL.z - 3]],
+  0: [[LL.x + 0.9, 1.3, LL.z + 1.4], [LL.x + 0.6, 1.5, LL.z - 0.1], [LL.x, 2.0, LL.z - 5], [LL.x, 1.6, LL.z - 3]],
   1: [[LL.x + 3.6, 1.3, LL.z - 1.2], [LL.x + 3.2, 1.5, LL.z - 2.0], [LL.x + 1.4, 1.2, LL.z - 4.5], [LL.x + 1.4, 1.35, LL.z - 4.5]],
   2: [[LL.x + 1.9, 1.3, LL.z - 2], [LL.x + 1.5, 1.7, LL.z - 3], [LL.x, 1.5, LL.z - 14], [LL.x, 1.4, LL.z - 9]],
   3: [[LL.x + 2.4, 0.9, LL.z - 2.2], [LL.x + 1.2, 1.5, LL.z - 2.9], [LL.x + 0.2, 1.1, LL.z - 6.5], [LL.x + 0.2, 1.75, LL.z - 6.3]],
   4: [[LL.x + 2.8, 1.2, LL.z - 1.6], [LL.x + 2.2, 1.5, LL.z - 2.4], [LL.x - 0.4, 1.3, LL.z - 6], [LL.x - 0.4, 1.1, LL.z - 6]],
   5: [[LL.x + 1.7, 0.8, LL.z - 0.6], [LL.x + 1.5, 1.1, LL.z - 1], [LL.x - 1, 1.4, LL.z - 14], [LL.x - 0.8, 1.1, LL.z - 4]],
-  6: [[LL.x - 0.9, 1.1, LL.z + 0.9], [LL.x - 0.5, 1.0, LL.z - 0.6], [LL.x, 1.7, LL.z - 5], [LL.x, 0.6, LL.z - 3]],
+  6: [[LL.x - 0.9, 1.3, LL.z + 1.4], [LL.x - 0.5, 1.5, LL.z - 0.2], [LL.x, 2.0, LL.z - 5], [LL.x, 1.6, LL.z - 3]],
   7: [[LL.x + 3.4, 1.3, LL.z - 1.5], [LL.x + 3.2, 1.5, LL.z - 2.6], [LL.x + 1, 0.8, LL.z - 4], [LL.x + 1.2, 1.2, LL.z - 4.4]],
   8: [[ZONAS.nopal.x + 0.6, 1.4, ZONAS.nopal.z + 3.2], [ZONAS.nopal.x + 5.6, 2.2, ZONAS.nopal.z + 5.0], [ZONAS.nopal.x, 1.4, ZONAS.nopal.z], [ZONAS.nopal.x + 4.9, 2.6, ZONAS.nopal.z + 1.8]],
   9: [[LL.x, 3, LL.z + 6], [LL.x, 3.6, LL.z], [LL.x, 3, LL.z - 60], [LL.x + 4, 6, LL.z - 80]],

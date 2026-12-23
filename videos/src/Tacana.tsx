@@ -1792,10 +1792,9 @@ export const EPISODIOS: Episodio[] = [
       { l: 6, w: 'rojo', texto: '❤️ PECHO ROJO PARA SIEMPRE', fondo: '#9b1c23', fila: 2 },
       { l: 7, w: 'febrero', texto: '🗓️ CADA 20 DE FEBRERO', fondo: '#3a2a20' },
       { l: 7, w: 'nacional', texto: '🇬🇹 HÉROE NACIONAL DESDE 1960', fondo: '#1d4f8a', fila: 1 },
-      { l: 7, w: 'leyenda', texto: '¿HISTORIA O LEYENDA? 👇', color: '#ffd84d', big: true, fila: 3 },
       { l: 8, w: 'rambután', texto: '¡Y AQUÍ, NUESTRO RAMBUTÁN!', color: '#ff6b74', big: true },
-      { l: 9, w: 'capital', texto: '¿HACIA LA CAPITAL QUICHÉ? 👇', fondo: '#133621' },
-      { l: 9, ...FIN(10) },
+      { l: 9, w: 'pasó', texto: '¿PASÓ ASÍ…', fondo: '#133621' },
+      { l: 9, w: 'leyenda', texto: '…O ES PURA LEYENDA? 👇', big: true, color: '#ffd84d', fila: 2 },
     ],
   },
   // corto 3 (18:00): ¿con qué pagaba el Soconusco a Tenochtitlan? (mundo del tributo)
