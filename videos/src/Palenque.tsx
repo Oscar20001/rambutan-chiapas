@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { ArbolSombra } from './Antiguos';
+import { DiscoPlumas, EstandarteMaya, Guardia } from './EquipoMaya';
 import { rnd } from './Naturaleza';
 
 // Palenque: Templo de las Inscripciones (nueve cuerpos, cinco puertas), el Palacio con su torre y la máscara de jade de Pakal.
@@ -144,7 +145,23 @@ export const CiudadYaxchilan: React.FC<{ piedra: THREE.Texture; p: THREE.Vector3
 let geoP: THREE.BufferGeometry | null = null;
 let geoQ: THREE.BufferGeometry | null = null;
 // plaza en el punto dado del terreno; el frente de los templos mira hacia +z
-export const CiudadPalenque: React.FC<{ piedra: THREE.Texture; pasto: THREE.Texture; p: THREE.Vector3; altura: (x: number, z: number) => number }> = ({ piedra, pasto, p, altura }) => {
+/** El templo de fiesta, como en tiempos de Pakal: estandartes y escudos junto a la escalinata, discos de plumas arriba */
+const Gala: React.FC<{ t: number }> = ({ t }) => (
+  <>
+    {[-1, 1].map((l) => (
+      <React.Fragment key={l}>
+        {[0.78, 1.18, 1.58].map((x, i) => (
+          <EstandarteMaya key={x} t={t + i + l} v={(i + (l > 0 ? 1 : 0)) % 2 ? 1 : 0} position={[l * x, 0.02, 1.62 + i * 0.12]} giro={-l * 0.12 * i} escala={0.17} />
+        ))}
+        {[0.68, 0.98, 1.38].map((x, i) => (
+          <Guardia key={x} v={i} position={[l * x, 0.02, 1.95 + i * 0.12]} giro={-l * 0.15 * i} escala={0.2} />
+        ))}
+        <DiscoPlumas t={t + l} v={l > 0 ? 2 : 0} position={[l * 0.62, 1.55, 0.36]} escala={0.12} />
+      </React.Fragment>
+    ))}
+  </>
+);
+export const CiudadPalenque: React.FC<{ piedra: THREE.Texture; pasto: THREE.Texture; p: THREE.Vector3; altura: (x: number, z: number) => number; t?: number; gala?: boolean }> = ({ piedra, pasto, p, altura, t = 0, gala }) => {
   const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: piedra, vertexColors: true, color: '#f4f1ea', roughness: 1, envMapIntensity: 0.15 }), [piedra]);
   geoP ??= piramide();
   geoQ ??= palacio();
@@ -167,6 +184,7 @@ export const CiudadPalenque: React.FC<{ piedra: THREE.Texture; pasto: THREE.Text
         <meshStandardMaterial map={pasto} vertexColors transparent color="#b9c98a" roughness={1} envMapIntensity={0.1} />
       </mesh>
       <mesh geometry={geoP} material={mat} position={[p.x, p.y, p.z]} castShadow receiveShadow />
+      {gala && <group position={[p.x, p.y, p.z]}><Gala t={t} /></group>}
       <mesh geometry={geoQ} material={mat} position={[p.x + 3.5, altura(p.x + 3.5, p.z + 0.5) + 0.05, p.z + 0.5]} rotation={[0, -0.35, 0]} scale={0.85} castShadow receiveShadow />
       {arboles.map((q) => (
         <ArbolSombra key={q.i} position={[q.x, altura(q.x, q.z), q.z]} semilla={q.i} escala={q.s} />

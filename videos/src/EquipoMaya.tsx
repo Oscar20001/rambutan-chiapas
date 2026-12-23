@@ -485,8 +485,8 @@ export const Armero: React.FC<{ t: number; position: P3; giro?: number; escala?:
 );
 
 /** Escudo de pie, amarrado a dos lanzas cruzadas clavadas en el suelo */
-export const Guardia: React.FC<{ position: P3; giro?: number; v?: number }> = ({ position, giro = 0, v = 0 }) => (
-  <group position={position} rotation={[0, giro, 0]}>
+export const Guardia: React.FC<{ position: P3; giro?: number; v?: number; escala?: number }> = ({ position, giro = 0, v = 0, escala = 1 }) => (
+  <group position={position} rotation={[0, giro, 0]} scale={escala}>
     <LanzaMaya position={[-0.34, 0, 0]} rotation={[0, 0, -0.27]} />
     <LanzaMaya position={[0.34, 0, 0.03]} rotation={[0, 1, 0.27]} />
     {v % 3 === 2 ? <EscudoFlexible v={v % 2 ? 1 : 0} position={[0, 0.98, 0.08]} rotation={[-0.06, 0, 0]} /> : <EscudoMaya v={(v % 3) as 0 | 1} position={[0, 1.12, 0.09]} rotation={[-0.06, 0, 0]} />}
