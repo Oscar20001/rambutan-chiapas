@@ -63,9 +63,8 @@
     "toma": 1
    },
    {
-    "k": "silla",
-    "toma": 0,
-    "giro": -1
+    "k": "popo",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -206,7 +205,9 @@
   "lugares": [
    {
     "k": "popo",
-    "toma": 0
+    "toma": 0,
+    "noche": true,
+    "capa": "pueblos"
    },
    {
     "k": "popo",
@@ -214,17 +215,16 @@
    },
    {
     "k": "popo",
-    "toma": 0,
-    "giro": -1
-   },
-   {
-    "k": "popo",
     "toma": 2
    },
    {
     "k": "popo",
-    "toma": 1,
-    "giro": -1
+    "toma": 5
+   },
+   {
+    "k": "popo",
+    "toma": 0,
+    "ceniza": 1
    },
    {
     "k": "popo",
@@ -233,17 +233,18 @@
    },
    {
     "k": "popo",
-    "toma": 0
+    "toma": 4,
+    "capa": "aldea"
    },
    null,
    {
     "k": "popo",
-    "toma": 1
+    "toma": 1,
+    "giro": -1
    },
    {
-    "k": "popo",
-    "toma": 0,
-    "giro": -1
+    "k": "orizaba",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -381,16 +382,17 @@
    },
    {
     "k": "orizaba",
+    "toma": 2
+   },
+   {
+    "k": "orizaba",
     "toma": 1
    },
    {
     "k": "orizaba",
-    "toma": 0,
-    "giro": -1
-   },
-   {
-    "k": "orizaba",
-    "toma": 2
+    "toma": 5,
+    "noche": true,
+    "capa": "estrella"
    },
    {
     "k": "orizaba",
@@ -399,22 +401,21 @@
    },
    {
     "k": "orizaba",
-    "toma": 2,
-    "giro": -1
+    "toma": 3
    },
    {
     "k": "orizaba",
-    "toma": 0
+    "toma": 4
    },
    null,
    {
     "k": "orizaba",
-    "toma": 1
-   },
-   {
-    "k": "orizaba",
     "toma": 0,
     "giro": -1
+   },
+   {
+    "k": "tequila",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -552,20 +553,20 @@
    },
    {
     "k": "tequila",
+    "toma": 5
+   },
+   {
+    "k": "tequila",
     "toma": 1
    },
    {
     "k": "tequila",
+    "toma": 4,
+    "capa": "torre"
+   },
+   {
+    "k": "tequila",
     "toma": 0,
-    "giro": -1
-   },
-   {
-    "k": "tequila",
-    "toma": 2
-   },
-   {
-    "k": "tequila",
-    "toma": 1,
     "giro": -1
    },
    {
@@ -582,12 +583,11 @@
    null,
    {
     "k": "tequila",
-    "toma": 1
+    "toma": 2
    },
    {
-    "k": "tequila",
-    "toma": 0,
-    "giro": -1
+    "k": "barrancas",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -729,17 +729,16 @@
    },
    {
     "k": "barrancas",
-    "toma": 0,
-    "giro": -1
-   },
-   {
-    "k": "barrancas",
     "toma": 2
    },
    {
     "k": "barrancas",
-    "toma": 1,
-    "giro": -1
+    "toma": 3
+   },
+   {
+    "k": "barrancas",
+    "toma": 0,
+    "capa": "mina"
    },
    {
     "k": "barrancas",
@@ -748,18 +747,19 @@
    },
    {
     "k": "barrancas",
-    "toma": 0
+    "toma": 0,
+    "capa": "mirador"
    },
    null,
    {
     "k": "barrancas",
     "toma": 0,
+    "giro": -1,
     "detalle": true
    },
    {
-    "k": "barrancas",
-    "toma": 0,
-    "giro": -1
+    "k": "nevado",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -897,12 +897,16 @@
    },
    {
     "k": "nevado",
+    "toma": 2
+   },
+   {
+    "k": "nevado",
     "toma": 1
    },
    {
     "k": "nevado",
-    "toma": 0,
-    "giro": -1
+    "toma": 5,
+    "capa": "subida"
    },
    {
     "k": "nevado",
@@ -911,28 +915,24 @@
    },
    {
     "k": "nevado",
-    "toma": 3,
-    "giro": -1,
+    "toma": 4,
+    "capa": "tlaloc",
     "detalle": true
    },
    {
     "k": "nevado",
-    "toma": 3,
+    "toma": 6,
+    "capa": "hoy",
     "detalle": true
-   },
-   {
-    "k": "nevado",
-    "toma": 0
    },
    null,
    {
-    "k": "nevado",
-    "toma": 1
+    "k": "barrancas",
+    "toma": 0
    },
    {
-    "k": "nevado",
-    "toma": 0,
-    "giro": -1
+    "k": "orizaba",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -1285,12 +1285,12 @@
    },
    {
     "k": "popo",
-    "toma": 2
+    "toma": 5
    },
    {
     "k": "popo",
-    "toma": 0,
-    "giro": -1
+    "toma": 4,
+    "capa": "aldea"
    }
   ],
   "rotulos": [
@@ -1386,7 +1386,8 @@
   "lugares": [
    {
     "k": "popo",
-    "toma": 1
+    "toma": 4,
+    "capa": "aldea"
    },
    {
     "k": "popo",
@@ -1394,12 +1395,14 @@
    },
    {
     "k": "popo",
-    "toma": 0
+    "toma": 4,
+    "giro": -1,
+    "capa": "aldea"
    },
    {
     "k": "popo",
-    "toma": 1,
-    "giro": -1
+    "toma": 0,
+    "ceniza": 1
    }
   ],
   "rotulos": [
@@ -1499,16 +1502,15 @@
    },
    {
     "k": "orizaba",
-    "toma": 1
-   },
-   {
-    "k": "orizaba",
     "toma": 2
    },
    {
     "k": "orizaba",
-    "toma": 0,
-    "giro": -1
+    "toma": 1
+   },
+   {
+    "k": "orizaba",
+    "toma": 4
    }
   ],
   "rotulos": [
@@ -1604,21 +1606,22 @@
   "lugares": [
    {
     "k": "orizaba",
-    "toma": 1
+    "toma": 2
    },
    {
     "k": "orizaba",
-    "toma": 2
+    "toma": 4
+   },
+   {
+    "k": "orizaba",
+    "toma": 5,
+    "noche": true,
+    "capa": "estrella"
    },
    {
     "k": "orizaba",
     "toma": 0,
     "detalle": true
-   },
-   {
-    "k": "orizaba",
-    "toma": 1,
-    "giro": -1
    }
   ],
   "rotulos": [
@@ -1718,7 +1721,7 @@
    },
    {
     "k": "tequila",
-    "toma": 1
+    "toma": 5
    },
    {
     "k": "tequila",
@@ -1727,8 +1730,7 @@
    },
    {
     "k": "tequila",
-    "toma": 0,
-    "giro": -1
+    "toma": 1
    }
   ],
   "rotulos": [
@@ -1824,20 +1826,21 @@
   "lugares": [
    {
     "k": "tequila",
-    "toma": 1
+    "toma": 4,
+    "capa": "torre_fria"
    },
    {
     "k": "tequila",
-    "toma": 2
+    "toma": 5
+   },
+   {
+    "k": "tequila",
+    "toma": 4,
+    "capa": "torre"
    },
    {
     "k": "tequila",
     "toma": 0
-   },
-   {
-    "k": "tequila",
-    "toma": 1,
-    "giro": -1
    }
   ],
   "rotulos": [
@@ -1937,16 +1940,15 @@
    },
    {
     "k": "barrancas",
+    "toma": 3
+   },
+   {
+    "k": "barrancas",
     "toma": 1
    },
    {
     "k": "barrancas",
     "toma": 2
-   },
-   {
-    "k": "barrancas",
-    "toma": 0,
-    "giro": -1
    }
   ],
   "rotulos": [
@@ -2047,17 +2049,18 @@
    },
    {
     "k": "barrancas",
-    "toma": 2
+    "toma": 1
    },
    {
     "k": "barrancas",
     "toma": 0,
+    "giro": -1,
     "detalle": true
    },
    {
     "k": "barrancas",
-    "toma": 1,
-    "giro": -1
+    "toma": 0,
+    "capa": "mirador"
    }
   ],
   "rotulos": [
@@ -2267,18 +2270,18 @@
    },
    {
     "k": "nevado",
-    "toma": 2
+    "toma": 1
    },
    {
     "k": "nevado",
-    "toma": 3,
-    "giro": -1,
+    "toma": 4,
+    "capa": "tlaloc",
     "detalle": true
    },
    {
     "k": "nevado",
-    "toma": 1,
-    "giro": -1
+    "toma": 5,
+    "capa": "subida"
    }
   ],
   "rotulos": [

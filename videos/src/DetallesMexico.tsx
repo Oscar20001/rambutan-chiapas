@@ -4,6 +4,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { rnd } from './Naturaleza';
 import { NaoVictoria } from './Caballos';
 import { Mar, tierraMat } from './Paisaje';
+import { FloresYVelas, Tlaloc } from './EscenasMexico';
 import type { Sitio } from './Lugares';
 
 // Lo que la voz menciona en "México desde el cielo": teleférico del Cerro de la Silla, agaves de Tequila y el Chepe.
@@ -304,7 +305,8 @@ const vetas = () => {
   tx.repeat.set(5, 2);
   return new THREE.MeshStandardMaterial({ map: tx, bumpMap: tx, bumpScale: 0.6, roughness: 0.85 });
 };
-export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | null; piedra: THREE.Texture }> = ({ s, t, nube, piedra }) => {
+/** `que`: 'tlaloc' pone la olla de Tláloc detrás; 'hoy' cambia los cetros por flores y velas */
+export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | null; piedra: THREE.Texture; que?: 'tlaloc' | 'hoy' }> = ({ s, t, nube, piedra, que }) => {
   const p = useMemo(() => {
     const q = s.punto(0.488, 0.521);
     for (const a of [-0.55, 0, 0.55]) for (const b of [-0.35, 0, 0.35]) q.y = Math.max(q.y, s.altura(q.x + a, q.z + b));
@@ -334,7 +336,9 @@ export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | nul
       <mesh position={[0, 0.028, 0.06]} material={petate} castShadow receiveShadow>
         <boxGeometry args={[1.18, 0.012, 0.62]} />
       </mesh>
-      {Array.from({ length: 13 }, (_, i) => (
+      {que === 'hoy' && <FloresYVelas t={t} />}
+      {que === 'tlaloc' && <Tlaloc position={[0.06, 0.01, -0.36]} alto={0.86} />}
+      {que !== 'hoy' && Array.from({ length: 13 }, (_, i) => (
         <mesh key={i} geometry={cetroGeo} material={madera} position={[(i - 6) * 0.083, 0.04, 0.08 + (rnd(i * 3) - 0.5) * 0.03]} rotation={[0, (rnd(i * 7) - 0.5) * 0.12, 0]} castShadow receiveShadow />
       ))}
       <group position={[-0.36, 0.02, -0.38]}>
@@ -355,8 +359,8 @@ export const Ofrendas: React.FC<{ s: Sitio; t: number; nube: THREE.Texture | nul
             );
           })}
       </group>
-      {Array.from({ length: 16 }, (_, i) => (
-        <mesh key={i} material={pua} position={[0.22 + rnd(i * 3) * 0.3, 0.04, -0.4 + rnd(i * 5) * 0.12]} rotation={[Math.PI / 2, 0, rnd(i * 9) * 3]} castShadow>
+      {que !== 'hoy' && Array.from({ length: 16 }, (_, i) => (
+        <mesh key={i} material={pua} position={[(que ? 0.36 : 0.22) + rnd(i * 3) * 0.3, 0.04, -0.4 + rnd(i * 5) * 0.12]} rotation={[Math.PI / 2, 0, rnd(i * 9) * 3]} castShadow>
           <coneGeometry args={[0.008, 0.11, 8]} />
         </mesh>
       ))}

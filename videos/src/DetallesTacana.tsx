@@ -123,13 +123,13 @@ const brillo = () => {
 let foco: THREE.Texture | null = null;
 
 // luces de pueblos en las faldas (lugares inventados: no señalan casas reales)
-const Pueblos: React.FC<{ s: Sitio; t: number; x: number }> = ({ s, t, x }) => {
+const Pueblos: React.FC<{ s: Sitio; t: number; x: number; popo?: boolean }> = ({ s, t, x, popo }) => {
   foco ??= brillo();
   const luces = useMemo(() => {
     const r: { p: THREE.Vector3; e: number; f: number }[] = [];
-    for (let c = 0; r.length < 900 && c < 400; c++) {
-      const u = 0.2 + rnd(c * 7.3) * 0.62;
-      const v = 0.56 + rnd(c * 3.1 + 5) * 0.32;
+    for (let c = 0; r.length < (popo ? 1500 : 900) && c < 400; c++) {
+      const u = popo ? 0.08 + rnd(c * 7.3) * 0.84 : 0.2 + rnd(c * 7.3) * 0.62;
+      const v = popo ? 0.63 + rnd(c * 3.1 + 5) * 0.27 : 0.56 + rnd(c * 3.1 + 5) * 0.32;
       if (Math.hypot(u - CIMA[0], v - CIMA[1]) < 0.14) continue;
       for (let i = 0; i < 9 + rnd(c * 9) * 16; i++) {
         const q = s.punto(u + (rnd(c * 31 + i * 1.7) - 0.5) * 0.045, v + (rnd(c * 17 + i * 2.3) - 0.5) * 0.035);
@@ -205,5 +205,5 @@ const Rios: React.FC<{ s: Sitio; t: number; x: number }> = ({ s, t, x }) => {
   );
 };
 
-export const DetalleTacana: React.FC<{ capa: CapaTacana; s: Sitio; t: number; x: number; nube: THREE.Texture | null }> = ({ capa, ...p }) =>
+export const DetalleTacana: React.FC<{ capa: CapaTacana; s: Sitio; t: number; x: number; nube: THREE.Texture | null; popo?: boolean }> = ({ capa, ...p }) =>
   capa === 'frontera' ? <Frontera {...p} /> : capa === 'erupcion' ? <Erupcion {...p} /> : capa === 'pueblos' ? <Pueblos {...p} /> : <Rios {...p} />;

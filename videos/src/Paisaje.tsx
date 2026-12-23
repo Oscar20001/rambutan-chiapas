@@ -209,25 +209,36 @@ export const Polvareda: React.FC<{ centro: [number, number, number]; fuerza: num
 
 // ---------- objetos sueltos ----------
 const objetos: Record<string, THREE.Group> = {};
-/** Objeto de public/modelos centrado; su lado más largo mide `largo` metros. */
-export const Objeto: React.FC<{ k: string; largo: number; position: [number, number, number]; rot?: [number, number, number] }> = ({ k, largo, position, rot = [0, 0, 0] }) => {
-  const ok = useCarga(
-    () => !!objetos[k],
-    () =>
-      new GLTFLoader().loadAsync(staticFile(`modelos/${k}.glb`)).then(({ scene }) => {
-        const b = new THREE.Box3().setFromObject(scene);
-        const d = b.getSize(new THREE.Vector3());
-        scene.position.sub(b.getCenter(new THREE.Vector3()));
-        scene.traverse((m) => {
-          if (m instanceof THREE.Mesh) m.castShadow = m.receiveShadow = true;
-        });
-        const g = new THREE.Group();
-        g.add(scene);
-        g.scale.setScalar(1 / Math.max(d.x, d.y, d.z));
-        objetos[k] = g;
-      }),
-  );
-  const o = useMemo(() => (ok ? objetos[k].clone() : null), [ok, k]);
+const objetosEnCamino: Record<string, Promise<void>> = {}; // cada archivo se carga una sola vez aunque se use en muchas copias
+/** Carga un archivo de public/modelos por adelantado: así sus copias salen desde el primer cuadro. */
+export const traeObjeto = (k: string) =>
+  (objetosEnCamino[k] ??= new GLTFLoader().loadAsync(staticFile(`modelos/${k}.glb`)).then(({ scene }) => {
+    const b = new THREE.Box3().setFromObject(scene);
+    const d = b.getSize(new THREE.Vector3());
+    scene.position.sub(b.getCenter(new THREE.Vector3()));
+    scene.traverse((m) => {
+      if (m instanceof THREE.Mesh) m.castShadow = m.receiveShadow = true;
+    });
+    const g = new THREE.Group();
+    g.add(scene);
+    g.scale.setScalar(1 / Math.max(d.x, d.y, d.z));
+    objetos[k] = g;
+  }));
+/** Objeto de public/modelos centrado; su lado más largo mide `largo` metros. `pinta` ajusta sus materiales en cada cuadro. */
+export const Objeto: React.FC<{ k: string; largo: number; position: [number, number, number]; rot?: [number, number, number]; pinta?: (m: THREE.MeshStandardMaterial) => void }> = ({ k, largo, position, rot = [0, 0, 0], pinta }) => {
+  const ok = useCarga(() => !!objetos[k], () => traeObjeto(k));
+  const [o, mats] = useMemo(() => {
+    const o = ok ? objetos[k].clone() : null;
+    const mats = new Map<THREE.Material, THREE.MeshStandardMaterial>();
+    if (o && pinta)
+      o.traverse((m) => {
+        if (!(m instanceof THREE.Mesh)) return;
+        if (!mats.has(m.material)) mats.set(m.material, m.material.clone());
+        m.material = mats.get(m.material)!;
+      });
+    return [o, mats];
+  }, [ok, k]);
+  if (pinta) mats.forEach(pinta);
   return o ? (
     <group position={position} rotation={rot} scale={largo}>
       <primitive object={o} />
