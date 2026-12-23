@@ -14,6 +14,10 @@ dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=d
 SR = 48000
 bed = np.zeros((int((dur + 1) * SR), 2))
 HERE = os.path.dirname(os.path.abspath(__file__))
+# grabaciones de Mixkit: uso libre en videos, pero no se pueden repartir sueltas; por eso no están en el repo. Si faltan se usa la nuestra.
+REAL = os.environ.get('SFX_REAL', '/home/user/sc/mixkit')
+def propio(ruta):
+    return next((f for f in (f'{REAL}/{ruta}', f'{HERE}/sfx/{ruta}') if os.path.exists(f)), None)
 lista = json.load(open(cues))
 if tiempos:
     ini = json.load(open(tiempos))['inicios']
@@ -22,9 +26,10 @@ if tiempos:
         if i % 2 == 0: lista.append(['impact-medium-firm', c + 0.02, -16])
 for cue in lista:
     name, t, g = cue[:3]
+    if ':' in name and not propio(name.replace(':', '/') + '.flac'): continue
     if name.startswith('amb:'):
         # ambiente en loop (earshot) de t a cue[3], con entrada y salida suaves de 1.5 s
-        x, sr = sf.read(f'{HERE}/sfx/amb/{name[4:]}.flac', always_2d=True)
+        x, sr = sf.read(propio(f'amb/{name[4:]}.flac'), always_2d=True)
         if sr != SR: x = soxr.resample(x, sr, SR)
         if x.shape[1] == 1: x = np.repeat(x, 2, 1)
         st, en = int(t * SR), min(len(bed), int(cue[3] * SR))
@@ -36,7 +41,7 @@ for cue in lista:
         continue
     if name.startswith('fx:'):
         # efecto suelto propio (sfx/fx, normalizado a -20 LUFS) que empieza en t
-        x, sr = sf.read(f'{HERE}/sfx/fx/{name[3:]}.flac', always_2d=True)
+        x, sr = sf.read(propio(f'fx/{name[3:]}.flac'), always_2d=True)
         if sr != SR: x = soxr.resample(x, sr, SR)
         if x.shape[1] == 1: x = np.repeat(x, 2, 1)
         st = int(t * SR); n = max(0, min(len(x), len(bed) - st))
