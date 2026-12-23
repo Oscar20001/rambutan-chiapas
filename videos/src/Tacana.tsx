@@ -2303,7 +2303,7 @@ export const EPISODIOS: Episodio[] = [
     orden: [18, 18, 18, 18, 11],
     tomas: [30, 21, 22, 37],
     rotulos: [
-      { l: 0, w: 'pulpa', texto: '🤍 ¿DE QUÉ COLOR LA PULPA?', big: true, color: '#ffd84d' },
+      { l: 0, w: 'pulpa', texto: '🤍 ¿DE QUÉ COLOR ES LA PULPA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
       { l: 1, w: 'tres', texto: '3', big: true, color: '#fff', fila: 2, gigante: true },
       { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
