@@ -2647,9 +2647,9 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         <Gente
           mov="carga"
           compases={3}
-          ciclo={(t - t0) / 1.05}
+          ciclo={((t - t0) * 1.9) / 1.25}
           quienes={Array.from({ length: 9 }, (_, i) => {
-            const d = Math.min(1, (3 + i * 2.3 + rnd(i) * 0.8 + (t - t0) * 1.1) / CAMINO_LARGO);
+            const d = Math.min(1, (7.3 + i * 2.2 + rnd(i) * 0.8 + (t - t0) * 1.9) / CAMINO_LARGO);
             const p = CAMINO.getPointAt(d);
             const g = CAMINO.getTangentAt(d);
             const l = (i % 2 ? 0.5 : -0.5) + (rnd(i * 3) - 0.5) * 0.3;
