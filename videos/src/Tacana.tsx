@@ -2628,7 +2628,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 54 · corto 31
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [32, 30, 41, 32],
+    tomas: [32, 30, 60, 41],
     rotulos: [
       { l: 0, w: 'medir', texto: '🍃 ¿CUÁNTO MIDE SU HOJA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2660,7 +2660,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 56 · corto 33
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [23, 30, 47, 37],
+    tomas: [23, 30, 12, 37],
     rotulos: [
       { l: 0, w: 'sirve', texto: '🌰 ¿PARA QUÉ SIRVE LA SEMILLA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2676,7 +2676,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 57 · corto 34
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [22, 21, 37, 31],
+    tomas: [22, 21, 61, 31],
     rotulos: [
       { l: 0, w: 'mineral', texto: '💪 ¿QUÉ MINERAL DESTACA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2732,7 +2732,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 60 · corto 36
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [42, 32, 41, 28],
+    tomas: [42, 32, 54, 28],
     rotulos: [
       { l: 0, w: 'usa', texto: '🌳 ¿QUÉ MÁS SE USA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2773,7 +2773,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 62 · corto 37
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [26, 21, 31, 35],
+    tomas: [31, 21, 26, 35],
     rotulos: [
       { l: 0, w: 'mínimo', texto: '🚛 ¿PEDIDO MÍNIMO?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2789,7 +2789,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 63 · corto 38
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [30, 21, 36, 39],
+    tomas: [30, 21, 64, 39],
     rotulos: [
       { l: 0, w: 'idioma', texto: '🗣️ ¿EN QUÉ IDIOMA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2852,7 +2852,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 66 · corto 39
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [29, 31, 39, 24],
+    tomas: [39, 31, 29, 24],
     rotulos: [
       { l: 0, w: 'variedades', texto: '¿CUÁNTAS VARIEDADES?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2868,7 +2868,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 67 · corto 40
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [10, 30, 11, 32],
+    tomas: [10, 30, 31, 11],
     rotulos: [
       { l: 0, w: 'cuántas', texto: '🐝 ¿CUÁNTAS VECES MÁS?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -2900,7 +2900,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 69 · corto 42
   {
     orden: [18, 18, 18, 18, 11],
-    tomas: [9, 30, 9, 9],
+    tomas: [62, 30, 63, 62],
     rotulos: [
       { l: 0, w: 'litros', texto: '🌧️ ¿CUÁNTA LLUVIA?', big: true, color: '#ffd84d' },
       { l: 0, w: 'segundos', texto: '⏱️ TIENES 3 SEGUNDOS', fondo: '#9b1c23', fila: 3, giro: 2 },
@@ -3554,8 +3554,9 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   else if (tributo && em?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
   else if (tributo && em?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
   else if (tributo && lt >= 20) {
-    cielo = lt === 20 || lt === 36 || lt === 49 || lt === 50 || lt === 51 ? cieloEntre('noche', 'noche', 0) : lt === 35 ? cieloEntre('dia', 'atardecer', 0.15) : cieloEntre('dia', 'dia', 0);
-    if (lt === 20 || lt === 36 || lt === 49 || lt === 50 || lt === 51) estrellas = 0.9;
+    cielo = lt === 20 || lt === 36 || lt === 49 || lt === 50 || lt === 51 || lt === 64 ? cieloEntre('noche', 'noche', 0) : lt === 35 ? cieloEntre('dia', 'atardecer', 0.15) : cieloEntre('dia', 'dia', 0);
+    if (lt === 62 || lt === 63) cielo = nublar(cielo, 0.6);
+    if (lt === 20 || lt === 36 || lt === 49 || lt === 50 || lt === 51 || lt === 64) estrellas = 0.9;
   } else if (tributo) cielo = em?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));

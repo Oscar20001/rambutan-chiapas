@@ -9,7 +9,7 @@ import { useCarga, Modelo } from './ModelosReales';
 import { rnd } from './Naturaleza';
 import { Polvareda, Vereda } from './Paisaje';
 import { Arbol, hojaGeo, hojaMat } from './Racimo';
-import { Nubes, Pasto, SueloReal } from './Realismo';
+import { Lluvia, Nubes, Pasto, SueloReal } from './Realismo';
 
 // La huerta de rambután: tomas 20 en adelante del mundo "tributo". Cada toma enseña lo que dice la voz:
 // 20 globo de Asia a México · 21 hileras · 22 fruta que se abre · 23 fruta abierta con su semilla · 24 maduración
@@ -70,7 +70,8 @@ const Pin: React.FC<{ p: THREE.Vector3; t: number; o: number; color: string }> =
 };
 /** va de 0 a 1: primero Asia de cerca y luego el viaje por el Pacífico hasta el Soconusco */
 const TAILANDIA = enGlobo(101, 15);
-const Globo: React.FC<{ t: number; va: number; tailandia?: boolean }> = ({ t, va, tailandia = false }) => {
+const MALASIA = enGlobo(102, 4);
+const Globo: React.FC<{ t: number; va: number; tailandia?: boolean; malasia?: boolean }> = ({ t, va, tailandia = false, malasia = false }) => {
   const ok = useCarga(() => !!tierra, traeTierra);
   const viaje = tailandia ? 0 : suave(k01((va - 0.34) / 0.56));
   const lon = tailandia ? 40 + 60 * suave(k01(va / 0.5)) : 106 + 158 * viaje;
@@ -96,7 +97,7 @@ const Globo: React.FC<{ t: number; va: number; tailandia?: boolean }> = ({ t, va
         <mesh geometry={geo}>
           <meshBasicMaterial color="#ffd84d" fog={false} toneMapped={false} />
         </mesh>
-        <Pin p={tailandia ? TAILANDIA : ASIA} t={t} o={k01(va * 9)} color="#ffd84d" />
+        <Pin p={malasia ? MALASIA : tailandia ? TAILANDIA : ASIA} t={t} o={k01(va * 9)} color="#ffd84d" />
         <Pin p={SOCO} t={t} o={k01((viaje - 0.9) * 10)} color="#ff4055" />
         {viaje > 0.01 && viaje < 0.99 && (
           <group position={fruta.clone().multiplyScalar(1.03)} rotation={[t, t * 1.4, 0]}>
@@ -926,6 +927,129 @@ const palomita = (() => {
   return t;
 })();
 
+// ---------- la hoja compuesta con su regla ----------
+const lienzo = (w: number, h: number, pinta: (g: CanvasRenderingContext2D) => void) => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  pinta(c.getContext('2d')!);
+  const x = new THREE.CanvasTexture(c);
+  x.colorSpace = THREE.SRGBColorSpace;
+  x.anisotropy = 8;
+  return x;
+};
+const regla30 = lienzo(1536, 176, (g) => {
+  g.fillStyle = '#e8c98c';
+  g.fillRect(0, 0, 1536, 176);
+  g.fillStyle = '#2a1a10';
+  g.font = 'bold 74px Arial';
+  g.textAlign = 'center';
+  for (let i = 0; i <= 30; i++) {
+    const x = 68 + (i * 1400) / 30;
+    g.fillRect(x - 2.5, 0, 5, i % 10 === 0 ? 78 : i % 5 === 0 ? 58 : 34);
+    if (i % 10 === 0) g.fillText(i === 30 ? '30' : String(i), x, 154);
+  }
+});
+const tallitoMat = new THREE.MeshStandardMaterial({ color: '#6f8a3a', roughness: 0.7 });
+const HojaMedida: React.FC<{ t: number; va: number }> = ({ t, va }) => {
+  const sale = suave(k01(va / 0.25));
+  const largo = 1.15; // = 30 cm de la regla
+  return (
+    <group position={[0, 2.12, 0]}>
+      <group rotation={[Math.sin(t * 0.8) * 0.05, Math.sin(t * 0.6) * 0.06, 0]}>
+        <mesh position={[-0.13, 0.12, 0]} rotation={[0, 0, Math.PI / 2]} material={tallitoMat} castShadow>
+          <cylinderGeometry args={[0.009, 0.014, 0.9, 10]} />
+        </mesh>
+        {[0, 1, 2, 3].flatMap((par) =>
+          [1, -1].map((lado) => (
+            <mesh key={`${par}${lado}`} geometry={hojaGeo} material={hojaMat} castShadow
+              position={[-0.42 + par * 0.235, 0.12, 0.004 * par]}
+              rotation={[0, lado * 0.12, par === 3 ? -Math.PI / 2 + lado * 0.42 : lado > 0 ? -0.72 : -Math.PI + 0.72]} scale={(0.27 + (par === 1 || par === 2 ? 0.03 : 0)) * (0.35 + 0.65 * sale)} />
+          )),
+        )}
+      </group>
+      <mesh position={[0, -0.3, 0.06]} castShadow>
+        <boxGeometry args={[largo * 1.097, 0.145, 0.018]} />
+        <meshStandardMaterial map={regla30} roughness={0.6} />
+      </mesh>
+      {[-1, 1].map((q) => (
+        <mesh key={q} position={[(q * largo) / 2, 0.0, 0.02]}>
+          <boxGeometry args={[0.006, 0.62 * suave(k01((va - 0.2) / 0.2)), 0.004]} />
+          <meshBasicMaterial color="#ffd84d" fog={false} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+};
+// ---------- la ficha del manganeso ----------
+const fichaMn = lienzo(512, 512, (g) => {
+  const d = g.createLinearGradient(0, 0, 512, 512);
+  d.addColorStop(0, '#8a3fb0');
+  d.addColorStop(1, '#4b1c74');
+  g.fillStyle = d;
+  g.fillRect(0, 0, 512, 512);
+  g.strokeStyle = '#ffd84d';
+  g.lineWidth = 16;
+  g.strokeRect(16, 16, 480, 480);
+  g.fillStyle = '#ffffff';
+  g.font = 'bold 72px Arial';
+  g.fillText('25', 48, 104);
+  g.textAlign = 'center';
+  g.font = 'bold 230px Arial';
+  g.fillText('Mn', 256, 334);
+  g.font = 'bold 62px Arial';
+  g.fillStyle = '#ffd84d';
+  g.fillText('MANGANESO', 256, 440);
+});
+const FichaMn: React.FC<{ t: number; va: number }> = ({ t, va }) => {
+  const s = suave(k01((va - 0.04) / 0.16));
+  return (
+    <group position={[0, ALTO + 0.98 + Math.sin(t * 1.6) * 0.02, -0.25]} rotation={[0, (1 - s) * 5 + Math.sin(t * 0.9) * 0.22, 0]} scale={0.001 + s}>
+      <mesh castShadow>
+        <boxGeometry args={[0.7, 0.7, 0.07]} />
+        <meshStandardMaterial map={fichaMn} emissive="#ffffff" emissiveMap={fichaMn} emissiveIntensity={0.35} roughness={0.35} metalness={0.2} />
+      </mesh>
+    </group>
+  );
+};
+// ---------- un metro cuadrado que se llena con la lluvia de un año ----------
+const Aljibe: React.FC<{ t: number; va: number }> = ({ t, va }) => {
+  const h = 0.05 + 2.75 * suave(k01((va - 0.05) / 0.6));
+  return (
+    <group position={[0, 0, 0]}>
+      <mesh position={[0, 0.03, 0]} receiveShadow castShadow>
+        <boxGeometry args={[1.16, 0.06, 1.16]} />
+        <meshStandardMaterial color="#7a5533" roughness={0.9} />
+      </mesh>
+      <mesh position={[0, 0.06 + h / 2, 0]}>
+        <boxGeometry args={[0.98, h, 0.98]} />
+        <meshStandardMaterial color="#3f9fd8" transparent opacity={0.72} roughness={0.08} envMapIntensity={0.9} />
+      </mesh>
+      <mesh position={[0, 0.062 + h + Math.sin(t * 6) * 0.004, 0]}>
+        <boxGeometry args={[0.98, 0.012, 0.98]} />
+        <meshStandardMaterial color="#c9ecff" roughness={0.1} />
+      </mesh>
+      {[[-0.5, -0.5], [0.5, -0.5], [-0.5, 0.5], [0.5, 0.5]].map(([a, b], i) => (
+        <mesh key={i} position={[a, 1.66, b]} castShadow>
+          <boxGeometry args={[0.035, 3.2, 0.035]} />
+          <meshStandardMaterial color="#e8eef2" roughness={0.3} metalness={0.5} />
+        </mesh>
+      ))}
+      {[1, 2, 3].map((m) => (
+        <group key={m} position={[0, 0.06 + m, 0]}>
+          <mesh position={[0, 0, 0.51]}>
+            <boxGeometry args={[1.04, 0.022, 0.012]} />
+            <meshBasicMaterial color="#ffd84d" fog={false} toneMapped={false} />
+          </mesh>
+          <Letrero texto={`${m},000 L`} p={[0.98, 0, 0.55]} e={0.42} fondo="#14507a" />
+        </group>
+      ))}
+      <Letrero texto="1 M × 1 M" p={[0, -0.02, 0.85]} e={0.42} fondo="#3a2a20" />
+    </group>
+  );
+};
+
 export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
   const x = k01((t - t0) / Math.max(0.5, t1 - t0));
   const u = t - t0;
@@ -948,7 +1072,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
         <Nubes t={t} n={6} altura={40} dist={120} ancho={220} opacidad={0.7} tam={1} />
       </group>
     );
-  if (li === 20 || li === 36) return <Globo t={t} va={x} tailandia={li === 36} />;
+  if (li === 20 || li === 36 || li === 64) return <Globo t={t} va={x} tailandia={li !== 20} malasia={li === 64} />;
   const primos = li === 33 || (li >= 44 && li <= 46);
   const filas = li === 21 || li === 26 || li === 32 || li === 35;
   const crece = suave(k01((x - 0.06) / 0.8));
@@ -962,7 +1086,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Nubes t={t} n={6} altura={34} dist={120} ancho={220} opacidad={0.7} tam={1} />
         </>
       ) : (
-        <Campo t={t} filas={filas} racimos={li === 32 ? 40 : li >= 58 ? 0 : 18} />
+        <Campo t={t} filas={filas} racimos={li === 32 ? 40 : li === 58 || li === 59 ? 0 : 18} />
       )}
       {li === 22 && (
         <>
@@ -1113,6 +1237,19 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           })}
         </>
       )}
+      {li === 60 && <HojaMedida t={t} va={x} />}
+      {li === 61 && (
+        <>
+          <Mesa />
+          <FrutaAbierta abre={1} semilla={0} />
+          <Entera p={[-0.62, 0, 0.05]} e={0.19} s={4} />
+          <Entera p={[0.62, 0, 0.0]} e={0.19} s={7} />
+          <FichaMn t={t} va={x} />
+        </>
+      )}
+      {li === 62 && <Arbol tupido position={[0, 0, -4]} escala={0.95} racimos={30} frente />}
+      {li === 63 && <Aljibe t={t} va={x} />}
+      {(li === 62 || li === 63) && <Lluvia t={t} fuerza={1} radio={9} alto={11} n={3200} centro={new THREE.Vector3(0, 0, -6)} />}
       {li === 58 && <Experimento t={t} va={x} />}
       {li === 59 && (
         <group position={[-4.95, 0, -2.9]}>
@@ -1256,5 +1393,10 @@ export const TOMAS_HUERTA: Record<number, [number[], number[], number[], number[
   57: [[-0.7, Y + 1.0, 4.1], [0.3, Y + 0.9, 3.5], [0, Y + 0.85, 0], [0, Y + 0.85, 0]],
   58: [[-0.45, 2.3, 3.7], [0.25, 2.3, 3.2], [0, 2.2, 0], [0, 2.24, 0]],
   59: [[0.75, 2.36, 1.45], [0.35, 2.4, 1.3], [0.04, 2.27, 0.5], [0.04, 2.27, 0.45]],
+  60: [[-0.35, 2.2, 3.7], [0.25, 2.1, 3.25], [0, 1.9, 0], [0, 1.9, 0]],
+  61: [[-0.7, Y + 1.0, 4.0], [0.35, Y + 0.95, 3.4], [0, Y + 0.72, 0], [0, Y + 0.72, 0]],
+  62: [[-1.6, 1.5, 6.5], [1.2, 1.9, 5.2], [0, 2.9, -4], [0, 2.9, -4]],
+  63: [[-1.4, 1.6, 7.2], [0.9, 2.3, 7.8], [0.15, 1.75, 0], [0.15, 1.95, 0]],
+  64: [[0, 0.6, 13.5], [0, 0.3, 11.5], [0, 0.2, 0], [0, 0.2, 0]],
   35: [[3, 11, 22], [-2, 7.5, 12], [0, 2, -16], [0, 3, -26]],
 };
