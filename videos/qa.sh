@@ -30,4 +30,5 @@ for p in 0.02 0.12 0.25 0.38 0.5 0.62 0.75 0.97; do
   i=$((i + 1))
 done
 ffmpeg -loglevel error -y -i "$TMP/f0.jpg" -i "$TMP/f1.jpg" -i "$TMP/f2.jpg" -i "$TMP/f3.jpg" -i "$TMP/f4.jpg" -i "$TMP/f5.jpg" -i "$TMP/f6.jpg" -i "$TMP/f7.jpg" -filter_complex hstack=8 "$H"
+bash "$(dirname "$0")/saltos.sh" "$V"
 echo "hoja: $H"
