@@ -1,7 +1,8 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { Tronco } from './ModelosReales';
-import { Rambutan } from './Anuncio3D';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { Rambutan, piezasFruta } from './Anuncio3D';
 import { conViento, relojViento } from './Realismo';
 
 // Racimo colgando de su ramita con hojas, y árbol de rambután con varios racimos.
@@ -117,6 +118,62 @@ export const Racimo: React.FC<{ n?: number; semilla?: number; pelos?: number; po
   );
 };
 
+// Los racimos de los árboles tupidos: cuatro racimos distintos, cada uno en una sola malla que se repite por toda la copa.
+// Antes cada fruta era una malla aparte (miles por toma): llenaba la memoria y hacía lento el video.
+const VARIANTES = 4;
+let racimosJuntos: THREE.BufferGeometry[] | null = null;
+const traeRacimos = () =>
+  (racimosJuntos ??= Array.from({ length: VARIANTES }, (_, v) => {
+    const semilla = v + 3;
+    const limpia = (g: THREE.BufferGeometry, m?: THREE.Matrix4, color?: string) => {
+      const n = g.clone();
+      for (const k of Object.keys(n.attributes)) if (!['position', 'normal', 'color'].includes(k)) n.deleteAttribute(k);
+      if (color) {
+        const c = new THREE.Color(color);
+        n.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n.attributes.position.count }, () => [c.r, c.g, c.b]).flat(), 3));
+      }
+      return m ? n.applyMatrix4(m) : n;
+    };
+    const tallo = (de: THREE.Vector3, a: THREE.Vector3, r: number) =>
+      limpia(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(de, de.clone().lerp(a, 0.5).add(new THREE.Vector3(0, 0.08, 0)), a), 6, r, 5, false), undefined, '#7a5a3a');
+    const nudo = new THREE.Vector3(0, -0.35, 0);
+    const piezas = [tallo(new THREE.Vector3(0, 1.3, 0), nudo, 0.05)];
+    lugaresRacimo(11, semilla).forEach((p, i) => {
+      const m = new THREE.Matrix4().compose(p.clone(), new THREE.Quaternion().setFromEuler(new THREE.Euler(rnd(i) * 3, rnd(i * 5) * 3, 0)), new THREE.Vector3(0.3, 0.3, 0.3));
+      piezas.push(tallo(nudo, p.clone().add(new THREE.Vector3(0, 0.3, 0)), 0.02));
+      piezas.push(...piezasFruta(semilla * 31 + i, 70).map((g) => limpia(g, m)));
+    });
+    return mergeGeometries(piezas)!;
+  }));
+const racimoMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, metalness: 0.02 });
+const Racimos: React.FC<{ lugares: THREE.Vector3[]; fase: number }> = ({ lugares, fase }) => {
+  const mallas = useMemo(
+    () =>
+      traeRacimos().map((g, v) => {
+        const m = new THREE.InstancedMesh(g, racimoMat, Math.ceil((lugares.length - v) / VARIANTES));
+        m.frustumCulled = false;
+        return m;
+      }),
+    [lugares],
+  );
+  const m4 = new THREE.Matrix4();
+  const q = new THREE.Quaternion();
+  const e = new THREE.Vector3(0.42, 0.42, 0.42);
+  lugares.forEach((p, i) => {
+    const v = relojViento.value * 1.6 + i * 1.7 + fase;
+    q.setFromEuler(new THREE.Euler(Math.sin(v) * 0.06, -Math.atan2(p.z, p.x), Math.cos(v * 0.8) * 0.07));
+    mallas[i % VARIANTES].setMatrixAt(Math.floor(i / VARIANTES), m4.compose(p, q, e));
+  });
+  for (const m of mallas) m.instanceMatrix.needsUpdate = true;
+  return (
+    <>
+      {mallas.map((m, i) => (
+        <primitive key={i} object={m} />
+      ))}
+    </>
+  );
+};
+
 // árbol: tronco, ramas y copa hecha de muchas hojas, con racimos colgando por fuera
 const N_HOJAS = 9000;
 /** centros de la copa tupida: los primeros son los de siempre y los demás tapan los huecos de arriba y del frente */
@@ -185,7 +242,8 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
             </mesh>
           ))}
           <primitive object={copa} />
-          {lugares.map((p, i) => {
+          {tupido && lugares.length > 0 && <Racimos lugares={lugares} fase={position[0]} />}
+          {!tupido && lugares.map((p, i) => {
             if (frente && p.x + p.z < -0.6) return null; // los de atrás los tapa la copa
             const v = relojViento.value * 1.6 + i * 1.7 + position[0];
             return <Racimo key={i} n={11} semilla={i + 3} pelos={70} escala={0.42} position={[p.x, p.y, p.z]} rotation={[Math.sin(v) * 0.06, -Math.atan2(p.z, p.x), Math.cos(v * 0.8) * 0.07]} hojas={false} />;

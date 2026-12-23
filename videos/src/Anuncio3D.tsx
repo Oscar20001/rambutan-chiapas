@@ -78,21 +78,19 @@ const tenida = (g: THREE.BufferGeometry, clave: string, color: string) =>
     }
     return n;
   })());
+const arriba = new THREE.Vector3(0, 1, 0);
+const matrizPelito = (p: THREE.Vector3, i: number, semilla: number) => {
+  const n = p.clone().add(new THREE.Vector3(rnd(i + semilla) - 0.5, rnd(i * 3 + semilla) - 0.5, rnd(i * 7 + semilla) - 0.5).multiplyScalar(0.35)).normalize();
+  const q = new THREE.Quaternion().setFromUnitVectors(arriba, n);
+  const giro = new THREE.Quaternion().setFromAxisAngle(n, rnd(i * 11 + semilla) * Math.PI * 2);
+  const largo = 0.8 + rnd(i * 5 + semilla) * 0.45;
+  return new THREE.Matrix4().compose(p.clone().multiply(new THREE.Vector3(0.98, 1.08, 0.98)), giro.multiply(q), new THREE.Vector3(largo, largo, largo));
+};
 const Pelitos: React.FC<{ semilla: number; mitad?: 'arriba' | 'abajo'; n?: number; color?: string }> = ({ semilla, mitad, n = 620, color }) => {
   const mesh = useMemo(() => {
     const pts = fibo(n).filter((p) => (mitad === 'arriba' ? p.y > 0.02 : mitad === 'abajo' ? p.y < -0.02 : true));
     const m = new THREE.InstancedMesh(color ? tenida(pelitoGeo, 'pelo', color) : pelitoGeo, pelitoMat, pts.length);
-    const q = new THREE.Quaternion();
-    const giro = new THREE.Quaternion();
-    const up = new THREE.Vector3(0, 1, 0);
-    pts.forEach((p, i) => {
-      const n = p.clone().add(new THREE.Vector3(rnd(i + semilla) - 0.5, rnd(i * 3 + semilla) - 0.5, rnd(i * 7 + semilla) - 0.5).multiplyScalar(0.35)).normalize();
-      q.setFromUnitVectors(up, n);
-      giro.setFromAxisAngle(n, rnd(i * 11 + semilla) * Math.PI * 2);
-      const largo = 0.8 + rnd(i * 5 + semilla) * 0.45;
-      const mat = new THREE.Matrix4().compose(p.clone().multiply(new THREE.Vector3(0.98, 1.08, 0.98)), giro.multiply(q), new THREE.Vector3(largo, largo, largo));
-      m.setMatrixAt(i, mat);
-    });
+    pts.forEach((p, i) => m.setMatrixAt(i, matrizPelito(p, i, semilla)));
     return m;
   }, [semilla, mitad, n, color]);
   return <primitive object={mesh} />;
@@ -252,6 +250,9 @@ const useBrillo = () => {
     scene.environmentIntensity = 0.6;
   }, [gl, scene]);
 };
+
+/** las piezas de una fruta cerrada (piel ligera y pelitos) para juntarlas en una sola malla */
+export const piezasFruta = (semilla: number, pelos: number) => [pielBaja, ...fibo(pelos).map((p, i) => pelitoGeo.clone().applyMatrix4(matrizPelito(p, i, semilla)))];
 
 export const Rambutan: React.FC<{
   semilla?: number;
