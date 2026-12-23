@@ -2211,9 +2211,8 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 32 · Secretos del rambután, parte 2: árboles macho y hembra (sáb 26 dic 10:00)
   {
-    orden: [18, 18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
     tomas: [41, 42, 10, 32, 28, 18, 21, 35, 42, 31],
-    vuelo: [null, null, null, null, null, null, null, 'soconusco', null, null, null],
     rotulos: [
       { l: 0, w: 'jamás', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'fruta', texto: '🚫 ÁRBOLES QUE NUNCA DAN FRUTA', fondo: '#9b1c23', fila: 2 },
@@ -2359,9 +2358,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 40 · Secretos del rambután, parte 4
   {
-    orden: [18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
+    orden: [18, 18, 18, 18, 18, 18, 19, 18, 18, 11],
     tomas: [32, 27, 21, 41, 35, 9, 30, 32, 24],
-    vuelo: [null, null, null, null, null, null, 'soconusco', null, null, null],
+    lugares: [null, null, null, null, null, null, { k: 'tacana', toma: 0 }, null, null],
     rotulos: [
       { l: 0, w: 'gigante', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'rojo', texto: '🌳 UN GIGANTE ROJO', fondo: '#9b1c23', fila: 2 },
@@ -2382,9 +2381,8 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 41 · Secretos del rambután, parte 5
   {
-    orden: [18, 15, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [35, 17, 16, 42, 18, 31, 26, 30, 22],
-    vuelo: [null, 'soconusco', null, null, null, null, null, null, null, null],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
+    tomas: [35, 21, 16, 42, 18, 31, 26, 30, 22],
     rotulos: [
       { l: 0, w: 'nombre', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'tuxtla', texto: '📍 UN NOMBRE DE TUXTLA CHICO', fondo: '#133621', fila: 2 },
@@ -2502,9 +2500,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 48 · Secretos del rambután, parte 6
   {
-    orden: [18, 18, 18, 18, 15, 18, 18, 18, 18, 11],
+    orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
     tomas: [22, 34, 30, 23, 21, 37, 43, 31, 9],
-    vuelo: [null, null, null, null, 'soconusco', null, null, null, null, null],
+    vuelo: [null, null, null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'huele', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'conoces', texto: '👃 ¿A QUÉ HUELE?', fondo: '#3a2a20', fila: 2 },
@@ -2554,7 +2552,7 @@ export const EPISODIOS: Episodio[] = [
     vuelo: [null, null, null, null, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'solo', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
-      { l: 0, w: 'primos', texto: '👨‍👩‍👧 SUS PRIMOS FAMOSOS', fondo: '#3a2a20', fila: 2 },
+      { l: 0, w: 'familia', texto: '👨‍👩‍👧 UNA FAMILIA FAMOSA', fondo: '#3a2a20', fila: 2 },
       { l: 1, w: 'sapindáceas', texto: 'FAMILIA SAPINDÁCEAS', big: true, color: '#ffd84d' },
       { l: 1, w: 'jabón', texto: '🧼 EL ÁRBOL DEL JABÓN', fondo: '#3a2a20', fila: 2 },
       { l: 2, w: 'espuma', texto: '🫧 FRUTOS QUE HACEN ESPUMA', big: true, color: '#ffd84d' },
@@ -2574,13 +2572,13 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 51 · Secretos del rambután, parte 9
   {
-    orden: [18, 18, 18, 18, 18, 18, 15, 18, 18, 11],
-    tomas: [35, 31, 21, 31, 37, 41, 32, 26, 30],
-    vuelo: [null, null, null, null, null, null, 'soconusco', null, null, null],
+    orden: [18, 18, 18, 18, 18, 18, 19, 18, 18, 11],
+    tomas: [35, 49, 21, 31, 37, 41, 32, 26, 30],
+    lugares: [null, null, null, null, null, null, { k: 'tacana', toma: 0, giro: -1 }, null, null],
     rotulos: [
-      { l: 0, w: 'soconusco', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
-      { l: 0, w: 'logrado', texto: '📍 TIERRA DE RAMBUTÁN', fondo: '#3a2a20', fila: 2 },
-      { l: 1, w: 'avión', texto: '✈️ DESDE EL AÑO 2000', big: true, color: '#ffd84d' },
+      { l: 0, w: 'rambután', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
+      { l: 0, w: 'logrado', texto: '🌎 YA VIAJÓ POR EL MUNDO', fondo: '#3a2a20', fila: 2 },
+      { l: 1, w: 'volado', texto: '✈️ DESDE EL AÑO 2000', big: true, color: '#ffd84d' },
       { l: 1, w: 'japón', texto: 'JAPÓN · EE. UU. · CANADÁ · GUATEMALA', fondo: '#3a2a20', fila: 2 },
       { l: 2, w: 'único', texto: 'CHIAPAS: EL ÚNICO ESTADO', big: true, color: '#ffd84d' },
       { l: 3, w: 'siete', texto: '2011: ~7,000 TONELADAS', big: true, color: '#ffd84d' },
@@ -2693,9 +2691,9 @@ export const EPISODIOS: Episodio[] = [
   },
   // índice 58 · Secretos del rambután, parte 10
   {
-    orden: [18, 18, 15, 18, 18, 18, 18, 18, 18, 11],
+    orden: [18, 18, 19, 18, 18, 18, 18, 18, 18, 11],
     tomas: [30, 36, 21, 42, 28, 17, 35, 32, 9],
-    vuelo: [null, null, 'soconusco', null, null, null, null, null, null, null],
+    lugares: [null, null, { k: 'tacana', toma: 3 }, null, null, null, null, null, null],
     rotulos: [
       { l: 0, w: 'lugar', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'exigente', texto: '🧐 MUY EXIGENTE', fondo: '#3a2a20', fila: 2 },
@@ -3557,8 +3555,8 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   else if (tributo && em?.capital) cielo = lt === 9 ? cieloEntre('atardecer', 'noche', 0.5) : lt === 0 ? cieloEntre('atardecer', 'noche', 0.7) : lt === 6 || lt === 10 ? cieloEntre('atardecer', 'noche', 0.45) : lt === 5 ? cieloEntre('dia', 'atardecer', 0.7) : lt === 8 ? cieloEntre('amanecer', 'dia', 0.6) : cieloEntre('dia', 'dia', 0);
   else if (tributo && em?.leyenda) cielo = lt === 9 ? cieloEntre('noche', 'noche', 0) : lt <= 1 ? cieloEntre('amanecer', 'dia', lt * 0.4) : lt === 6 || lt === 7 ? cieloEntre('dia', 'atardecer', 0.75) : cieloEntre('dia', 'dia', 0);
   else if (tributo && lt >= 20) {
-    cielo = lt === 20 || lt === 36 ? cieloEntre('noche', 'noche', 0) : lt === 35 ? cieloEntre('dia', 'atardecer', 0.15) : cieloEntre('dia', 'dia', 0);
-    if (lt === 20 || lt === 36) estrellas = 0.9;
+    cielo = lt === 20 || lt === 36 || lt === 49 ? cieloEntre('noche', 'noche', 0) : lt === 35 ? cieloEntre('dia', 'atardecer', 0.15) : cieloEntre('dia', 'dia', 0);
+    if (lt === 20 || lt === 36 || lt === 49) estrellas = 0.9;
   } else if (tributo) cielo = em?.ruta && lt === 8 ? cieloEntre('noche', 'noche', 0) : lt === 8 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 8) * 0.5) : lt === 1 ? cieloEntre('atardecer', 'atardecer', 0) : lt === 0 ? cieloEntre('amanecer', 'dia', k(t0li, t0li + 10) * 0.6) : lt === 6 ? cieloEntre('dia', 'atardecer', 0.3) : cieloEntre('dia', 'dia', 0);
   if (izapa) cielo = li <= 1 || li === 5 ? cieloEntre('dia', 'dia', 0) : li === 7 ? cieloEntre('atardecer', 'noche', k(t0li, t0li + 6) * 0.5) : cieloEntre('amanecer', 'dia', Math.min(1, (li - 2) / 3));
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));

@@ -15,7 +15,7 @@ import { Nubes, Pasto, SueloReal } from './Realismo';
 // 25 tamaño junto a un huevo y una regla · 26 el tráiler llega · 27 altura junto a un edificio · 28 el árbol crece
 // 29 rojo, amarillo y naranja · 30 los pelitos de cerca · 31 montaña de fruta · 32 bajo la copa · 33 los primos · 34 vainilla · 35 la huerta al atardecer
 // 36 globo en Tailandia · 37 fruta lista para comer · 38 fruta verde cortada · 39 madura en el árbol · 40 la semilla sola · 41 árbol sin fruta
-// 42 árbol macho y árbol con fruta · 43 mermelada · 44 lichi · 45 longan · 46 guaya · 47 frutos que hacen jabón · 48 maple
+// 42 árbol macho y árbol con fruta · 43 mermelada · 44 lichi · 45 longan · 46 guaya · 47 frutos que hacen jabón · 48 maple · 49 globo: a dónde ha volado
 type P3 = [number, number, number];
 const k01 = (x: number) => Math.min(1, Math.max(0, x));
 const suave = (x: number) => x * x * (3 - 2 * x);
@@ -102,6 +102,63 @@ const Globo: React.FC<{ t: number; va: number; tailandia?: boolean }> = ({ t, va
         )}
       </group>
       {/* halo de la atmósfera */}
+      <mesh scale={1.045}>
+        <sphereGeometry args={[R, 64, 48]} />
+        <meshBasicMaterial color="#6fb4ff" transparent opacity={0.16} side={THREE.BackSide} fog={false} depthWrite={false} blending={THREE.AdditiveBlending} />
+      </mesh>
+    </group>
+  ) : null;
+};
+
+// a dónde ha volado el rambután de Chiapas: [lon, lat, momento en que sale, momento en que llega, alto del arco]
+const DESTINOS = ([[139.7, 35.7, 0.22, 0.5, 0.3], [-98, 39, 0.54, 0.66, 0.12], [-79.4, 46, 0.7, 0.8, 0.14], [-90.4, 14.7, 0.86, 0.9, 0.02]] as const).map(([lon, lat, sale, llega, alto]) => {
+  const fin = enGlobo(lon, lat);
+  const [a, b] = [SOCO.clone().normalize(), fin.clone().normalize()];
+  const w = a.angleTo(b);
+  const curva = new THREE.CatmullRomCurve3(
+    Array.from({ length: 41 }, (_, i) => {
+      const u = i / 40;
+      return a.clone().multiplyScalar(Math.sin((1 - u) * w) / Math.sin(w)).add(b.clone().multiplyScalar(Math.sin(u * w) / Math.sin(w))).normalize().multiplyScalar(R * (1.01 + alto * Math.sin(Math.PI * u)));
+    }),
+  );
+  return { fin, sale, llega, curva, geo: new THREE.TubeGeometry(curva, 120, 0.02, 8, false) };
+});
+/** globo que sale del Soconusco hacia Japón, Estados Unidos, Canadá y Guatemala */
+const GloboExporta: React.FC<{ t: number; va: number }> = ({ t, va }) => {
+  const ok = useCarga(() => !!tierra, traeTierra);
+  const lon = -92 - 70 * suave(k01((va - 0.12) / 0.26)) + 68 * suave(k01((va - 0.48) / 0.2));
+  const lat = 24 + 6 * k01(va);
+  const cara = enGlobo(lon, 0);
+  return ok ? (
+    <group rotation={[(lat * Math.PI) / 180, 0, 0]}>
+      <group rotation={[0, -Math.atan2(cara.x, cara.z), 0]}>
+        <mesh>
+          <sphereGeometry args={[R, 128, 80]} />
+          <meshStandardMaterial map={tierra} emissive="#ffffff" emissiveMap={tierra} emissiveIntensity={0.6} roughness={0.75} fog={false} envMapIntensity={0.3} />
+        </mesh>
+        <mesh rotation={[0, t * 0.012, 0]}>
+          <sphereGeometry args={[R * 1.008, 96, 64]} />
+          <meshStandardMaterial map={nubesT} transparent opacity={0.45} depthWrite={false} fog={false} roughness={1} blending={THREE.AdditiveBlending} />
+        </mesh>
+        <Pin p={SOCO} t={t} o={1} color="#ff4055" />
+        {DESTINOS.map((d, i) => {
+          const u = suave(k01((va - d.sale) / (d.llega - d.sale)));
+          d.geo.setDrawRange(0, Math.floor(120 * u) * 8 * 6);
+          return (
+            <group key={i}>
+              <mesh geometry={d.geo}>
+                <meshBasicMaterial color="#ffd84d" fog={false} toneMapped={false} />
+              </mesh>
+              <Pin p={d.fin} t={t} o={k01((u - 0.92) * 12)} color="#ffd84d" />
+              {u > 0.01 && u < 0.99 && (
+                <group position={d.curva.getPointAt(u)} rotation={[t, t * 1.4, 0]}>
+                  <Rambutan semilla={4} pelos={260} escala={0.16} />
+                </group>
+              )}
+            </group>
+          );
+        })}
+      </group>
       <mesh scale={1.045}>
         <sphereGeometry args={[R, 64, 48]} />
         <meshBasicMaterial color="#6fb4ff" transparent opacity={0.16} side={THREE.BackSide} fog={false} depthWrite={false} blending={THREE.AdditiveBlending} />
@@ -437,6 +494,7 @@ const MAPLES = [[0, -12, 1.5], [-9, -20, 1.4], [9.5, -19, 1.5], [-17, -27, 1.6],
 export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, li, t0, t1 }) => {
   const x = k01((t - t0) / Math.max(0.5, t1 - t0));
   const u = t - t0;
+  if (li === 49) return <GloboExporta t={t} va={x} />;
   if (li === 20 || li === 36) return <Globo t={t} va={x} tailandia={li === 36} />;
   const primos = li === 33 || (li >= 44 && li <= 46);
   const filas = li === 21 || li === 26 || li === 32 || li === 35;
@@ -686,6 +744,7 @@ export const TOMAS_HUERTA: Record<number, [number[], number[], number[], number[
   32: [[-1.4, 0.9, 6], [-2.6, 1.2, 4.4], [-5.2, 3.6, 0.6], [-5.4, 4.6, 0.2]],
   33: [[-0.7, Y + 1.1, 3.8], [0.5, Y + 1.0, 3.6], [0.02, Y + 0.12, 0.05], [0.08, Y + 0.12, 0.05]],
   34: [[0.9, Y + 0.9, 2.4], [0.2, Y + 0.8, 2.15], [0.05, Y + 0.22, 0.05], [0.05, Y + 0.22, 0.05]],
+  49: [[0, 0.6, 13.5], [0, 0.3, 11.5], [0, 0.2, 0], [0, 0.2, 0]],
   36: [[0, 0.6, 13.5], [0, 0.3, 11.5], [0, 0.2, 0], [0, 0.2, 0]],
   37: [[-0.7, Y + 1.1, 3.1], [0.5, Y + 1.0, 2.8], [0, Y + 0.22, 0], [0, Y + 0.22, 0]],
   38: [[0.7, Y + 0.8, 2.1], [-0.4, Y + 0.65, 1.9], [0, Y + 0.18, 0], [0, Y + 0.18, 0]],
