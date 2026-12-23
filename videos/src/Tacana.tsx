@@ -3789,6 +3789,8 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       ) : (
         <FondoCielo c={cielo} t={t} w={w} h={h} sol={[0.25, 0.55]} bokeh={0} estrellas={estrellas} />
       )}
+      {/* con la tarjeta final ya opaca, la escena 3D de atrás no se ve: no se dibuja (ahorra unos minutos por video) */}
+      {!(ep && t > s[13] + 0.6) && (
       <ThreeCanvas width={w} height={h} style={{ position: 'absolute', inset: 0, transform: `scale(${zoomPunch})` }} gl={{ alpha: true, antialias: true }} shadows="soft">
         <Estudio />
         <CamaraSerie pos={pos} mira={mira} fov={fovE} w={w} h={h} tipo={tipo} />
@@ -3893,6 +3895,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
           </group>
         )}
       </ThreeCanvas>
+      )}
       {destello > 0 && <div style={{ position: 'absolute', inset: 0, background: '#ffd2a0', opacity: destello * 0.75, mixBlendMode: 'screen' }} />}
       {flashT > 0 && <div style={{ position: 'absolute', inset: 0, background: '#fff6e6', opacity: flashT * 0.7, mixBlendMode: 'screen' }} />}
       {oscuroT > 0 && <div style={{ position: 'absolute', inset: 0, background: '#05060a', opacity: oscuroT * 0.85 }} />}
@@ -3987,7 +3990,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       <Regla valor={`${metros.toLocaleString('en-US')} M`} sub="SOBRE EL NIVEL DEL MAR" o={esc === 6 ? k(s[6], s[6] + 0.4) : 0} u={u} top={tituloTop - 10 * u} />
 
       <Subtitulos t={t} palabras={palabras} hasta={s[13]} top={subTop} size={(hor ? 62 : 74) * u} />
-      <CierreSerie t={t} desde={s[13]} velo={ep ? 0.95 : 0.86} fondo="radial-gradient(circle at 50% 40%, #4a1a0c, #0a0503 75%)" />
+      <CierreSerie t={t} desde={s[13]} velo={ep ? 1 : 0.86} fondo="radial-gradient(circle at 50% 40%, #4a1a0c, #0a0503 75%)" />
       {ep && <BotonesFinal t={t} desde={W('continuará', 0, tCard - 4) - 0.3} u={u} w={w} h={h} hor={hor} />}
       <div style={{ position: 'absolute', bottom: 0, height: 0, fontFamily: TEXTO }} />
     </AbsoluteFill>
