@@ -13,6 +13,7 @@ import { Colmenas, Floracion } from './Abejas';
 import { Taller } from './Taller';
 import { Vivero } from './Vivero';
 import { HuertaReal, TOMAS_HUERTA } from './HuertaReal';
+import { Armero, Atuendo, DiscoPlumas, EstandarteMaya, Guardia } from './EquipoMaya';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
 // el cacao amontonado, los cacaxtles (armazones de carga) listos, la bandera mexica en la loma,
@@ -1611,7 +1612,7 @@ const Capital: React.FC<{ t: number; li: number; t0: number; t1: number; iximche
           <Bandera t={t} position={[0, 1.6, 0]} alza={1} tex={borgonaTex} penacho={false} />
           <Bandera t={t + 1} position={[2.2, 1.75, 0.3]} alza={Math.max(0.02, k(t0 + 1, t0 + 3))} />
           {[[3.5, 1.5, 0.3], [4.6, 0.6, -0.4], [1.2, 2.2, 0.8]].map(([x, z, g], i) => (
-            <Chimalli key={i} position={[x, 0.12, z]} giro={g} />
+            <Guardia key={i} v={i} position={[x, 0, z]} giro={g} />
           ))}
         </group>
       )}
@@ -1767,7 +1768,17 @@ const Lago: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ t, 
       {(li === 2 || li === 9) && <Bandera t={t} position={[X + 4.5, 1.6, Z + 46.5]} alza={li === 2 ? Math.max(0.02, k(t0 + 1, t0 + 3)) : 1} tex={borgonaTex} penacho={false} />}
       {li === 5 && <Bandera t={t} position={[X + 2.5, 2.4, Z + 19]} alza={Math.max(0.02, k(t0 + 0.6, t0 + 2.4))} tex={borgonaTex} penacho={false} />}
       {/* la pelea en la orilla: escudos de la isla y flechas que cruzan el agua */}
-      {(li === 3 || li === 5) && [[-1.7, 0.3, 0.4], [1.5, -0.6, 2], [0.7, 1.3, -0.8], [-3, -1.2, 1.1]].map(([x, z, g], i) => <Chimalli key={i} position={[X + x, 0.42, Z + 21.6 + z]} giro={g} />)}
+      {(li === 3 || li === 5) && [[-2.9, 0.1, -0.35], [-1.5, 0.7, -0.15], [1.4, 0.7, 0.15], [2.8, 0.1, 0.35], [4.2, -0.8, 0.5], [-4.3, -0.8, -0.5]].map(([x, z, g], i) => <Guardia key={i} v={i} position={[X + x, 0.24, Z + 21.4 + z]} giro={g} />)}
+      {/* estandartes y discos de plumas de los tz'utujiles, de pie junto al templo y en la orilla */}
+      {li !== 2 && li !== 4 && li !== 9 && ([[-3.7, 19.2, 0.12], [3.7, 19.2, -0.12]] as number[][]).map(([x, z, g], i) => <EstandarteMaya key={`e${i}`} t={t} v={i ? 1 : 0} position={[X + x, 0.55, Z + z]} giro={g} />)}
+      {(li === 3 || li === 5 || li === 0) && ([[-6, 18, 0.3], [6, 18, -0.3]] as number[][]).map(([x, z, g], i) => <DiscoPlumas key={`d${i}`} t={t + i} v={i ? 2 : 0} position={[X + x, 0.4, Z + z]} giro={g} />)}
+      {(li === 7 || li === 8) && (
+        <group position={[X + 27, 0, Z + 53]} rotation={[0, -0.69, 0]}>
+          {[-3.1, 3.1].map((x, i) => <EstandarteMaya key={x} t={t + i} v={i ? 1 : 0} position={[x, 0, 8.5]} />)}
+          {[-4.7, 4.7].map((x, i) => <DiscoPlumas key={x} t={t + i} v={i ? 2 : 1} position={[x, 0, 7]} />)}
+          <Armero t={t} position={[-1.2, 0, 11.5]} giro={0.15} />
+        </group>
+      )}
       {li === 3 &&
         Array.from({ length: 14 }, (_, i) => {
           const s = 1.2 + i * 0.42;
@@ -1872,9 +1883,10 @@ const elipse = (r: number, y: number, grueso: number) => (
   </mesh>
 );
 /** armadura de algodón acolchado (ichcahuipilli) en su soporte de palos, con su lanza larga */
-const Armadura: React.FC<{ position: [number, number, number]; giro?: number; caida?: number }> = ({ position, giro = 0, caida = 0 }) => (
+const Armadura: React.FC<{ t: number; v: 0 | 1 | 2; position: [number, number, number]; giro?: number; caida?: number }> = ({ t, v, position, giro = 0, caida = 0 }) => (
   <group position={position} rotation={[0, giro, 0]}>
     <group rotation={[-caida * 1.45, 0, 0]} position={[0, 0, caida * 0.2]}>
+      <Atuendo t={t} v={v} capa={v !== 2} />
       <mesh position={[0, 0.74, 0]} material={maderaMat} castShadow>
         <cylinderGeometry args={[0.03, 0.045, 1.48, 8]} />
       </mesh>
@@ -1997,9 +2009,12 @@ const Pipiles: React.FC<{ t: number; li: number; t0: number; t1: number }> = ({ 
         const pz = Z - 12 + Math.floor(i / 3) * 1.6;
         const y = 4.8 - Math.hypot(px - (X - 12), pz - (Z - 16)) * 0.08;
         return (
-          <Armadura key={i} position={[px + baja * 8, Math.max(0, y * (1 - baja)), pz + baja * 9]} giro={0.5} caida={li === 5 ? k(t0 + 0.8 + i * 0.25, t0 + 1.6 + i * 0.25) : li > 5 && li !== 8 ? 1 : 0} />
+          <Armadura key={i} position={[px + baja * 8, Math.max(0, y * (1 - baja)), pz + baja * 9]} giro={0.5} caida={li === 5 ? 0.13 * k(t0 + 0.8 + i * 0.25, t0 + 1.6 + i * 0.25) : 0} t={t + i} v={(i % 3) as 0 | 1 | 2} />
         );
       })}
+      {/* sus estandartes y discos de plumas, clavados en el cerro y al pie */}
+      {((li === 3 ? [[-19, -14.6, 3.6, 0.6], [-14.6, -15.6, 5.6, 0.6]] : [[-15.5, -8.6, 2.9, 0.5], [-11.5, -8.2, 3.0, 0.5]]) as number[][]).map(([x, z, y, g], i) => <EstandarteMaya key={`e${i}`} t={t} v={i ? 1 : 0} position={[X + x, y, Z + z]} giro={g} />)}
+      {li !== 3 && ([[-9.5, -1.6, 0.6], [-3.6, -4.4, 0.4]] as number[][]).map(([x, z, g], i) => <DiscoPlumas key={`d${i}`} t={t + i} v={i ? 2 : 0} position={[X + x, 0, Z + z]} giro={g} />)}
       {/* la retirada fingida: herraduras que se alejan y regresan */}
       {(li === 4 || li === 1) &&
         Array.from({ length: 36 }, (_, i) => (
@@ -2527,7 +2542,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
               <Humo t={t + 3} position={[ZONAS.batalla.x + 4, 0, ZONAS.batalla.z - 16]} n={12} />
               <Pasto n={7000} radio={12} alto={0.25} centro={[ZONAS.batalla.x, 0, ZONAS.batalla.z - 4]} hueco={0} />
               {[[0, 0, 0.4], [-1.6, -2.5, 1.8], [1.4, -4.2, -0.7], [-0.6, -6.5, 2.6]].map(([x, z, g], i) => (
-                <Chimalli key={i} position={[ZONAS.batalla.x + x, 0.12, ZONAS.batalla.z + z]} giro={g} />
+                <Guardia key={i} v={i} position={[ZONAS.batalla.x + x, 0, ZONAS.batalla.z + z]} giro={g} />
               ))}
               {Array.from({ length: 9 }, (_, i) => (
                 <mesh key={i} position={[ZONAS.batalla.x + (rnd(i * 3) - 0.5) * 4, 0.04, ZONAS.batalla.z - 1 - i * 0.8]} rotation={[Math.PI / 2, 0, rnd(i * 7) * 3]} material={maderaMat} castShadow>

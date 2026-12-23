@@ -51,3 +51,9 @@ Descargados de Objaverse (copia pública de Sketchfab). CC BY permite uso comerc
 - a36067.glb: "Euptilotis neoxenus", MooreLab, CC BY 4.0, https://sketchfab.com/3d-models/none-a360670b31d4446cab42db6455c29611
 
 Usados en los videos: 9af8e4 = dintel24.glb, a1ac49 = dintel25.glb, adaae2 = pakal.glb, 05b95c = cruz.glb, 91c61c = jaguar.glb, b55517 = quetzal.glb
+
+- macana.glb (49c9a8): "Macuahuitl", patovg9, CC BY 4.0, https://sketchfab.com/3d-models/none-49c9a80a51ad417cb7ba2b6a2d06b9c9
+- cuchillo.glb (90c2d6): "Obsidian knife Maya", emelyarules, CC BY 4.0, https://sketchfab.com/3d-models/none-90c2d687db2e406b9a0d4ccea1b502ed
+- hacha.glb (ce612a): "Primitive stone axe", Yahor Yurkavets, CC BY 4.0, https://sketchfab.com/3d-models/none-ce612acd03664358a5841316e35e0db7
+- f85c9b.glb: "Aztec Maquahuitl Stone Sword", DopamineWarlock, CC BY 4.0, https://sketchfab.com/3d-models/none-f85c9b130cb94ca9be19214b1806ff16
+- efa48d.glb: "Jaguar Warrior Mask", Nicolás Sazo, CC BY 4.0, https://sketchfab.com/3d-models/none-efa48df1182d47ab9ebf7eafa571f536

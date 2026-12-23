@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
+import { DiscoPlumas, EscudoMaya, EstandarteMaya } from './EquipoMaya';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { staticFile } from 'remotion';
 import { Casa } from './Antiguos';
@@ -204,6 +205,7 @@ const estelaMat = new THREE.MeshBasicMaterial({ map: estela, transparent: true, 
 export const Flota: React.FC<{ t: number; position: [number, number, number]; metros: number; n?: number }> = ({ t, position, metros, n = 300 }) => {
   const [cascos, aguas] = useMemo(() => [new THREE.InstancedMesh(canoaGeo, canoaMat, n), new THREE.InstancedMesh(estelaGeo, estelaMat, n)], [n]);
   const o = new THREE.Object3D();
+  const abanderadas: { p: [number, number, number]; r: [number, number, number]; i: number }[] = [];
   for (let i = 0; i < n; i++) {
     const fila = i % 12;
     const col = Math.floor(i / 12);
@@ -217,6 +219,8 @@ export const Flota: React.FC<{ t: number; position: [number, number, number]; me
     o.rotation.set(Math.sin(t * 1.3 + i * 1.7) * 0.05, o.rotation.y, Math.sin(t * 1.9 + i) * 0.018);
     o.updateMatrix();
     cascos.setMatrixAt(i, o.matrix);
+    // una de cada cinco canoas de adelante lleva estandarte o disco de plumas
+    if (i % 5 === 3 && i < 110) abanderadas.push({ p: o.position.toArray(), r: [o.rotation.x, o.rotation.y, o.rotation.z], i });
   }
   for (const m of [cascos, aguas]) {
     m.instanceMatrix.needsUpdate = true;
@@ -228,6 +232,12 @@ export const Flota: React.FC<{ t: number; position: [number, number, number]; me
     <group position={position}>
       <primitive object={cascos} />
       <primitive object={aguas} />
+      {abanderadas.map(({ p, r, i }) => (
+        <group key={i} position={p} rotation={r}>
+          {i % 2 ? <EstandarteMaya t={t + i} v={i % 4 === 1 ? 1 : 0} position={[-1.1, 0.1, 0]} giro={0.5} escala={0.6} /> : <DiscoPlumas t={t + i} v={(i % 3) as 0 | 1 | 2} position={[-1.1, 0.1, 0]} giro={0.5} escala={0.6} />}
+          <EscudoMaya v={(i % 3) as 0 | 1 | 2} position={[0.5, 0.42, 0.42]} rotation={[-0.2, 0, 0]} escala={0.7} />
+        </group>
+      ))}
     </group>
   );
 };

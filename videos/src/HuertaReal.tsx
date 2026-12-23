@@ -595,7 +595,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <group position={[0.05, ALTO, 0]}>
             <mesh position={[0, 0.2, 0]} castShadow>
               <cylinderGeometry args={[0.165, 0.165, 0.36, 48]} />
-              <meshPhysicalMaterial color="#d8874a" roughness={0.12} clearcoat={1} emissive="#7a2a10" emissiveIntensity={0.35} />
+              <meshPhysicalMaterial color="#b8482a" roughness={0.12} clearcoat={1} emissive="#7a2a10" emissiveIntensity={0.35} />
             </mesh>
             <mesh position={[0, 0.215, 0]}>
               <cylinderGeometry args={[0.18, 0.18, 0.43, 48, 1, true]} />
@@ -684,7 +684,7 @@ export const TOMAS_HUERTA: Record<number, [number[], number[], number[], number[
   30: [[0.9, 2.2, 2.6], [-0.4, 2.1, 1.9], [0, 2.1, 0], [0, 2.05, 0]],
   31: [[2.4, 1.1, 5.6], [-1.6, 1.9, 6.2], [0, 0.85, 0], [0, 1.0, 0]],
   32: [[-1.4, 0.9, 6], [-2.6, 1.2, 4.4], [-5.2, 3.6, 0.6], [-5.4, 4.6, 0.2]],
-  33: [[-0.8, Y + 1.3, 4.6], [0.6, Y + 1.15, 4.3], [0.02, Y + 0.12, 0.05], [0.08, Y + 0.12, 0.05]],
+  33: [[-0.7, Y + 1.1, 3.8], [0.5, Y + 1.0, 3.6], [0.02, Y + 0.12, 0.05], [0.08, Y + 0.12, 0.05]],
   34: [[0.9, Y + 0.9, 2.4], [0.2, Y + 0.8, 2.15], [0.05, Y + 0.22, 0.05], [0.05, Y + 0.22, 0.05]],
   36: [[0, 0.6, 13.5], [0, 0.3, 11.5], [0, 0.2, 0], [0, 0.2, 0]],
   37: [[-0.7, Y + 1.1, 3.1], [0.5, Y + 1.0, 2.8], [0, Y + 0.22, 0], [0, Y + 0.22, 0]],
