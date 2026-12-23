@@ -19,7 +19,7 @@ MAPA = {
     'cortoTacana23': [('cortas', 1, 'corte', -11), ('cosecha', 1, 'hojas', -15)],
     'cortoTacana24': [('agua', 1, 'gota', -10)],
     'cortoTacana25': [('cientifico', 1, 'pagina', -13), ('nephelium', 1, 'pagina', -14)],
-    'cortoTacana26': [('arbol', 1, 'hojas', -15)],
+    'cortoTacana26': [('arbol', 1, 'hojas', -23)],
     'cortoTacana27': [('corta', 1, 'corte', -12), ('roja', 1, 'hojas', -15)],
     'cortoTacana28': [('comes', 1, 'mordida', -13), ('pulpa', 1, 'rebana', -14)],
     'cortoTacana29': [('corta', 1, 'corte', -11)],
