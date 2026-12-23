@@ -119,15 +119,19 @@ export const Racimo: React.FC<{ n?: number; semilla?: number; pelos?: number; po
 
 // árbol: tronco, ramas y copa hecha de muchas hojas, con racimos colgando por fuera
 const N_HOJAS = 9000;
-export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: number; escala?: number; frente?: boolean }> = ({ position = [0, 0, 0], racimos = 7, escala = 1, frente = false }) => {
+/** centros de la copa tupida: los primeros son los de siempre y los demás tapan los huecos de arriba y del frente */
+const TUPIDA: [number, number, number][] = [[0, 4.6, 0], [-1.6, 4.0, 0.4], [1.6, 4.1, -0.3], [0.3, 5.5, -0.4], [-0.6, 4.3, 1.4], [0.9, 4.0, 1.2], [0.2, 4.2, -1.5], [-0.9, 5.1, 0.2], [0.15, 4.9, 1.05], [-1.35, 4.7, 0.8], [1.35, 4.75, 0.7], [0.8, 5.1, 0.3]];
+const sombraCopa = new THREE.MeshStandardMaterial({ color: '#1d3313', roughness: 1, envMapIntensity: 0.4 });
+export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: number; escala?: number; frente?: boolean; tupido?: boolean }> = ({ position = [0, 0, 0], racimos = 7, escala = 1, frente = false, tupido = false }) => {
   const copa = useMemo(() => {
-    const m = new THREE.InstancedMesh(hojaGeo, hojaMat, N_HOJAS);
-    const centros = [new THREE.Vector3(0, 4.6, 0), new THREE.Vector3(-1.6, 4.0, 0.4), new THREE.Vector3(1.6, 4.1, -0.3), new THREE.Vector3(0.3, 5.6, -0.4), new THREE.Vector3(-0.6, 4.3, 1.4), new THREE.Vector3(0.9, 4.0, 1.2)];
+    const total = tupido ? 15000 : N_HOJAS;
+    const m = new THREE.InstancedMesh(hojaGeo, hojaMat, total);
+    const centros = tupido ? TUPIDA.map((c) => new THREE.Vector3(...c)) : [new THREE.Vector3(0, 4.6, 0), new THREE.Vector3(-1.6, 4.0, 0.4), new THREE.Vector3(1.6, 4.1, -0.3), new THREE.Vector3(0.3, 5.6, -0.4), new THREE.Vector3(-0.6, 4.3, 1.4), new THREE.Vector3(0.9, 4.0, 1.2)];
     const mat = new THREE.Matrix4();
     const q = new THREE.Quaternion();
     const q2 = new THREE.Quaternion();
     const up = new THREE.Vector3(0, 1, 0);
-    for (let i = 0; i < N_HOJAS; i++) {
+    for (let i = 0; i < total; i++) {
       const c = centros[i % centros.length];
       const d = new THREE.Vector3(rnd(i) - 0.5, rnd(i * 2) - 0.5, rnd(i * 3) - 0.5).normalize();
       // más hojas en la orilla de la copa, algunas adentro
@@ -144,16 +148,23 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
       m.setColorAt(i, new THREE.Color().setHSL(0.26 + rnd(i * 9) * 0.06, 0.45 + rnd(i * 11) * 0.15, 0.13 + rnd(i * 10) * 0.14 + (p.y - 4) * 0.02));
     }
     return m;
-  }, []);
+  }, [tupido]);
   const lugares = useMemo(
     () =>
       Array.from({ length: racimos }, (_, i) => {
+        if (tupido) {
+          // en espiral por toda la copa, no en una sola fila
+          const b = i * 2.39996 + 0.4;
+          const y = 2.75 + 2.5 * ((i + 0.5) / racimos) + (rnd(i * 11) - 0.5) * 0.35;
+          const d = (y < 4.1 ? 2.95 : 2.95 * Math.sqrt(Math.max(0.12, 1 - Math.pow((y - 4.1) / 2.35, 2)))) + rnd(i * 13) * 0.25;
+          return new THREE.Vector3(Math.cos(b) * d, y, Math.sin(b) * d * 0.92);
+        }
         const a = (i / racimos) * Math.PI * 2 + 0.4;
         // por fuera de la copa, colgando: que se vean rojos desde lejos
         const r = 2.55 + rnd(i * 13) * 0.45;
         return new THREE.Vector3(Math.cos(a) * r, 3.0 + rnd(i * 11) * 1.4, Math.sin(a) * r * 0.9);
       }),
-    [racimos],
+    [racimos, tupido],
   );
   return (
     <group position={position} scale={escala}>
@@ -168,6 +179,11 @@ export const Arbol: React.FC<{ position?: [number, number, number]; racimos?: nu
       ))}
       <group position={[0, 2.6, 0]} rotation={[Math.sin(relojViento.value * 0.7 + position[0]) * 0.012, 0, Math.sin(relojViento.value * 0.9 + position[2]) * 0.018]}>
         <group position={[0, -2.6, 0]}>
+          {tupido && TUPIDA.map((c, i) => (
+            <mesh key={i} position={c} material={sombraCopa}>
+              <icosahedronGeometry args={[0.55, 2]} />
+            </mesh>
+          ))}
           <primitive object={copa} />
           {lugares.map((p, i) => {
             if (frente && p.x + p.z < -0.6) return null; // los de atrás los tapa la copa

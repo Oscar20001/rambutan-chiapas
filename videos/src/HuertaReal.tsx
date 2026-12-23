@@ -181,10 +181,10 @@ const hojaOtono = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 
 const troncoMat = new THREE.MeshStandardMaterial({ color: '#6b5440', roughness: 1 });
 const rojoMat = new THREE.MeshStandardMaterial({ color: '#c9202e', roughness: 0.6 });
 const CENTROS = [[0, 4.6, 0], [-1.6, 4.0, 0.4], [1.6, 4.1, -0.3], [0.3, 5.6, -0.4], [-0.6, 4.3, 1.4], [0.9, 4.0, 1.2], [0.2, 4.2, -1.5]];
-/** árboles de fondo: 700 hojas grandes, tronco y racimos rojos por fuera; todo en tres mallas instanciadas */
+/** árboles de fondo: 1300 hojas grandes, tronco y racimos rojos por fuera; todo en tres mallas instanciadas */
 const Lejanos: React.FC<{ puntos: number[][]; fruta: boolean; otono?: boolean }> = ({ puntos, fruta, otono = false }) => {
   const [h, tr, f] = useMemo(() => {
-    const H = 700;
+    const H = 1300;
     const F = 60;
     const hojas = new THREE.InstancedMesh(hojaLejos, otono ? hojaOtono : hojaMat, puntos.length * H);
     const troncos = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.16, 0.3, 4, 9), troncoMat, puntos.length);
@@ -205,7 +205,7 @@ const Lejanos: React.FC<{ puntos: number[][]; fruta: boolean; otono?: boolean }>
         const r = 0.7 + Math.pow(rnd(s * 4.7), 0.3) * 1.05;
         o.position.set(x + (q[0] + d.x * r) * e, (q[1] + d.y * r) * e, z + (q[2] + d.z * r) * e);
         o.quaternion.setFromUnitVectors(up, d.clone().add(new THREE.Vector3(0, -0.6 - rnd(s * 5) * 0.4, 0)).normalize());
-        o.scale.setScalar((0.42 + rnd(s * 8) * 0.24) * e);
+        o.scale.setScalar((0.29 + rnd(s * 8) * 0.15) * e);
         o.updateMatrix();
         hojas.setMatrixAt(i + a * H, o.matrix);
         hojas.setColorAt(i + a * H, otono ? c.setHSL(0.02 + rnd(s * 9) * 0.09, 0.85, 0.36 + rnd(s * 10) * 0.2) : c.setHSL(0.26 + rnd(s * 9) * 0.06, 0.42 + rnd(s * 11) * 0.15, 0.13 + rnd(s * 10) * 0.13 + (q[1] + d.y * r - 4) * 0.02));
@@ -214,7 +214,7 @@ const Lejanos: React.FC<{ puntos: number[][]; fruta: boolean; otono?: boolean }>
         const g = Math.floor(i / 6);
         const an = (g / 10) * 6.28 + a;
         const r = 2.45 + rnd(g * 13 + a) * 0.4;
-        o.position.set(x + (Math.cos(an) * r + (rnd(i * 3 + a) - 0.5) * 0.4) * e, (3 + rnd(g * 7 + a) * 1.5 - (i % 6) * 0.11) * e, z + (Math.sin(an) * r + (rnd(i * 5 + a) - 0.5) * 0.4) * e);
+        o.position.set(x + (Math.cos(an) * r + (rnd(i * 3 + a) - 0.5) * 0.4) * e, (3 + rnd(g * 7 + a) * 2 - (i % 6) * 0.11) * e, z + (Math.sin(an) * r + (rnd(i * 5 + a) - 0.5) * 0.4) * e);
         o.rotation.set(i, i * 2, 0);
         o.scale.setScalar(fruta ? e * (0.85 + rnd(i) * 0.4) : 0);
         o.updateMatrix();
@@ -245,16 +245,57 @@ const hileras = (cerca: boolean) => {
 };
 const FILAS = hileras(true);
 const FONDO = Array.from({ length: 15 }, (_, i) => [-42 + i * 6 + rnd(i) * 2, -20 - rnd(i * 3) * 9, 1 + rnd(i * 5) * 0.25]);
+// ---------- la sierra al fondo ----------
+const sierraGeo = (() => {
+  const g = new THREE.PlaneGeometry(520, 120, 260, 60);
+  g.rotateX(-Math.PI / 2);
+  const p = g.attributes.position;
+  const ruido = (x: number, z: number) => {
+    let h = 0;
+    for (const [f, a] of [[0.021, 1], [0.047, 0.5], [0.11, 0.22], [0.23, 0.1]]) h += (1 - Math.abs(Math.sin(x * f + Math.cos(z * f * 1.3) * 1.7 + f * 90) * Math.cos(z * f * 0.9 + Math.sin(x * f * 0.8) * 1.4))) * a;
+    return h / 1.82;
+  };
+  const alto = new Float32Array(p.count);
+  for (let i = 0; i < p.count; i++) {
+    const [x, z] = [p.getX(i), p.getZ(i)];
+    const orilla = suave(k01((60 - Math.abs(z)) / 34)); // las dos orillas bajan hasta el suelo
+    const cono = 40 * Math.pow(Math.max(0, 1 - Math.hypot(x - 26, z + 14) / 74), 1.5);
+    const h = orilla * (4 + 17 * Math.pow(ruido(x, z), 2.2) + cono * (0.86 + 0.14 * ruido(x * 3, z * 3)));
+    p.setY(i, h - 1.2);
+    alto[i] = h;
+  }
+  g.computeVertexNormals();
+  // luz del sol y bruma de la distancia pintadas en el color, para que se vea igual en todas las tomas
+  const n = g.attributes.normal;
+  const col = new Float32Array(p.count * 3);
+  const c = new THREE.Color();
+  const lejos = new THREE.Color('#6f9ab8');
+  const sol = new THREE.Vector3(-0.55, 0.6, 0.6).normalize();
+  for (let i = 0; i < p.count; i++) {
+    const luz = Math.max(0, n.getX(i) * sol.x + n.getY(i) * sol.y + n.getZ(i) * sol.z);
+    const [x, z] = [p.getX(i), p.getZ(i)];
+    c.setHSL(0.3 - alto[i] * 0.0018, 0.5, (0.015 + 0.15 * luz * luz) * (0.7 + 0.6 * ruido(x * 4, z * 4))).lerp(lejos, 0.1 + 0.12 * k01(alto[i] / 42));
+    c.toArray(col, i * 3);
+  }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  return g;
+})();
+const Sierra: React.FC = () => (
+  <mesh geometry={sierraGeo} position={[0, 0, -165]}>
+    <meshBasicMaterial vertexColors fog={false} />
+  </mesh>
+);
 const Campo: React.FC<{ t: number; filas?: boolean }> = ({ t, filas = false }) => (
   <group>
     <SueloReal radio={220} rep={60} color="#c8c0a0" />
+    <Sierra />
     <Pasto n={13000} radio={17} alto={0.26} centro={[0, 0, 0]} hueco={0} />
     {filas ? (
       <>
         <Vereda position={[0, 0.02, -34]} ancho={4.2} largo={96} color="#cdb086" />
         <Lejanos puntos={FILAS} fruta />
         {[[-5.4, 1], [5.4, 1], [-5.4, -7.2], [5.4, -7.2]].map(([x, z], i) => (
-          <Arbol key={i} position={[x, 0, z]} escala={0.95} racimos={16} />
+          <Arbol tupido key={i} position={[x, 0, z]} escala={0.95} racimos={16} />
         ))}
       </>
     ) : (
@@ -561,13 +602,13 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
       )}
       {li === 27 && (
         <>
-          <Arbol position={[-4.6, 0, -16]} escala={2.3} racimos={26} frente />
+          <Arbol tupido position={[-4.6, 0, -16]} escala={2.3} racimos={26} frente />
           <Edificio p={[5.6, 0, -18]} />
         </>
       )}
       {li === 28 && (
         <>
-          <Arbol position={[0, 0, -4]} escala={0.07 + 0.95 * crece} racimos={crece > 0.86 ? 18 : 0} frente />
+          <Arbol tupido position={[0, 0, -4]} escala={0.07 + 0.95 * crece} racimos={crece > 0.86 ? 18 : 0} frente />
           {[[-2.6, -1], [2.7, -2.4], [-3.4, -5], [3.6, -6.5]].map(([a, b], i) => (
             <Modelo key={i} tipo={['helechoA', 'arbustoA', 'helechoC', 'arbustoB'][i]} position={[a, 0, b]} escala={1.3} giro={i} />
           ))}
@@ -640,11 +681,11 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Entera p={[-0.72, 0, -0.34]} e={0.18} s={18} />
         </>
       )}
-      {li === 41 && <Arbol position={[0, 0, -4]} escala={1.05} racimos={0} />}
+      {li === 41 && <Arbol tupido position={[0, 0, -4]} escala={1.05} racimos={0} />}
       {li === 42 && (
         <>
-          <Arbol position={[-2.9, 0, -6]} escala={0.8} racimos={0} />
-          <Arbol position={[2.9, 0, -6]} escala={0.8} racimos={26} frente />
+          <Arbol tupido position={[-2.9, 0, -6]} escala={0.8} racimos={0} />
+          <Arbol tupido position={[2.9, 0, -6]} escala={0.8} racimos={26} frente />
         </>
       )}
       {li === 43 && (
