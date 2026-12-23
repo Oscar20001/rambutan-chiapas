@@ -2679,7 +2679,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
         {enRambutan && li === 10 && <Floracion t={t} florecer={0.45 + 0.55 * k(t0, t0 + 2.5)} />}
         {enRambutan && li === 11 && <Colmenas t={t} />}
         {enRambutan && li >= 16 && <Vivero t={t} modo={li === 16 ? 'semilla' : li === 17 ? 'fila' : 'injerto'} avance={k(t0 + 0.6, Math.max(t0 + 2.5, t1 - 0.8))} />}
-        {enRambutan && li >= 12 && li < 16 && <Taller t={t} telas={li >= 14} verde={li === 15 ? k(t1 - 2.2, t1 - 0.6) : 0} />}
+        {enRambutan && li >= 12 && li < 16 && <Taller t={t} telas={li >= 14} amarilla={li === 15} verde={li === 15 ? k(t1 - 2.2, t1 - 0.6) : 0} />}
         {/* en flor todavía no hay fruta */}
         <Arbol position={[4.5, 0, 0.5]} escala={0.7} racimos={ruta || leyenda ? 7 : li === 10 && enRambutan ? 0 : 22} frente />
       </group>

@@ -117,7 +117,7 @@ const Tela: React.FC<{ color: string; brillo: string; position: [number, number,
   );
 };
 
-export const Taller: React.FC<{ t: number; telas?: boolean; verde?: number }> = ({ t, telas = false, verde = 0 }) => (
+export const Taller: React.FC<{ t: number; telas?: boolean; amarilla?: boolean; verde?: number }> = ({ t, telas = false, amarilla = true, verde = 0 }) => (
   <group position={[4.9, 0, 3.0]}>
     <mesh position={[0, 0.88, 0]} material={maderaMat} castShadow receiveShadow>
       <boxGeometry args={[1.5, 0.06, 0.75]} />
@@ -156,9 +156,9 @@ export const Taller: React.FC<{ t: number; telas?: boolean; verde?: number }> = 
       )}
       {telas && (
         <>
-          <Tela color="#0b0a0c" brillo="#8a86a0" position={[-0.22, 0, 0.385]} semilla={1} />
+          <Tela color="#0b0a0c" brillo="#8a86a0" position={[amarilla ? -0.22 : 0, 0, 0.385]} semilla={1} />
           {/* primero amarilla de cúrcuma; los brotes tiernos la vuelven verde */}
-          <Tela color={`#${new THREE.Color('#d9a010').lerp(new THREE.Color('#2f7a34'), verde).getHexString()}`} brillo="#c9f0a0" position={[0.22, 0, 0.385]} semilla={4} />
+          {amarilla && <Tela color={`#${new THREE.Color('#d9a010').lerp(new THREE.Color('#2f7a34'), verde).getHexString()}`} brillo="#c9f0a0" position={[0.22, 0, 0.385]} semilla={4} />}
         </>
       )}
     </group>
