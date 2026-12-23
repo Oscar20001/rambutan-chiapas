@@ -3377,7 +3377,6 @@ export const EPISODIOS: Episodio[] = [
       { l: 1, w: 'dos', texto: '2', big: true, color: '#fff', fila: 2, gigante: true },
       { l: 1, w: 'uno', texto: '1', big: true, color: '#ffb070', fila: 2, gigante: true },
       { l: 2, w: 'cuatro', texto: '¡MÁS DE 4,000 METROS!', big: true, color: '#ffd84d' },
-      { l: 3, w: 'rambután', texto: 'TIERRA DE RAMBUTÁN', fondo: '#133621' },
       { l: 3, w: 'comentarios', texto: '¿LE ATINASTE? 👇', color: '#ffd84d', big: true, fila: 2 },
       { l: 4, w: 'rambután', texto: '🔴 NUESTRO RAMBUTÁN', big: true, color: '#ffd84d' },
     ],
