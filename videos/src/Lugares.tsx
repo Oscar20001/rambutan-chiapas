@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import * as THREE from 'three';
+import { CapaTacana, DetalleTacana } from './DetallesTacana';
 import { continueRender, delayRender, staticFile } from 'remotion';
 import { rnd } from './Naturaleza';
 import { CiudadPalenque, CiudadYaxchilan, MASCARA, MascaraJade } from './Palenque';
@@ -338,7 +339,7 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
   );
 };
 
-export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null; detalle?: boolean; gala?: boolean }> = ({ gala, t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave, detalle = false }) => {
+export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null; detalle?: boolean; gala?: boolean; capa?: CapaTacana }> = ({ capa, gala, t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave, detalle = false }) => {
   const s = sitio(lugar);
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
@@ -364,6 +365,7 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {lugar === 'palenque' && piedra && mascara && <MascaraJade t={t} piedra={piedra} />}
       {lugar === 'chichon' && vapor > 0 && <Ceniza t={t * 0.6} desde={s.punto(0.482, 0.495).add(new THREE.Vector3(0, 0.05, 0))} o={vapor * 0.22} />}
       {lugar === 'chichon' && <Ceniza t={t} desde={s.punto(0.482, 0.495)} o={ceniza} />}
+      {capa && lugar === 'tacana' && <DetalleTacana capa={capa} s={s} t={t} x={avance} nube={nubeTex} />}
       {detalle && lugar === 'silla' && <Teleferico s={s} t={t} x={avance} />}
       {detalle && lugar === 'tequila' && <Agaves s={s} />}
       {detalle && lugar === 'barrancas' && <Chepe s={s} x={avance} />}
@@ -402,7 +404,7 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; pieza?: Pieza; quetzal?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number]; detalle?: boolean; gala?: boolean };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; pieza?: Pieza; quetzal?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number]; detalle?: boolean; gala?: boolean; capa?: CapaTacana };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);
@@ -457,5 +459,5 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
   // norte arriba: la cámara mira al sur, con San Pedro a la derecha y Tolimán y Atitlán al centro
   atitlan: [[0.45, 0.6, -0.4, 2.5, 7, -17], [0.5, 0.6, 0, -6, 3, -7]],
-  tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7]],
+  tacana: [[0.5, 0.47, -1.4, -4, 4, 13.5], [0.5, 0.47, -0.3, 3, 2.4, 5], [0.5, 0.47, -1.6, 9, 1.5, 9], [0.48, 0.72, 0, -1, 3.4, 7], [0.49, 0.46, -0.1, -5.6, 1.7, -3.4], [0.5, 0.66, -0.4, 2, 5.6, 9.5], [0.5, 0.6, -0.4, -2.5, 6, 12]],
 };
