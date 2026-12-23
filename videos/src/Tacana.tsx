@@ -2805,7 +2805,7 @@ export const EPISODIOS: Episodio[] = [
   // índice 64 · Secretos del rambután, parte 12 (las abejas nativas)
   {
     orden: [18, 18, 18, 18, 18, 18, 18, 18, 18, 11],
-    tomas: [10, 10, 10, 10, 31, 11, 21, 11, 32],
+    tomas: [10, 59, 10, 58, 31, 11, 21, 11, 32],
     rotulos: [
       { l: 0, w: 'rambután', texto: 'SECRETOS DEL RAMBUTÁN', big: true, color: '#ffd84d' },
       { l: 0, w: 'aliada', texto: '🐝 SU ALIADA DIMINUTA', fondo: '#3a2a20', fila: 2 },

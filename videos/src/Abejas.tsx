@@ -119,3 +119,55 @@ export const Colmenas: React.FC<{ t: number }> = ({ t }) => (
     <Colmena t={t + 1.7} position={[4.45, 0, 2.0]} giro={0.15} abejas={5} />
   </>
 );
+
+// bolsita de tela de gasa que tapa una panícula: se ve la flor adentro, y ningún insecto entra
+const bolsaGeo = new THREE.LatheGeometry(
+  [[0.012, -0.02], [0.03, 0.0], [0.09, 0.07], [0.15, 0.2], [0.16, 0.34], [0.13, 0.48], [0.06, 0.57], [0.0, 0.59]].map(([x, y]) => new THREE.Vector2(x, y)), 28);
+const gasaTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#6a6a6a';
+  g.fillRect(0, 0, 64, 64);
+  g.fillStyle = '#ffffff';
+  for (let i = 0; i < 64; i += 8) {
+    g.fillRect(i, 0, 3, 64);
+    g.fillRect(0, i, 64, 3);
+  }
+  const x = new THREE.CanvasTexture(c);
+  x.wrapS = x.wrapT = THREE.RepeatWrapping;
+  x.repeat.set(9, 7);
+  return x;
+})();
+const bolsaMat = new THREE.MeshStandardMaterial({ color: '#fffdf4', alphaMap: gasaTex, transparent: true, opacity: 0.72, roughness: 0.9, side: THREE.DoubleSide, depthWrite: false });
+const cordelMat = new THREE.MeshStandardMaterial({ color: '#c0392b', roughness: 0.8 });
+
+// el experimento: de un lado las flores tapadas (las abejas llegan y no pueden entrar), del otro las flores libres
+export const Experimento: React.FC<{ t: number; va: number }> = ({ t, va }) => {
+  const baja = Math.min(1, va / 0.3);
+  const cae = (1 - baja) * (1 - baja) * 0.9;
+  return (
+    <>
+      <group position={[-5.42, 0, -2.9]}>
+        <RamaFlorida t={t} florecer={1} />
+        {BROTES.map((b, i) => (
+          <group key={i} position={[b.p[0], b.p[1] + cae, b.p[2]]} rotation={[0, 0, b.r[2] * 0.6]} scale={(b.e / 0.34) * 1.05}>
+            <mesh geometry={bolsaGeo} material={bolsaMat} />
+            <mesh position={[0, 0.0, 0]} rotation={[Math.PI / 2, 0, 0]} material={cordelMat}>
+              <torusGeometry args={[0.032, 0.009, 8, 20]} />
+            </mesh>
+          </group>
+        ))}
+        {[0, 1].map((i) => {
+          const a = t * 0.9 + i * 3.1;
+          const p = V(4.95 + Math.cos(a) * 0.42, 2.3 + Math.sin(t * 2.3 + i) * 0.07, 3.0 + Math.abs(Math.sin(a)) * 0.35);
+          return <Abeja key={i} position={p} mira={V(4.95, 2.3, 2.95)} t={t + i} escala={0.15} oscura />;
+        })}
+      </group>
+      <group position={[-4.42, 0, -2.9]}>
+        <RamaFlorida t={t + 1.3} florecer={1} />
+        <RondaFlores t={t} n={8} />
+      </group>
+    </>
+  );
+};

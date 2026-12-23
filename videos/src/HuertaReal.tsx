@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { staticFile } from 'remotion';
+import { Experimento, Floracion } from './Abejas';
 import { Rambutan, pelitoGeo, pelitoMat, pielBaja } from './Anuncio3D';
 import { CamionReal } from './Camion3D';
 import { useCarga, Modelo } from './ModelosReales';
@@ -301,7 +302,7 @@ const Campo: React.FC<{ t: number; filas?: boolean; racimos?: number }> = ({ t, 
         ))}
       </>
     ) : (
-      <Lejanos puntos={FONDO} fruta />
+      <Lejanos puntos={FONDO} fruta={racimos > 0} />
     )}
     <Nubes t={t} n={6} altura={34} dist={120} ancho={220} opacidad={0.7} tam={1} />
   </group>
@@ -961,7 +962,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Nubes t={t} n={6} altura={34} dist={120} ancho={220} opacidad={0.7} tam={1} />
         </>
       ) : (
-        <Campo t={t} filas={filas} racimos={li === 32 ? 40 : 18} />
+        <Campo t={t} filas={filas} racimos={li === 32 ? 40 : li >= 58 ? 0 : 18} />
       )}
       {li === 22 && (
         <>
@@ -1112,6 +1113,12 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           })}
         </>
       )}
+      {li === 58 && <Experimento t={t} va={x} />}
+      {li === 59 && (
+        <group position={[-4.95, 0, -2.9]}>
+          <Floracion t={t} florecer={1} />
+        </group>
+      )}
       {li === 57 && (
         <>
           <Mesa />
@@ -1247,5 +1254,7 @@ export const TOMAS_HUERTA: Record<number, [number[], number[], number[], number[
   55: [[-0.6, Y + 2.6, 5.2], [0.3, Y + 2.5, 4.7], [0, Y + 0.25, 0], [0, Y + 0.2, 0]],
   56: [[-5, 17, 32], [4, 33, 24], [0, 4, -24], [0, 1, -44]],
   57: [[-0.7, Y + 1.0, 4.1], [0.3, Y + 0.9, 3.5], [0, Y + 0.85, 0], [0, Y + 0.85, 0]],
+  58: [[-0.45, 2.3, 3.7], [0.25, 2.3, 3.2], [0, 2.2, 0], [0, 2.24, 0]],
+  59: [[0.75, 2.36, 1.45], [0.35, 2.4, 1.3], [0.04, 2.27, 0.5], [0.04, 2.27, 0.45]],
   35: [[3, 11, 22], [-2, 7.5, 12], [0, 2, -16], [0, 3, -26]],
 };
