@@ -24,6 +24,8 @@ MAPA = {
     'cortoTacana28': [('comes', 1, 'mordida', -13), ('pulpa', 1, 'rebana', -14)],
     'cortoTacana29': [('corta', 1, 'corte', -11)],
     'cortoTacana30': [('mil', 1, 'caen', -21)],
+    'cortoTacana56': [('trono', 1, 'tambor', -14), ('crece', 1, 'hojas', -15)],
+    'cortoTacana58': [('erupcion', 1, 'tierra', -15), ('crece', 1, 'hojas', -15)],
 }
 PICO = {'mordida': .22, 'corte': .06, 'cerillo': .03, 'tierra': .05, 'cascara': .11, 'rebana': .30, 'tela': .32, 'manta': .24}
 norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalpha())
