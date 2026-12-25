@@ -285,7 +285,6 @@ const CasaPlana: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?
     <Malla m={cal(color)} g={una(`plana${w}${h}`, () => junta([caja(w, h, 6, 0, h / 2, -3), caja(w, 0.46, 0.3, 0, h + 0.23, -0.15), caja(w, 0.75, 0.3, 0, h + 0.375, -5.85), caja(0.3, 0.75, 6, -w / 2 + 0.15, h + 0.375, -3), caja(0.3, 0.75, 6, w / 2 - 0.15, h + 0.375, -3), caja(w + 0.24, 0.16, 0.5, 0, h - 0.05, -0.05)]))} />
     <Malla m={monolito('#c8b896')} g={una(`planaM${w}`, () => junta([-0.28, 0.28].flatMap((k, i) => [caja(0.18, i ? 1.5 : 2.4, 0.14, k * w - 0.62, i ? 1.75 : 1.2, 0.04), caja(0.18, i ? 1.5 : 2.4, 0.14, k * w + 0.62, i ? 1.75 : 1.2, 0.04), caja(1.6, 0.22, 0.18, k * w, i ? 2.55 : 2.5, 0.05)])))} />
     <Malla m={madera('#6b4a30')} g={una(`planaP${w}`, () => junta([caja(1.08, 2.4, 0.08, -0.28 * w, 1.2, 0.02), caja(1.08, 1.5, 0.08, 0.28 * w, 1.75, 0.02)]))} />
-    <Malla m={madera('#5a3d26')} g={una(`gargola${w}${h}`, () => junta([-0.4, 0, 0.4].map((k) => new THREE.CylinderGeometry(0.07, 0.07, 0.7, 8).rotateX(Math.PI / 2 - 0.15).translate(k * w, h + 0.1, 0.3))))} />
   </group>
 );
 /** pieza del fuerte (Poly Haven); la cara de afuera mira a −x del modelo */
@@ -305,23 +304,23 @@ const Cruz: React.FC<{ p: P3; e?: number }> = ({ p, e = 1 }) => (
   </group>
 );
 /** tronco cortado de palo de tinte: corteza gris y corazón rojo */
-const Troza: React.FC<{ p: P3; r?: P3; l?: number; d?: number }> = ({ p, r = [0, 0, 0], l = 0.5, d = 0.09 }) => (
+const Troza: React.FC<{ p: P3; r?: P3; l?: number; d?: number; palido?: boolean }> = ({ p, r = [0, 0, 0], l = 0.5, d = 0.09, palido }) => (
   <group position={p} rotation={r}>
     <Malla m={madera('#a08e7a')} g={una(`troza${l}${d}`, () => { const g = new THREE.CylinderGeometry(d, d * 1.05, l, 22, 6, true).rotateZ(Math.PI / 2); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const n = Math.atan2(a.getZ(i), a.getY(i)); const f = 1 + 0.09 * Math.sin(n * 5) + 0.04 * Math.sin(n * 11); a.setY(i, a.getY(i) * f); a.setZ(i, a.getZ(i) * f); } g.computeVertexNormals(); return g; })} />
-    {[-1, 1].map((s) => <mesh key={s} position={[(s * l) / 2, 0, 0]} rotation={[0, (s * Math.PI) / 2, 0]} material={corazon()} castShadow receiveShadow><circleGeometry args={[d * 1.04, 26]} /></mesh>)}
+    {[-1, 1].map((s) => <mesh key={s} position={[(s * l) / 2, 0, 0]} rotation={[0, (s * Math.PI) / 2, 0]} material={palido ? liso('#cdb48c', 0.9) : corazon()} castShadow receiveShadow><circleGeometry args={[d * 1.04, 26]} /></mesh>)}
   </group>
 );
 const corazon = () => (corazonM.m ??= new THREE.MeshStandardMaterial({ roughness: 0.75, map: tex('corazon', 256, 256, (g) => { g.fillStyle = '#d8b98c'; g.fillRect(0, 0, 256, 256); const q = g.createRadialGradient(128, 128, 4, 128, 128, 104); q.addColorStop(0, '#5a1512'); q.addColorStop(0.9, '#a83a20'); q.addColorStop(1, '#c89866'); g.fillStyle = q; g.beginPath(); g.arc(128, 128, 104, 0, TAU); g.fill(); for (let i = 1; i < 17; i++) { g.strokeStyle = `rgba(50,10,5,${0.14 + 0.16 * rnd(i)})`; g.lineWidth = 1.5; g.beginPath(); g.arc(128 + rnd(i) * 3, 128, i * 6.4, 0, TAU); g.stroke(); } }) }));
 const corazonM: { m?: THREE.MeshStandardMaterial } = {};
 /** vasija de vidrio con agua; k = qué tanto se pintó */
 const Vasija: React.FC<{ p: P3; t: number; k: number; e?: number; morado?: number }> = ({ p, t, k, e = 1, morado = 0 }) => {
-  const c = new THREE.Color('#bfe0e4').lerp(new THREE.Color('#b3121c'), Math.min(1, k * 1.15)).lerp(new THREE.Color('#5a1670'), morado);
+  const c = new THREE.Color('#8fc4d2').lerp(new THREE.Color('#8a0410'), Math.min(1, k * 1.15)).lerp(new THREE.Color('#38084e'), morado);
   return (
     <group position={p} scale={e}>
-      <mesh geometry={una('agV', () => new THREE.CylinderGeometry(0.262, 0.215, 0.34, 48).translate(0, 0.2, 0))}><meshPhysicalMaterial color={c} transparent opacity={0.36 + 0.5 * Math.min(1, k)} roughness={0.05} envMapIntensity={1} /></mesh>
+      <mesh geometry={una('agV', () => new THREE.CylinderGeometry(0.262, 0.215, 0.34, 48).translate(0, 0.2, 0))}><meshPhysicalMaterial color={c} transparent opacity={0.55 + 0.39 * Math.min(1, k)} roughness={0.08} envMapIntensity={1 - 0.75 * Math.min(1, k)} /></mesh>
       <mesh renderOrder={3} geometry={una('vidrio', () => new THREE.LatheGeometry([[0, 0], [0.22, 0], [0.235, 0.03], [0.285, 0.42], [0.3, 0.52], [0.29, 0.525], [0.272, 0.42], [0.222, 0.035], [0, 0.03]].map(([a, b]) => new THREE.Vector2(a, b)), 56))}><meshPhysicalMaterial color="#e8f6f6" transparent opacity={0.2} roughness={0.03} clearcoat={1} envMapIntensity={1.6} side={THREE.DoubleSide} depthWrite={false} /></mesh>
       {k < 0.96 && k > 0.02 && Array.from({ length: 22 }, (_, i) => { const f = (t * 0.13 + i / 22) % 1; const a = i * 2.4 + t * 0.35; const r = 0.05 + 0.15 * f; return <sprite key={i} position={[Math.cos(a) * r, 0.36 - f * 0.3, Math.sin(a) * r]} scale={0.1 + f * 0.17}><spriteMaterial map={velo()} color="#c0101c" transparent opacity={0.75 * Math.sin(Math.PI * f) * Math.min(1, k * 4)} depthWrite={false} /></sprite>; })}
-      {[0, 1, 2, 3].map((i) => <Troza key={i} p={[Math.cos(i * 1.7) * 0.08, 0.35 + 0.008 * Math.sin(t * 2 + i), Math.sin(i * 1.7) * 0.09]} r={[0, i * 0.9, 0.1]} l={0.16} d={0.03} />)}
+      {[0, 1, 2, 3].map((i) => <Troza key={i} p={[Math.cos(i * 1.7) * 0.08, 0.35 + 0.008 * Math.sin(t * 2 + i), Math.sin(i * 1.7) * 0.09]} r={[0, i * 0.9, 0.1]} l={0.16} d={0.03} palido={k <= 0} />)}
     </group>
   );
 };
@@ -359,8 +358,8 @@ const Huatulco: React.FC<T> = ({ t, u, li, x }) => {
           {li === 402 && (
             <>
               {[0, 1, 2].map((i) => { const f = ((u * 0.55 + i * 2.5) % 7.5) - 3.75; return <Uno key={i} mov="pirataC" ciclo={(u * 0.55) / ANDA + i * 0.3} p={[f, cubierta(1.6, 8), 8.5]} giro={Math.PI / 2} tono={i} />; })}
-              <Lingotes p={[2.75, 4.69, 9.5]} n={[4, 5, 3]} e={1.35} giro={0.3} />
-              <Lingotes p={[1.0, 4.69, 9.6]} n={[4, 4, 3]} e={1.35} giro={-0.2} />
+              <Lingotes p={[2.95, 4.69, 9.2]} n={[4, 5, 3]} e={1.35} giro={0.3} />
+              <Lingotes p={[0.6, 4.69, 9.1]} n={[4, 4, 3]} e={1.35} giro={-0.2} />
               <Cofre p={[1.85, 4.69, 10.0]} giro={0.25} abre={1} lleno="plata" e={1.1} />
             </>
           )}
@@ -529,7 +528,7 @@ const Asalto: React.FC<T> = ({ t, u, li, x }) => {
   if (li === 423 || li === 424)
     return (
       <>
-        <SueloReal radio={120} rep={46} color="#a89a78" />
+        <Terreno />
         <CasaPlana p={[0, 0, 0]} w={8} h={4.2} />
         {/* las azoteas miran al mar: la cámara está arriba, detrás de los defensores (423) o en la calle (424) */}
         <CasaPlana p={[-9.4, 0, 0.6]} w={7} h={3.6} color="#d8c090" /><CasaPlana p={[9.6, 0, -0.4]} w={7} h={4.8} color="#cfd2c4" />
@@ -542,7 +541,7 @@ const Asalto: React.FC<T> = ({ t, u, li, x }) => {
           </>
         ) : (
           <>
-            {[[-2.6, 0], [-0.5, 1], [1.9, 2], [3.3, 3]].map(([a, i]) => <Defensor key={i} p={[a, 4.2, -0.95]} giro={0.12 * (i - 1.5)} t={t} i={i} />)}
+            {[[-2.6, 0], [-0.5, 1], [1.9, 2], [3.3, 3]].map(([a, i]) => <Defensor key={i} p={[a, 4.5, -0.75]} giro={0.12 * (i - 1.5)} t={t} i={i} />)}
             <Defensor p={[-8.4, 3.6, -0.35]} giro={0.4} t={t} i={5} />
             {Array.from({ length: 9 }, (_, i) => <Uno key={i} mov={i % 4 === 1 ? 'pirataM' : 'pirataA'} ciclo={i % 4 === 1 ? 0.2 : t / 1.6 + rnd(i)} p={[(i % 5) * 1.7 - 3.5 + (rnd(i) - 0.5) * 0.6, 0, 2.2 + Math.floor(i / 5) * 1.7 + rnd(i * 3) * 0.4]} giro={Math.PI + (rnd(i * 7) - 0.5) * 0.5} tono={i} />)}
           </>
@@ -574,10 +573,10 @@ const Asalto: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Playa t={t} orilla={-3} />
         {[0, 1].map((i) => <Modelo key={i} k="muelle" p={[-0.6, -1.9, -6 - i * 12]} filtro={/section|planks/} />)}
-        {[[-3.4, -0.9, 0.2], [-2.7, -1.3, 0.5], [2.6, -1.0, -0.3]].map(([a, c, g], i) => <Modelo key={i} k="cajon" p={[a, 0, c]} r={[0, g, 0]} e={1.4} />)}
-        {[[3.4, -0.9], [3.9, -1.6], [2.8, -1.9], [-3.9, -1.9]].map(([a, c], i) => <Modelo key={i} k="barril" p={[a, 0, c]} />)}
-        <Malla m={liso('#a8905c', 0.95)} g={una('soga', () => junta(Array.from({ length: 5 }, (_, i) => new THREE.TorusGeometry(0.42 - i * 0.012, 0.045, 8, 32).rotateX(Math.PI / 2).translate(0, 0.045 + i * 0.085, 0))))} p={[-1.9, 0, -0.1]} />
-        <Uno mov="rivalV" ciclo={t / 6} p={[1.9, 0, 0.3]} giro={-0.4} tono={0} />
+        {[[-1.5, -0.6, 0.2], [-1.0, -1.3, 0.5], [1.35, -0.9, -0.3]].map(([a, c, g], i) => <Modelo key={i} k="cajon" p={[a, 0, c]} r={[0, g, 0]} e={1.4} />)}
+        {[[1.75, 0.0], [2.2, -0.8], [1.1, -1.8], [-1.9, -1.6]].map(([a, c], i) => <Modelo key={i} k="barril" p={[a, 0, c]} />)}
+        <Malla m={liso('#a8905c', 0.95)} g={una('soga', () => junta(Array.from({ length: 5 }, (_, i) => new THREE.TorusGeometry(0.42 - i * 0.012, 0.045, 8, 32).rotateX(Math.PI / 2).translate(0, 0.045 + i * 0.085, 0))))} p={[-0.9, 0, 0.5]} />
+        <Uno mov="rivalV" ciclo={t / 6} p={[0.75, 0, 0.6]} giro={-0.3} tono={0} />
         <Nubes t={t} n={7} altura={40} dist={150} ancho={240} opacidad={0.85} />
       </>
     );
@@ -620,7 +619,7 @@ const Lorencillo: React.FC<T> = ({ t, u, li, x }) => {
         <Muro x0={-18.5} n={1} z={-2.6} /><Muro x0={3.7} n={1} z={-2.6} />
         <Uno mov="duerme" ciclo={t / 4.5} p={[-1.95, 0.0, -1.9]} giro={0.25} tono={1} /><Uno mov="duerme" ciclo={t / 5 + 0.4} p={[1.95, 0.0, -1.9]} giro={-0.3} tono={2} />
         <Linterna p={[-1.35, 0, -0.9]} t={0} luz={9} />
-        {[0, 1, 2].map((i) => <ConAntorcha key={i} p={[-0.5 + i * 0.5, 0, 4.2 + i * 1.3 - u * 0.62]} giro={Math.PI} ciclo={(u * 0.62) / ANDA + i * 0.4} t={t} tono={i} luz={i ? 0 : 8} />)}
+        {[0, 1, 2].map((i) => <ConAntorcha key={i} p={[-0.75 + i * 0.75, 0, 2.3 + (i % 2) * 0.9 - u * 0.5]} giro={Math.PI} ciclo={(u * 0.5) / ANDA + i * 0.4} t={t} tono={i} luz={i ? 0 : 8} />)}
         <LunaLlena p={[7, 22, -70]} />
       </>
     );
@@ -655,7 +654,7 @@ const Lorencillo: React.FC<T> = ({ t, u, li, x }) => {
       <Playa t={t} orilla={-9} arena="#d8c49a" />
       {li === 436 ? (
         <>
-          <Uno mov="dueloA" ciclo={t / 1.75} p={[-1.02, 0, 0]} giro={Math.PI / 2} tono={3} e={1.05} /><Uno mov="dueloB" ciclo={t / 1.75 + 0.5} p={[1.02, 0, 0]} giro={-Math.PI / 2} tono={1} />
+          <Uno mov="dueloA" ciclo={t / 1.75} p={[-0.92, 0, 0]} giro={Math.PI / 2} tono={3} e={1.05} /><Uno mov="dueloB" ciclo={t / 1.75 + 0.5} p={[0.92, 0, 0]} giro={-Math.PI / 2} tono={1} />
           {[0.36, 0.86].map((f, i) => { const s = ((t / 1.75 - f) % 1 + 1) % 1; return s < 0.12 && <Halo key={i} p={[i ? 0.25 : -0.25, 1.25, 0.15]} e={0.6} color="#fff0c0" o={0.95} />; })}
         </>
       ) : (
@@ -673,8 +672,12 @@ const Pueblo: React.FC<{ t: number }> = ({ t }) => (
   <>
     {Array.from({ length: 24 }, (_, i) => <CasaPlana key={i} p={[((i % 6) - 2.5) * 9.6 + (rnd(i) - 0.5), 0, -14 - Math.floor(i / 6) * 11]} w={7} h={3.6 + rnd(i * 3) * 1.4} color={['#e2d6bc', '#d8b070', '#c9d2c4', '#d9a48a', '#e8e0cc'][i % 5]} />)}
     <Iglesia p={[2, 0, -64]} t={t} />
+    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -44]} receiveShadow material={arenaMat('#cdb48a')}><planeGeometry args={[150, 82]} /></mesh>
+    {Array.from({ length: 14 }, (_, i) => <ArbolBajo key={i} position={[((i * 5) % 7 - 3) * 9.6 + 4.8, 0, -19 - (i % 4) * 11 - rnd(i) * 3]} semilla={i + 3} escala={0.8 + rnd(i * 3) * 0.4} />)}
+    <group position={[0, 0.1, 0]}><Oceano t={t} orilla={-88} color="#2c6a78" /></group>
   </>
 );
+const Terreno: React.FC = () => <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={arenaMat('#cbb286')}><planeGeometry args={[320, 240]} /></mesh>;
 const Muralla: React.FC<T> = ({ t, u, li, x }) => {
   const nubes = <Nubes t={t} n={8} altura={46} dist={170} ancho={280} opacidad={0.9} />;
   if (li === 442 || li === 443) {
@@ -682,11 +685,11 @@ const Muralla: React.FC<T> = ({ t, u, li, x }) => {
     const cara = (k: number) => { const f = Math.floor(k / 6); return { p: [((k % 6) - 2.5) * 0.98 + (f % 2) * 0.3, 0.3 + f * 0.56, -0.4] as P3 }; };
     return (
       <>
-        <SueloReal radio={120} rep={46} color="#b5a27c" />
+        <Terreno />
         {li === 442 ? (
           <>
             {Array.from({ length: Math.min(n, 26) }, (_, k) => { const nace = (k - 4) / 3.2; const cae = k < 4 ? 1 : suave(u, nace, nace + 0.3); const { p } = cara(k); return <Malla key={k} m={monolito(['#cbbd9c', '#bfae8a', '#d3c6a6'][k % 3])} g={una(`blq${k % 5}`, () => { const g = new THREE.BoxGeometry(0.95, 0.54, 0.9, 5, 4, 4); const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setXYZ(i, a.getX(i) * (1 - 0.05 * rnd(i + k)), a.getY(i) * (1 - 0.04 * rnd(i * 3 + k)), a.getZ(i) * (1 - 0.05 * rnd(i * 5 + k))); g.computeVertexNormals(); return g; })} p={[p[0], p[1] + (1 - cae) * 1.1, p[2]]} />; })}
-            <Uno mov="carga" ciclo={t / 2} p={[-2.7, 0, 1.3]} giro={2.6} tono={0} /><Uno mov="peonF" ciclo={t / 3} p={[2.7, 0, 1.2]} giro={-2.5} tono={2} />
+            <Uno mov="carga" ciclo={t / 2} p={[-1.2, 0, 1.5]} giro={2.6} tono={0} /><Uno mov="peonF" ciclo={t / 3} p={[1.25, 0, 1.3]} giro={-2.5} tono={2} />
           </>
         ) : (
           <>
@@ -694,7 +697,7 @@ const Muralla: React.FC<T> = ({ t, u, li, x }) => {
             {Array.from({ length: 40 }, (_, k) => { const [c, f] = [k % 8, Math.floor(k / 8)]; return f < 5 - c * 0.55 && <Malla key={k} m={monolito(k % 2 ? '#cbbd9c' : '#bfae8a')} g={una('blqG', () => caja(1.15, 0.92, 2.4))} p={[-3.3 + c * 1.18 + (f % 2) * 0.3, 0.46 + f * 0.94, -4.2]} />; })}
             <Malla m={madera('#a07a4c')} g={una('andamio', () => { const g: THREE.BufferGeometry[] = []; for (let i = 0; i < 6; i++) for (const z of [0, 1.2]) g.push(new THREE.CylinderGeometry(0.06, 0.07, 6.4, 8).translate(i * 1.7, 3.2, z)); for (const y of [1.9, 3.9, 5.7]) { for (const z of [0, 1.2]) g.push(new THREE.CylinderGeometry(0.05, 0.05, 8.9, 8).rotateZ(Math.PI / 2).translate(4.25, y, z)); for (let i = 0; i < 3; i++) g.push(caja(8.8, 0.05, 0.36, 4.25, y + 0.07, 0.2 + i * 0.4)); } return junta(g); })} p={[-4.3, 0, -2.4]} />
             {[[-3.4, 1.98, -1.8, 'peonF'], [-0.6, 1.98, -1.8, 'peonP'], [-2.2, 3.98, -1.8, 'peonF'], [2.5, 1.98, -1.8, 'peonF']].map(([a, y, c, m], i) => <Uno key={i} mov={m as 'peonF'} ciclo={t / 3 + i * 0.3} p={[a as number, y as number, c as number]} giro={Math.PI + (i - 1) * 0.3} tono={i} />)}
-            {[0, 1, 2].map((i) => <Uno key={i} mov="peonM" ciclo={(u * 0.6) / ANDA + i * 0.3} p={[-3.8 + i * 1.7 + u * 0.6, 0, 1.4 + (i % 2) * 0.9]} giro={Math.PI / 2} tono={i} />)}
+            {[0, 1, 2].map((i) => <Uno key={i} mov="carga" ciclo={(u * 0.6) / ANDA + i * 0.3} p={[-3.8 + i * 1.7 + u * 0.6, 0, 1.4 + (i % 2) * 0.9]} giro={Math.PI / 2} tono={i} />)}
             <Malla m={monolito('#c9ba98')} g={una('pila', () => junta(Array.from({ length: 12 }, (_, i) => caja(0.7, 0.45, 0.5, (i % 4) * 0.74, 0.23 + Math.floor(i / 4) * 0.46, rnd(i) * 0.1))))} p={[2.3, 0, 0.2]} />
           </>
         )}
@@ -706,27 +709,28 @@ const Muralla: React.FC<T> = ({ t, u, li, x }) => {
   const hoy = li === 446;
   return (
     <>
-      <SueloReal radio={260} rep={90} color={hoy ? '#9aa06c' : '#b5a27c'} />
+      {hoy ? <SueloReal radio={260} rep={90} color="#9aa06c" /> : <Terreno />}
       {(hoy || li === 444) && <Pasto n={9000} radio={18} alto={0.13} centro={[0, 0, 6]} hueco={hoy ? 2.2 : 0} />}
       {li === 440 || li === 444 ? (
         <>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.04, 6.5]} receiveShadow material={arenaMat('#c9b088')}><planeGeometry args={[240, 6]} /></mesh>
           <Muro x0={-52} n={7} />
           <Fuerte n="tower_round" p={[-55, 0, -3]} e={0.85} /><Fuerte n="tower_round" p={[55, 0, -3]} e={0.85} />
           {li === 440 && <><Fuerte n="tower_round" p={[-7.6, 0, 0]} e={[0.6, 0.8, 0.6]} /><Fuerte n="tower_round" p={[7.6, 0, 0]} e={[0.6, 0.8, 0.6]} /></>}
           <Pueblo t={t} />
-          {[0, 1, 2].map((i) => <Uno key={i} mov="peonM" ciclo={(u * 0.7) / ANDA + i * 0.4} p={[li === 440 ? -4 + i * 1.6 + u * 0.7 : -3 + i * 1.5 + u * 0.7, 0, 5 + i]} giro={Math.PI / 2} tono={i} />)}
+          {[0, 1, 2].map((i) => <Uno key={i} mov="carga" ciclo={(u * 0.7) / ANDA + i * 0.4} p={[li === 440 ? -4 + i * 1.6 + u * 0.7 : -3 + i * 1.5 + u * 0.7, 0, 5 + i]} giro={Math.PI / 2} tono={i} />)}
         </>
       ) : (
         <>
           {/* puerta entre dos baluartes, con cañones arriba */}
           <Fuerte n="wall_thin_gate_01" p={[-3.7, 0, 0]} giro={Math.PI / 2} />
           <Muro x0={-18.5} n={1} /><Muro x0={3.7} n={2} />
-          <Fuerte n="tower_round" p={[-17.5, 0, -1]} e={0.72} /><Fuerte n="tower_round" p={[13, 0, -1]} e={0.72} />
-          {!hoy && [[-20.4, 9.6, 2.7, -0.35], [-16.4, 9.6, 3.2, 0.1], [11, 9.6, 3.0, -0.1], [15.4, 9.6, 2.9, 0.35]].map(([a, y, c, g], i) => <React.Fragment key={i}><Modelo k="canon" filtro={/barrel|frame|wheel|pusher/} p={[a, y, c]} r={[0, g, 0]} e={1.35} /></React.Fragment>)}
-          {li === 445 && <><Uno mov="peonM" ciclo={(u * 0.6) / ANDA} p={[0.2, 0, 6 - u * 0.6]} giro={Math.PI} tono={1} /><Uno mov="peonP" ciclo={t / 6} p={[2.9, 0, 2.2]} giro={-0.4} tono={2} /></>}
-          {li === 447 && <Tiro p={[11, 11, 6]} f={u % 3.6 - 0.8} e={2.2} />}
+          {!hoy && [-8.6, 8.6].map((a) => <Fuerte key={a} n="tower_round" p={[a, 0, 0]} e={[0.6, 0.8, 0.6]} />)}
+          {!hoy && [[-10, 9.75, 2.6, -0.35], [-7.2, 9.75, 2.7, 0.3], [7.2, 9.75, 2.7, -0.3], [10, 9.75, 2.6, 0.35]].map(([a, y, c, g], i) => <React.Fragment key={i}><Modelo k="canon" filtro={/barrel|frame|wheel|pusher/} p={[a, y, c]} r={[0, g, 0]} e={1.35} /></React.Fragment>)}
+          {li === 445 && <><Uno mov="carga" ciclo={(u * 0.6) / ANDA} p={[0.2, 0, 6 - u * 0.6]} giro={Math.PI} tono={1} /><Uno mov="peonP" ciclo={t / 6} p={[2.9, 0, 2.2]} giro={-0.4} tono={2} /></>}
+          {li === 447 && <Tiro p={[6.4, 10.9, 5]} f={u % 3.6 - 0.8} e={2.2} />}
           <Pueblo t={t} />
-          {hoy && <><Malla m={monolito('#cfc4a8')} sombra={false} g={una('andador', () => caja(4.2, 0.06, 40, 0, 0, 18))} />{[[-6.5, 6], [7, 8], [-9, 14], [10, 15]].map(([a, c], i) => <ArbolBajo key={i} position={[a, 0, c]} semilla={i * 5 + 2} escala={0.8} />)}<Uno mov="guia" ciclo={t / 5} p={[-1.4, 0.03, 4.6]} giro={0.3} tono={1} /></>}
+          {hoy && <><Malla m={monolito('#cfc4a8')} sombra={false} g={una('andador', () => caja(4.2, 0.06, 40, 0, 0, 18))} />{[[-6.5, 6], [7, 8], [-9, 14], [10, 15]].map(([a, c], i) => <ArbolBajo key={i} position={[a, 0, c]} semilla={i * 5 + 2} escala={0.8} />)}<Uno mov="presume" ciclo={t / 5} p={[-1.0, 0.03, 4.6]} giro={0.3} tono={1} /><Uno mov="peonP" ciclo={t / 6} p={[0.9, 0.03, 3.4]} giro={2.7} tono={2} /></>}
         </>
       )}
       <Selva n={16} r0={90} r1={130} hueco={0.5} />
@@ -745,7 +749,7 @@ const Tinte: React.FC<T> = ({ t, u, li, x }) => {
         <SueloReal radio={90} rep={36} color="#8a7a54" />
         <Mesa />
         <Vasija p={[0.05, 0.85, 0]} t={t} k={k} e={1.25} morado={li === 451 ? 0.75 * suave(u, 6, 8) : 0} />
-        {li === 457 ? <><Troza p={[-0.55, 0.94, 0.12]} r={[0, 0.5, 0]} l={0.5} d={0.085} /><Troza p={[-0.62, 0.94, -0.16]} r={[0, 0.2, 0]} l={0.44} d={0.08} /></> : <><Troza p={[-0.58, 0.94, 0.1]} r={[0, 0.5, 0]} /><Troza p={[-0.6, 0.94, -0.16]} r={[0, 0.2, 0]} /><Troza p={[-0.58, 1.1, -0.02]} r={[0, 0.35, 0]} /></>}
+        {li === 457 ? <><Troza p={[-0.55, 0.94, 0.12]} r={[0, 0.5, 0]} l={0.5} d={0.085} palido /><Troza p={[-0.62, 0.94, -0.16]} r={[0, 0.2, 0]} l={0.44} d={0.08} palido /></> : <><Troza p={[-0.58, 0.94, 0.1]} r={[0, 0.5, 0]} /><Troza p={[-0.6, 0.94, -0.16]} r={[0, 0.2, 0]} /><Troza p={[-0.58, 1.1, -0.02]} r={[0, 0.35, 0]} /></>}
         <Modelo k="hacha" p={[0.66, 0.875, 0.1]} r={[Math.PI / 2, 0, 0.5]} e={0.8} />
         {arbol([-5, 0, -6], 4)}{arbol([4.6, 0, -7.5], 9)}
         <Selva n={22} r0={13} r1={34} hueco={0.2} />
@@ -758,9 +762,9 @@ const Tinte: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <SueloReal radio={90} rep={36} color="#857a66" />
         <Fachada p={[-3.4, 0, -7]} h={5.4} color="#d9cdb4" banda="#5c4634" /><Fachada p={[2.9, 0, -7]} h={6.2} color="#c4a07a" banda="#4c3a30" /><Fachada p={[9.2, 0, -7]} h={5} color="#b9bfb6" banda="#50443c" /><Fachada p={[-9.7, 0, -7]} h={5.8} color="#cbb58e" banda="#503a30" />
-        {[-0.9, -3.2].map((z, j) => <group key={j}><Malla m={liso('#8c7850', 0.95)} g={una('cuerdaT', () => new THREE.CylinderGeometry(0.018, 0.018, 9, 8).rotateZ(Math.PI / 2))} p={[0, 2.72 + j * 0.35, z]} />{['#a3121f', '#5a1c6e', '#c23a2a', '#7a1440'].map((c, i) => <Tela key={i} p={[(i - 1.5) * 1.5 + j * 0.6, 2.7 + j * 0.35, z]} t={t} color={c} w={1.32} h={1.9 + (i % 2) * 0.25} />)}{[-4.4, 4.4].map((a) => <Malla key={a} m={madera('#7a5a3a')} g={una('posteT', () => new THREE.CylinderGeometry(0.07, 0.08, 3.2, 10).translate(0, 1.6, 0))} p={[a, 0, z]} />)}</group>)}
-        <Uno mov="presume" ciclo={t / 4.5} p={[-1.3, 0, 0.6]} giro={0.2} tono={2} /><Uno mov="galan" ciclo={t / 6} p={[1.15, 0, 0.4]} giro={-0.35} tono={3} />
-        <Modelo k="barril" p={[2.6, 0, 0.1]} /><Modelo k="barril" p={[-2.9, 0, -0.1]} />
+        {[-0.9, -3.2].map((z, j) => <group key={j}><Malla m={liso('#8c7850', 0.95)} g={una('cuerdaT', () => new THREE.CylinderGeometry(0.018, 0.018, 9, 8).rotateZ(Math.PI / 2))} p={[0, 2.72 + j * 0.35, z]} />{['#a3121f', '#5a1c6e', '#c23a2a', '#7a1440'].map((c, i) => <Tela key={i} p={[(i - 1.5) * 1.0 + j * 0.5, 2.7 + j * 0.35, z]} t={t} color={c} w={0.9} h={1.9 + (i % 2) * 0.25} />)}{[-4.4, 4.4].map((a) => <Malla key={a} m={madera('#7a5a3a')} g={una('posteT', () => new THREE.CylinderGeometry(0.07, 0.08, 3.2, 10).translate(0, 1.6, 0))} p={[a, 0, z]} />)}</group>)}
+        <Uno mov="presume" ciclo={t / 4.5} p={[-0.62, 0, 0.6]} giro={0.2} tono={2} /><Uno mov="rivalV" ciclo={t / 6} p={[0.68, 0, 0.3]} giro={-0.35} tono={3} />
+        <Modelo k="barril" p={[1.6, 0, -0.1]} /><Modelo k="barril" p={[-1.7, 0, -0.1]} />
         <Nubes t={t} n={6} altura={40} dist={150} ancho={240} opacidad={0.9} />
       </>
     );
@@ -783,16 +787,16 @@ const Tinte: React.FC<T> = ({ t, u, li, x }) => {
         <SueloReal radio={120} rep={46} color="#5c5a3c" y={-0.35} />
         <Oceano t={t * 0.4} orilla={40} color="#3a4a3a" />
         {Array.from({ length: 26 }, (_, i) => { const s = i % 2 ? 1 : -1; const [a, c] = [s * (3.4 + rnd(i) * 9), 1 - i * 1.5]; return <group key={i} position={[a, 0, c]}><Malla m={madera('#6b5a44')} g={una(`raiz${i % 4}`, () => junta(Array.from({ length: 9 }, (_, j) => { const n = (j / 9) * TAU + i; const r = 0.7 + rnd(j + i) * 0.6; return new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, 1.5 + rnd(j) * 0.5, 0), V(Math.cos(n) * r * 0.6, 1.1, Math.sin(n) * r * 0.6), V(Math.cos(n) * r, -0.3, Math.sin(n) * r)]), 12, 0.04, 6); })))} /><ArbolBajo position={[0, 1.2, 0]} semilla={i} escala={0.75 + rnd(i * 3) * 0.4} /></group>; })}
-        <Lancha p={[0.2, 0.06, -3.4 + 0.25 * u]} giro={0.15}><Uno mov="rema" ciclo={t / 2.4} p={[0, 0.42, -0.35]} tono={1} /></Lancha>
+        <Lancha p={[0.2, 0.06, -3.4 + 0.25 * u]} giro={0.15}><Uno mov="pirataV" ciclo={t / 5} p={[0, 0.3, 0.4]} tono={1} /><Uno mov="galan" ciclo={t / 6} p={[0, 0.3, -1.0]} giro={0.3} tono={2} /></Lancha>
         <Bruma t={t} n={16} ancho={18} z0={-20} z1={-3} y={0.5} o={0.2} color="#d4dcc0" e={7} />
-        {Array.from({ length: 34 }, (_, i) => <mesh key={i} position={[Math.sin(t * (1.3 + rnd(i)) + i) * (1 + rnd(i * 3)), 1.2 + Math.sin(t * 2.1 + i * 3) * 0.5 + rnd(i * 5) * 0.8, 1.2 + Math.cos(t * 1.7 + i * 2) * 1.2]}><sphereGeometry args={[0.009, 6, 5]} /><meshBasicMaterial color="#1a1a16" /></mesh>)}
+        {Array.from({ length: 34 }, (_, i) => <mesh key={i} position={[Math.sin(t * (1.3 + rnd(i)) + i) * (1 + rnd(i * 3)), 1.2 + Math.sin(t * 2.1 + i * 3) * 0.5 + rnd(i * 5) * 0.8, 1.2 + Math.cos(t * 1.7 + i * 2) * 1.2]}><sphereGeometry args={[0.006, 6, 5]} /><meshBasicMaterial color="#1a1a16" /></mesh>)}
       </>
     );
   if (li === 455 || li === 456)
     return (
       <>
         <mesh position={[0, 1.6, -2.2]} receiveShadow material={cal('#d8d2c2')}><planeGeometry args={[12, 8]} /></mesh>
-        <SueloReal radio={20} rep={8} color="#8a7458" />
+        <Terreno />
         <Mesa w={2.4} />
         <Modelo k="microscopio" p={[li === 455 ? 0 : 0.52, 0.85, 0]} r={[0, li === 455 ? 0.75 + 0.35 * x : 0.6, 0]} e={li === 455 ? 1.75 : 1.4} />
         {li === 455 ? (
@@ -817,11 +821,11 @@ const Tinte: React.FC<T> = ({ t, u, li, x }) => {
     <>
       <SueloReal radio={120} rep={46} color="#8a7c50" />
       <Pasto n={12000} radio={14} alto={0.2} centro={[0, 0, -2]} hueco={0.8} />
-      {arbol([0, 0, -1.2], 5, 1.7)}
+      {arbol([0.8, 0, -3.6], 5, 1.25)}
       <pointLight color="#ffd070" intensity={16} distance={9} position={[1.6, 2.2, 1.4]} />
-      {[[1.4, 0.1, 0.6, 0.3], [1.5, 0.1, 0.9, 0.2], [1.42, 0.28, 0.76, 0.3]].map(([a, y, c, g], i) => <Troza key={i} p={[a, y, c]} r={[0, g, 0]} l={0.95} d={0.1} />)}
+      {[[0.75, 0.1, 0.2, 0.3], [0.8, 0.1, 0.5, 0.2], [0.76, 0.28, 0.36, 0.3]].map(([a, y, c, g], i) => <Troza key={i} p={[a, y, c]} r={[0, g, 0]} l={0.95} d={0.1} />)}
       <Modelo k="tocon" p={[-1.6, 0.12, 0.4]} e={0.6} />
-      <Uno mov="pirataV" ciclo={t / 5} p={[-1.25, 0, 1.3]} giro={2.5} tono={1} />
+      <Uno mov="pirataV" ciclo={t / 5} p={[-0.75, 0, 0.2]} giro={2.7} tono={1} />
       <Selva n={26} r0={15} r1={40} hueco={0.3} />
       <Motas t={t} n={26} caja={[7, 4, 5]} color="#ffe28a" e={0.07} />
       <Nubes t={t} n={6} altura={40} dist={150} ancho={240} opacidad={0.85} />
