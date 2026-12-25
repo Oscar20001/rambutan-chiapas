@@ -10,7 +10,7 @@ import type { Sitio } from './Lugares';
 
 // Lo que la voz menciona en "México desde el cielo" y no se veía en el relieve: hielo, estrella, torre de lava,
 // mina de cobre, mirador de Divisadero, pueblo al pie del volcán, Tláloc y la gente que sube con ofrendas.
-export type CapaMexico = 'aldea' | 'estrella' | 'torre' | 'torre_fria' | 'mina' | 'mirador' | 'tlaloc' | 'subida' | 'hoy' | 'buzos';
+export type CapaMexico = 'aldea' | 'estrella' | 'torre' | 'torre_fria' | 'mina' | 'mirador' | 'tlaloc' | 'subida' | 'hoy' | 'buzos' | 'astros' | 'astros_luego';
 
 const std = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, envMapIntensity: 0.25, ...extra });
 // tablas con veta: la caja repite la textura a lo largo de cada cara
@@ -641,8 +641,68 @@ const Subida: React.FC<{ s: Sitio; t: number }> = ({ s, t }) => {
   );
 };
 
+// ---------- las lagunas del Sol y de la Luna: cada astro sale de su laguna ----------
+const pielSol = (() => {
+  if (typeof document === 'undefined') return null;
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 512;
+  const g = c.getContext('2d')!;
+  g.fillStyle = '#ff9a1f';
+  g.fillRect(0, 0, 1024, 512);
+  for (let i = 0; i < 5200; i++) {
+    const r = 3 + rnd(i * 3) * 15;
+    g.fillStyle = `rgba(${['255,226,120', '255,176,46', '232,92,14', '255,244,190'][i % 4]},${0.06 + rnd(i * 5) * 0.2})`;
+    g.beginPath();
+    g.ellipse(rnd(i * 7) * 1024, rnd(i * 11) * 512, r * 1.5, r * 0.7, rnd(i * 13) * 3.1, 0, 7);
+    g.fill();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+})();
+const LAGUNA_SOL = [0.4908, 0.4847] as const;
+const LAGUNA_LUNA = [0.5419, 0.5079] as const;
+const lunaPropia = (m: THREE.MeshStandardMaterial) => {
+  m.emissiveMap = m.map;
+  m.emissive.set('#fff6e4');
+  m.emissiveIntensity = 0.95;
+  m.color.set('#000000');
+  m.fog = false;
+};
+// salen: en qué parte de la frase se dice «Sol» y «Luna»
+const Astros: React.FC<{ s: Sitio; t: number; x: number; salen: [number, number] }> = ({ s, t, x, salen }) => {
+  const sube = (de: number) => {
+    const e = Math.min(1, Math.max(0, (x - de) / 0.2));
+    return 1 - (1 - e) ** 3;
+  };
+  const a = sube(salen[0]);
+  const b = sube(salen[1]);
+  const sol = s.punto(...LAGUNA_SOL).add(new THREE.Vector3(0, -0.35 + 1.0 * a + 0.02 * Math.sin(t * 1.7), 0));
+  const luna = s.punto(...LAGUNA_LUNA).add(new THREE.Vector3(0, -0.25 + 0.8 * b + 0.02 * Math.sin(t * 1.5 + 2), 0));
+  const r = 1 + 0.03 * Math.sin(t * 4.3);
+  return (
+    <group>
+      <mesh position={sol} rotation={[0.2, t * 0.35, 0]} castShadow={false}>
+        <sphereGeometry args={[0.3, 48, 32]} />
+        <meshBasicMaterial map={pielSol} fog={false} toneMapped={false} />
+      </mesh>
+      <sprite position={sol} scale={[1.75 * a * r, 1.75 * a * r, 1]}>
+        <spriteMaterial map={rayos!} color="#ffb347" blending={THREE.AdditiveBlending} transparent depthWrite={false} fog={false} toneMapped={false} rotation={t * 0.12} />
+      </sprite>
+      <pointLight position={sol.clone().add(new THREE.Vector3(0, 0.1, 0.2))} color="#ffb04a" intensity={5 * a} distance={3.2} decay={1.6} />
+      <group position={luna} rotation={[0, t * 0.25, 0]}>
+        <Objeto k="volcanes/luna" largo={0.44} position={[0, 0, 0]} rot={[0, 0, 0]} pinta={lunaPropia} />
+      </group>
+      <sprite position={luna} scale={[0.95 * b, 0.95 * b, 1]}>
+        <spriteMaterial map={rayos!} color="#a9c4ff" opacity={0.55} blending={THREE.AdditiveBlending} transparent depthWrite={false} fog={false} toneMapped={false} />
+      </sprite>
+    </group>
+  );
+};
+
 export const EscenaMexico: React.FC<{ capa: CapaMexico; s: Sitio; t: number; x: number; nube: THREE.Texture | null; piedra: THREE.Texture | null }> = ({ capa, s, t, x, nube, piedra }) =>
-  capa === 'aldea' ? <Aldea s={s} piedra={piedra} /> : capa === 'estrella' ? <Estrella s={s} t={t} x={x} /> : capa === 'torre' || capa === 'torre_fria' ? <Torre s={s} t={t} x={x} nube={nube} fria={capa === 'torre_fria'} /> : capa === 'mina' && piedra ? <Mina s={s} t={t} x={x} piedra={piedra} /> : capa === 'mirador' ? <Mirador s={s} /> : capa === 'subida' ? <Subida s={s} t={t} /> : capa === 'buzos' ? <Buzos s={s} t={t} x={x} piedra={piedra} /> : capa === 'tlaloc' ? <LluviaLagunas s={s} t={t} fuerza={Math.min(1, 0.35 + x)} /> : capa === 'hoy' ? <LluviaLagunas s={s} t={t} fuerza={0.45} /> : null;
+  capa === 'aldea' ? <Aldea s={s} piedra={piedra} /> : capa === 'astros' || capa === 'astros_luego' ? <Astros s={s} t={t} x={x} salen={capa === 'astros' ? [0, 0.09] : [0.56, 0.78]} /> : capa === 'estrella' ? <Estrella s={s} t={t} x={x} /> : capa === 'torre' || capa === 'torre_fria' ? <Torre s={s} t={t} x={x} nube={nube} fria={capa === 'torre_fria'} /> : capa === 'mina' && piedra ? <Mina s={s} t={t} x={x} piedra={piedra} /> : capa === 'mirador' ? <Mirador s={s} /> : capa === 'subida' ? <Subida s={s} t={t} /> : capa === 'buzos' ? <Buzos s={s} t={t} x={x} piedra={piedra} /> : capa === 'tlaloc' ? <LluviaLagunas s={s} t={t} fuerza={Math.min(1, 0.35 + x)} /> : capa === 'hoy' ? <LluviaLagunas s={s} t={t} fuerza={0.45} /> : null;
 
 /** Cámaras propias de las escenas cercanas (las demás usan TOMAS_LUGAR) */
 export const camaraMexico = (capa: CapaMexico, s: Sitio, x: number, giro = 1) => {

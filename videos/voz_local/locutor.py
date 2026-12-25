@@ -44,6 +44,9 @@ def frases(linea: str) -> list[str]:
     return out
 
 
+NUMERO = r"(cero|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|dieci|veint|treint|cuarent|cincuent|sesent|setent|ochent|novent|cien|\w*cient|quinient|mil)"
+
+
 def recorta(x: np.ndarray, umbral=0.012) -> np.ndarray:
     a = np.abs(x)
     idx = np.where(a > umbral)[0]
@@ -218,6 +221,11 @@ def main():
                 # la rr floja cambia la palabra ("cerro" sonaba "cero" con 0.98)
                 if any(p not in norm(oido).split() for p in norm(limpio).split() if "rr" in p):
                     sim -= 0.15
+                # una palabra común mal dicha ("mipa" por "milpa", "curió" por "cubrió") pasaba con 0.99: se repite.
+                # Los nombres propios y los números no cuentan, porque Whisper los escribe de otra forma
+                comunes = [norm(p) for p in re.findall(r"\w+", limpio)[1:] if p.islower() and len(p) >= 5 and not re.match(NUMERO, norm(p))]
+                if any(p.lstrip("h") not in [q.lstrip("h") for q in norm(oido).split()] for p in comunes):
+                    sim -= 0.06
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;,]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)

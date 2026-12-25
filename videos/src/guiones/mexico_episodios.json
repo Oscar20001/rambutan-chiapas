@@ -893,7 +893,9 @@
   "lugares": [
    {
     "k": "nevado",
-    "toma": 0
+    "toma": 7,
+    "giro": -1,
+    "capa": "astros_luego"
    },
    {
     "k": "nevado",
@@ -2156,7 +2158,8 @@
   "lugares": [
    {
     "k": "nevado",
-    "toma": 0
+    "toma": 7,
+    "giro": -1
    },
    {
     "k": "nevado",
@@ -2164,12 +2167,13 @@
    },
    {
     "k": "nevado",
-    "toma": 2
+    "toma": 7,
+    "giro": -1,
+    "capa": "astros"
    },
    {
     "k": "nevado",
-    "toma": 0,
-    "giro": -1
+    "toma": 0
    }
   ],
   "rotulos": [
