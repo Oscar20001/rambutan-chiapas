@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana145",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "jica.go.jp/spanish/about/publications/mundi/2010/2010_02_sp.html; mexicodesconocido.com.mx (Colonia Enomoto: 36 jóvenes, marzo-mayo 1897, malaria, cooperativa, farmacia, diccionario)"
+  ],
+  "lineas": [
+    "[curious] En Acacoyagua, Chiapas, hay familias con apellidos de un país muy lejano. [pause] ¿De cuál?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De Japón! [amazed] Llegaron en mil ochocientos noventa y siete.",
+    "[warm] Eran treinta y seis jóvenes, y querían sembrar café. ¿Le atinaste?",
+    "[warm] El rambután también llegó de Asia, y aquí se quedó.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

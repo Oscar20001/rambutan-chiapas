@@ -1,0 +1,1733 @@
+[
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   600,
+   601,
+   602,
+   603,
+   604,
+   605,
+   606,
+   31,
+   607,
+   610
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "japoneses",
+    "texto": "36 JÓVENES JAPONESES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "mil",
+    "texto": "AÑO 1897",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "yokohama",
+    "texto": "DESDE YOKOHAMA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "café",
+    "texto": "QUERÍAN SEMBRAR CAFÉ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "acacoyagua",
+    "texto": "📍 ACACOYAGUA, CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "selva",
+    "texto": "¡ERA PURA SELVA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "malaria",
+    "texto": "LES DIO MALARIA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "farmacia",
+    "texto": "MEDICINA GRATIS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "diccionario",
+    "texto": "ESPAÑOL – JAPONÉS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "apellidos",
+    "texto": "¿CONOCES A ALGUIEN? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LOS ALEMANES DEL CAFÉ",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 1 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   610,
+   611,
+   612,
+   613,
+   614,
+   615,
+   616,
+   24,
+   617,
+   620
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "alemania",
+    "texto": "¿ALEMANIA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "chiapas",
+    "texto": "📍 SIERRA DE CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "café",
+    "texto": "FINCAS DE CAFÉ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "mil",
+    "texto": "DESDE 1888",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "volcán",
+    "texto": "TIERRA DE VOLCÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "rojos",
+    "texto": "SOLO LOS ROJOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "sol",
+    "texto": "SECADO AL SOL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "once",
+    "texto": "11 MILLONES DE KILOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "quinta",
+    "texto": "QUINTA GENERACIÓN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "café",
+    "texto": "☕ ¿CÓMO LO TOMAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA TIERRA SIN PAÍS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 2 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   620,
+   621,
+   622,
+   623,
+   624,
+   625,
+   626,
+   35,
+   627,
+   630
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "ningún",
+    "texto": "¿DE NINGÚN PAÍS?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "diecisiete",
+    "texto": "17 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "soconusco",
+    "texto": "EL SOCONUSCO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "trato",
+    "texto": "EL TRATO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "mil",
+    "texto": "AÑO 1825",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "pueblo",
+    "texto": "¡MANDABA CADA PUEBLO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "escondían",
+    "texto": "TIERRA DE REFUGIO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "tropas",
+    "texto": "LLEGAN LAS TROPAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mil",
+    "texto": "AÑO 1842",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "suchiate",
+    "texto": "EL RÍO SUCHIATE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "estado",
+    "texto": "¿DE QUÉ ESTADO ERES? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA MADERA QUE CANTA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 3 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   630,
+   631,
+   632,
+   633,
+   634,
+   635,
+   636,
+   28,
+   637,
+   640
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "madera",
+    "texto": "¿MADERA QUE CANTA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "marimba",
+    "texto": "LA MARIMBA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "jiquipilas",
+    "texto": "¡YA EXISTÍA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "mil",
+    "texto": "AÑO 1545",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "africanos",
+    "texto": "UNA IDEA DE ÁFRICA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "fila",
+    "texto": "LE FALTABAN NOTAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "corazón",
+    "texto": "CORAZÓN DE JESÚS BORRAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mil",
+    "texto": "AÑO 1892",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "doble",
+    "texto": "TECLADO DOBLE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "marimba",
+    "texto": "¿LA HAS BAILADO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA PIEDRA CON ANIMALES",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 4 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   640,
+   641,
+   642,
+   643,
+   644,
+   645,
+   646,
+   37,
+   647,
+   650
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "insecto",
+    "texto": "¿QUÉ HAY ADENTRO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "veintitrés",
+    "texto": "23 MILLONES DE AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "ámbar",
+    "texto": "ÁMBAR DE CHIAPAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "resina",
+    "texto": "LA TRAMPA PERFECTA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tierra",
+    "texto": "MILLONES DE AÑOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "lagartija",
+    "texto": "¡UNA LAGARTIJA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mineros",
+    "texto": "LOS MINEROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "simojovel",
+    "texto": "📍 SIMOJOVEL, CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "miel",
+    "texto": "COLOR DE MIEL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "animal",
+    "texto": "¿QUÉ ANIMAL? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL TREN DE LA COSTA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 5 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   650,
+   651,
+   652,
+   653,
+   654,
+   655,
+   656,
+   31,
+   657,
+   653
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "aventura",
+    "texto": "¿CÓMO SALÍAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "mil",
+    "texto": "ANTES DE 1908",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "tren",
+    "texto": "¡EL TREN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "panamericano",
+    "texto": "FERROCARRIL PANAMERICANO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "seis",
+    "texto": "6 AÑOS DE OBRA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "estación",
+    "texto": "LA ESTACIÓN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "cuatro",
+    "texto": "4,000 TONELADAS DE CAFÉ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "huracán",
+    "texto": "EL HURACÁN STAN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "dos",
+    "texto": "AÑO 2005",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "rieles",
+    "texto": "QUEDAN LOS RIELES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "tráiler",
+    "texto": "🚛 TRAE TU TRÁILER",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "tren",
+    "texto": "🚂 ¿TE TOCÓ? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "última",
+    "texto": "¿QUÉ HISTORIA SIGUE?",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 6 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   607,
+   607,
+   600,
+   602,
+   31
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "apellidos",
+    "texto": "🌏 ¿DE QUÉ PAÍS?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "japón",
+    "texto": "¡DE JAPÓN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "treinta",
+    "texto": "36 JÓVENES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   608,
+   608,
+   606,
+   605,
+   28
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "libro",
+    "texto": "📖 ¿QUÉ LIBRO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "diccionario",
+    "texto": "¡UN DICCIONARIO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "medicina",
+    "texto": "MEDICINA GRATIS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   618,
+   618,
+   612,
+   611,
+   41
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "hamburgo",
+    "texto": "⛰️ ¿QUÉ ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "café",
+    "texto": "¡UNA FINCA DE CAFÉ!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cien",
+    "texto": "MÁS DE 100 AÑOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   614,
+   614,
+   615,
+   613,
+   24
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "café",
+    "texto": "☕ ¿CUÁNTOS KILOS?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "once",
+    "texto": "¡11 MILLONES!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mil",
+    "texto": "1895 – 1900",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   620,
+   620,
+   621,
+   625,
+   22
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "diecisiete",
+    "texto": "🗺️ ¿CUÁL ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "soconusco",
+    "texto": "¡EL SOCONUSCO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mil",
+    "texto": "AÑO 1842",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   628,
+   628,
+   626,
+   621,
+   37
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "río",
+    "texto": "🌊 ¿QUÉ RÍO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "suchiate",
+    "texto": "¡EL SUCHIATE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "países",
+    "texto": "DOS PAÍSES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   638,
+   638,
+   631,
+   632,
+   39
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "instrumento",
+    "texto": "🎶 ¿CUÁL ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "marimba",
+    "texto": "¡LA MARIMBA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "jiquipilas",
+    "texto": "JIQUIPILAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   634,
+   634,
+   635,
+   636,
+   23
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "marimba",
+    "texto": "🎶 ¿QUÉ LE PUSO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "fila",
+    "texto": "¡OTRA FILA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "corazón",
+    "texto": "CORAZÓN DE JESÚS BORRAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   647,
+   647,
+   640,
+   642,
+   30
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "piedra",
+    "texto": "🟠 ¿QUÉ ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "ámbar",
+    "texto": "¡ES ÁMBAR!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "veintitrés",
+    "texto": "23 MILLONES DE AÑOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   643,
+   643,
+   644,
+   646,
+   21
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "animal",
+    "texto": "🟠 ¿CUÁL ANIMAL?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "lagartija",
+    "texto": "¡UNA LAGARTIJA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "hormigas",
+    "texto": "HORMIGAS Y ALACRANES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   650,
+   650,
+   651,
+   652,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "tren",
+    "texto": "🚂 ¿EN QUÉ AÑO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "mil",
+    "texto": "¡EN 1908!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "compañía",
+    "texto": "EL PANAMERICANO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   656,
+   656,
+   655,
+   657,
+   31
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "tren",
+    "texto": "🚂 ¿QUÉ PASÓ?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "huracán",
+    "texto": "¡EL HURACÁN STAN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "puentes",
+    "texto": "SE LLEVÓ LOS PUENTES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana155",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "dialnet.unirioja.es 7404328 (Panamerican Railroad, 1902-1908, 4,067 t de café en 1910); liminar.cesmeca.mx 949 (Tapachula 1908, Stan 2005)"
+  ],
+  "lineas": [
+    "[curious] El tren tardó seis años en llegar a Tapachula. [pause] ¿En qué año llegó?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En mil novecientos ocho! [amazed] Desde Oaxaca hasta Guatemala.",
+    "[warm] Lo construyó una compañía de Estados Unidos. ¿Le atinaste?",
+    "[warm] Hoy el rambután viaja en tráiler. ¡Trae el tuyo!",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

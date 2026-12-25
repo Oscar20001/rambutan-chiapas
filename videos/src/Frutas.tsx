@@ -15,7 +15,7 @@ const ANDA = 0.96;
 
 // ---------- piezas que se repiten ----------
 /** suelo sin pasto: tierra apisonada o empedrado */
-const Piso: React.FC<{ radio?: number; rep?: number; color?: string; losa?: boolean; y?: number }> = ({ radio = 170, rep = 60, color = '#c9ad82', losa = false, y = 0 }) => {
+export const Piso: React.FC<{ radio?: number; rep?: number; color?: string; losa?: boolean; y?: number }> = ({ radio = 170, rep = 60, color = '#c9ad82', losa = false, y = 0 }) => {
   const dibuja = (alto: boolean) => (g: CanvasRenderingContext2D) => {
     g.fillStyle = alto ? '#8a8a8a' : '#d8d8d8'; g.fillRect(0, 0, 512, 512);
     if (losa) for (let f = 0; f < 8; f++) for (let c = 0; c < 6; c++) { const k = rnd(f * 7 + c); const v = Math.round((alto ? 170 : 205) + k * 45); g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.roundRect(c * 85.3 + (f % 2) * 42 - 40 + 3, f * 64 + 3, 79, 58, 12); g.fill(); if (f % 2 && c === 5) { g.beginPath(); g.roundRect(c * 85.3 + 88, f * 64 + 3, 79, 58, 12); g.fill(); } }
@@ -25,7 +25,7 @@ const Piso: React.FC<{ radio?: number; rep?: number; color?: string; losa?: bool
   return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow><circleGeometry args={[radio, 80]} /><meshStandardMaterial map={map} bumpMap={bump} bumpScale={losa ? 2.2 : 1.1} roughness={0.95} color={color} /></mesh>;
 };
 /** lomas verdes que tapan la línea recta del horizonte */
-const Lomas: React.FC = () => (
+export const Lomas: React.FC = () => (
   <mesh receiveShadow geometry={una('lomas', () => {
     const g = new THREE.RingGeometry(40, 165, 150, 26).rotateX(-Math.PI / 2);
     const a = g.attributes.position;
@@ -45,7 +45,7 @@ const Lomas: React.FC = () => (
     return g;
   })}><meshStandardMaterial vertexColors roughness={1} /></mesh>
 );
-const Campo: React.FC<{ t: number; color?: string; pasto?: number; radio?: number; alto?: number; selva?: number; r0?: number; hueco?: number; nubes?: boolean; tierra?: string }> = ({ t, color = '#8a7c50', pasto = 12000, radio = 15, alto = 0.18, selva = 28, r0 = 20, hueco = 0.35, nubes = true, tierra }) => (
+export const Campo: React.FC<{ t: number; color?: string; pasto?: number; radio?: number; alto?: number; selva?: number; r0?: number; hueco?: number; nubes?: boolean; tierra?: string }> = ({ t, color = '#8a7c50', pasto = 12000, radio = 15, alto = 0.18, selva = 28, r0 = 20, hueco = 0.35, nubes = true, tierra }) => (
   <>
     {tierra ? <Piso color={tierra} /> : <SueloReal radio={170} rep={60} color={`#${new THREE.Color(color).lerp(new THREE.Color('#fff3c8'), 0.55).getHexString()}`} />}
     <Lomas />
@@ -57,7 +57,7 @@ const Campo: React.FC<{ t: number; color?: string; pasto?: number; radio?: numbe
 );
 const Huacal: React.FC<{ p: P3; giro?: number; e?: number; children?: React.ReactNode }> = ({ p, giro = 0, e = 1, children }) => <group position={p} rotation={[0, giro, 0]} scale={e}><Modelo k="cajon" filtro={/crate_02_crate|_crate$/} />{children}</group>;
 /** caja abierta de tablas, llena de la fruta que se ponga */
-const Reja: React.FC<{ p: P3; giro?: number; e?: number; w?: number; d?: number; h?: number; children?: React.ReactNode }> = ({ p, giro = 0, e = 1, w = 0.6, d = 0.42, h = 0.26, children }) => (
+export const Reja: React.FC<{ p: P3; giro?: number; e?: number; w?: number; d?: number; h?: number; children?: React.ReactNode }> = ({ p, giro = 0, e = 1, w = 0.6, d = 0.42, h = 0.26, children }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
     <Malla m={madera('#c39a66')} g={una(`reja${w}${d}${h}`, () => junta([
       ...[0, 1, 2].flatMap((i) => [-1, 1].map((s) => caja(w, h / 3 - 0.014, 0.012, 0, (i + 0.5) * (h / 3), (s * d) / 2))),
@@ -80,7 +80,7 @@ const RejaAguacate: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro,
 const RejaZapote: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro, e }) => <Reja p={p} giro={giro} e={e}>{capas(0.6, 0.42, 0.078, 0.2, 2, (q, i) => <Zapote p={q} r={[rnd(i) * 3, rnd(i * 3) * 3, 0]} />)}</Reja>;
 const RejaPina: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro, e }) => <Reja p={p} giro={giro} e={e} w={0.8}>{[-0.28, -0.09, 0.1, 0.29].map((a, i) => <React.Fragment key={i}><Pina p={[a, 0.08, -0.08]} e={0.26} k={0.6 + 0.2 * (i % 2)} r={[0, i, 0]} /><Pina p={[a - 0.02, 0.06, 0.1]} e={0.25} k={0.8} r={[0.06, i * 2, 0.03]} /></React.Fragment>)}</Reja>;
 /** letrero de tabla pintado a mano */
-const Letrero: React.FC<{ p: P3; giro?: number; texto: string; w?: number; h?: number; color?: string; tinta?: string; patas?: number }> = ({ p, giro = 0, texto, w = 1.2, h = 0.4, color = '#e8d7a8', tinta = '#7a2417', patas = 0 }) => (
+export const Letrero: React.FC<{ p: P3; giro?: number; texto: string; w?: number; h?: number; color?: string; tinta?: string; patas?: number }> = ({ p, giro = 0, texto, w = 1.2, h = 0.4, color = '#e8d7a8', tinta = '#7a2417', patas = 0 }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla m={madera('#a37a4c')} g={una(`let${w}${h}${patas}`, () => junta([caja(w + 0.06, h + 0.06, 0.03, 0, 0, -0.02), ...(patas ? [-1, 1].map((s) => caja(0.05, patas, 0.05, s * (w / 2 - 0.08), -h / 2 - patas / 2, -0.03)) : [])]))} />
     <mesh receiveShadow><planeGeometry args={[w, h]} /><meshStandardMaterial roughness={0.9} map={tex(`letr${texto}`, 1024, Math.round((1024 * h) / w), (g) => {
@@ -97,7 +97,7 @@ const Letrero: React.FC<{ p: P3; giro?: number; texto: string; w?: number; h?: n
   </group>
 );
 /** puesto de mercado: toldo de colores y tarima */
-const Puesto: React.FC<{ p: P3; giro?: number; a?: string; b?: string; children?: React.ReactNode }> = ({ p, giro = 0, a = '#b8322a', b = '#f0e4c8', children }) => (
+export const Puesto: React.FC<{ p: P3; giro?: number; a?: string; b?: string; children?: React.ReactNode }> = ({ p, giro = 0, a = '#b8322a', b = '#f0e4c8', children }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla m={madera('#9a7148')} g={una('pstM', () => junta([...[-1.45, 1.45].flatMap((x) => [[-0.75, 2.5], [0.75, 2.25]].map(([z, h]) => new THREE.CylinderGeometry(0.035, 0.04, h, 10).translate(x, h / 2, z))), ...Array.from({ length: 9 }, (_, i) => caja(2.8, 0.035, 0.135, 0, 0.78 - i * 0.03, -0.55 + i * 0.145)), caja(2.8, 0.09, 0.05, 0, 0.7, -0.6), caja(2.8, 0.3, 0.04, 0, 0.4, 0.72), ...[-1.3, 0, 1.3].flatMap((x) => [-0.55, 0.62].map((z) => caja(0.06, 0.72, 0.06, x, 0.36, z)))]))} />
     <mesh castShadow geometry={una('toldo', () => { const g = new THREE.PlaneGeometry(3.3, 2.0, 24, 12).rotateX(-Math.PI / 2 + 0.16); const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setY(i, q.getY(i) + 2.42 - 0.07 * Math.cos((q.getX(i) / 1.45) * Math.PI * 0.5) - 0.05 * Math.sin(q.getZ(i) * 2.4)); g.computeVertexNormals(); return g; })}>
@@ -107,7 +107,7 @@ const Puesto: React.FC<{ p: P3; giro?: number; a?: string; b?: string; children?
   </group>
 );
 /** calle de pueblo de día, con iglesia al fondo */
-const Plaza: React.FC<{ t: number }> = ({ t }) => (
+export const Plaza: React.FC<{ t: number }> = ({ t }) => (
   <>
     <Piso radio={170} rep={70} color="#b9a27c" losa />
     <Fachada p={[-6.4, 0, -4]} giro={0.5} w={7} h={3.8} color="#e6c56a" banda="#a4502c" />
@@ -120,7 +120,7 @@ const Plaza: React.FC<{ t: number }> = ({ t }) => (
   </>
 );
 /** salón elegante del siglo XVIII */
-const Salon: React.FC<{ t: number; muro?: string }> = ({ t, muro = '#3f5a52' }) => (
+export const Salon: React.FC<{ t: number; muro?: string }> = ({ t, muro = '#3f5a52' }) => (
   <>
     <Malla m={madera('#8a5c38')} sombra={false} g={una('salP', () => junta(Array.from({ length: 30 }, (_, i) => caja(0.29, 0.04, 14, (i - 14.5) * 0.3, -0.02 - rnd(i) * 0.004, -1))))} />
     <mesh position={[0, 2.4, -4]} receiveShadow><planeGeometry args={[11, 4.8]} /><meshStandardMaterial roughness={0.85} color="#ffffff" map={tex(`tapiz${muro}`, 512, 512, (g) => {
@@ -134,18 +134,18 @@ const Salon: React.FC<{ t: number; muro?: string }> = ({ t, muro = '#3f5a52' }) 
     <Motas t={t} n={22} caja={[7, 3, 5]} color="#ffe0a8" e={0.045} sube={0.02} />
   </>
 );
-const Vela: React.FC<{ p: P3; t: number }> = ({ p, t }) => <group position={p}><Malla m={liso('#caa24c', 0.35, 0.9)} g={una('canV', () => new THREE.LatheGeometry([[0, 0], [0.06, 0], [0.055, 0.015], [0.014, 0.035], [0.012, 0.15], [0.03, 0.17], [0.03, 0.18], [0, 0.18]].map(([a, b]) => new THREE.Vector2(a, b)), 28))} /><Malla m={liso('#f3ead2', 0.6)} g={una('velaM', () => new THREE.CylinderGeometry(0.014, 0.015, 0.2, 12))} p={[0, 0.28, 0]} /><Halo p={[0, 0.4, 0]} e={0.5 + 0.03 * Math.sin(t * 12 + p[0] * 9)} o={0.8} /><Halo p={[0, 0.4, 0]} e={0.1} color="#fff3cf" o={1} /></group>;
+export const Vela: React.FC<{ p: P3; t: number }> = ({ p, t }) => <group position={p}><Malla m={liso('#caa24c', 0.35, 0.9)} g={una('canV', () => new THREE.LatheGeometry([[0, 0], [0.06, 0], [0.055, 0.015], [0.014, 0.035], [0.012, 0.15], [0.03, 0.17], [0.03, 0.18], [0, 0.18]].map(([a, b]) => new THREE.Vector2(a, b)), 28))} /><Malla m={liso('#f3ead2', 0.6)} g={una('velaM', () => new THREE.CylinderGeometry(0.014, 0.015, 0.2, 12))} p={[0, 0.28, 0]} /><Halo p={[0, 0.4, 0]} e={0.5 + 0.03 * Math.sin(t * 12 + p[0] * 9)} o={0.8} /><Halo p={[0, 0.4, 0]} e={0.1} color="#fff3cf" o={1} /></group>;
 /** mesa de trabajo para las tomas de cerca */
-const Cerca: React.FC<{ t: number; fondo?: 'campo' | 'noche'; children?: React.ReactNode }> = ({ t, fondo = 'campo', children }) => (
+export const Cerca: React.FC<{ t: number; fondo?: 'campo' | 'noche'; children?: React.ReactNode }> = ({ t, fondo = 'campo', children }) => (
   <>
     {fondo === 'campo' && <Campo t={t} pasto={6000} radio={9} selva={26} r0={11} />}
     <Mesa w={2.6} />
     {children}
   </>
 );
-const piedra = (k: string, n: number, f: (i: number) => { p: P3; e: P3 }, color = '#8d8172') => <Malla m={monolito(color)} g={una(k, () => junta(Array.from({ length: n }, (_, i) => { const { p, e } = f(i); const g = new THREE.IcosahedronGeometry(1, 3); const a = g.attributes.position; for (let j = 0; j < a.count; j++) { const v = V(a.getX(j), a.getY(j), a.getZ(j)); const k2 = 1 + 0.12 * Math.sin(v.x * 5 + i) * Math.sin(v.y * 4 + i * 2) + 0.07 * Math.sin(v.z * 9 + i * 3); a.setXYZ(j, v.x * k2 * e[0], v.y * k2 * e[1], v.z * k2 * e[2]); } g.computeVertexNormals(); return g.rotateY(i * 1.7).translate(...p); })))} />;
+export const piedra = (k: string, n: number, f: (i: number) => { p: P3; e: P3 }, color = '#8d8172') => <Malla m={monolito(color)} g={una(k, () => junta(Array.from({ length: n }, (_, i) => { const { p, e } = f(i); const g = new THREE.IcosahedronGeometry(1, 3); const a = g.attributes.position; for (let j = 0; j < a.count; j++) { const v = V(a.getX(j), a.getY(j), a.getZ(j)); const k2 = 1 + 0.12 * Math.sin(v.x * 5 + i) * Math.sin(v.y * 4 + i * 2) + 0.07 * Math.sin(v.z * 9 + i * 3); a.setXYZ(j, v.x * k2 * e[0], v.y * k2 * e[1], v.z * k2 * e[2]); } g.computeVertexNormals(); return g.rotateY(i * 1.7).translate(...p); })))} />;
 /** hoguera con piedras de río, leños y llama viva */
-const Hoguera: React.FC<{ p: P3; t: number; e?: number }> = ({ p, t, e = 1 }) => (
+export const Hoguera: React.FC<{ p: P3; t: number; e?: number }> = ({ p, t, e = 1 }) => (
   <group position={p} scale={e}>
     {piedra('hogP', 9, (i) => ({ p: [Math.cos((i * TAU) / 9) * 0.36, 0.06, Math.sin((i * TAU) / 9) * 0.36], e: [0.12 + 0.03 * rnd(i), 0.09 + 0.03 * rnd(i * 3), 0.1] }), '#7b7168')}
     <Malla m={madera('#5b3a24')} g={una('hogL', () => junta(Array.from({ length: 6 }, (_, i) => new THREE.CylinderGeometry(0.03, 0.038, 0.46, 10).rotateX(1.05).translate(0, 0.12, 0.11).rotateY((i * TAU) / 6 + 0.3))))} />
@@ -154,7 +154,7 @@ const Hoguera: React.FC<{ p: P3; t: number; e?: number }> = ({ p, t, e = 1 }) =>
   </group>
 );
 /** boca de cueva vista desde adentro */
-const Cueva: React.FC<{ t: number }> = ({ t }) => (
+export const Cueva: React.FC<{ t: number }> = ({ t }) => (
   <>
     <Piso radio={60} rep={26} color="#8d7758" />
     {piedra('cuevaR', 34, (i) => { const a = -0.25 + (i / 33) * (Math.PI + 0.5); const d = 5.6 + rnd(i) * 1.1; return { p: [Math.cos(a) * d, Math.max(0, Math.sin(a)) * 4.6 + 0.3, -4.4 + rnd(i * 3) * 2.2], e: [1.5 + rnd(i * 5), 1.3 + rnd(i * 7) * 0.7, 2.4] }; }, '#9a8a74')}
@@ -441,7 +441,7 @@ const Vainilla: React.FC<T> = ({ t, u, li, x }) => {
 
 // ---------- 4: el plátano ----------
 const platanar = (n: number, seca: number, o: { racimo?: 'verde' | 'malo' | null; igual?: boolean; z0?: number } = {}) => Array.from({ length: n }, (_, i) => { const [c, f] = [i % 4, Math.floor(i / 4)]; return <Mata key={i} p={[(c - 1.5) * 2.7 + (c > 1 ? 0.7 : -0.7) + (o.igual ? 0 : (rnd(i) - 0.5) * 0.7), 0, (o.z0 ?? -2) - f * 3.1 - (o.igual ? 0 : rnd(i * 3))]} s={o.igual ? 0 : i} seca={seca * (o.igual ? 1 : 0.75 + 0.25 * rnd(i * 5))} racimo={o.racimo === undefined ? 'verde' : o.racimo} giro={o.igual ? 0 : (rnd(i * 7) - 0.5) * 1.4} e={o.igual ? 1 : 0.92 + rnd(i * 9) * 0.2} />; });
-const Vagon: React.FC<{ p: P3; t: number }> = ({ p, t }) => (
+export const Vagon: React.FC<{ p: P3; t: number }> = ({ p, t }) => (
   <group position={p}>
     <Malla m={madera('#6d4a30')} g={una('vagon', () => junta([caja(5.2, 0.16, 2.1, 0, 0.92, 0), ...Array.from({ length: 8 }, (_, i) => [-1, 1].map((s) => caja(0.09, 1.0, 0.09, -2.45 + i * 0.7, 1.5, s * 0.98))).flat(), ...[1.35, 1.75, 2.0].flatMap((y) => [-1, 1].map((s) => caja(5.1, 0.12, 0.05, 0, y, s * 1.02)))]))} />
     <Malla m={liso('#26221f', 0.6, 0.6)} g={una('ruedasM', () => junta([-1.7, 1.7].flatMap((x) => [-0.72, 0.72].map((z) => new THREE.CylinderGeometry(0.4, 0.4, 0.1, 30).rotateX(Math.PI / 2).translate(x, 0.42, z))).concat([-1.7, 1.7].map((x) => new THREE.CylinderGeometry(0.06, 0.06, 1.7, 12).rotateX(Math.PI / 2).translate(x, 0.42, 0)))))} />

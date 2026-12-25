@@ -113,7 +113,17 @@ def nino():
 def cano():
     # ingeniero de campo de los años sesenta: camisa clara, pantalón caqui y sombrero de palma
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.62,.66,.70),(.36,.28,.17));faja(z,(.10,.055,.03),.085,False);cuello(z,(.62,.66,.70),.034);sombrero(z,(.62,.48,.26),.215,False,None,(.12,.07,.04));return z
-TR=dict(catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
+def soldado():
+    # soldado de 1842: casaca azul de vueltas rojas, pantalón blanco, correas cruzadas y chacó negro
+    z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.60),(.66,.64,.58));AZ=(.035,.060,.150);RO=(.42,.045,.040)
+    corte(z,'helper-tights',lambda p:.03<p[1]<.585 and abs(p[0])<.60 and not(p[1]>.55 and abs(p[0])<.062),.042,lambda p:np.array(RO if abs(p[0])>.52 or p[1]<.052 or(p[2]>0 and abs(p[0])<.060 and p[1]>.16) else (.72,.69,.62) if p[2]>0 and abs(abs(p[0])-(.02+.26*abs(p[1]-.30)))<.018 else AZ))
+    for y in np.linspace(.19,.49,7):
+        for s in(1,-1):
+            t=V[[i for i in set(src) if abs(V[i,1]-y)<.014 and abs(V[i,0]-.05*s)<.02]];disco(z,[.050*s,y,t[:,2].max()+.050],[.1*s,0,1],.0095,ORO,'spine02',9)
+    faja(z,(.70,.67,.60),.085,False);cuello(z,RO,.050,.076,.020);c=(0,.798,.006);R=rot((1,0,0),-.04)
+    revol(z,[(.112,-.020),(.119,-.018),(.117,.030),(.116,.100),(.128,.170),(.130,.178),(.001,.182)],(.022,.020,.022),48,R=R,c=c);revol(z,[(.1205,-.012),(.1225,.004),(.1185,.020)],RO,40,R=R,c=c);revol(z,[(.128,.156),(.1325,.170),(.129,.180)],ORO,40,R=R,c=c)
+    cono(z,[(0,.785,.110),(0,.782,.150),(0,.774,.176)],[.060,.052,.020],(.020,.018,.020),10);disco(z,[0,.880,.128],[0,0,1],.030,ORO,'head',16);cono(z,[(0,.955,.126),(0,1.02,.128),(0,1.055,.122)],[.016,.026,.006],RO,10);return z
+TR=dict(soldado=soldado,catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
 def puesta(t):return TR[t]()
 # ---------- utilería ----------
 def sable(a,d,filo,L=.74,curva=.10):
@@ -220,5 +230,15 @@ def manos(u):
     # trabaja con las dos manos a la altura del pecho: polinizar o injertar
     f=u*2*pi;b=sin(f);P=Pose((.006*b,-SUELO-.010,0),RY(.05));P.columna(RY(.04*b)@RX(.10),None,RY(.05*b)@RX(.20+.03*b));pie(P);c=np.array([.0,1.20,.38])
     P.brazo('L',c+np.array([.055,.0+.006*b,.01]),(1,-.8,-.3),(-.5,.45,.75),.85);P.brazo('R',c+np.array([-.060+.014*sin(2*f),-.015+.012*cos(2*f),.0]),(-1,-.8,-.3),(.45,.55,.7),.85);return P,None
-CL=dict(catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
+def marimba(u):
+    # toca la marimba: dos baquetas que golpean por turnos y se pasean por el teclado
+    f=u*2*pi;b=sin(f);P=Pose((.030*b,-SUELO-.010,0),RY(.10*b));P.columna(RY(.08*b)@RX(.09),None,RY(.16*b)@RX(.26+.04*sin(4*f)));pie(P);L=[]
+    for l,s,fa in(('L',1,0.),('R',-1,pi)):
+        g=max(0.,sin(4*f+fa))**.7;c=np.array([s*.17+.13*sin(f+fa*.35),1.03+.085*g,.36]);P.brazo(l,c,(s,-.8,-.4),(-s*.25,-.15,1.),.85)
+        M=c+np.array([0,.0,.03]);d=nrm(np.array([-s*.10,-.30+.45*g,.95]));L+=[varilla(M-d*.07,M+d*.33,.0055,.0045,(.62,.42,.22),8),varilla(M+d*.31,M+d*.355,.021,.021,(.55,.10,.08),14)]
+    return P,junta(L)
+def fusil(u):
+    # marcha con el fusil al hombro
+    P,_=anda(u,.9);f=u*2*pi;c=P.en('upperarm01.R');M=c+np.array([-.02,-.36+.006*cos(2*f),.24]);d=nrm(np.array([.02,1.,-.36]));P.brazo('R',M,(-1,-.6,-.4),(0,.4,1.),.9);return P,mosquete(M+d*.20+np.array([-.010,.02,-.045]),d,1.30)
+CL=dict(soldado=(fusil,28,'soldado'),viajero=(lleva,28,'cano'),rielero=(tala,24,'cano'),marimbero=(marimba,24,'cano'),catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
 if __name__=='__main__':exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

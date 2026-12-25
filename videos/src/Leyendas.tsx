@@ -370,7 +370,7 @@ const orilla = () => {
   return g;
 };
 /** el río corre de lado a lado, detrás de z = -2.5 */
-const Rio: React.FC<{ t: number; dia?: boolean }> = ({ t, dia }) => (
+export const Rio: React.FC<{ t: number; dia?: boolean }> = ({ t, dia }) => (
   <>
     <Malla g={una('orillaL', orilla)} m={liso(dia ? '#8b8a58' : '#5f6a4c', 1)} p={[0, 0, 9]} />
     <Pasto n={15000} radio={9} alto={0.3} centro={[0, 0, 6]} hueco={0} />

@@ -20,7 +20,7 @@ const pinta = (g: THREE.BufferGeometry, f: (x: number, y: number, z: number, i: 
   g.setAttribute('color', new THREE.BufferAttribute(c, 3));
   return g;
 };
-const mueve = (g: THREE.BufferGeometry, f: (p: THREE.Vector3) => void) => {
+export const mueve = (g: THREE.BufferGeometry, f: (p: THREE.Vector3) => void) => {
   const a = g.attributes.position;
   const p = V(0, 0, 0);
   for (let i = 0; i < a.count; i++) { p.fromBufferAttribute(a, i); f(p); a.setXYZ(i, p.x, p.y, p.z); }
@@ -55,7 +55,7 @@ export const Objeto: React.FC<{ k: Nombre; p?: P3; r?: P3; e?: number | P3; filt
 
 // ---------- hojas ----------
 /** hoja con nervio al centro, que nace en el origen, sube por +y y se dobla hacia +z */
-const hoja = (l: number, w: number, dobla = 1, o: { filo?: number; canal?: number; rota?: number; a?: string; b?: string } = {}) => {
+export const hoja = (l: number, w: number, dobla = 1, o: { filo?: number; canal?: number; rota?: number; a?: string; b?: string } = {}) => {
   const { filo = 0.6, canal = 0.25, rota = 0, a = '#4c8a34', b = '#86b04c' } = o;
   const g = new THREE.PlaneGeometry(1, 1, 8, 28);
   const p = g.attributes.position;
@@ -76,8 +76,8 @@ const hoja = (l: number, w: number, dobla = 1, o: { filo?: number; canal?: numbe
   g.computeVertexNormals();
   return g;
 };
-const follaje = (amp = 0.05) => (mats[`foll${amp}`] ??= conViento(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.45 }), amp, 'hoja'));
-const gira = (g: THREE.BufferGeometry, rx: number, ry: number, p: P3 = [0, 0, 0], e = 1) => g.clone().scale(e, e, e).rotateX(rx).rotateY(ry).translate(...p);
+export const follaje = (amp = 0.05) => (mats[`foll${amp}`] ??= conViento(new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.5, clearcoat: 0.2, clearcoatRoughness: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.45 }), amp, 'hoja'));
+export const gira = (g: THREE.BufferGeometry, rx: number, ry: number, p: P3 = [0, 0, 0], e = 1) => g.clone().scale(e, e, e).rotateX(rx).rotateY(ry).translate(...p);
 
 // ---------- aguacate ----------
 const pera = (v: number) => 0.047 * Math.sqrt(Math.max(0, 1 - (2 * v - 1) ** 2)) * (1.22 - 0.62 * v + 0.12 * Math.sin(v * Math.PI)); // radio según la altura (0 abajo)
@@ -307,7 +307,7 @@ export const TroncoChicle: React.FC<{ p: P3; t: number; cortes?: number; r0?: nu
     </group>
   );
 };
-const savia = () => (mats.savia ??= new THREE.MeshPhysicalMaterial({ color: '#f6f1e4', roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }));
+export const savia = () => (mats.savia ??= new THREE.MeshPhysicalMaterial({ color: '#f6f1e4', roughness: 0.28, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 0.6 }));
 export const Zapote: React.FC<{ p?: P3; r?: P3; e?: number; medio?: boolean }> = ({ p, r, e = 1, medio = false }) => (
   <group position={p} rotation={r} scale={e}>
     <Malla m={piel('zap', { roughness: 0.92 })} g={una(`zap${medio}`, () => pinta(new THREE.SphereGeometry(0.036, 34, 26, 0, medio ? Math.PI : TAU).scale(1, 1.08, 1), (x, y, z) => C('#6f4a28').lerp(C('#9a7044'), rnd(Math.round(x * 2500) * 7 + Math.round(y * 2500) * 3 + Math.round(z * 2500)) * 0.8)))} />

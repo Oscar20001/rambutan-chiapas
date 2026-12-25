@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana156",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "dialnet.unirioja.es 7404328 (Panamerican Railroad, 1902-1908, 4,067 t de café en 1910); liminar.cesmeca.mx 949 (Tapachula 1908, Stan 2005)"
+  ],
+  "lineas": [
+    "[curious] El tren de la costa de Chiapas se apagó por un desastre. [pause] ¿Cuál fue?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El huracán Stan! [amazed] Fue en dos mil cinco.",
+    "[warm] Se llevó puentes y vías completas. ¿Le atinaste?",
+    "[warm] Pero el Soconusco siguió dando fruta: aquí está el rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+ "chiapas1": [
+  "japoneses",
+  [
+   "yokohama",
+   1
+  ],
+  [
+   "café",
+   2
+  ],
+  [
+   "selva",
+   3
+  ],
+  [
+   "malaria",
+   4
+  ],
+  [
+   "farmacia",
+   5
+  ],
+  [
+   "diccionario",
+   6
+  ]
+ ],
+ "chiapas2": [
+  "hamburgo",
+  [
+   "café",
+   1
+  ],
+  [
+   "sierra",
+   2
+  ],
+  [
+   "rojos",
+   3
+  ],
+  [
+   "patios",
+   4
+  ],
+  [
+   "once",
+   5
+  ],
+  [
+   "siguen",
+   6
+  ]
+ ],
+ "chiapas3": [
+  "ningún",
+  [
+   "soconusco",
+   1
+  ],
+  [
+   "trato",
+   2
+  ],
+  [
+   "pueblo",
+   3
+  ],
+  [
+   "escondían",
+   4
+  ],
+  [
+   "tropas",
+   5
+  ],
+  [
+   "río",
+   6
+  ]
+ ],
+ "chiapas4": [
+  "madera",
+  [
+   "marimba",
+   1
+  ],
+  [
+   "papel",
+   2
+  ],
+  [
+   "africanos",
+   3
+  ],
+  [
+   "notas",
+   4
+  ],
+  [
+   "fila",
+   5
+  ],
+  [
+   "doble",
+   6
+  ]
+ ],
+ "chiapas5": [
+  "insecto",
+  [
+   "ámbar",
+   1
+  ],
+  [
+   "resina",
+   2
+  ],
+  [
+   "tierra",
+   3
+  ],
+  [
+   "lagartija",
+   4
+  ],
+  [
+   "mineros",
+   5
+  ],
+  [
+   "pulen",
+   6
+  ]
+ ],
+ "chiapas6": [
+  "aventura",
+  [
+   "tren",
+   1
+  ],
+  [
+   "selva",
+   2
+  ],
+  [
+   "estación",
+   3
+  ],
+  [
+   "café",
+   4
+  ],
+  [
+   "huracán",
+   5
+  ],
+  [
+   "rieles",
+   6
+  ]
+ ],
+ "cortoTacana145": "japón",
+ "cortoTacana146": "diccionario",
+ "cortoTacana147": "café",
+ "cortoTacana148": "once",
+ "cortoTacana149": "soconusco",
+ "cortoTacana150": "suchiate",
+ "cortoTacana151": "marimba",
+ "cortoTacana152": "fila",
+ "cortoTacana153": "ámbar",
+ "cortoTacana154": "lagartija",
+ "cortoTacana155": "mil",
+ "cortoTacana156": "huracán"
+}
