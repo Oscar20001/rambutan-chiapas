@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana88",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "artmuseum.princeton.edu/art/collections/objects/32221: vase 670-750 AD, woman frothing chocolate by pouring it from vessel to vessel"
+  ],
+  "lineas": [
+    "[curious] A los mayas les gustaba el chocolate con espuma. [pause] ¿Cómo la hacían? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Dejándolo caer de una vasija a otra! [amazed] Desde bien arriba.",
+    "[warm] Así aparece en un vaso pintado hace más de mil doscientos años. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] El Soconusco fue tierra de cacao, y hoy también es tierra de rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

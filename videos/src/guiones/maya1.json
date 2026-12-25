@@ -1,0 +1,21 @@
+{
+  "id": "maya1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lugares.inah.gob.mx juego de pelota: solid rubber ball up to 3 kg, hips; worldhistory.org Chichen Itza ball court 168 x 70 m; en.wikipedia.org/wiki/Paso_de_la_Amada: oldest known ballcourt, Mazatan, Soconusco, ~1400 BCE"
+  ],
+  "lineas": [
+    "[curious] En este juego no podías usar las manos. [pause] [breath] ¡Ni los pies!",
+    "[excited] Es el juego de pelota de los mayas, y tiene más de tres mil años.",
+    "[amazed] La pelota era de puro hule, y llegaba a pesar hasta tres kilos.",
+    "[serious] ¿Con qué le pegaban? [pause] ¡Con la cadera!",
+    "[curious] El hule salía de un árbol: mezclaban su leche blanca con el jugo de una enredadera.",
+    "[excited] Y si la pelota cruzaba el aro de piedra… [pause] ¡podías ganar el juego!",
+    "[amazed] La cancha más grande está en Chichén Itzá. Mide ciento sesenta y ocho metros de largo.",
+    "[warm] [breath] Y la cancha más antigua que se conoce está en el Soconusco, la tierra de nuestro rambután.",
+    "[curious] ¿Te animarías a jugar solo con la cadera? Cuéntame en los comentarios.",
+    "[mysterious] Esta es la parte uno de seis. Y mañana: la fortaleza que se defendió con avispas.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
+  ]
+}

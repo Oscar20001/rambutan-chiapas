@@ -59,9 +59,29 @@ MAPA = {
     'cortoTacana80': [('crater', 1, 'amb:viento', -17, 4)],
     'cortoTacana81': [('valle', 1, 'amb:viento', -18, 3.5)],
     'cortoTacana82': [('tunel', 1, 'gota', -12)],
+    'maya1': [('manos', 1, 'bote', -10), ('pelota', 2, 'bote', -9), ('cadera', 1, 'cadera', -9), ('arbol', 1, 'corte', -13), ('ganar', 1, 'vitores', -16), ('chichen', 1, 'amb:viento', -19, 4), ('rambutan', 1, 'hojas', -16), ('avispas', 1, 'amb:avispas', -20, 2.5)],
+    'maya2': [('avispas', 1, 'amb:avispas', -18, 2.5), ('libro', 1, 'pluma', -14), ('ejercito', 1, 'marcha', -14), ('escudos', 1, 'mesa', -13), ('calabazas', 1, 'amb:avispas', -20, 3), ('destaparon', 1, 'tapa', -10), ('nube', 1, 'amb:avispas', -14, 5), ('huyeron', 1, 'marcha', -14), ('abejas', 1, 'amb:abejas', -19, 3.5)],
+    'maya3': [('taladro', 1, 'taladro', -13), ('giraba', 1, 'taladro', -14), ('cuidado', 1, 'latido', -14), ('pegaban', 1, 'dedo', -12), ('morder', 1, 'mordida', -13)],
+    'maya4': [('lluvia', 1, 'amb:lluvia', -17, 3.5), ('anil', 1, 'hojas', -15), ('fuego', 1, 'amb:fuego', -16, 5), ('ofrendas', 1, 'gota', -13), ('chaac', 1, 'trueno', -15), ('tierra', 1, 'hojas', -16)],
+    'maya5': [('punto', 2, 'dedo', -11), ('raya', 2, 'dedo', -11), ('concha', 2, 'mesa', -12), ('piedra', 1, 'corte', -14), ('toneladas', 1, 'caen', -19)],
+    'maya6': [('apaga', 1, 'amb:grillos', -18, 5), ('escribieron', 1, 'pluma', -14), ('lunas', 1, 'amb:grillos', -19, 4), ('cuentas', 1, 'pagina', -14), ('venus', 1, 'amb:grillos', -19, 4), ('serpiente', 1, 'amb:viento', -17, 4), ('rambutan', 1, 'hojas', -16)],
+    'cortoTacana83': [('avispas', 1, 'amb:avispas', -15, 4), ('abejas', 1, 'amb:abejas', -19, 3)],
+    'cortoTacana84': [('madera', 1, 'mesa', -12), ('ejercito', 1, 'marcha', -15)],
+    'cortoTacana85': [('pelota', 1, 'bote', -10), ('cadera', 1, 'cadera', -9)],
+    'cortoTacana86': [('botaban', 1, 'bote', -9), ('arbol', 1, 'corte', -13)],
+    'cortoTacana87': [('cortar', 1, 'corte', -11)],
+    'cortoTacana88': [('caer', 1, 'vierte', -12), ('vaso', 1, 'vierte', -15)],
+    'cortoTacana89': [('dientes', 1, 'taladro', -14)],
+    'cortoTacana90': [('piramide', 1, 'amb:viento', -18, 4)],
+    'cortoTacana91': [('anil', 1, 'hojas', -14), ('fuego', 1, 'amb:fuego', -15, 4)],
+    'cortoTacana92': [('piramide', 1, 'amb:viento', -18, 4)],
+    'cortoTacana93': [('raya', 1, 'dedo', -11)],
+    'cortoTacana94': [('concha', 1, 'mesa', -12)],
+    'cortoTacana95': [('libro', 1, 'pagina', -13), ('codice', 1, 'pluma', -15)],
+    'cortoTacana96': [('cielo', 1, 'amb:grillos', -17, 5), ('venus', 1, 'amb:grillos', -18, 4)],
     'cortoTacana58': [('erupcion', 1, 'tierra', -15), ('crece', 1, 'hojas', -15)],
 }
-PICO = {'mordida': .22, 'corte': .06, 'cerillo': .03, 'tierra': .05, 'cascara': .11, 'rebana': .30, 'tela': .32, 'manta': .24}
+PICO = {'mordida': .22, 'corte': .06, 'cerillo': .03, 'tierra': .05, 'cascara': .11, 'rebana': .30, 'tela': .32, 'manta': .24, 'tapa': .39}
 norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalpha())
 for id in sys.argv[1:] or MAPA:
     if id not in MAPA: continue

@@ -1,0 +1,2087 @@
+[
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   100,
+   101,
+   101,
+   102,
+   103,
+   104,
+   105,
+   35,
+   100,
+   110
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "manos",
+    "texto": "🚫 SIN MANOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "pies",
+    "texto": "¡NI PIES!",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "pelota",
+    "texto": "JUEGO DE PELOTA MAYA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "MÁS DE 3,000 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "hule",
+    "texto": "PELOTA DE PURO HULE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "tres",
+    "texto": "HASTA 3 KILOS",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "cadera",
+    "texto": "¡CON LA CADERA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "árbol",
+    "texto": "🌳 EL ÁRBOL DEL HULE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "enredadera",
+    "texto": "+ JUGO DE ENREDADERA",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "aro",
+    "texto": "EL ARO DE PIEDRA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "chichén",
+    "texto": "CHICHÉN ITZÁ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "ciento",
+    "texto": "168 METROS DE LARGO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "antigua",
+    "texto": "LA CANCHA MÁS ANTIGUA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "soconusco",
+    "texto": "📍 SOCONUSCO, CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "cadera",
+    "texto": "¿TE ANIMARÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA FORTALEZA DE LAS AVISPAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 1 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   111,
+   156,
+   112,
+   113,
+   110,
+   114,
+   115,
+   59,
+   113,
+   120
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "arma",
+    "texto": "UN ARMA MUY RARA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "avispas",
+    "texto": "🐝 ¡AVISPAS!",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "popol",
+    "texto": "EL POPOL VUH",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "sagrado",
+    "texto": "LIBRO SAGRADO DE LOS QUICHÉS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "ejército",
+    "texto": "UN EJÉRCITO ENORME",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "muñecos",
+    "texto": "MUÑECOS DE MADERA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "guerreros",
+    "texto": "PARECÍAN GUERREROS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "cuatro",
+    "texto": "4 CALABAZAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "avispas",
+    "texto": "LLENAS DE AVISPAS",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "destaparon",
+    "texto": "¡LAS DESTAPARON!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "huyeron",
+    "texto": "¡HUYERON!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "abejas",
+    "texto": "🐝 ABEJAS BUENAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "EN LA FLOR DEL RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "historia",
+    "texto": "¿LA CONOCÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: JADE EN LOS DIENTES",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 2 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   120,
+   122,
+   121,
+   121,
+   122,
+   120,
+   120,
+   37,
+   122,
+   130
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "piedras",
+    "texto": "PIEDRAS VERDES 😬",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "dientes",
+    "texto": "¡EN LOS DIENTES!",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "jade",
+    "texto": "ERA JADE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "taladro",
+    "texto": "TALADRO DE MANO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cuidado",
+    "texto": "CON MUCHO CUIDADO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "nervio",
+    "texto": "⚠️ ADENTRO HAY UN NERVIO",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "cemento",
+    "texto": "CEMENTO MAYA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "plantas",
+    "texto": "PLANTAS + MINERALES",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "pegadas",
+    "texto": "SIGUEN PEGADAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mil",
+    "texto": "+1,000 AÑOS DESPUÉS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "proteger",
+    "texto": "¿PROTEGÍA EL DIENTE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "diente",
+    "texto": "¿TE LA PONDRÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL AZUL QUE NO SE BORRA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 3 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   130,
+   130,
+   131,
+   132,
+   133,
+   132,
+   134,
+   30,
+   130,
+   140
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "mil",
+    "texto": "+1,000 AÑOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "borra",
+    "texto": "Y NO SE BORRA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "azul",
+    "texto": "AZUL MAYA",
+    "big": true,
+    "color": "#7fd4ec"
+   },
+   {
+    "l": 2,
+    "w": "aguanta",
+    "texto": "☀️ AGUANTA TODO 🌧️",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "añil",
+    "texto": "🌿 AÑIL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "arcilla",
+    "texto": "+ ARCILLA BLANCA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "fuego",
+    "texto": "🔥 AL FUEGO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "atrapado",
+    "texto": "EL COLOR QUEDA ATRAPADO",
+    "fondo": "#12405a",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "científicos",
+    "texto": "UN MISTERIO DE AÑOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "chaac",
+    "texto": "CHAAC",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "dios",
+    "texto": "DIOS DE LA LLUVIA",
+    "fondo": "#12405a",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rojo",
+    "texto": "🔴 ROJO RAMBUTÁN",
+    "big": true,
+    "color": "#ff6b74"
+   },
+   {
+    "l": 8,
+    "w": "azul",
+    "texto": "¿AZUL O ROJO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL NÚMERO CERO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 4 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   140,
+   145,
+   146,
+   147,
+   141,
+   142,
+   142,
+   143,
+   141,
+   150
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "punto",
+    "texto": "PUNTO · RAYA · CONCHA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "• = 1",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "cinco",
+    "texto": "▬ = 5",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cero",
+    "texto": "🐚 = 0",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "veinte",
+    "texto": "DE 20 EN 20",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "fechas",
+    "texto": "FECHAS EN PIEDRA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "chiapas",
+    "texto": "📍 CHIAPAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "dos",
+    "texto": "MÁS DE 2,000 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "cinco",
+    "texto": "5 TONELADAS = ▬",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "raya",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "edad",
+    "texto": "¿TU EDAD EN MAYA? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LOS ECLIPSES",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 5 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   150,
+   151,
+   152,
+   155,
+   153,
+   154,
+   160,
+   39,
+   150,
+   162
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "sol",
+    "texto": "EL SOL SE APAGA 🌑",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "códice",
+    "texto": "CÓDICE DE DRESDE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "ochocientos",
+    "texto": "HACE UNOS 800 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "cuatrocientas",
+    "texto": "405 LUNAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "treinta",
+    "texto": "CASI 33 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "eclipse",
+    "texto": "DÍAS DE ECLIPSE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "venus",
+    "texto": "✨ VENUS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "quinientos",
+    "texto": "CICLO DE 584 DÍAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "telescopio",
+    "texto": "SIN TELESCOPIO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "serpiente",
+    "texto": "LA SERPIENTE DE LUZ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "equinoccio",
+    "texto": "EN CADA EQUINOCCIO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "abril",
+    "texto": "📅 VENTA DESDE ABRIL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "eclipse",
+    "texto": "¿YA VISTE UNO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "historia",
+    "texto": "¿QUÉ SIGUE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 6 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   110,
+   110,
+   114,
+   156,
+   59
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "calabazas",
+    "texto": "¿QUÉ HABÍA ADENTRO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "avispas",
+    "texto": "🐝 ¡AVISPAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "popol",
+    "texto": "EL POPOL VUH",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   113,
+   111,
+   113,
+   112,
+   31
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "guerreros",
+    "texto": "¿DE QUÉ ERAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "madera",
+    "texto": "¡DE MADERA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "engañar",
+    "texto": "PARA ENGAÑAR AL ENEMIGO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   100,
+   105,
+   102,
+   101,
+   37
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "manos",
+    "texto": "🚫 SIN MANOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "cadera",
+    "texto": "¡CON LA CADERA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tres",
+    "texto": "HASTA 3 KILOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   101,
+   100,
+   103,
+   103,
+   32
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "botaban",
+    "texto": "¿DE QUÉ ERAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "hule",
+    "texto": "¡DE HULE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "enredadera",
+    "texto": "+ JUGO DE ENREDADERA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   171,
+   173,
+   171,
+   173,
+   21
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "metal",
+    "texto": "🚫 SIN METAL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "obsidiana",
+    "texto": "¡OBSIDIANA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "navaja",
+    "texto": "MÁS FILO QUE EL ACERO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   174,
+   174,
+   170,
+   172,
+   56
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "espuma",
+    "texto": "🍫 ¿CÓMO LA HACÍAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "vasija",
+    "texto": "¡DE VASIJA A VASIJA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mil",
+    "texto": "HACE +1,200 AÑOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   121,
+   121,
+   122,
+   120,
+   22
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "piedras",
+    "texto": "😬 ¿DE QUÉ COLOR?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "verdes",
+    "texto": "¡VERDES! JADE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "pegadas",
+    "texto": "SIGUEN PEGADAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   163,
+   161,
+   160,
+   162,
+   39
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "serpiente",
+    "texto": "¿EN QUÉ FECHAS?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "equinoccios",
+    "texto": "¡EN LOS EQUINOCCIOS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "triángulos",
+    "texto": "TRIÁNGULOS DE LUZ",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   130,
+   131,
+   132,
+   133,
+   30
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "azul",
+    "texto": "🌿 ¿DE QUÉ PLANTA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "añil",
+    "texto": "¡DEL AÑIL!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "fuego",
+    "texto": "🔥 AL FUEGO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   161,
+   163,
+   161,
+   163,
+   24
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "escalón",
+    "texto": "🤔 ¿CUÁNTOS SON?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "trescientos",
+    "texto": "¡365!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "noventa",
+    "texto": "91 × 4 + 1",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   145,
+   145,
+   146,
+   141,
+   143
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "raya",
+    "texto": "• = 1    ▬ = ?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "cinco",
+    "texto": "▬ = 5",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "diez",
+    "texto": "2 RAYAS = 10",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   142,
+   142,
+   147,
+   141,
+   23
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cero",
+    "texto": "0️⃣ ¿CÓMO LO ESCRIBÍAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "concha",
+    "texto": "🐚 ¡UNA CONCHA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "veinte",
+    "texto": "DE 20 EN 20",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   150,
+   150,
+   151,
+   155,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "libro",
+    "texto": "📖 ¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "códice",
+    "texto": "CÓDICE DE DRESDE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "alemania",
+    "texto": "HOY ESTÁ EN ALEMANIA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   153,
+   154,
+   153,
+   154,
+   28
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "luz",
+    "texto": "✨ ¿QUÉ PLANETA ERA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "segundos",
+    "texto": "⏱️ TIENES 3 SEGUNDOS",
+    "fondo": "#9b1c23",
+    "fila": 3,
+    "giro": 2
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "venus",
+    "texto": "¡VENUS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "quinientos",
+    "texto": "584 DÍAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "comentarios",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ }
+]

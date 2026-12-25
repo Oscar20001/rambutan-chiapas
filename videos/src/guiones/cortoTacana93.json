@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana93",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "Maya numerals: dot 1, bar 5, shell 0, base 20; oldest Long Count date 36 BC, Chiapa de Corzo stela 2"
+  ],
+  "lineas": [
+    "[curious] En números mayas, un punto vale uno. [pause] ¿Cuánto vale una raya? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Cinco! [amazed] Con puntos y rayas escribían cualquier cantidad.",
+    "[warm] Dos rayas son diez, y tres rayas son quince. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Cinco toneladas de rambután, nuestra venta mínima, es… ¡una sola raya!",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

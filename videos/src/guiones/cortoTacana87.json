@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana87",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Macuahuitl: obsidian edge sharper than steel razor blades; warrior with one carved at Chichen Itza"
+  ],
+  "lineas": [
+    "[curious] Esta arma maya no llevaba metal. [pause] ¿De qué eran sus filos? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De obsidiana! [amazed] Es vidrio de volcán.",
+    "[warm] Puede cortar mejor que una navaja de acero. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] De nuestra tierra de volcán sale algo más dulce: el rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

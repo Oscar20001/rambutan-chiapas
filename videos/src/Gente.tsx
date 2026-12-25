@@ -7,12 +7,14 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga';
+export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye';
+// el segundo archivo (gente2) solo se baja en los videos que lo usan
+const EN2: Movimiento[] = ['pelota', 'observa', 'escriba', 'vierte', 'huye'];
+const juego = (m: Movimiento) => (EN2.includes(m) ? 1 : 0);
 type Trozo = [number, number]; // desplazamiento en bytes y cantidad
 type Clip = { N: number; nr: number; p: Trozo; n: Trozo; rp: Trozo; rn: Trozo; rc: Trozo; ru: Trozo; ri: Trozo; lod: Trozo[] };
 type Datos = { cuerpo: { n: number; uv: Trozo; i: Trozo; lod: Trozo[] }; clips: Record<Movimiento, Clip> };
-let datos: Datos | null = null;
-let bin: ArrayBuffer;
+const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = [null, null];
 const pielMat = new THREE.MeshStandardMaterial({ color: '#ad8058', roughness: 0.68, envMapIntensity: 0.5 });
 // costuras del algodón acolchado, en rombos; el resto de la ropa cae en el blanco del centro
 const acolchado = (() => {
@@ -40,23 +42,23 @@ const acolchado = (() => {
   return x;
 })();
 const ropaMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: acolchado, roughness: 0.78, side: THREE.DoubleSide, envMapIntensity: 0.5 });
-const trae = async () => {
+const trae = async (j: number) => {
+  const f = j ? 'gente2' : 'gente';
   const [m, b, tex] = await Promise.all([
-    fetch(staticFile('modelos/gente/gente.json')).then((r) => r.json()),
-    fetch(staticFile('modelos/gente/gente.bin')).then((r) => r.arrayBuffer()),
+    fetch(staticFile(`modelos/gente/${f}.json`)).then((r) => r.json()),
+    fetch(staticFile(`modelos/gente/${f}.bin`)).then((r) => r.arrayBuffer()),
     new THREE.TextureLoader().loadAsync(staticFile('modelos/gente/piel.jpg')),
   ]);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = 8;
   pielMat.map = tex;
-  bin = b;
-  datos = m;
+  juegos[j] = { datos: m, bin: b };
 };
 
 /** Malla de un movimiento con solo los vértices que usa su nivel de detalle */
 type Malla = { geo: THREE.BufferGeometry; usa: Uint32Array; p: Int16Array; n: Int8Array; total: number; N: number };
 const malla = (mov: Movimiento, lod: number, ropa: boolean): Malla => {
-  const d = datos!;
+  const { datos: d, bin } = juegos[juego(mov)]!;
   const c = d.clips[mov];
   const total = ropa ? c.nr : d.cuerpo.n;
   const [io, il] = lod ? (ropa ? c.lod : d.cuerpo.lod)[lod - 1] : ropa ? c.ri : d.cuerpo.i;
@@ -103,7 +105,7 @@ const posa = (m: Malla, ciclo: number) => {
 export type Persona = { m: THREE.Matrix4; tono?: number };
 /** Copias que se mueven al mismo compás. `espejo` cambia la mano (los remeros del otro lado). */
 export const Tropa: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; lod?: 0 | 1 | 2; espejo?: boolean; sombra?: boolean }> = (q) => {
-  const ok = useCarga(() => !!datos, trae);
+  const ok = useCarga(() => !!juegos[juego(q.mov)], () => trae(juego(q.mov)));
   return ok && q.gente.length ? <TropaLista {...q} /> : null;
 };
 const S = new THREE.Matrix4().makeScale(-1, 1, 1);

@@ -1,4 +1,5 @@
 import mexico from './guiones/mexico_episodios.json';
+import mundoMaya from './guiones/mundo_episodios.json';
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -15,6 +16,7 @@ import { CHIAPAS } from './chiapasDatos';
 import { REGION } from './regionDem';
 import { Izapa3D } from './Modelos';
 import { Lugar3D, Parada, camaraLugar, useSitios } from './Lugares';
+import { ambienteMundo } from './MundoTomas';
 import { Costa3D, TOMAS_COSTA } from './Costa';
 import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA, TOMAS_LEYENDA, TOMAS_CAPITAL, TOMAS_IXIMCHE, TOMAS_LAGO, TOMAS_PIPIL, TOMAS_FINAL } from './Tributo';
 
@@ -3400,6 +3402,8 @@ export const EPISODIOS: Episodio[] = [
   },
   // índices 95-112 · México desde el cielo (6 partes y cortos 59-70); 113-130 · Volcanes de México (6 partes y cortos 71-82): los escribe voz_local/mexico.py
   ...(mexico as Episodio[]),
+  // índices 131-136 · El mundo de los mayas (6 partes); 137-150 · cortos 83-96: los escribe voz_local/mundo.py
+  ...(mundoMaya as Episodio[]),
 ];
 
 // los episodios de lugares reales esperan a que carguen el relieve y la foto de satélite
@@ -3563,6 +3567,10 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
   if (parada?.noche) estrellas = 0.7;
   if (parada) cielo = parada.noche ? cieloEntre('noche', 'noche', 0) : cieloEntre('dia', parada.ceniza ? 'atardecer' : 'dia', parada.ceniza ? 0.35 : 0);
+
+  // la serie "El mundo de los mayas" trae su propio cielo
+  const mundo = tributo && lt >= 100 ? ambienteMundo(lt, k(t0li, inicios[li + 1] ?? t0li + 8)) : null;
+  if (mundo) [cielo, estrellas] = [mundo.cielo, mundo.estrellas];
 
   // momentos clave
   const tMagma = W('magma', s[3], s[3] + 5);
@@ -3787,7 +3795,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       {diorama ? (
         <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 35%, #1f2a3a, #07090f 75%)' }} />
       ) : (
-        <FondoCielo c={cielo} t={t} w={w} h={h} sol={[0.25, 0.55]} bokeh={0} estrellas={estrellas} />
+        <FondoCielo c={cielo} t={t} w={w} h={h} sol={mundo && lt >= 150 && lt < 157 ? [-3, -3] : [0.25, 0.55]} bokeh={0} estrellas={estrellas} />
       )}
       {/* con la tarjeta final ya opaca, la escena 3D de atrás no se ve: no se dibuja (ahorra unos minutos por video) */}
       {!(ep && t > s[13] + 0.6) && (
@@ -3820,7 +3828,8 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         {tributo && em?.lago && <fog attach="fog" args={[lt === 0 ? '#e0c8b0' : '#c8d8e0', 60, 420]} />}
         {tributo && em?.capital && <fog attach="fog" args={[em?.iximche ? (lt === 7 ? '#4a3030' : '#c8d4dc') : lt === 9 ? '#2a2030' : lt === 0 || lt === 6 || lt === 10 ? '#4a3030' : lt === 5 ? '#e0b890' : '#c8d4dc', 50, 380]} />}
         {tributo && em?.leyenda && <fog attach="fog" args={[lt === 9 ? '#2a2030' : lt === 6 || lt === 7 ? '#e0b890' : '#c8d4dc', 40, 420]} />}
-        {tributo && !em?.leyenda && !em?.capital && !em?.lago && !em?.pipil && !em?.final && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
+        {mundo && <fog attach="fog" args={mundo.niebla} />}
+        {tributo && !mundo && !em?.leyenda && !em?.capital && !em?.lago && !em?.pipil && !em?.final && <fog attach="fog" args={[lt === 8 ? '#3a2a30' : lt === 6 ? '#b8c8d0' : lt === 1 ? '#e0b890' : '#d8d0b8', lt >= 2 && lt <= 5 ? 6 : lt === 6 ? 60 : 30, lt >= 2 && lt <= 5 ? 40 : lt === 8 ? 220 : lt === 6 ? 700 : 160]} />}
         {izapa && <fog attach="fog" args={[li === 7 ? '#3a2a30' : '#c8d2c0', 28, 100]} />}
         {real && <fog attach="fog" args={[esc === 8 ? '#2a1a18' : '#b8a090', 18, 70]} />}
         {mapa && (
@@ -3875,7 +3884,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
         {tributo && (
           <group>
             <Tributo3D t={t} li={lt} t0={t0li} t1={inicios[li + 1] ?? t0li + 8} ruta={!!em?.ruta} leyenda={!!em?.leyenda} capital={!!em?.capital} iximche={!!em?.iximche} lago={!!em?.lago} pipil={!!em?.pipil} final={!!em?.final} />
-            <LuzSol position={em?.lago ? [-16, 13, 9] : lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={(lt >= 2 && lt <= 5 && !em?.lago) || [22, 23, 24, 25, 29, 30, 33, 34].includes(lt) ? 4 : 30} mapa={4096} />
+            {mundo ? <LuzSol position={mundo.sol} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={mundo.fuerza} caja={mundo.caja} mapa={4096} /> : <LuzSol position={em?.lago ? [-16, 13, 9] : lt === 8 ? [3, 4, -16] : lt === 1 ? [4, 5, -16] : lt >= 2 && lt <= 5 ? [-6, 9, 5] : [-16, 14, 10]} mira={[mira.x, 0, mira.z]} color={cielo.luz} intensity={3.2} caja={(lt >= 2 && lt <= 5 && !em?.lago) || [22, 23, 24, 25, 29, 30, 33, 34].includes(lt) ? 4 : 30} mapa={4096} />}
             <Sombras />
           </group>
         )}

@@ -14,6 +14,8 @@ import { Colmenas, Floracion } from './Abejas';
 import { Taller } from './Taller';
 import { Vivero } from './Vivero';
 import { HuertaReal, TOMAS_HUERTA } from './HuertaReal';
+import { MundoMaya } from './MundoMaya';
+import { TOMAS_MUNDO } from './MundoTomas';
 import { Armero, Atuendo, DiscoPlumas, EstandarteMaya, Guardia } from './EquipoMaya';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
@@ -442,7 +444,7 @@ const jicaraGeo = (() => {
   return g;
 })();
 const jicaraMat = new THREE.MeshStandardMaterial({ color: '#7a3a1e', roughness: 0.45, side: THREE.DoubleSide });
-const Jicaras: React.FC<{ position: [number, number, number]; n?: number }> = ({ position, n = 5 }) => (
+export const Jicaras: React.FC<{ position: [number, number, number]; n?: number }> = ({ position, n = 5 }) => (
   <group position={position}>
     {Array.from({ length: n }, (_, i) => (
       <mesh key={i} geometry={jicaraGeo} material={jicaraMat} position={[0, 0.1 + i * 0.035, 0]} castShadow />
@@ -815,7 +817,7 @@ const humoTex = lienzo(128, 128, (g) => {
   g.fillStyle = r;
   g.fillRect(0, 0, 128, 128);
 });
-const Humo: React.FC<{ t: number; position: [number, number, number]; n?: number; color?: string }> = ({ t, position, n = 18, color = '#4a423c' }) => (
+export const Humo: React.FC<{ t: number; position: [number, number, number]; n?: number; color?: string }> = ({ t, position, n = 18, color = '#4a423c' }) => (
   <group position={position}>
     {Array.from({ length: n }, (_, i) => {
       const f = ((t * 0.12 + i / n) % 1);
@@ -1054,7 +1056,7 @@ export const Quetzal: React.FC<{ t: number; position: [number, number, number]; 
 };
 
 /** penacho de plumas de quetzal sobre su base de madera */
-const Penacho: React.FC<{ t: number; position: [number, number, number]; giro?: number }> = ({ t, position, giro = 0 }) => (
+export const Penacho: React.FC<{ t: number; position: [number, number, number]; giro?: number }> = ({ t, position, giro = 0 }) => (
   <group position={position} rotation={[0, giro, 0]}>
     <mesh position={[0, 0.45, 0]} material={maderaMat} castShadow>
       <cylinderGeometry args={[0.04, 0.06, 0.9, 8]} />
@@ -1301,7 +1303,7 @@ const palmaMat = new THREE.MeshStandardMaterial({
   envMapIntensity: 0.3,
   side: THREE.DoubleSide,
 });
-const Templo: React.FC<{ position: [number, number, number]; base?: number; pisos?: number; giro?: number; redondo?: boolean; ruina?: boolean; quemado?: number }> = ({ position, base = 8, pisos = 4, giro = 0, redondo = false, ruina = false, quemado = 0 }) => {
+export const Templo: React.FC<{ position: [number, number, number]; base?: number; pisos?: number; giro?: number; redondo?: boolean; ruina?: boolean; quemado?: number }> = ({ position, base = 8, pisos = 4, giro = 0, redondo = false, ruina = false, quemado = 0 }) => {
   const alto = ruina ? 0.55 : 1.4;
   const m = ruina ? ruinaMat : quemado > 0.5 ? quemadoMat : estucoMat;
   const n = ruina ? Math.max(2, pisos - 2) : pisos;
@@ -1403,7 +1405,7 @@ const llamaTex = lienzo(64, 128, (g) => {
   g.fill();
 });
 /** fuego: llamas que suben y parpadean, con su luz */
-const Fuego: React.FC<{ t: number; position: [number, number, number]; escala?: number; n?: number; luz?: number }> = ({ t, position, escala = 1, n = 9, luz = 25 }) => (
+export const Fuego: React.FC<{ t: number; position: [number, number, number]; escala?: number; n?: number; luz?: number }> = ({ t, position, escala = 1, n = 9, luz = 25 }) => (
   <group position={position} scale={escala}>
     {Array.from({ length: n }, (_, i) => {
       const f = (t * 1.6 + i / n) % 1;
@@ -2429,6 +2431,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
   const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 100) return <MundoMaya t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 20) return <HuertaReal t={t} li={li} t0={t0} t1={t1} />;
   // el lago trae su propio paisaje: nada de lo demás queda a la vista
   if (lago)
@@ -2730,6 +2733,7 @@ export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number
 };
 export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number[]]> = {
   ...TOMAS_HUERTA,
+  ...TOMAS_MUNDO,
   0: [[1.2, 0.7, 3.6], [2.2, 2.6, 6.5], [0, 0.6, 0], [-4, 1.8, -12]],
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
   2: [[M.x - 2, 1.5, -0.3], [M.x - 2, 1.05, -0.55], [M.x - 2, 0, -1.05], [M.x - 2, 0, -1.0]],

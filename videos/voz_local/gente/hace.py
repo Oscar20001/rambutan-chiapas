@@ -77,7 +77,7 @@ def pluma(o,d,lado,L,an):
             b=i*3
             for q in(0,1):I+=[[b-3+q,b-2+q,b+q],[b-2+q,b+1+q,b+q]]
     return np.array(P),I
-ROJO=(.55,.05,.03);CREMA=(.80,.72,.56);JADE=(.02,.30,.18);NEGRO=(.012,.009,.008);MAD=(.24,.12,.055);AMAR=(.85,.52,.06);VERDE=(.006,.15,.075);AZUL=(.03,.25,.42);PIEDRA=(.09,.09,.10)
+ROJO=(.55,.05,.03);CREMA=(.80,.72,.56);JADE=(.02,.30,.18);NEGRO=(.012,.009,.008);MAD=(.24,.12,.055);AMAR=(.85,.52,.06);VERDE=(.006,.15,.075);AZUL=(.03,.25,.42);PIEDRA=(.09,.09,.10);CUERO=(.20,.085,.035);CLARO=(.82,.79,.72);CACAO=(.16,.055,.022);BARRO=(.50,.17,.07)
 cab=J('head');CAB=[ix['head'],ix['neck03'],ix['neck02']]+[ix[b] for b in B if 'jaw' in b or 'oris' in b]
 def disco(z,c,n,r,col,b='head',k=12):
     n=nrm(np.array(n,float));u=nrm(np.cross(n,[.1,1,.05]));v=np.cross(n,u);P=np.array([c]+[c+r*(cos(a)*u+sin(a)*v) for a in np.arange(k)*2*pi/k]);z.mete(P,np.array(col),rig(b,k+1),[[0,1+i,1+(i+1)%k] for i in range(k)])
@@ -106,7 +106,7 @@ def orejas(z):
         o=q[np.argmax(q[:,0]*s)];P,I=tubo([o+[s*.0,-.004,0],o+[s*.014,-.004,.002]],[.019,.021],12);z.mete(P,np.array(JADE),rig('head',len(P)),I)
         n=len(P);z.mete(np.vstack([P[12:],P[12:].mean(0)]),np.array(CREMA),rig('head',13),[[i,(i+1)%12,12] for i in range(12)])
 def ropa(tipo):
-    z=Pieza();gu=tipo!='remero'
+    z=Pieza();gu=tipo=='guerrero'
     recorte(z,'helper-hair',lambda p:p[1]>(.40 if gu else .47) and not(p[2]>.045 and p[1]<.80) and not(p[2]>-.005 and p[1]<.60),.004,lambda p:np.array(NEGRO)*(1+.8*np.random.rand()))
     banda=lambda y0,y1,c1,c2:(lambda p:np.array(c1 if (p[1]-y0)/(y1-y0)>.72 else c2))
     recorte(z,'helper-tights',lambda p:-.085<p[1]<.115 and abs(p[0])<.24,.010,banda(-.085,.115,ROJO,CREMA))
@@ -122,6 +122,18 @@ def ropa(tipo):
             x,zz=sin(a)*rr*1.12,.004+cos(a)*rr;d=np.hypot(Q[:,0]-x,Q[:,2]-zz);w=np.exp(-(d/.012)**2)*(Q[:,1]>.40)+1e-12;w*=1/(1+np.exp(-(Q[:,1]-np.max(Q[d<max(.018,d.min()+.004),1])+.03)*200));w/=w.sum()
             A.append([x,w@Q[:,1]+(.040 if gu else .008),zz]);Wd.append(w@W[q])
         P,I=tubo(np.array(A),.0085,6,True);C=np.repeat(np.array([col if i%4 else CREMA for i in range(40)]),6,0);z.mete(P,C,np.repeat(np.array(Wd),6,0),I)
+    if tipo=='jugador':
+        # yugo: cinturón grueso de madera y cuero para pegarle a la pelota, y rodilleras
+        A=np.arange(36)*2*pi/36;h0=V[[i for i in set(src) if abs(V[i,1]-.03)<.05 and abs(V[i,0])<.24]];cz=h0[:,2].mean()
+        for y,r,sep,col in((.03,.042,.014,CUERO),(.074,.012,.032,CREMA),(-.014,.012,.032,CREMA)):
+            P,I=tubo([[sin(a)*(h0[:,0].max()+sep),y,cz+cos(a)*((h0[:,2].max()-h0[:,2].min())/2+sep)] for a in A],r,10,True);z.mete(P,np.array(col),rig('root',len(P)),I)
+        recorte(z,'helper-skirt',lambda p:-.22<p[1]<.02,.004,lambda p:np.array(ROJO if p[1]<-.17 else CREMA))
+        for s in 'LR':
+            c=J(f'lowerleg01.{s}');recorte(z,'body',lambda p:abs(p[1]-c[1])<.065 and p[0]*c[0]>0,.016,lambda p:np.array(CUERO))
+    if tipo=='sabio':
+        # túnica blanca con orilla azul y falda larga
+        recorte(z,'helper-tights',lambda p:.02<p[1]<.535 and abs(p[0])<.185 and not(p[1]>.50 and abs(p[0])<.06),.014,lambda p:np.array(CLARO) if .07<p[1]<.49 else np.array(AZUL))
+        recorte(z,'helper-skirt',lambda p:-.62<p[1]<.10,.010,lambda p:np.array(AZUL if p[1]<-.55 else ROJO if p[1]<-.525 else CLARO))
     if gu:
         # taparrabo largo con fleco, adelante y atras
         recorte(z,'helper-skirt',lambda p:-.235<p[1]<.10,.004,lambda p:np.array(ROJO if p[1]<-.17 else CREMA if p[1]>-.13 else AZUL))
@@ -338,17 +350,77 @@ def carga(u):
         m=h+np.array([s*.135,.03,.03]);P.brazo('L' if s>0 else 'R',m,(s*1,-1,.5),(0,.5,-1.),1)
     z.append(varilla(fr-np.array([.036,0,0]),fr+np.array([.036,0,0]),.012,.012,ROJO,6))
     return P,junta(z)
-CLIPS=dict(rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'),carga=(carga,32,'remero'))
+def pelota(u):
+    # golpe de cadera: baja, gira y pega con el lado izquierdo hacia +z en u=.50
+    baja=sm((u-.12)/.26)*(1-sm((u-.58)/.32));go=sm((u-.40)/.10)*(1-sm((u-.58)/.30));b=sin(u*2*pi)
+    g=rot((1,0,0),-.30*go)@RY(-.35-1.15*go);P=Pose((0,-SUELO-.09-.17*baja,-.05+.20*go),g)
+    P.columna(rot((1,0,0),-.42*go+.10*baja)@RY(-.30-.75*go)@RX(.20*(1-go)),None,RY(-.10-.25*go)@RX(-.05))
+    P.pierna('L',[.17,.072,.27],[.7,0,1],RY(.25));P.pierna('R',[-.19,.072,-.27],[-1,0,.6],RY(-.9))
+    a,c=P.en('upperarm01.L'),P.en('upperarm01.R')
+    P.brazo('L',a+np.array([.30,.05+.22*go+.02*b,.30-.16*go]),(1,-1,-.3),(0,.3,1.),.45);P.brazo('R',c+np.array([-.36,-.02+.20*go,.14-.22*go]),(-1,-1,-.3),(0,.3,1.),.45)
+    return P,None
+def observa(u):
+    # señala el cielo y sigue el astro con la mirada
+    f=u*2*pi;P=Pose((.010*sin(f),-SUELO-.012,0),RY(-.10));P.columna(RY(-.12)@RX(-.10+.015*cos(f)),None,RY(-.22+.10*sin(f))@RX(-.52+.03*cos(f)))
+    P.pierna('L',[.12,.073,.06],[.25,.2,1],RY(.3));P.pierna('R',[-.12,.073,-.05],[-.3,.2,1],RY(-.35))
+    c=P.en('upperarm01.R');M=c+nrm(np.array([-.22+.06*sin(f),.78+.03*cos(f),.60]))*.545;P.brazo('R',M,(-1,-.4,-.3),(1,0,.2),.30)
+    P.brazo('L',P.en('upperarm01.L')+np.array([.10,-.50,.10]),(1,-.2,-.6),(0,.2,1.),.30)
+    return P,None
+def escriba(u):
+    # sentado con las piernas cruzadas, pinta un códice sobre una losa baja
+    f=u*2*pi;P=Pose((0,-H[0][1]+.135,-.02),RX(.10));P.columna(RY(-.10)@RX(.40+.015*sin(f)),None,RY(-.10+.05*sin(f))@RX(.62))
+    P.pierna('L',[-.17,.085,.27],[1,.45,.9],RZ(-1.1)@RX(.9));P.pierna('R',[.17,.075,.33],[-1,.45,.9],RZ(1.1)@RX(.9))
+    m=np.array([-.10+.10*sin(f),.40+.012*sin(3*f),.50+.03*cos(2*f)]);d=nrm(np.array([-.25,1,-.35]));P.brazo('R',m,(-1,-.5,-.3),-d,.8)
+    P.brazo('L',np.array([.27,.345,.47]),(1,-.4,-.3),(1,0,.3),.35)
+    z=[varilla(m-d*.095,m+d*.16,.004,.007,MAD,6),varilla(m-d*.125,m-d*.09,.0012,.006,NEGRO,6)]
+    c=np.array([0,.14,.56]);L=[c+np.array([x*.40,y*.14,k*.19]) for x in(-1,1) for y in(-1,1) for k in(-1,1)]
+    z.append((np.array(L),np.broadcast_to((.46,.42,.35),(8,3)),[[0,1,3],[0,3,2],[4,6,7],[4,7,5],[2,3,7],[2,7,6],[0,4,5],[0,5,1],[1,5,7],[1,7,3],[0,2,6],[0,6,4]]))
+    for i in range(7):
+        x=-.35+i*.1;a,b=.283+.012*(i%2),.283+.012*((i+1)%2);z.append((np.array([[x,a,.41],[x+.1,b,.41],[x+.1,b,.71],[x,a,.71]]),np.broadcast_to(CLARO,(4,3)),[[0,1,2],[0,2,3]]))
+        for j in range(4):
+            y0=.43+j*.068;h=max(a,b)+.004;z.append((np.array([[x+.02,h,y0],[x+.08,h,y0],[x+.08,h,y0+.045],[x+.02,h,y0+.045]]),np.broadcast_to((ROJO,AZUL,NEGRO,JADE)[(i*3+j)%4],(4,3)),[[0,1,2],[0,2,3]]))
+    return P,junta(z)
+def vaso(c,eje,r=.062,h=.17,col=BARRO,lleno=None):
+    e=nrm(np.array(eje,float));z=[]
+    for a0,a1,k in((-.5,-.32,col),(-.32,-.22,NEGRO),(-.22,.22,CREMA),(.22,.32,NEGRO),(.32,.5,col)):z.append(varilla(c+e*h*a0,c+e*h*a1,r,r,k,16))
+    P=varilla(c+e*h*(-.5),c+e*h*(-.499),.001,r,col,16);z.append(P)
+    z.append(varilla(c+e*h*.5,c+e*h*(.499 if lleno is None else .40),r,.0005,NEGRO if lleno is None else lleno,16));return z
+def vierte(u):
+    # echa el chocolate de un vaso alto a otro en el suelo, para sacarle espuma
+    f=u*2*pi;P=Pose((0,-SUELO-.012,0),RX(.03));P.columna(RX(.10+.01*sin(f)),None,RX(.50))
+    P.pierna('L',[.12,.073,.05],[.25,.2,1],RY(.25));P.pierna('R',[-.12,.073,-.04],[-.3,.2,1],RY(-.3))
+    c=np.array([0,1.30+.018*sin(f),.40]);e=nrm(np.array([0,-.36,.93]));z=vaso(c,e)
+    for l,s in(('L',1),('R',-1)):P.brazo(l,c+np.array([s*.085,0,-.01]),(s,-.6,-.2),np.array([0,-.36,.93])*1.0,.55)
+    boca=c+e*.085+np.array([0,-.052,0]);fin=np.array([0,.40,.62]);pts=[]
+    for i in range(15):
+        k=i/14;pts.append([.004*sin(9*k+3*f),boca[1]+(fin[1]-boca[1])*k**1.35,boca[2]+(fin[2]-boca[2])*(1-(1-k)**1.9)])
+    q,I=tubo(pts,[.017-.007*(i/14)+.002*sin(i*2.1-6*f) for i in range(15)],8);z.append((q,np.broadcast_to((.25,.10,.045),(len(q),3)),I))
+    z+=vaso(np.array([0,.27,.62]),(0,1,0),.115,.34,BARRO,(.42,.22,.12))
+    for i in range(26):
+        a=i*2.4;r=.10*((i+.5)/26)**.5;p=np.array([r*cos(a),.425+.012*sin(f*2+i),.62+r*sin(a)]);h=.016+.008*((i*7)%5)/5;z.append((np.array([p+[h,0,0],p+[0,0,h],p-[h,0,0],p-[0,0,h],p+[0,h,0]]),np.broadcast_to((.55,.33,.19),(5,3)),[[0,4,1],[1,4,2],[2,4,3],[3,4,0]]))
+    z.append(varilla(np.array([0,0,.62]),np.array([0,.10,.62]),.20,.17,(.42,.38,.31),14));z.append(varilla(np.array([0,.0999,.62]),np.array([0,.10,.62]),.17,.0005,(.46,.42,.35),14))
+    return P,junta(z)
+def huye(u):
+    # corre y se sacude las avispas con las manos
+    f=u*2*pi;P=Pose((0,-SUELO-.05+.045*cos(2*f),0),RY(.14*sin(f))@RX(.16));P.columna(RY(-.22*sin(f))@RX(.30),None,RY(.35*sin(f))@RX(.28))
+    for l,s in(('L',1),('R',-1)):
+        c=(u+(0 if s>0 else .5))%1
+        if c<.42:z=.34-.80*c/.42;y=.0;p=.0 if c<.22 else (c-.22)/.20*.75
+        else:x=(c-.42)/.58;z=-.46+.80*sm(x);y=.30*sin(pi*x)*(1-.35*x);p=.95*(1-x)**1.2-.12*x
+        P.pierna(l,[s*.085,.072+y+max(p,0)*.10,z],[s*.12,.2,1],RX(p)@RY(s*.06))
+        h=P.en('head');v=f*2+(0 if s>0 else pi);P.brazo(l,h+np.array([s*(.17+.05*cos(v)),.13+.09*sin(v),.13]),(s,.1,-.2),(s*.3,.4,1.),.25)
+    return P,None
+CLIPS=dict(rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'),carga=(carga,32,'remero'),pelota=(pelota,40,'jugador'),observa=(observa,24,'sabio'),escriba=(escriba,32,'sabio'),vierte=(vierte,24,'sabio'),huye=(huye,24,'guerrero'))
+PRIMEROS=['rema','flecha','marcha','guardia','nada','carga']  # van en gente.bin; los demás, en gente2.bin
 if __name__=='__main__':
     sal=sys.argv[1];meta=dict(escala=1e-4,cuerpo={},ropa={},clips={});bl=[];off=0
     def pon(a):
         global off
         a=np.ascontiguousarray(a);b=a.tobytes();b+=b'\0'*(-len(b)%4);o=off;bl.append(b);off+=len(b);return [o,int(a.size)]
-    Wc=W;ropas={k:ropa(k) for k in('remero','guerrero')}
+    Wc=W;solo=sys.argv[2:] or PRIMEROS;ropas={k:ropa(k) for k in sorted({CLIPS[c][2] for c in solo})}
     meta['cuerpo']=dict(n=len(src),uv=pon((np.clip(uv,0,1)*65535).astype('u2')),i=pon(IB.astype('u4').ravel()))
     for k,z in ropas.items():
         z.X=np.vstack(z.P);z.Co=np.vstack(z.C);z.Wt=np.vstack(z.W);z.Ix=np.vstack(z.I);z.Ut=np.vstack(z.U)
-    solo=sys.argv[2:] or list(CLIPS)
     for k in solo:
         fn,N,tr=CLIPS[k];z=ropas[tr];pc=[];nc=[];pr=[];nr=[]
         for q in range(N):

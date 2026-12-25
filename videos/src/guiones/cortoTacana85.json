@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana85",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lugares.inah.gob.mx juego de pelota: solid rubber ball up to 3 kg, hips; worldhistory.org Chichen Itza ball court 168 x 70 m; en.wikipedia.org/wiki/Paso_de_la_Amada: oldest known ballcourt, Mazatan, Soconusco, ~1400 BCE"
+  ],
+  "lineas": [
+    "[curious] En el juego de pelota maya no usaban las manos. [pause] ¿Con qué le pegaban? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Con la cadera! [amazed] Y la pelota era durísima.",
+    "[warm] Llegaba a pesar hasta tres kilos. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Por suerte, nuestro rambután se disfruta con las manos.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

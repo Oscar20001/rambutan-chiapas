@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana90",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "annex.exploratorium.edu/ancientobs/chichen: 4 stairways of 91 steps plus one = 365; equinox serpent of light triangles"
+  ],
+  "lineas": [
+    "[curious] En esta pirámide baja una serpiente de luz. [pause] ¿En qué fechas aparece? Tienes tres segundos.",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡En los equinoccios! [amazed] En marzo y en septiembre.",
+    "[warm] El sol dibuja triángulos de luz en la escalera de Kukulcán. ¿Le atinaste? Cuéntame en los comentarios.",
+    "[warm] Y con el sol de Chiapas, madura nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+  ]
+}

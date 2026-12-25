@@ -1,0 +1,178 @@
+{
+ "maya1": [
+  "manos",
+  [
+   "pelota",
+   1
+  ],
+  [
+   "hule",
+   2
+  ],
+  [
+   "cadera",
+   3
+  ],
+  [
+   "árbol",
+   4
+  ],
+  [
+   "aro",
+   5
+  ],
+  [
+   "chichén",
+   6
+  ]
+ ],
+ "maya2": [
+  "arma",
+  [
+   "popol",
+   1
+  ],
+  [
+   "ejército",
+   2
+  ],
+  [
+   "muñecos",
+   3
+  ],
+  [
+   "cuatro",
+   4
+  ],
+  [
+   "destaparon",
+   5
+  ],
+  [
+   "huyeron",
+   6
+  ]
+ ],
+ "maya3": [
+  "piedras",
+  [
+   "jade",
+   1
+  ],
+  [
+   "taladro",
+   2
+  ],
+  [
+   "nervio",
+   3
+  ],
+  [
+   "cemento",
+   4
+  ],
+  [
+   "pegadas",
+   5
+  ],
+  [
+   "proteger",
+   6
+  ]
+ ],
+ "maya4": [
+  "mil",
+  [
+   "azul",
+   1
+  ],
+  [
+   "aguanta",
+   2
+  ],
+  [
+   "añil",
+   3
+  ],
+  [
+   "fuego",
+   4
+  ],
+  [
+   "científicos",
+   5
+  ],
+  [
+   "chaac",
+   6
+  ]
+ ],
+ "maya5": [
+  "punto",
+  [
+   "uno",
+   1
+  ],
+  [
+   "cinco",
+   2
+  ],
+  [
+   "cero",
+   3
+  ],
+  [
+   "veinte",
+   4
+  ],
+  [
+   "fechas",
+   5
+  ],
+  [
+   "chiapas",
+   6
+  ]
+ ],
+ "maya6": [
+  "sol",
+  [
+   "códice",
+   1
+  ],
+  [
+   "cuatrocientas",
+   2
+  ],
+  [
+   "eclipse",
+   3
+  ],
+  [
+   "venus",
+   4
+  ],
+  [
+   "telescopio",
+   5
+  ],
+  [
+   "serpiente",
+   6
+  ]
+ ],
+ "cortoTacana83": "avispas",
+ "cortoTacana84": "madera",
+ "cortoTacana85": "cadera",
+ "cortoTacana86": "hule",
+ "cortoTacana87": "obsidiana",
+ "cortoTacana88": "vasija",
+ "cortoTacana89": "verdes",
+ "cortoTacana90": "equinoccios",
+ "cortoTacana91": "añil",
+ "cortoTacana92": "trescientos",
+ "cortoTacana93": "cinco",
+ "cortoTacana94": "concha",
+ "cortoTacana95": "códice",
+ "cortoTacana96": "venus"
+}

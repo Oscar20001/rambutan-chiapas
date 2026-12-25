@@ -388,7 +388,7 @@ const reglaTex = (() => {
 })();
 
 // ---------- montaña de fruta ----------
-const Montana: React.FC<{ p: P3; n?: number; r?: number }> = ({ p, n = 330, r = 1.5 }) => {
+export const Montana: React.FC<{ p: P3; n?: number; r?: number }> = ({ p, n = 330, r = 1.5 }) => {
   const [a, b] = useMemo(() => {
     const H = 46;
     const piel = new THREE.InstancedMesh(pielBaja, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55 }), n);
