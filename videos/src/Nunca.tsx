@@ -508,11 +508,11 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Piso radio={30} rep={12} color="#5e4c3c" />
-        {piedra('tunel', 70, (i) => { const f = Math.floor(i / 10); const a = -0.15 + ((i % 10) / 9) * (Math.PI + 0.3); return { p: [Math.cos(a) * 1.75, Math.max(0, Math.sin(a)) * 2.1 + 0.15, 1.8 - f * 1.15], e: [0.62 + rnd(i) * 0.2, 0.55 + rnd(i * 3) * 0.2, 0.8] }; }, '#6d5a4a')}
+        {piedra('tunel', 70, (i) => { const f = Math.floor(i / 10); const a = -0.15 + ((i % 10) / 9) * (Math.PI + 0.3); return { p: [Math.cos(a) * 1.95, Math.max(0, Math.sin(a)) * 2.8 + 0.15, 1.8 - f * 1.15], e: [0.62 + rnd(i) * 0.2, 0.55 + rnd(i * 3) * 0.2, 0.8] }; }, '#6d5a4a')}
         <mesh position={[0, 1, -2]} material={liso('#1d150f', 1)}><sphereGeometry args={[7.5, 40, 24]} /></mesh>
         {piedra('fondoT', 12, (i) => ({ p: [((i % 4) - 1.5) * 0.8, Math.floor(i / 4) * 0.85 + 0.2, -5.4], e: [0.7, 0.62, 0.5] }), '#4a3e36')}
         <Malla m={madera('#6e4e32')} g={una('ademe', () => junta([0.7, -1.9, -4.2].flatMap((z) => [caja(0.15, 2.05, 0.15, -1.08, 1.02, z), caja(0.15, 2.05, 0.15, 1.08, 1.02, z), caja(2.5, 0.16, 0.17, 0, 2.08, z)])))} />
-        <Uno mov="rielero" ciclo={t / 1.7} p={[-0.3, 0, -1.9]} giro={0.75} tono={1} e={0.94} /><Uno mov="peonP" ciclo={t / 5} p={[0.62, 0, -2.6]} giro={-0.3} tono={2} e={0.95} />
+        <Uno mov="rielero" ciclo={t / 1.7} p={[-0.3, 0, -1.9]} giro={0.75} tono={1} e={0.94} /><Uno mov="peonP" ciclo={t / 5} p={[0.55, 0, -2.45]} giro={-0.3} tono={2} e={0.92} />
         {[[0.98, 0.95, -0.35], [-0.98, 0.7, -0.5], [1.0, 1.4, -1.0], [0.92, 0.45, 0.1]].map(([a, b, c], i) => <Ambar key={i} p={[a, b, c]} r={[i, i * 2, 0]} e={0.07 + 0.02 * (i % 2)} s={i + 1} claro={i < 2} />)}
         <Linterna p={[0.55, 0.0, -0.9]} t={t} luz={7} e={0.95} /><Vela p={[-0.75, 0.0, -0.7]} t={t} />
         <pointLight color="#ffb868" intensity={14} distance={7} position={[0.2, 1.7, 0.6]} /><pointLight color="#ff9a48" intensity={9} distance={6} position={[0.1, 1.5, -3.4]} />
