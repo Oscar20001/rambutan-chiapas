@@ -7,14 +7,14 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye';
+export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla';
 // el segundo archivo (gente2) solo se baja en los videos que lo usan
 const EN2: Movimiento[] = ['pelota', 'observa', 'escriba', 'vierte', 'huye'];
-const juego = (m: Movimiento) => (EN2.includes(m) ? 1 : 0);
+const juego = (m: Movimiento) => (m === 'arrodilla' ? 3 : m === 'princesa' || m === 'interprete' ? 2 : EN2.includes(m) ? 1 : 0); // gente3: cuerpo de mujer; gente4: el guerrero de rodillas
 type Trozo = [number, number]; // desplazamiento en bytes y cantidad
 type Clip = { N: number; nr: number; p: Trozo; n: Trozo; rp: Trozo; rn: Trozo; rc: Trozo; ru: Trozo; ri: Trozo; lod: Trozo[] };
 type Datos = { cuerpo: { n: number; uv: Trozo; i: Trozo; lod: Trozo[] }; clips: Record<Movimiento, Clip> };
-const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = [null, null];
+const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = [null, null, null, null];
 const pielMat = new THREE.MeshStandardMaterial({ color: '#ad8058', roughness: 0.68, envMapIntensity: 0.5 });
 // costuras del algodón acolchado, en rombos; el resto de la ropa cae en el blanco del centro
 const acolchado = (() => {
@@ -43,7 +43,7 @@ const acolchado = (() => {
 })();
 const ropaMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: acolchado, roughness: 0.78, side: THREE.DoubleSide, envMapIntensity: 0.5 });
 const trae = async (j: number) => {
-  const f = j ? 'gente2' : 'gente';
+  const f = j ? `gente${j + 1}` : 'gente';
   const [m, b, tex] = await Promise.all([
     fetch(staticFile(`modelos/gente/${f}.json`)).then((r) => r.json()),
     fetch(staticFile(`modelos/gente/${f}.bin`)).then((r) => r.arrayBuffer()),

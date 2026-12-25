@@ -1,5 +1,5 @@
 # Gente maya: cuerpo de MakeHuman (CC0) vestido y animado; sale un .bin con los cuadros ya deformados.
-import json,sys,numpy as np
+import json,os,sys,numpy as np
 from math import sin,cos,pi
 D='/home/user/sc/gente/mh/';np.random.seed(4)
 # ---------- cuerpo ----------
@@ -10,11 +10,13 @@ for l in open(D+'base.obj'):
     elif l[:2]=='g ':g=l.split()[1]
     elif l[:2]=='f ':F.setdefault(g,[]).append([tuple(int(y)-1 for y in x.split('/')[:2]) for x in l.split()[1:]])
 V=np.array(V);T=np.array(T)
-for n,k in(('asian-male-young',1),('universal-male-young-averagemuscle-averageweight',1),('universal-male-young-maxmuscle-averageweight',.55)):
+MUJER=bool(os.environ.get('MUJER'))  # MUJER=1: cuerpo de mujer (princesa, interprete)
+for n,k in((('asian-female-young',1),('universal-female-young-averagemuscle-averageweight',1)) if MUJER else (('asian-male-young',1),('universal-male-young-averagemuscle-averageweight',1),('universal-male-young-maxmuscle-averageweight',.55))):
     for l in open(D+n+'.target'):
         p=l.split()
         if len(p)==4 and p[0].isdigit():V[int(p[0])]+=k*np.array([float(x) for x in p[1:]])
 V/=10
+if MUJER:V*=1.6283/np.ptp(V[:13380,1]);V[:,1]+=-.8188-V[:13380,1].min()  # misma estatura que el hombre, para que la ropa caiga igual (al ponerla: escala .92)
 R=json.load(open(D+'rig.json'));W0=json.load(open(D+'w.mhw'))['weights']
 B=[];
 def orden(k):
@@ -77,7 +79,7 @@ def pluma(o,d,lado,L,an):
             b=i*3
             for q in(0,1):I+=[[b-3+q,b-2+q,b+q],[b-2+q,b+1+q,b+q]]
     return np.array(P),I
-ROJO=(.55,.05,.03);CREMA=(.80,.72,.56);JADE=(.02,.30,.18);NEGRO=(.012,.009,.008);MAD=(.24,.12,.055);AMAR=(.85,.52,.06);VERDE=(.006,.15,.075);AZUL=(.03,.25,.42);PIEDRA=(.09,.09,.10);CUERO=(.20,.085,.035);CLARO=(.82,.79,.72);CACAO=(.16,.055,.022);BARRO=(.50,.17,.07)
+ROJO=(.55,.05,.03);CREMA=(.80,.72,.56);JADE=(.02,.30,.18);NEGRO=(.012,.009,.008);MAD=(.24,.12,.055);AMAR=(.85,.52,.06);VERDE=(.006,.15,.075);AZUL=(.03,.25,.42);PIEDRA=(.09,.09,.10);CUERO=(.20,.085,.035);CLARO=(.82,.79,.72);TURQ=(.03,.36,.40);CACAO=(.16,.055,.022);BARRO=(.50,.17,.07)
 cab=J('head');CAB=[ix['head'],ix['neck03'],ix['neck02']]+[ix[b] for b in B if 'jaw' in b or 'oris' in b]
 def disco(z,c,n,r,col,b='head',k=12):
     n=nrm(np.array(n,float));u=nrm(np.cross(n,[.1,1,.05]));v=np.cross(n,u);P=np.array([c]+[c+r*(cos(a)*u+sin(a)*v) for a in np.arange(k)*2*pi/k]);z.mete(P,np.array(col),rig(b,k+1),[[0,1+i,1+(i+1)%k] for i in range(k)])
@@ -105,9 +107,21 @@ def orejas(z):
         q=hd[(hd[:,1]>.66)&(hd[:,1]<.72)] if False else V[[i for i in set(src) if .64<V[i,1]<.70]]
         o=q[np.argmax(q[:,0]*s)];P,I=tubo([o+[s*.0,-.004,0],o+[s*.014,-.004,.002]],[.019,.021],12);z.mete(P,np.array(JADE),rig('head',len(P)),I)
         n=len(P);z.mete(np.vstack([P[12:],P[12:].mean(0)]),np.array(CREMA),rig('head',13),[[i,(i+1)%12,12] for i in range(12)])
+def dama(z):
+    # cabello largo y suelto, huipil blanco con bordados y enagua hasta el tobillo
+    recorte(z,'helper-hair',lambda p:p[1]>.12 and not(p[2]>.045 and p[1]<.79) and not(p[2]>-.005 and p[1]<.60),.004,lambda p:np.array(NEGRO)*(1+.8*np.random.rand()))
+    recorte(z,'helper-skirt',lambda p:-.72<p[1]<.10,.021,lambda p:np.array(ROJO if p[1]<-.66 or p[1]>.03 else AMAR if p[1]<-.635 else TURQ if p[1]<-.58 else CLARO))
+    def bor(p):
+        y=p[1]
+        if y>.455:return np.array(ROJO)
+        if y>.425:return np.array(AMAR)
+        if y>.385:return np.array(TURQ)
+        return np.array(ROJO if abs(p[0])<.045 and int(y/.022)%2 else CLARO)
+    recorte(z,'helper-tights',lambda p:.05<p[1]<.525 and abs(p[0])<.235 and not(p[1]>.49 and abs(p[0])<.055),.018,bor)
 def ropa(tipo):
     z=Pieza();gu=tipo=='guerrero'
-    recorte(z,'helper-hair',lambda p:p[1]>(.40 if gu else .47) and not(p[2]>.045 and p[1]<.80) and not(p[2]>-.005 and p[1]<.60),.004,lambda p:np.array(NEGRO)*(1+.8*np.random.rand()))
+    if tipo=='dama':dama(z)
+    if tipo!='dama':recorte(z,'helper-hair',lambda p:p[1]>(.40 if gu else .47) and not(p[2]>.045 and p[1]<.80) and not(p[2]>-.005 and p[1]<.60),.004,lambda p:np.array(NEGRO)*(1+.8*np.random.rand()))
     banda=lambda y0,y1,c1,c2:(lambda p:np.array(c1 if (p[1]-y0)/(y1-y0)>.72 else c2))
     recorte(z,'helper-tights',lambda p:-.085<p[1]<.115 and abs(p[0])<.24,.010,banda(-.085,.115,ROJO,CREMA))
     # faldón de atrás y de adelante (solo de pie)
@@ -410,7 +424,31 @@ def huye(u):
         P.pierna(l,[s*.085,.072+y+max(p,0)*.10,z],[s*.12,.2,1],RX(p)@RY(s*.06))
         h=P.en('head');v=f*2+(0 if s>0 else pi);P.brazo(l,h+np.array([s*(.17+.05*cos(v)),.13+.09*sin(v),.13]),(s,.1,-.2),(s*.3,.4,1.),.25)
     return P,None
-CLIPS=dict(rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'),carga=(carga,32,'remero'),pelota=(pelota,40,'jugador'),observa=(observa,24,'sabio'),escriba=(escriba,32,'sabio'),vierte=(vierte,24,'sabio'),huye=(huye,24,'guerrero'))
+def princesa(u):
+    # dormida boca arriba, la cabeza hacia -z y las manos sobre el vientre
+    f=u*2*pi;g=RX(-pi/2);P=Pose((0,-H[0][1]+.085,0),g);P.columna(g@RX(-.05-.012*sin(f)),None,g@RZ(.16)@RX(.10))
+    r=P.en('root')
+    for l,s in(('L',1),('R',-1)):
+        a=P.en('upperleg01.'+l);P.pierna(l,a+np.array([-s*.035,-.02,.86]),[s*.2,1,0],g@RX(.75))
+        P.brazo(l,r+np.array([s*.045,.165+.006*sin(f)-(0 if s>0 else .02),-.13-(0 if s>0 else .03)]),(s*1.,-.25,.1),np.array([s*.5,0,1.]),.18)
+    return P,None
+def arrodilla(u):
+    # una rodilla en tierra, la cabeza inclinada y la antorcha en la mano derecha
+    f=u*2*pi;b=sin(f);P=Pose((0,-H[0][1]+.50,0),RX(.05));P.columna(RX(.17+.015*b),None,RY(.10)@RX(.58+.02*b))
+    P.pierna('L',[.15,.075,.40],[.25,.5,1],RY(.15));P.pierna('R',[-.13,.10,-.42],[-.15,-1,.55],RX(1.25))
+    k=P.en('lowerleg01.L');P.brazo('L',k+np.array([.0,.075,.0]),(1,.1,-.2),(1,0,.25),.35)
+    M=np.array([-.36,.92+.004*b,.30]);d=nrm(np.array([-.05,1,.10]));P.brazo('R',M,(-1,-.7,-.5),-d,1)
+    z=[varilla(M-d*.42,M+d*.40,.017,.024,MAD,9)]
+    for i in range(5):z.append(varilla(M+d*(.36+i*.035),M+d*(.375+i*.035),.036,.040,(CUERO,MAD)[i%2],10))
+    return P,junta(z)
+def interprete(u):
+    # habla y va señalando a uno y a otro lado
+    f=u*2*pi;P=Pose((.008*sin(f),-SUELO-.012,0),RY(.10*sin(f)));P.columna(RY(.20*sin(f))@RX(.02),None,RY(.55*sin(f))@RX(.03*cos(2*f)))
+    P.pierna('L',[.10,.073,.05],[.2,.2,1],RY(.2));P.pierna('R',[-.10,.073,-.03],[-.2,.2,1],RY(-.25))
+    for l,s in(('L',1),('R',-1)):
+        w=.5+.5*sin(f)*s;h=P.en('upperarm01.'+l);P.brazo(l,h+np.array([s*(.06+.22*w),-.30+.13*w+.02*sin(3*f),.26+.10*w]),(s,-1,-.4),np.array([s*.4,0,1.]),.22)
+    return P,None
+CLIPS=dict(princesa=(princesa,12,'dama'),arrodilla=(arrodilla,16,'guerrero'),interprete=(interprete,36,'dama'),rema=(rema,32,'remero'),flecha=(flecha,54,'guerrero'),marcha=(marcha,32,'guerrero'),guardia=(guardia,24,'guerrero'),nada=(nada,24,'remero'),carga=(carga,32,'remero'),pelota=(pelota,40,'jugador'),observa=(observa,24,'sabio'),escriba=(escriba,32,'sabio'),vierte=(vierte,24,'sabio'),huye=(huye,24,'guerrero'))
 PRIMEROS=['rema','flecha','marcha','guardia','nada','carga']  # van en gente.bin; los demás, en gente2.bin
 if __name__=='__main__':
     sal=sys.argv[1];meta=dict(escala=1e-4,cuerpo={},ropa={},clips={});bl=[];off=0

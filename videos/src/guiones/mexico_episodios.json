@@ -2583,12 +2583,15 @@
    {
     "k": "izta",
     "toma": 1,
-    "giro": -1
+    "capa": "leyenda",
+    "noche": true
    },
    {
     "k": "izta",
     "toma": 2,
-    "giro": -1
+    "capa": "leyenda",
+    "giro": -1,
+    "tarde": true
    },
    {
     "k": "izta",
@@ -2952,7 +2955,7 @@
    {
     "k": "malinche",
     "toma": 1,
-    "giro": -1
+    "capa": "interprete"
    },
    {
     "k": "malinche",
@@ -3762,7 +3765,8 @@
    {
     "k": "izta",
     "toma": 4,
-    "capa": "mujer"
+    "capa": "leyenda",
+    "tarde": true
    },
    {
     "k": "izta",

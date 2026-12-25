@@ -7,18 +7,19 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { rnd } from './Naturaleza';
 import { Objeto } from './Paisaje';
 import { Lluvia } from './Realismo';
+import { Interprete, Leyenda, camaraLeyenda } from './Leyenda';
 import type { Sitio } from './Lugares';
 
 // Lo que la voz cuenta en "Volcanes de México" y el relieve de hoy no enseña: la milpa donde nació el Parícutin, la lava
 // que baja, la silueta de la mujer dormida, la falda azul de Matlalcueye, los astronautas en El Pinacate y el lago que se secó.
-export type CapaVolcan = 'milpa' | 'crece' | 'lava' | 'mujer' | 'falda' | 'lluvia' | 'astronautas' | 'lago' | 'tunel';
-export const CAPAS_VOLCAN: string[] = ['milpa', 'crece', 'lava', 'mujer', 'falda', 'lluvia', 'astronautas', 'lago', 'tunel'];
+export type CapaVolcan = 'milpa' | 'crece' | 'lava' | 'mujer' | 'falda' | 'lluvia' | 'astronautas' | 'lago' | 'tunel' | 'leyenda' | 'interprete';
+export const CAPAS_VOLCAN: string[] = ['milpa', 'crece', 'lava', 'mujer', 'falda', 'lluvia', 'astronautas', 'lago', 'tunel', 'leyenda', 'interprete'];
 
 const RUIDO = `
 float hv(vec2 p){ p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }
 float nv(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(hv(i), hv(i+vec2(1,0)), f.x), mix(hv(i+vec2(0,1)), hv(i+vec2(1,1)), f.x), f.y); }`;
 // suelo sin textura repetida: terrones, grano y relieve calculados en el sombreador (unidades: metros)
-const suelto = (a: string, b: string, clave: string, extra = '') => {
+export const suelto = (a: string, b: string, clave: string, extra = '') => {
   const m = new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.1 });
   m.onBeforeCompile = (sh) => {
     sh.uniforms.ta = { value: new THREE.Color(a) };
@@ -534,6 +535,8 @@ export const EscenaVolcan: React.FC<{ capa: CapaVolcan; lugar: string; s: Sitio;
   if (capa === 'falda') return <Falda s={s} x={x} t={t} />;
   if (capa === 'lluvia') return <Aguacero s={s} t={t} x={x} nube={nube} />;
   if (capa === 'lago') return <Lago s={s} t={t} x={x} />;
+  if (capa === 'leyenda') return <Leyenda s={s} t={t} nube={nube} />;
+  if (capa === 'interprete') return <Interprete s={s} t={t} />;
   if (capa === 'tunel') return <Tunel s={s} t={t} />;
   const b = s.punto(...BORDE);
   return (
@@ -546,6 +549,7 @@ export const EscenaVolcan: React.FC<{ capa: CapaVolcan; lugar: string; s: Sitio;
 
 /** Cámaras propias de las escenas cercanas (las demás usan TOMAS_LUGAR) */
 export const camaraVolcan = (capa: string | undefined, s: Sitio, x: number, giro = 1) => {
+  if (capa === 'leyenda' || capa === 'interprete') return camaraLeyenda(capa, s, x, giro);
   const e = suave(x);
   if (capa === 'milpa' || capa === 'crece') {
     const b = s.punto(...MILPA);

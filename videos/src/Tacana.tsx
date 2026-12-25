@@ -3566,7 +3566,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   if (esc >= 11 && esc <= 13) cielo = cieloEntre('dia', 'atardecer', k(s[11], s[13]));
   if (reg) cielo = cieloEntre('dia', 'dia', 0);
   if (parada?.noche) estrellas = 0.7;
-  if (parada) cielo = parada.noche ? cieloEntre('noche', 'noche', 0) : cieloEntre('dia', parada.ceniza ? 'atardecer' : 'dia', parada.ceniza ? 0.35 : 0);
+  if (parada) cielo = parada.noche ? cieloEntre('noche', 'noche', 0) : cieloEntre('dia', parada.ceniza || parada.tarde ? 'atardecer' : 'dia', parada.tarde ? 0.85 : parada.ceniza ? 0.35 : 0);
 
   // la serie "El mundo de los mayas" trae su propio cielo
   const mundo = tributo && lt >= 100 ? ambienteMundo(lt, k(t0li, inicios[li + 1] ?? t0li + 8)) : null;

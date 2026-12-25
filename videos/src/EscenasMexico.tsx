@@ -544,7 +544,7 @@ const tlalocPinta = (m: THREE.MeshStandardMaterial) => {
 export const Tlaloc: React.FC<{ position: [number, number, number]; alto: number; giro?: number }> = ({ position, alto, giro = 0 }) => <Objeto k="mexico/tlaloc" largo={alto} position={[position[0], position[1] + alto / 2, position[2]]} rot={[0, -Math.PI / 2 + giro, 0]} pinta={tlalocPinta} />;
 
 // cempasúchil: pompón de pétalos rizados
-const florGeo = (() => {
+export const florGeo = (() => {
   const r: THREE.BufferGeometry[] = [];
   const c = new THREE.Color();
   for (let i = 0; i < 64; i++) {
@@ -561,7 +561,7 @@ const florGeo = (() => {
   g.computeVertexNormals();
   return g;
 })();
-const florMat = std('#ffffff', { vertexColors: true, side: THREE.DoubleSide, roughness: 0.75 });
+export const florMat = std('#ffffff', { vertexColors: true, side: THREE.DoubleSide, roughness: 0.75 });
 const velasPinta = (m: THREE.MeshStandardMaterial) => {
   if (!m.name.includes('Fire')) return;
   m.color.set('#ffb040');
