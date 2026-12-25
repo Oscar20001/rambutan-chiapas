@@ -45,11 +45,10 @@ export const Lomas: React.FC = () => (
     return g;
   })}><meshStandardMaterial vertexColors roughness={1} /></mesh>
 );
-export const Campo: React.FC<{ t: number; color?: string; pasto?: number; radio?: number; alto?: number; selva?: number; r0?: number; hueco?: number; nubes?: boolean; tierra?: string }> = ({ t, color = '#8a7c50', pasto = 12000, radio = 15, alto = 0.18, selva = 28, r0 = 20, hueco = 0.35, nubes = true, tierra }) => (
+export const Campo: React.FC<{ t: number; color?: string; pasto?: number; radio?: number; alto?: number; selva?: number; r0?: number; hueco?: number; nubes?: boolean; tierra?: string; cerros?: boolean }> = ({ t, color = '#8a7c50', pasto = 12000, radio = 15, alto = 0.18, selva = 28, r0 = 20, hueco = 0.35, nubes = true, tierra, cerros = true }) => (
   <>
     {tierra ? <Piso color={tierra} /> : <SueloReal radio={170} rep={60} color={`#${new THREE.Color(color).lerp(new THREE.Color('#fff3c8'), 0.55).getHexString()}`} />}
-    <Lomas />
-    <Cerros color="#4f6e52" z={-125} />
+    {cerros && <><Lomas /><Cerros color="#4f6e52" z={-125} /></>}
     {pasto > 0 && <Pasto n={pasto} radio={radio} alto={alto} centro={[0, 0, 0]} hueco={0.8} />}
     {selva > 0 && <Selva n={selva} r0={r0} r1={r0 + 26} hueco={hueco} />}
     {nubes && <Nubes t={t} n={7} altura={42} dist={160} ancho={260} opacidad={0.88} />}
