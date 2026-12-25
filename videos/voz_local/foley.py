@@ -128,7 +128,7 @@ MAPA = {
     'cortoTacana122': [('quemaron', 1, 'amb:fuego', -14, 4), ('hacha', 1, 'hacha', -10)],
     'cortoTacana123': [('galeon', 1, 'amb:cruje', -15, 4), ('atraparon', 1, 'canon', -13)],
     'cortoTacana124': [('galeon', 1, 'amb:cruje', -15, 4), ('mar', 1, 'amb:olas', -17, 4)],
-    'cortoTacana125': [('atacan', 1, 'grito', -17), ('azoteas', 1, 'mosquete', -13), ('horas', 1, 'mosquete', -16)],
+    'cortoTacana125': [('atacan', 1, 'grito', -17), ('azoteas', 1, 'mosquete', -13)],
     'cortoTacana126': [('puerto', 1, 'amb:olas', -17, 4), ('barcos', 1, 'amb:cruje', -15, 4)],
     'cortoTacana127': [('veracruz', 1, 'amb:olas', -17, 4), ('robados', 1, 'amb:cruje', -15, 3), ('lorencillo', 1, 'espada', -14)],
     'cortoTacana128': [('enojaron', 1, 'espada', -14), ('duelo', 1, 'duelo', -11)],

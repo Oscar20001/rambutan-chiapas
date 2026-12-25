@@ -21,9 +21,24 @@ def pelo(z,col,largo=None,sep=.009,alto=.812):
 def barba(z,col,lleno=True):
     if lleno:recorte(z,'body',lambda p:.592<p[1]<.668 and p[2]>.012 and not(p[1]>.652 and abs(p[0])<.030),.010,lambda p:np.array(col)*(.75+.5*np.random.rand()))
     for s in(1,-1):loft(z,[((s*.004,.6835,.126),.006,.006,.006),((s*.018,.682,.124),.008,.007,.007),((s*.036,.676,.112),.007,.005,.006),((s*.050,.672+.010*(not lleno),.100),.002,.002,.002)],lambda p:np.array(col)*(.8+.4*np.random.rand()),8)
+def zapato(z,cb):
+    # calzado liso: envolvente convexa del pie por rebanadas, para que no se marquen los dedos
+    from scipy.spatial import ConvexHull
+    todo=np.array(sorted(set(src)))
+    for l,q in(('L',1),('R',-1)):
+        T=V[[i for i in todo if V[i,1]<-.755 and V[i,0]*q>0]];h=ConvexHull(T);C=T[h.vertices].mean(0);N=h.equations;a=np.arange(28)*2*pi/28;filas=[]
+        for k in np.linspace(-.5*pi+.02,.5*pi-.02,15):
+            for t in a:
+                d=np.array((cos(k)*cos(t),sin(k),cos(k)*sin(t)));m=N[:,:3]@d;r=min((-(N[i,3]+N[i,:3]@C)/m[i]) for i in np.where(m>1e-6)[0]);filas.append(C+d*(r+.017))
+        I=[]
+        for i in range(14):
+            for j in range(28):
+                p0,p1=i*28+j,i*28+(j+1)%28;I+=[[p0,p0+28,p1],[p1,p0+28,p1+28]]
+        X=np.array(filas);X[:,1]=np.maximum(X[:,1],SUELO-.012);w=np.zeros((len(X),len(B)));w[:,ix['foot.'+l]]=1
+        z.mete(X,np.array([np.array(cb)*(.45 if p[1]<SUELO+.012 else .8) for p in X]),w,np.array(I))
 def cuerpo(z,camisa,calzon,rodilla=-.42,botin=-.36,cb=BOTA):
     traje(z,lambda p:np.array(camisa(p) if callable(camisa) else camisa) if p[1]>.075 else np.array(calzon)*(1+.12*sin(p[1]*60+p[0]*20)),.024,0,rodilla,.70)
-    botas(z,cb,botin,.020);recorte(z,'body',lambda p:p[1]<-.772,.017,lambda p:np.array(cb)*.7)
+    botas(z,cb,botin,.020);zapato(z,cb)
     for l,s in(('L',1),('R',-1)):
         c=(J('lowerleg01.'+l)[0]*.99,botin-.045,J('lowerleg01.'+l)[2]-.010);revol(z,[(.072,.0),(.094,.045),(.100,.085),(.092,.086),(.080,.05)],tuple(1.9*x for x in cb),22,'lowerleg01.'+l,c=c)
 def cuello(z,col,alto=.050,r=.072,vuelta=.045):

@@ -780,16 +780,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    402,
    402,
-   407,
-   403,
-   35
+   407
   ],
   "rotulos": [
    {
@@ -834,26 +830,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "huatulco",
-    "texto": "📍 HUATULCO",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  },
@@ -1026,16 +1008,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    410,
    410,
-   412,
-   411,
-   24
+   412
   ],
   "rotulos": [
    {
@@ -1080,26 +1058,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "seda",
-    "texto": "SEDA, ESPECIAS Y ORO",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  },
@@ -1108,16 +1072,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    423,
    423,
-   424,
-   426,
-   37
+   424
   ],
   "rotulos": [
    {
@@ -1162,26 +1122,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "dos",
-    "texto": "AGUANTARON 2 HORAS",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  },
@@ -1354,16 +1300,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    437,
    437,
-   436,
-   435,
-   21
+   436
   ],
   "rotulos": [
    {
@@ -1408,26 +1350,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "prisionera",
-    "texto": "POR LOS PRISIONEROS",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  },
@@ -1436,16 +1364,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    441,
    441,
-   444,
-   446,
-   30
+   444
   ],
   "rotulos": [
    {
@@ -1490,26 +1414,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "dieciocho",
-    "texto": "18 AÑOS DE OBRA",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  },
@@ -1682,16 +1592,12 @@
    18,
    18,
    18,
-   18,
-   18,
    11
   ],
   "tomas": [
    457,
    457,
-   451,
-   455,
-   28
+   451
   ],
   "rotulos": [
    {
@@ -1736,26 +1642,12 @@
     "color": "#ffd84d"
    },
    {
-    "l": 3,
-    "w": "células",
-    "texto": "SE USA EN LABORATORIOS",
-    "fondo": "#133621",
-    "fila": 0
-   },
-   {
-    "l": 3,
+    "l": 2,
     "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
     "fila": 2
-   },
-   {
-    "l": 4,
-    "w": "rambután",
-    "texto": "🔴 NUESTRO RAMBUTÁN",
-    "big": true,
-    "color": "#ffd84d"
    }
   ]
  }

@@ -123,6 +123,8 @@ CORTOS = [
  (TINT, "Si pones esta madera en agua, el agua cambia de color. [pause] ¿De qué color?", ("madera", "🪵 ¿QUÉ COLOR?"), "¡Rojo! [amazed] Es el palo de tinte de Campeche.", ("rojo", "¡ROJO!"), "Hoy se usa para ver células en el microscopio.", ("células", "SE USA EN LABORATORIOS"), "Rojo también es nuestro rambután, pero ese se come.", [457, 457, 451, 455, 28]),
 ]
 eps, sfx = [], {}
+# prueba de duración: estos seis salen de unos 20 s (sin dato ni frase extra), tres a la 1 p. m. y tres a las 6 p. m.; los otros seis quedan de 30 s
+RAPIDOS = {121, 124, 125, 128, 129, 132}
 def guarda(id_, fuente, lineas): Path(f"src/guiones/{id_}.json").write_text(json.dumps({"id": id_, "voz": "", "modelo": "chatterbox", "fuentes": [fuente], "lineas": lineas}, ensure_ascii=False, indent=2))
 for n, (f, li, tomas, rot, cues) in enumerate(PARTES, 1):
     guarda(f"pirata{n}", f, [*li, LARGO])
@@ -130,6 +132,14 @@ for n, (f, li, tomas, rot, cues) in enumerate(PARTES, 1):
     sfx[f"pirata{n}"] = cues
 for n, (f, q, rq, a, ra, d, rd, ram, tomas) in enumerate(CORTOS, 121):
     id_ = f"cortoTacana{n}"
+    if n in RAPIDOS:
+        guarda(id_, f, [f"[curious] {q}", "[whispers] Tres… dos… uno…", f"[excited] {a} [warm] ¿Le atinaste?", BREVE])
+        eps.append({"orden": [18] * 3 + [11], "tomas": tomas[:3], "rotulos": [
+            B(0, *rq),
+            *[{"l": 1, "w": w, "texto": x, "big": True, "color": c, "fila": 2, "gigante": True} for w, x, c in (("tres", "3", "#fff"), ("dos", "2", "#fff"), ("uno", "1", "#ffb070"))],
+            B(2, *ra), B(2, "atinaste", "¿LE ATINASTE? 👇", fila=2)]})
+        sfx[id_] = ra[0]
+        continue
     guarda(id_, f, [f"[curious] {q}", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste?", f"[warm] {ram}", BREVE])
     eps.append({"orden": [18] * 5 + [11], "tomas": tomas, "rotulos": [
         B(0, *rq),
