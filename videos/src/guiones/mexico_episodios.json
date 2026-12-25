@@ -2181,14 +2181,6 @@
     "color": "#ffd84d"
    },
    {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
-   },
-   {
     "l": 1,
     "w": "tres",
     "texto": "3",
@@ -2231,7 +2223,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -2293,14 +2285,6 @@
     "color": "#ffd84d"
    },
    {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
-   },
-   {
     "l": 1,
     "w": "tres",
     "texto": "3",
@@ -2343,7 +2327,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
