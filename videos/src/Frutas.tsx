@@ -1,6 +1,5 @@
 import React from 'react';
 import * as THREE from 'three';
-import { Fogon } from './Antiguos';
 import { Abejita, Aguacate, Bolas, Brote, FlorVainilla, Hueso, Mango, MangoCortado, MangosColgados, Mano, Mata, MataPina, MedioAguacate, Objeto, P3, Pelado, Perezoso, Pina, Polvillo, Racimo, TroncoChicle, Vainas, Vainillal, Zapote } from './Frutas3D';
 import { Bruma, caja, cal, Cerros, Fachada, Halo, Iglesia, junta, Malla, Motas, TAU, Uno, V } from './Leyendas';
 import { useCarga } from './ModelosReales';
@@ -145,6 +144,15 @@ const Cerca: React.FC<{ t: number; fondo?: 'campo' | 'noche'; children?: React.R
   </>
 );
 const piedra = (k: string, n: number, f: (i: number) => { p: P3; e: P3 }, color = '#8d8172') => <Malla m={monolito(color)} g={una(k, () => junta(Array.from({ length: n }, (_, i) => { const { p, e } = f(i); const g = new THREE.IcosahedronGeometry(1, 3); const a = g.attributes.position; for (let j = 0; j < a.count; j++) { const v = V(a.getX(j), a.getY(j), a.getZ(j)); const k2 = 1 + 0.12 * Math.sin(v.x * 5 + i) * Math.sin(v.y * 4 + i * 2) + 0.07 * Math.sin(v.z * 9 + i * 3); a.setXYZ(j, v.x * k2 * e[0], v.y * k2 * e[1], v.z * k2 * e[2]); } g.computeVertexNormals(); return g.rotateY(i * 1.7).translate(...p); })))} />;
+/** hoguera con piedras de río, leños y llama viva */
+const Hoguera: React.FC<{ p: P3; t: number; e?: number }> = ({ p, t, e = 1 }) => (
+  <group position={p} scale={e}>
+    {piedra('hogP', 9, (i) => ({ p: [Math.cos((i * TAU) / 9) * 0.36, 0.06, Math.sin((i * TAU) / 9) * 0.36], e: [0.12 + 0.03 * rnd(i), 0.09 + 0.03 * rnd(i * 3), 0.1] }), '#7b7168')}
+    <Malla m={madera('#5b3a24')} g={una('hogL', () => junta(Array.from({ length: 6 }, (_, i) => new THREE.CylinderGeometry(0.03, 0.038, 0.46, 10).rotateX(1.05).translate(0, 0.12, 0.11).rotateY((i * TAU) / 6 + 0.3))))} />
+    <Fuego t={t} position={[0, 0.14, 0]} escala={0.5} n={10} luz={20} />
+    <Humo p={[0, 0.7, 0]} t={t} n={8} e={0.7} alto={2.6} o={0.16} color="#cfc4b4" viento={0.5} />
+  </group>
+);
 /** boca de cueva vista desde adentro */
 const Cueva: React.FC<{ t: number }> = ({ t }) => (
   <>
@@ -230,7 +238,7 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Cueva t={t} />
-        <Fogon t={t} position={[0, 0, -0.6]} humo={0.6} alto={4} />
+        <Hoguera p={[0, 0, -0.35]} t={t} e={0.72} />
         <pointLight color="#ff9a48" intensity={22} distance={9} decay={1.6} position={[0, 0.9, -0.2]} />
         <Uno mov="cueva" ciclo={t / 5} p={[-0.92, 0, -0.9]} giro={0.8} tono={1} /><Uno mov="cueva" ciclo={t / 5.4 + 0.5} p={[0.95, 0, -1.0]} giro={-0.8} tono={3} /><Uno mov="cuevaO" ciclo={t / 5.2 + 0.3} p={[0.15, 0, -2.1]} giro={0} tono={2} e={0.95} />
         <Objeto k="canasta" p={[-0.35, 0, 0.75]} e={1.7} />{capas(0.44, 0.3, 0.12, 0.17, 1, (q, i) => <Aguacate p={[q[0] - 0.35, q[1], q[2] + 0.75]} r={[1.5, i, 0]} e={1.1} />)}
@@ -549,11 +557,11 @@ const Chicle: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         {selva}
-        <Fogon t={t} position={[0.25, 0, -0.1]} humo={0.9} alto={4} />
+        <Hoguera p={[0.25, 0, -0.1]} t={t} e={0.68} />
         <Malla m={liso('#7a4a2c', 0.85)} g={una('ollaCh', () => new THREE.LatheGeometry([[0, 0], [0.2, 0.02], [0.32, 0.16], [0.3, 0.32], [0.24, 0.38], [0.28, 0.43], [0.25, 0.44], [0.21, 0.38], [0.26, 0.3], [0, 0.29]].map(([a, b]) => new THREE.Vector2(a, b)), 44))} p={[0.25, 0.32, -0.1]} />
         <Malla m={liso('#efe6d0', 0.35)} g={una('caldoCh', () => new THREE.CircleGeometry(0.225, 34).rotateX(-Math.PI / 2))} p={[0.25, 0.69 + 0.006 * Math.sin(t * 6), -0.1]} />
         {Array.from({ length: 7 }, (_, i) => { const f = (t * 0.9 + i / 7) % 1; return <Malla key={i} m={liso('#f6efdc', 0.3)} g={una('burCh', () => new THREE.SphereGeometry(0.03, 14, 10, 0, TAU, 0, Math.PI / 2))} p={[0.25 + Math.cos(i * 2.4) * 0.12, 0.69, -0.1 + Math.sin(i * 2.4) * 0.12]} s={f} />; })}
-        <Uno mov="escriba" ciclo={t / 4} p={[-0.95, 0, 0.0]} giro={1.0} tono={1} /><Uno mov="observa" ciclo={t / 5} p={[1.35, 0, -0.9]} giro={-0.6} tono={3} />
+        <Uno mov="calma" ciclo={t / 5} p={[-0.62, 0, -0.35]} giro={0.7} tono={1} /><Uno mov="interprete" ciclo={t / 4.5} p={[0.95, 0, -0.95]} giro={-0.5} tono={3} e={0.94} />
         <Bolas p={[-0.15, 0.0, 0.9]} n={16} r={0.18} e={1.6} />
       </>
     );
@@ -565,9 +573,9 @@ const Chicle: React.FC<T> = ({ t, u, li, x }) => {
         <Malla m={cal('#a83a26')} g={una('casaMf', () => junta([caja(9.02, 0.7, 0.52, 0, 0.35, -2.98), caja(9.02, 0.24, 0.56, 0, 3.4, -2.98)]))} />
         {li === 543 ? (
           <>
-            <Uno mov="interprete" ciclo={t / 4.5} p={[0.05, 0, -0.1]} giro={-0.25} tono={2} e={0.94} />
-            <Tela p={[1.35, 2.75, 0.5]} t={t} color="#b8452c" w={1.5} h={2.7} /><Tela p={[-1.95, 2.75, 0.35]} t={t} color="#2f7a6a" w={1.3} h={2.7} />
-            <group position={[-1.0, 0, 0.55]}><Malla m={monolito('#b9a98a')} g={una('bancoP', () => caja(0.7, 0.42, 0.5, 0, 0.21, 0))} /><Objeto k="tazon" p={[0, 0.42, 0]} e={1.5} /><Bolas p={[0, 0.48, 0]} n={14} r={0.13} e={1.2} /></group>
+            <Uno mov="interprete" ciclo={t / 4.5} p={[0.2, 0, -0.1]} giro={-0.25} tono={2} e={0.94} />
+            <Tela p={[1.3, 2.75, -0.9]} t={t} color="#b8452c" w={1.3} h={2.7} /><Tela p={[-1.35, 2.75, -0.9]} t={t} color="#2f7a6a" w={1.3} h={2.7} />
+            <group position={[-0.6, 0, 0.6]}><Malla m={monolito('#b9a98a')} g={una('bancoP', () => caja(0.7, 0.42, 0.5, 0, 0.21, 0))} /><Objeto k="tazon" p={[0, 0.42, 0]} e={1.5} /><Bolas p={[0, 0.48, 0]} n={14} r={0.13} e={1.2} /></group>
             <pointLight color="#ffb870" intensity={7} distance={7} position={[1.2, 2.2, 1.6]} />
           </>
         ) : (
