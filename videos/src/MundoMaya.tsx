@@ -76,7 +76,7 @@ const roca = (relieve: boolean) => {
 /** Piedra labrada de una sola pieza: estelas, altares, la cabeza de la serpiente y el aro */
 export const monolito = (color = '#ffffff') => (mats[`mono${color}`] ??= new THREE.MeshStandardMaterial({ map: roca(false), bumpMap: roca(true), bumpScale: 1.6, color, roughness: 0.95, envMapIntensity: 0.25, side: THREE.DoubleSide }));
 export const madera = (color = '#c98f5c') => (mats[`mad${color}`] ??= new THREE.MeshStandardMaterial({ map: cortezaTex, color, roughness: 0.95, envMapIntensity: 0.2 }));
-const brillo = () =>
+export const brillo = () =>
   tex('brillo', 128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     r.addColorStop(0, 'rgba(255,255,255,1)');

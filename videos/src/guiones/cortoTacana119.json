@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana119",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Xtabay (white dress, long hair, ceiba; Xkeban became the xtabentún flower, Utz-Colel the tzacam cactus)"
+  ],
+  "lineas": [
+    "[curious] La Xtabay siempre espera junto al mismo árbol. [pause] ¿Cuál es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡La ceiba! [amazed] El árbol sagrado de los mayas.",
+    "[warm] Es una leyenda de Yucatán. ¿Le atinaste?",
+    "[warm] Nuestro árbol favorito es otro: ¡el de rambután!",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

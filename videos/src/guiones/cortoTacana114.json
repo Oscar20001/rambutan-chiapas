@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana114",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lifeder.com/leyendas-mitos-chiapas (Tuxtla Gutiérrez, church of San Pascualito, cart led by a skeleton, deep cold, do not look)"
+  ],
+  "lineas": [
+    "[curious] Antes de que pase la carreta de San Pascual, algo se siente en la casa. [pause] ¿Qué es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Mucho frío! [amazed] Entra por debajo de la puerta.",
+    "[warm] Es una leyenda de Tuxtla Gutiérrez. ¿Le atinaste?",
+    "[warm] En el Soconusco no hay frío: hay sol y rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

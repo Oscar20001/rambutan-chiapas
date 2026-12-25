@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana115",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lifeder.com/leyendas-mitos-chiapas (Mactumatzá: enchanted cave, one day a year, Holy Thursday, food for all, nothing may be taken out, leave before midnight)"
+  ],
+  "lineas": [
+    "[curious] Esta cueva de Chiapas solo se abre un día al año. [pause] ¿Qué día es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El Jueves Santo! [amazed] Y adentro hay fiesta.",
+    "[warm] Cuentan que está en el cerro Mactumatzá. ¿Le atinaste?",
+    "[warm] Nuestra venta de rambután abre desde abril.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

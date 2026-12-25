@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana111",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "uv.mx/personal/dcuellar art_14 Encuentros fatales con la Tisigua (Sabinal river in Tuxtla, Ocozocoautla, Tapachula; lone night walkers; hat with muddy water); lifeder.com (whistle at rivers and wells)"
+  ],
+  "lineas": [
+    "[curious] En los ríos de Chiapas, algo llama a los que andan solos de noche. [pause] ¿Con qué los llama?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Con un silbido! [amazed] Y no se ve a nadie.",
+    "[warm] Es la Tisigua. Los abuelos dicen que no la sigas. ¿Le atinaste?",
+    "[warm] Mejor síguenos a nosotros: tenemos rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

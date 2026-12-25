@@ -1,0 +1,1748 @@
+[
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   300,
+   301,
+   302,
+   303,
+   304,
+   305,
+   306,
+   35,
+   302,
+   310
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "botas",
+    "texto": "¿OYES ESAS BOTAS?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "contestes",
+    "texto": "NO CONTESTES",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "sombrerón",
+    "texto": "EL SOMBRERÓN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "sombrero",
+    "texto": "LE TAPA LA CARA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "fernando",
+    "texto": "📍 SAN FERNANDO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "chiapas",
+    "texto": "CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "riquezas",
+    "texto": "TE OFRECE RIQUEZAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "sí",
+    "texto": "¿Y SI DICES QUE SÍ?",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "perdido",
+    "texto": "¡AMANECES PERDIDO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "trenzas",
+    "texto": "CABALLOS CON TRENZAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "sombrerón",
+    "texto": "¿TE LO CONTARON? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA QUE SILBA EN EL RÍO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 1 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   310,
+   311,
+   312,
+   313,
+   314,
+   315,
+   316,
+   24,
+   311,
+   320
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "silbido",
+    "texto": "UN SILBIDO…",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "nadie",
+    "texto": "Y NO HAY NADIE",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "tisigua",
+    "texto": "LA TISIGUA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "chiapas",
+    "texto": "📍 CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "ríos",
+    "texto": "EN RÍOS Y POZOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "espaldas",
+    "texto": "SIEMPRE DE ESPALDAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "siguen",
+    "texto": "Y ELLOS LA SIGUEN…",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "pierden",
+    "texto": "¡SE PIERDEN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "sabinal",
+    "texto": "RÍO SABINAL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "tuxtla",
+    "texto": "TUXTLA GUTIÉRREZ",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "leyenda",
+    "texto": "¿Y EN TU PUEBLO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA CARRETA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 2 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   320,
+   321,
+   322,
+   323,
+   324,
+   325,
+   326,
+   41,
+   323,
+   330
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "carreta",
+    "texto": "¿OYES LA CARRETA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "asomes",
+    "texto": "NO TE ASOMES",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "pascual",
+    "texto": "CARRETA DE SAN PASCUAL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "iglesia",
+    "texto": "ESTA IGLESIA EXISTE",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "pascualito",
+    "texto": "📍 TUXTLA GUTIÉRREZ",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "esqueleto",
+    "texto": "LA LLEVA UN ESQUELETO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "frío",
+    "texto": "PRIMERO LLEGA EL FRÍO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "casa",
+    "texto": "SE DETIENE EN UNA CASA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "ventana",
+    "texto": "NADIE ABRE LA VENTANA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "tráiler",
+    "texto": "🚛 TRAE TU TRÁILER",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "asomarías",
+    "texto": "¿TE ASOMARÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA CUEVA ENCANTADA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 3 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   330,
+   331,
+   332,
+   333,
+   334,
+   335,
+   336,
+   37,
+   333,
+   340
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cueva",
+    "texto": "SE ABRE 1 DÍA AL AÑO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "fiesta",
+    "texto": "¡HAY FIESTA ADENTRO!",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "mactumatzá",
+    "texto": "CERRO MACTUMATZÁ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tuxtla",
+    "texto": "📍 TUXTLA, CHIAPAS",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "escondida",
+    "texto": "NADIE LA ENCUENTRA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "jueves",
+    "texto": "JUEVES SANTO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "abre",
+    "texto": "¡SE ABRE!",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "comer",
+    "texto": "COMIDA PARA TODOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "nada",
+    "texto": "1. NO TE LLEVES NADA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "medianoche",
+    "texto": "2. SAL ANTES DE LAS 12",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "toneladas",
+    "texto": "DESDE 5 TONELADAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "entrarías",
+    "texto": "¿ENTRARÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL PERRO DE FUEGO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 4 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   340,
+   341,
+   342,
+   343,
+   344,
+   345,
+   346,
+   31,
+   343,
+   350
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "perro",
+    "texto": "ALGO TE SIGUE…",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "brasas",
+    "texto": "OJOS DE BRASA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "cadejo",
+    "texto": "EL CADEJO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "dos",
+    "texto": "¡SON DOS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "blanco",
+    "texto": "UNO NEGRO Y UNO BLANCO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "cadenas",
+    "texto": "ARRASTRA CADENAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "cuida",
+    "texto": "EL BLANCO TE CUIDA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "espalda",
+    "texto": "NO LE DES LA ESPALDA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "cuál",
+    "texto": "¿NEGRO O BLANCO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA MUJER DE LA CEIBA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 5 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   350,
+   351,
+   352,
+   353,
+   354,
+   355,
+   356,
+   30,
+   351,
+   302
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "ceiba",
+    "texto": "DETRÁS DE LA CEIBA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "acerques",
+    "texto": "NO TE ACERQUES",
+    "fondo": "#9b1c23",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "xtabay",
+    "texto": "LA XTABAY",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "yucatán",
+    "texto": "📍 YUCATÁN",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "dos",
+    "texto": "DOS MUJERES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "ayudaba",
+    "texto": "UNA AYUDABA A TODOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "perfecta",
+    "texto": "LA OTRA PRESUMÍA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "flores",
+    "texto": "NACIERON FLORES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "cactus",
+    "texto": "NACIÓ UN CACTUS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "espinas",
+    "texto": "CON ESAS ESPINAS SE PEINA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "miedo",
+    "texto": "¿CUÁL TE DIO MIEDO? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "cuál",
+    "texto": "¿CUÁL SIGUE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 6 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   307,
+   307,
+   308,
+   302,
+   41
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "caballos",
+    "texto": "🐴 ¿QUÉ LES HACE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "trenzas",
+    "texto": "¡TRENZAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "sombrerón",
+    "texto": "EL SOMBRERÓN",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   302,
+   302,
+   304,
+   305,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cara",
+    "texto": "🎩 ¿QUÉ TE OFRECE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "riquezas",
+    "texto": "¡RIQUEZAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "trampa",
+    "texto": "ES UNA TRAMPA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   312,
+   312,
+   310,
+   313,
+   28
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "ríos",
+    "texto": "🌊 ¿CON QUÉ LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "silbido",
+    "texto": "¡CON UN SILBIDO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tisigua",
+    "texto": "LA TISIGUA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   313,
+   313,
+   311,
+   315,
+   22
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "espaldas",
+    "texto": "🤔 ¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "tisigua",
+    "texto": "¡LA TISIGUA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "monte",
+    "texto": "SE PIERDE EN EL MONTE",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   326,
+   326,
+   323,
+   325,
+   24
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "carreta",
+    "texto": "🌙 ¿QUIÉN LA LLEVA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "esqueleto",
+    "texto": "¡UN ESQUELETO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "asomarse",
+    "texto": "NO TE ASOMES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   320,
+   320,
+   324,
+   322,
+   30
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "carreta",
+    "texto": "🚪 ¿QUÉ SE SIENTE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "frío",
+    "texto": "¡MUCHO FRÍO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "tuxtla",
+    "texto": "📍 TUXTLA GUTIÉRREZ",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   332,
+   332,
+   333,
+   331,
+   37
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cueva",
+    "texto": "📅 ¿QUÉ DÍA ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "jueves",
+    "texto": "¡JUEVES SANTO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mactumatzá",
+    "texto": "📍 CERRO MACTUMATZÁ",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   334,
+   334,
+   335,
+   336,
+   23
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cueva",
+    "texto": "🚫 ¿QUÉ NO PUEDES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "llevarte",
+    "texto": "¡LLEVARTE ALGO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "medianoche",
+    "texto": "ANTES DE LAS 12",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   347,
+   347,
+   345,
+   344,
+   39
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "perro",
+    "texto": "🐕 ¿BUENO O MALO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "bueno",
+    "texto": "¡ES BUENO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cadejo",
+    "texto": "EL CADEJO",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   348,
+   348,
+   341,
+   342,
+   28
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cadenas",
+    "texto": "⛓️ ¿QUÉ ANIMAL ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "perro",
+    "texto": "¡UN PERRO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "centroamérica",
+    "texto": "MÉXICO Y CENTROAMÉRICA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   351,
+   351,
+   350,
+   357,
+   22
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "árbol",
+    "texto": "🌳 ¿CUÁL ÁRBOL ES?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "ceiba",
+    "texto": "¡LA CEIBA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "yucatán",
+    "texto": "📍 YUCATÁN",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   351,
+   351,
+   356,
+   350,
+   21
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "peina",
+    "texto": "🌵 ¿CON QUÉ SE PEINA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "espinas",
+    "texto": "¡CON ESPINAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "acerques",
+    "texto": "NO TE ACERQUES",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ }
+]

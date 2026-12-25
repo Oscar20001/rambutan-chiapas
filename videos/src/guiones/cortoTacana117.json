@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana117",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Cadejo (white protects travellers, black is bad, ember eyes, chains; Central America and several states of Mexico)"
+  ],
+  "lineas": [
+    "[curious] Un perro blanco te sigue de noche por el camino. [pause] ¿Es bueno o es malo?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Es bueno! [amazed] Te cuida hasta llegar a tu casa.",
+    "[warm] Es el Cadejo blanco. El malo es el negro. ¿Le atinaste?",
+    "[warm] Y lo que cuidamos nosotros es el rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

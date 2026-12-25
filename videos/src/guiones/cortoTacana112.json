@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana112",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "uv.mx/personal/dcuellar art_14 Encuentros fatales con la Tisigua (Sabinal river in Tuxtla, Ocozocoautla, Tapachula; lone night walkers; hat with muddy water); lifeder.com (whistle at rivers and wells)"
+  ],
+  "lineas": [
+    "[curious] Esta mujer aparece en el río Sabinal, y siempre está de espaldas. [pause] ¿Cómo se llama?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡La Tisigua! [amazed] Una leyenda de Chiapas.",
+    "[warm] Quien la sigue se pierde en el monte. ¿Le atinaste?",
+    "[warm] Para llegar a nuestro rambután no te pierdes: mándanos mensaje.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

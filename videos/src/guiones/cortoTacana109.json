@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana109",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lifeder.com/leyendas-mitos-chiapas (San Fernando: tall man, black hat hiding his face, offers riches, strands people, black horse); en.wikipedia.org/wiki/El_Sombrer%C3%B3n (loud boots, braids horses' manes and tails)"
+  ],
+  "lineas": [
+    "[curious] Cuentan que un hombre de negro visita a los caballos de noche. [pause] ¿Qué les hace?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Trenzas! [amazed] En la crin y en la cola.",
+    "[warm] Es el Sombrerón, una leyenda de Chiapas y Guatemala. ¿Le atinaste?",
+    "[warm] Lo que sí es de verdad es nuestro rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

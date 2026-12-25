@@ -1,0 +1,176 @@
+{
+ "leyenda1": [
+  "botas",
+  [
+   "sombrerón",
+   1
+  ],
+  [
+   "sombrero",
+   2
+  ],
+  [
+   "fernando",
+   3
+  ],
+  [
+   "riquezas",
+   4
+  ],
+  [
+   "perdido",
+   5
+  ],
+  [
+   "trenzas",
+   6
+  ]
+ ],
+ "leyenda2": [
+  "silbido",
+  [
+   "tisigua",
+   1
+  ],
+  [
+   "ríos",
+   2
+  ],
+  [
+   "espaldas",
+   3
+  ],
+  [
+   "siguen",
+   4
+  ],
+  [
+   "pierden",
+   5
+  ],
+  [
+   "sabinal",
+   6
+  ]
+ ],
+ "leyenda3": [
+  "carreta",
+  [
+   "pascual",
+   1
+  ],
+  [
+   "iglesia",
+   2
+  ],
+  [
+   "esqueleto",
+   3
+  ],
+  [
+   "frío",
+   4
+  ],
+  [
+   "casa",
+   5
+  ],
+  [
+   "ventana",
+   6
+  ]
+ ],
+ "leyenda4": [
+  "cueva",
+  [
+   "mactumatzá",
+   1
+  ],
+  [
+   "escondida",
+   2
+  ],
+  [
+   "abre",
+   3
+  ],
+  [
+   "comer",
+   4
+  ],
+  [
+   "nada",
+   5
+  ],
+  [
+   "medianoche",
+   6
+  ]
+ ],
+ "leyenda5": [
+  "perro",
+  [
+   "brasas",
+   1
+  ],
+  [
+   "cadejo",
+   2
+  ],
+  [
+   "dos",
+   3
+  ],
+  [
+   "cadenas",
+   4
+  ],
+  [
+   "cuida",
+   5
+  ],
+  [
+   "espalda",
+   6
+  ]
+ ],
+ "leyenda6": [
+  "ceiba",
+  [
+   "xtabay",
+   1
+  ],
+  [
+   "dos",
+   2
+  ],
+  [
+   "ayudaba",
+   3
+  ],
+  [
+   "perfecta",
+   4
+  ],
+  [
+   "flores",
+   5
+  ],
+  [
+   "cactus",
+   6
+  ]
+ ],
+ "cortoTacana109": "trenzas",
+ "cortoTacana110": "riquezas",
+ "cortoTacana111": "silbido",
+ "cortoTacana112": "tisigua",
+ "cortoTacana113": "esqueleto",
+ "cortoTacana114": "frío",
+ "cortoTacana115": "jueves",
+ "cortoTacana116": "llevarte",
+ "cortoTacana117": "bueno",
+ "cortoTacana118": "perro",
+ "cortoTacana119": "ceiba",
+ "cortoTacana120": "espinas"
+}

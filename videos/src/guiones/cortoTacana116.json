@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana116",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lifeder.com/leyendas-mitos-chiapas (Mactumatzá: enchanted cave, one day a year, Holy Thursday, food for all, nothing may be taken out, leave before midnight)"
+  ],
+  "lineas": [
+    "[curious] En una cueva encantada puedes comer de todo, pero hay algo prohibido. [pause] ¿Qué es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Llevarte algo! [amazed] Todo se queda adentro.",
+    "[warm] Y hay que salir antes de la medianoche. ¿Le atinaste?",
+    "[warm] Con nosotros es al revés: ven y llévate el rambután por toneladas.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

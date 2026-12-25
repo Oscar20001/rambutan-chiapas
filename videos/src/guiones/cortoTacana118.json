@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana118",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Cadejo (white protects travellers, black is bad, ember eyes, chains; Central America and several states of Mexico)"
+  ],
+  "lineas": [
+    "[curious] De noche se oye que algo arrastra unas cadenas. [pause] ¿Qué animal es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Un perro! [amazed] Es el Cadejo negro, con ojos de brasa.",
+    "[warm] Lo cuentan en México y en Centroamérica. ¿Le atinaste?",
+    "[warm] Tranquilo: en nuestra huerta solo asusta lo rico del rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

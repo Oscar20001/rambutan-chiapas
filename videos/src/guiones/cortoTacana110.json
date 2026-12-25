@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana110",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "lifeder.com/leyendas-mitos-chiapas (San Fernando: tall man, black hat hiding his face, offers riches, strands people, black horse); en.wikipedia.org/wiki/El_Sombrer%C3%B3n (loud boots, braids horses' manes and tails)"
+  ],
+  "lineas": [
+    "[curious] En San Fernando, Chiapas, un hombre sin cara te ofrece algo. [pause] ¿Qué es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Riquezas! [amazed] Pero si aceptas, amaneces perdido.",
+    "[warm] Dicen que el Sombrerón siempre hace trampa. ¿Le atinaste?",
+    "[warm] Nosotros no: te vendemos rambután por tonelada.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}
