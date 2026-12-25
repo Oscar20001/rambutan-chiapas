@@ -135,9 +135,9 @@ const Japoneses: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Piso radio={40} rep={20} color="#8a6d4c" /><Jacal /><Selva n={18} r0={14} r1={28} />
-        <Catre p={[-0.95, 0, -0.75]} giro={0.5} /><Catre p={[0.95, 0, -0.95]} giro={-0.5} color="#7a6e8c" />
-        <Uno mov="cano" ciclo={t / 6} p={[0.0, 0, -1.7]} giro={0.2} tono={7} />
-        {[[-0.95 - 0.78 * Math.sin(0.5), -0.75 - 0.78 * Math.cos(0.5), 0.5], [0.95 + 0.78 * Math.sin(0.5), -0.95 - 0.78 * Math.cos(0.5), -0.5]].map(([a, c, g], i) => <group key={i} position={[a, 0.71 + 0.004 * Math.sin(t * 1.6 + i), c]} rotation={[0, g, 0]}><Malla m={liso(i ? '#dda880' : '#e2b48c', 0.62)} g={una('cabE', () => junta([new THREE.SphereGeometry(0.105, 30, 24).scale(0.86, 0.95, 1.1), new THREE.SphereGeometry(0.02, 12, 10).scale(1, 1.0, 1.4).translate(0, 0.1, 0.02), new THREE.CylinderGeometry(0.05, 0.06, 0.12, 18).rotateX(Math.PI / 2).translate(0, -0.02, 0.13)]))} /><Malla m={liso('#1b1512', 0.8)} g={una('cabP', () => new THREE.SphereGeometry(0.112, 28, 20, 0, TAU, 0, 1.45).scale(0.9, 0.8, 1.05).rotateX(-1.35).translate(0, 0.0, -0.02))} /><Malla m={liso('#f0ebe0', 0.95)} g={una('cabT', () => caja(0.15, 0.03, 0.07, 0, 0.09, -0.045))} /></group>)}
+        <Catre p={[-1.0, 0, -0.75]} giro={-0.5} /><Catre p={[1.0, 0, -0.75]} giro={0.5} color="#7a6e8c" />
+        <Uno mov="cano" ciclo={t / 6} p={[0.0, 0, -2.05]} giro={0.2} tono={7} />
+        {[[-1.0 + 0.78 * Math.sin(0.5), -0.75 - 0.78 * Math.cos(0.5), -0.5], [1.0 - 0.78 * Math.sin(0.5), -0.75 - 0.78 * Math.cos(0.5), 0.5]].map(([a, c, g], i) => <group key={i} position={[a, 0.71 + 0.004 * Math.sin(t * 1.6 + i), c]} rotation={[0, g, 0]}><Malla m={liso(i ? '#dda880' : '#e2b48c', 0.62)} g={una('cabE', () => junta([new THREE.SphereGeometry(0.105, 30, 24).scale(0.86, 0.95, 1.1), new THREE.SphereGeometry(0.02, 12, 10).scale(1, 1.0, 1.4).translate(0, 0.1, 0.02), new THREE.CylinderGeometry(0.05, 0.06, 0.12, 18).rotateX(Math.PI / 2).translate(0, -0.02, 0.13)]))} /><Malla m={liso('#1b1512', 0.8)} g={una('cabP', () => new THREE.SphereGeometry(0.112, 28, 20, 0, TAU, 0, 1.45).scale(0.9, 0.8, 1.05).rotateX(-1.35).translate(0, 0.0, -0.02))} /><Malla m={liso('#f0ebe0', 0.95)} g={una('cabT', () => caja(0.15, 0.03, 0.07, 0, 0.09, -0.045))} /></group>)}
         <Baul p={[0, 0, -0.35]} e={0.75} /><Objeto k="tazon" p={[0, 0.33, -0.35]} e={0.9} />
         <Linterna p={[0.02, 2.05, 0.1]} t={t} luz={9} e={1.1} /><pointLight color="#ffc07a" intensity={8} distance={7} position={[0.4, 2.2, 1.8]} />
         <Lluvia t={t} fuerza={0.55} centro={V(0, 0, -8)} radio={7} alto={7} n={500} suelo={0.05} />
@@ -201,7 +201,7 @@ const Cafe: React.FC<T> = ({ t, u, li, x }) => {
         <Campo t={t} cerros={false} color="#6a6c42" pasto={9000} radio={11} selva={20} r0={20} hueco={0.8} /><Sierra t={t} niebla={0.22} />
         <Surcos z0={-3.4} filas={5} cols={10} hueco={0.9} />
         <Letrero p={[0, 1.66, -1.4]} giro={0.05} texto="HAMBURGO" w={2.4} h={0.62} patas={1.35} color="#efe0b4" tinta="#3a2416" />
-        {li === 610 && <><Letrero p={[-1.15, 1.18, -2.6]} giro={0.25} texto="BREMEN" w={1.3} h={0.36} patas={1.0} /><Letrero p={[1.2, 1.18, -2.7]} giro={-0.25} texto="PRUSIA" w={1.3} h={0.36} patas={1.0} /></>}
+        {li === 610 && <><Letrero p={[-0.6, 1.1, -1.38]} giro={0.05} texto="BREMEN" w={1.08} h={0.34} patas={0.85} /><Letrero p={[0.6, 1.1, -1.38]} giro={0.05} texto="PRUSIA" w={1.08} h={0.34} patas={0.85} /></>}
         <Bruma t={t} n={9} ancho={18} z0={-10} z1={-4} y={0.8} o={0.14} color="#f2f6f2" />
       </>
     );
@@ -294,8 +294,8 @@ const Pais: React.FC<T> = ({ t, u, li, x }) => {
         <Campo t={t} cerros={false} color="#8a7c50" pasto={9000} radio={12} selva={24} r0={18} /><Sierra t={t} />
         <group position={[j, 0, -1.4]}>
           <Malla m={liso('#b08a58', 0.95)} g={una('cuerda', () => new THREE.CylinderGeometry(0.022, 0.022, 3.9, 10).rotateZ(Math.PI / 2))} p={[0, 1.02, 0.32]} />
-          <Letrero p={[0, 0.72, 0.42]} texto="SOCONUSCO" w={1.0} h={0.3} color="#f0c860" tinta="#6a1c10" />
-          <Uno mov="galan" ciclo={t / 5} p={[-0.88, 0, 0]} giro={0.95} tono={0} /><Uno mov="rivalV" ciclo={t / 5 + 0.4} p={[0.88, 0, 0]} giro={-0.95} tono={1} />
+          <Letrero p={[0, 1.22, 0.42]} texto="SOCONUSCO" w={1.0} h={0.3} color="#f0c860" tinta="#6a1c10" />
+          <Uno mov="catrin" ciclo={t / 5} p={[-0.88, 0, 0]} giro={0.95} tono={2} /><Uno mov="catrin" ciclo={t / 5 + 0.4} p={[0.88, 0, 0]} giro={-0.95} tono={1} />
         </group>
         <Bandera p={[-1.55, 0, -2.2]} t={t} k="mexico" h={3.0} /><Bandera p={[0.75, 0, -2.4]} t={t + 1} k="centro" h={3.0} />
       </>
@@ -391,7 +391,7 @@ const Musica: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Salon t={t} muro="#4a3a2a" /><Mesa w={2.4} />
         <mesh position={[0, 1.02, 0.08]} rotation={[-Math.PI / 2 + 0.3, 0, 0.06]} castShadow geometry={una('papelV', () => { const g = new THREE.PlaneGeometry(0.72, 0.92, 24, 30); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const [q, w] = [a.getX(i), a.getY(i)]; a.setZ(i, 0.012 * Math.sin(q * 12) + 0.05 * Math.max(0, Math.abs(w) - 0.36) * 4); } g.computeVertexNormals(); return g; })}>
-          <meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('p1545', 720, 920, (g) => { g.fillStyle = '#e2cd9c'; g.fillRect(0, 0, 720, 920); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,34,${rnd(i) * 0.08})`; g.beginPath(); g.arc(rnd(i * 3) * 720, rnd(i * 5) * 920, 4 + rnd(i * 7) * 44, 0, TAU); g.fill(); } g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'italic bold 150px Georgia, serif'; g.fillText('1545', 360, 190); g.font = 'italic 56px Georgia, serif'; g.fillText('Jiquipilas, Chiapas', 360, 270); g.strokeStyle = 'rgba(58,30,14,.8)'; g.lineWidth = 4; for (let f = 0; f < 8; f++) { g.beginPath(); for (let i = 0; i < 180; i++) g.lineTo(80 + i * 3.1, 370 + f * 50 + Math.sin(i * 0.8 + f) * 8 * (0.5 + rnd(Math.floor(i / 9) + f * 20)) + (rnd(Math.floor(i / 11) * 7 + f) > 0.8 ? -12 : 0)); g.stroke(); } g.fillStyle = '#8a1c14'; g.beginPath(); g.arc(560, 815, 48, 0, TAU); g.fill(); })} />
+          <meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('p1545', 720, 920, (g) => { g.fillStyle = '#e2cd9c'; g.fillRect(0, 0, 720, 920); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,34,${rnd(i) * 0.08})`; g.beginPath(); g.arc(rnd(i * 3) * 720, rnd(i * 5) * 920, 4 + rnd(i * 7) * 44, 0, TAU); g.fill(); } g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'italic bold 150px Georgia, serif'; g.fillText('1545', 360, 265); g.font = 'italic 56px Georgia, serif'; g.fillText('Jiquipilas, Chiapas', 360, 340); g.strokeStyle = 'rgba(58,30,14,.8)'; g.lineWidth = 4; for (let f = 0; f < 8; f++) { g.beginPath(); for (let i = 0; i < 180; i++) g.lineTo(80 + i * 3.1, 420 + f * 46 + Math.sin(i * 0.8 + f) * 8 * (0.5 + rnd(Math.floor(i / 9) + f * 20)) + (rnd(Math.floor(i / 11) * 7 + f) > 0.8 ? -12 : 0)); g.stroke(); } g.fillStyle = '#8a1c14'; g.beginPath(); g.arc(560, 815, 48, 0, TAU); g.fill(); })} />
         </mesh>
         <Vela p={[-0.72, 0.86, -0.25]} t={t} /><Frasco p={[0.68, 0.85, -0.2]} color="#16141c" e={0.9} lleno={0.6} />
         <pointLight color="#ffd9a0" intensity={5} distance={4} position={[-0.5, 1.8, 1]} />
