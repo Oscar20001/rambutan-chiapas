@@ -314,11 +314,11 @@ const corazon = () => (corazonM.m ??= new THREE.MeshStandardMaterial({ roughness
 const corazonM: { m?: THREE.MeshStandardMaterial } = {};
 /** vasija de vidrio con agua; k = qué tanto se pintó */
 const Vasija: React.FC<{ p: P3; t: number; k: number; e?: number; morado?: number }> = ({ p, t, k, e = 1, morado = 0 }) => {
-  const c = new THREE.Color('#8fc4d2').lerp(new THREE.Color('#8a0410'), Math.min(1, k * 1.15)).lerp(new THREE.Color('#38084e'), morado);
+  const c = new THREE.Color('#8fc4d2').lerp(new THREE.Color('#6a0008'), Math.min(1, k * 1.15)).lerp(new THREE.Color('#38084e'), morado);
   return (
     <group position={p} scale={e}>
       <mesh geometry={una('agV', () => new THREE.CylinderGeometry(0.262, 0.215, 0.34, 48).translate(0, 0.2, 0))}><meshPhysicalMaterial color={c} transparent opacity={0.55 + 0.39 * Math.min(1, k)} roughness={0.08} envMapIntensity={1 - 0.75 * Math.min(1, k)} /></mesh>
-      <mesh renderOrder={3} geometry={una('vidrio', () => new THREE.LatheGeometry([[0, 0], [0.22, 0], [0.235, 0.03], [0.285, 0.42], [0.3, 0.52], [0.29, 0.525], [0.272, 0.42], [0.222, 0.035], [0, 0.03]].map(([a, b]) => new THREE.Vector2(a, b)), 56))}><meshPhysicalMaterial color="#e8f6f6" transparent opacity={0.2} roughness={0.03} clearcoat={1} envMapIntensity={1.6} side={THREE.DoubleSide} depthWrite={false} /></mesh>
+      <mesh renderOrder={3} geometry={una('vidrio', () => new THREE.LatheGeometry([[0, 0], [0.22, 0], [0.235, 0.03], [0.285, 0.42], [0.3, 0.52], [0.29, 0.525], [0.272, 0.42], [0.222, 0.035], [0, 0.03]].map(([a, b]) => new THREE.Vector2(a, b)), 56))}><meshPhysicalMaterial color="#e8f6f6" transparent opacity={0.12} roughness={0.03} clearcoat={1} envMapIntensity={1.6} side={THREE.DoubleSide} depthWrite={false} /></mesh>
       {k < 0.96 && k > 0.02 && Array.from({ length: 22 }, (_, i) => { const f = (t * 0.13 + i / 22) % 1; const a = i * 2.4 + t * 0.35; const r = 0.05 + 0.15 * f; return <sprite key={i} position={[Math.cos(a) * r, 0.36 - f * 0.3, Math.sin(a) * r]} scale={0.1 + f * 0.17}><spriteMaterial map={velo()} color="#c0101c" transparent opacity={0.75 * Math.sin(Math.PI * f) * Math.min(1, k * 4)} depthWrite={false} /></sprite>; })}
       {[0, 1, 2, 3].map((i) => <Troza key={i} p={[Math.cos(i * 1.7) * 0.08, 0.35 + 0.008 * Math.sin(t * 2 + i), Math.sin(i * 1.7) * 0.09]} r={[0, i * 0.9, 0.1]} l={0.16} d={0.03} palido={k <= 0} />)}
     </group>
@@ -689,7 +689,7 @@ const Muralla: React.FC<T> = ({ t, u, li, x }) => {
         {li === 442 ? (
           <>
             {Array.from({ length: Math.min(n, 26) }, (_, k) => { const nace = (k - 4) / 3.2; const cae = k < 4 ? 1 : suave(u, nace, nace + 0.3); const { p } = cara(k); return <Malla key={k} m={monolito(['#cbbd9c', '#bfae8a', '#d3c6a6'][k % 3])} g={una(`blq${k % 5}`, () => { const g = new THREE.BoxGeometry(0.95, 0.54, 0.9, 5, 4, 4); const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setXYZ(i, a.getX(i) * (1 - 0.05 * rnd(i + k)), a.getY(i) * (1 - 0.04 * rnd(i * 3 + k)), a.getZ(i) * (1 - 0.05 * rnd(i * 5 + k))); g.computeVertexNormals(); return g; })} p={[p[0], p[1] + (1 - cae) * 1.1, p[2]]} />; })}
-            <Uno mov="carga" ciclo={t / 2} p={[-1.2, 0, 1.5]} giro={2.6} tono={0} /><Uno mov="peonF" ciclo={t / 3} p={[1.25, 0, 1.3]} giro={-2.5} tono={2} />
+            <Uno mov="carga" ciclo={t / 2} p={[-0.8, 0, 0.9]} giro={2.6} tono={0} /><Uno mov="peonF" ciclo={t / 3} p={[0.85, 0, 0.8]} giro={-2.5} tono={2} />
           </>
         ) : (
           <>
