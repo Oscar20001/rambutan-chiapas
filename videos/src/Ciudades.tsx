@@ -1,6 +1,7 @@
 import React from 'react';
 import * as THREE from 'three';
-import { Atlante, Atlatl, adobe, Cacto, CabezaOlmeca, Collar, CopaOro, Danzante, Guacamaya, Jaula, LosaVibora, Muro, Nichos, oro, Orejera, P3, Pectoral, Penasco, Robot, Soga, Troncos } from './Ciudades3D';
+import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { Atlante, Atlatl, adobe, Cacto, CabezaOlmeca, Collar, CopaOro, Danzante, Guacamaya, Jaula, JaulaVaras, LosaVibora, Muro, Nichos, oro, Orejera, P3, Pectoral, Penasco, Robot, Soga, Troncos } from './Ciudades3D';
 import { EstandarteMaya } from './EquipoMaya';
 import { Campo, Piso, piedra } from './Frutas';
 import { Tropa } from './Gente';
@@ -100,7 +101,7 @@ const Olmecas: React.FC<T> = ({ t, u, li, x }) => {
     const k = suave(x, 0.35, 0.85);
     return (
       <>
-        <Campo t={t} color="#7f8a4c" pasto={9000} alto={0.2} selva={26} r0={13} hueco={0.55} />
+        <Campo t={t} color="#7f8a4c" pasto={20000} radio={20} alto={0.32} selva={26} r0={13} hueco={0.55} />
         <CabezaOlmeca p={[0, -1.55 + 0.25 * k, -1.9]} r={[-0.22, 0.1, 0.06]} e={1.12} s={4} />
         {Array.from({ length: 34 }, (_, i) => { const a = (i / 34) * TAU; return <Malla key={i} m={monolito('#7a5c40')} g={una(`terron${i % 4}`, () => { const g = new THREE.IcosahedronGeometry(1, 4); const q = g.attributes.position; for (let j = 0; j < q.count; j++) { const v = V(q.getX(j), q.getY(j), q.getZ(j)); v.multiplyScalar(1 + 0.2 * Math.sin(v.x * 4 + i) * Math.sin(v.y * 5 + v.z * 3)); q.setXYZ(j, v.x, v.y * 0.5, v.z); } g.computeVertexNormals(); return g; })} p={[Math.cos(a) * (1.7 + rnd(i) * 0.5), 0.02, -1.9 + Math.sin(a) * (1.5 + rnd(i * 3) * 0.5)]} s={0.28 + rnd(i * 5) * 0.3} r={[0, i, 0]} />; })}
         <Uno mov="peonF" ciclo={t / 4} p={[-2.0, 0, -1.6]} giro={0.8} tono={0} /><Uno mov="peonP" ciclo={t / 5} p={[2.2, 0, -2.0]} giro={-0.8} tono={2} />
@@ -286,17 +287,30 @@ const cerroG = (corta: boolean) => {
   }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g;
 };
-const monteG = (corta: boolean) => junta(Array.from({ length: 2600 }, (_, i) => {
-  const [x, z] = [(rnd(i * 3 + 1) - 0.5) * 230, -10 + rnd(i * 5 + 2) * 95]; const y = altCerro(x, z, corta);
-  const an = Math.atan2(z, x); const e = (corta && y > 51.5) || rnd(i * 7) < 0.45 + 0.4 * Math.sin(an * 7 + 1) ? 0 : 1.1 + 1.7 * rnd(i * 11);
-  if (!e) return null;
-  const g = new THREE.IcosahedronGeometry(e, 1); const q = g.attributes.position; for (let j = 0; j < q.count; j++) { const f = 0.78 + 0.4 * rnd(Math.round(q.getX(j) * 50) + Math.round(q.getY(j) * 70) * 3 + i); q.setXYZ(j, q.getX(j) * f, q.getY(j) * f * 0.85, q.getZ(j) * f); } g.computeVertexNormals();
-  return g.translate(x, y + e * 0.45, z);
-}).filter((g): g is THREE.IcosahedronGeometry => !!g));
+/** monte bajo: miles de copas chicas, cada una con su verde, más tupidas en las cañadas */
+const Monte: React.FC<{ corta: boolean }> = ({ corta }) => {
+  const m = React.useMemo(() => {
+    const g0 = new THREE.IcosahedronGeometry(1, 3); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
+    const g = mergeVertices(g0, 1e-3); const q = g.attributes.position; const c = new Float32Array(q.count * 3);
+    for (let j = 0; j < q.count; j++) { const [x, y, z] = [q.getX(j), q.getY(j), q.getZ(j)]; const f = 0.86 + 0.13 * Math.sin(x * 7 + y * 3) * Math.sin(y * 8 + z * 2) + 0.1 * Math.sin(z * 9 + x * 4) + 0.1 * (rnd(j) - 0.5); q.setXYZ(j, x * f, y * f * 0.82, z * f); const v = 0.42 + 0.58 * suave(y, -0.7, 0.75) + 0.16 * (rnd(j * 3) - 0.5); c.set([v, v, v], j * 3); }
+    g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals();
+    const pts: [number, number, number, number][] = [];
+    for (let i = 0; i < 16000 && pts.length < 4200; i++) {
+      const [x, z] = [(rnd(i * 3 + 1) - 0.5) * 220, -8 + rnd(i * 5 + 2) * 100]; const y = altCerro(x, z, corta);
+      const ralo = 0.42 + 0.4 * Math.sin(Math.atan2(z, x) * 7 + 1 + Math.hypot(x / 1.35, z) * 0.012);
+      if ((corta && y > 51.4) || rnd(i * 7) < ralo) continue;
+      pts.push([x, y, z, 0.55 + 0.95 * rnd(i * 11) ** 2]);
+    }
+    const im = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), pts.length); const k = new THREE.Color();
+    pts.forEach(([x, y, z, e], i) => { im.setMatrixAt(i, new THREE.Matrix4().compose(V(x, y + e * 0.4, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, i, 0)), V(e * (0.85 + rnd(i) * 0.4), e, e))); im.setColorAt(i, k.set(['#5d7a38', '#6f8a40', '#4a6630', '#7f9148'][i % 4]).multiplyScalar(0.8 + 0.4 * rnd(i * 13))); });
+    im.castShadow = im.receiveShadow = true; im.frustumCulled = false; return im;
+  }, [corta]);
+  return <primitive object={m} />;
+};
 const Cerro: React.FC<{ p: P3; corta?: boolean; e?: number }> = ({ p, corta = true, e = 1 }) => (
   <group position={p} scale={e}>
     <mesh geometry={una(`cerroM${corta}`, () => cerroG(corta))} receiveShadow castShadow><meshStandardMaterial vertexColors roughness={1} /></mesh>
-    <Malla g={una(`monteM${corta}`, () => monteG(corta))} m={liso('#4c6630', 1)} />
+    <Monte corta={corta} />
   </group>
 );
 /** valle de Oaxaca visto desde arriba, para que se note la altura */
@@ -431,8 +445,8 @@ const Tula: React.FC<T> = ({ t, u, li, x }) => {
       <>
         {suelo}
         <PiramideBLejos />
-        <Malla p={[0, 0, -0.55]} m={piedraMat('#d8c3a0')} g={una('mesaA', () => junta([B(1.5, 0.62, 0.5, 0, 0, 0), B(1.64, 0.1, 0.62, 0, 0.62, 0, 0, 1.08)]))} />
-        <Atlatl p={[-0.3, 1.12, -0.5]} r={[0, Math.PI / 2 - 0.16 + x * 0.2, 0]} />
+        <Malla p={[0, 0, -0.55]} m={piedraMat('#d8c3a0')} g={una('mesaA', () => junta([B(1.5, 0.84, 0.5, 0, 0, 0), B(1.64, 0.1, 0.62, 0, 0.84, 0, 0, 1.08)]))} />
+        <Atlatl p={[-0.3, 1.34, -0.5]} r={[0, Math.PI / 2 - 0.16 + x * 0.2, 0]} />
         <Tropa mov="guardia" ciclo={t / 4} gente={[en([-1.5, 0, -2.6], 0.4, 1, 1), en([1.6, 0, -2.8], -0.4, 1, 2)]} />
         <Uno mov="heroeV" ciclo={t / 3.6} p={[0.1, 0, -1.9]} giro={0.1} tono={1} />
         {[-1, 1].map((s) => <group key={s} position={[s * 2.9, 0, -3.4]}><EstandarteMaya t={t + s} position={[0, 0, 0]} v={s > 0 ? 1 : 0} escala={1} /></group>)}
@@ -534,7 +548,7 @@ const Tajin: React.FC<T> = ({ t, u, li, x }) => {
         <Campo t={t} color="#66793c" pasto={12000} alto={0.42} selva={0} /><Selva n={30} r0={9} r1={34} hueco={0.42} />
         {li === 743 && <Nichos p={[2, -1.4, -34]} giro={0.3} verde={0.6} />}
         <Bruma t={t} n={12} ancho={30} z0={-22} z1={-6} y={1.4} o={0.16} e={10} color="#dbe8dc" />
-        <Uno mov="galan" ciclo={t / 5} p={[li === 743 ? -0.42 : 0, 0, -2.0]} giro={li === 743 ? 0.9 : 0.2} tono={1} />
+        <Uno mov="capitan" ciclo={t / 5} p={[li === 743 ? -0.42 : 0, 0, -2.0]} giro={li === 743 ? 0.9 : 0.2} tono={1} />
         {li === 743 && Array.from({ length: 9 }, (_, i) => <group key={i} position={[0.55 + (i % 3) * 0.62, 0, -1.4 - Math.floor(i / 3) * 0.75]} rotation={[0, i * 1.3, 0]}><Malla m={liso('#6f9440', 0.7)} g={una('tabaco', () => junta([new THREE.CylinderGeometry(0.018, 0.026, 1.0, 10).translate(0, 0.5, 0), ...Array.from({ length: 15 }, (_, j) => { const l = 0.5 - j * 0.019; const g = new THREE.PlaneGeometry(l * 0.42, l, 6, 14).translate(0, l / 2, 0); const a = g.attributes.position; for (let k = 0; k < a.count; k++) { const v = a.getY(k) / l; a.setX(k, a.getX(k) * Math.sin(Math.PI * (0.06 + v * 0.93)) ** 0.7); a.setZ(k, Math.abs(a.getX(k)) * 0.3 - v * v * l * 0.42); } g.computeVertexNormals(); return g.rotateX(1.0).rotateY(j * 2.4).translate(0, 0.08 + j * 0.062, 0); })]))} /></group>)}
       </>
     );
@@ -583,13 +597,18 @@ const Casas: React.FC<{ p: P3; giro?: number; s?: number; puertas?: boolean }> =
   </group>
 );
 const Escalera: React.FC<{ p: P3; giro?: number }> = ({ p, giro = 0 }) => <Malla p={p} r={[-0.24, giro, 0]} m={madera('#a07a4e')} g={una('escalP', () => junta([...[-1, 1].map((s) => new THREE.CylinderGeometry(0.045, 0.05, 4, 10).translate(s * 0.26, 2, 0)), ...Array.from({ length: 9 }, (_, i) => new THREE.CylinderGeometry(0.03, 0.03, 0.62, 8).rotateZ(Math.PI / 2).translate(0, 0.4 + i * 0.4, 0))]))} />;
+/** olitas que corren por el canal */
+const ondas = (t: number) => {
+  const m = tex('ondasC', 256, 1024, (c) => { c.fillStyle = '#808080'; c.fillRect(0, 0, 256, 1024); c.filter = 'blur(3px)'; for (let i = 0; i < 520; i++) { const [x, y, w] = [rnd(i) * 256, rnd(i * 3) * 1024, 14 + rnd(i * 5) * 46]; for (const [dx, dy] of [[0, 0], [0, 1024], [0, -1024], [256, 0], [-256, 0]]) { c.strokeStyle = rnd(i * 7) > 0.5 ? 'rgba(255,255,255,.5)' : 'rgba(0,0,0,.45)'; c.lineWidth = 2 + rnd(i * 9) * 5; c.beginPath(); c.moveTo(x - w + dx, y + dy); c.quadraticCurveTo(x + dx, y + dy + 12 + rnd(i * 11) * 16, x + w + dx, y + dy); c.stroke(); } } });
+  m.wrapS = m.wrapT = THREE.RepeatWrapping; m.repeat.set(1, 4.5); m.offset.y = (t * 0.19) % 1; return m;
+};
 const Paquime: React.FC<T> = ({ t, u, li }) => {
   if (li === 750)
     return (
       <>
         <Desierto t={t} />
         <Malla m={madera('#a88458')} g={una('perchaD', () => { const c = new THREE.CatmullRomCurve3([V(-1.3, 0, -0.3), V(-0.9, 0.75, -0.1), V(-0.2, 1.1, 0), V(0.9, 1.22, 0.05)]); const g = new THREE.TubeGeometry(c, 40, 0.07, 14); return junta([g, new THREE.SphereGeometry(0.07, 14, 10).translate(0.9, 1.22, 0.05), new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(-0.5, 1, -0.02), V(-0.3, 1.5, -0.15), V(-0.45, 1.95, -0.2)]), 20, 0.035, 10)]); })} p={[0, 0, -1.8]} />
-        <Guacamaya p={[0.1, 1.2, -1.78]} giro={0.5} e={1.25} t={t} />
+        <Guacamaya p={[0.1, 1.2, -1.78]} giro={0.95} e={1.25} t={t} />
         <Guacamaya p={[3.4 - u * 0.75, 3.1 + Math.sin(t) * 0.1, -5]} giro={-1.35} e={1.25} t={t} vuela s={1} />
       </>
     );
@@ -598,7 +617,7 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
       <>
         <Desierto t={t} />
         <Tropa mov="carga" ciclo={(u * 0.75) / ANDA} gente={[en([-0.8 + u * 0.05, 0, -4.4 + u * 0.75], 0.06, 1, 1), en([0.4 + u * 0.05, 0, -6.6 + u * 0.75], 0.06, 1, 2), en([-0.6 + u * 0.05, 0, -8.9 + u * 0.75], 0.06, 1, 0)]} />
-        <Guacamaya p={[-0.8 + u * 0.05, 1.98, -4.62 + u * 0.75]} giro={0.3} e={0.95} t={t} /><Guacamaya p={[0.4 + u * 0.05, 1.98, -6.82 + u * 0.75]} giro={-0.4} e={0.95} t={t} s={2} />
+{[[-0.8, -4.62, 0.9, 0], [0.4, -6.82, -0.9, 2]].map(([x0, z0, g0, q], i) => <group key={i} position={[x0 + u * 0.05, 1.78, z0 + u * 0.75]}><Guacamaya p={[0, 0.16, 0]} giro={g0} e={0.72} t={t} s={q} /><JaulaVaras p={[0, 0.0, 0]} e={1.05} /></group>)}
         <Humo p={[0, 0, -6 + u * 0.75]} t={t} n={7} e={1.8} alto={0.9} o={0.14} color="#dbbd92" />
       </>
     );
@@ -630,9 +649,8 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
         <Desierto t={t} cactos={false} />
         <Casas p={[-6.6, 0, -11]} giro={0.45} s={0} /><Casas p={[6.8, 0, -13]} giro={-0.45} s={1} />
         {piedra('canalP', 60, (i) => { const f = i % 30; return { p: [(i < 30 ? -0.62 : 0.62) + Math.sin(f * 0.21) * 0.5, 0.06, 1.4 - f * 0.62], e: [0.2, 0.19 + rnd(i) * 0.05, 0.36] }; }, '#c2a27c')}
-        <mesh position={[0, 0.1, 0]} receiveShadow geometry={una('aguaC', () => { const g = new THREE.PlaneGeometry(1.12, 19, 10, 160).rotateX(-Math.PI / 2).translate(0, 0, -7.6); const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setX(i, a.getX(i) + Math.sin(((1.4 - a.getZ(i)) / 0.62) * 0.21) * 0.5); return g; })}><meshPhysicalMaterial color="#3f8f94" roughness={0.12} metalness={0.05} clearcoat={1} transparent opacity={0.9} envMapIntensity={1.6} normalMap={null} /></mesh>
-        {Array.from({ length: 34 }, (_, i) => { const z = 1.2 - ((i * 0.54 + 18 - ((t * 0.8) % 18)) % 18); return <mesh key={i} position={[Math.sin(((1.4 - z) / 0.62) * 0.21) * 0.5 + (rnd(i) - 0.5) * 0.8, 0.115, z]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.03 + rnd(i * 3) * 0.03, 0.34 + rnd(i * 5) * 0.3]} /><meshBasicMaterial color="#e9fbff" transparent opacity={0.38} depthWrite={false} /></mesh>; })}
-        <Uno mov="vierte" ciclo={t / 4} p={[-1.5, 0, -2.6]} giro={1.2} tono={1} /><Uno mov="carga" ciclo={(u * 0.7) / ANDA} p={[1.7, 0, -7 + u * 0.7]} giro={0} tono={2} />
+        <mesh position={[0, 0.1, 0]} receiveShadow geometry={una('aguaC', () => { const g = new THREE.PlaneGeometry(1.12, 19, 10, 160).rotateX(-Math.PI / 2).translate(0, 0, -7.6); const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setX(i, a.getX(i) + Math.sin(((1.4 - a.getZ(i)) / 0.62) * 0.21) * 0.5); return g; })}><meshPhysicalMaterial color="#3f8f94" roughness={0.12} metalness={0.05} clearcoat={1} transparent opacity={0.88} envMapIntensity={1.8} bumpScale={5} bumpMap={ondas(t)} /></mesh>
+        <Uno mov="interprete" ciclo={t / 5} p={[-1.35, 0, -2.9]} giro={0.5} tono={1} /><Uno mov="carga" ciclo={(u * 0.7) / ANDA} p={[1.7, 0, -7 + u * 0.7]} giro={0} tono={2} />
         <Vasija p={[1.25, 0, -1.8]} e={0.7} v={1} />
       </>
     );
@@ -643,7 +661,8 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
       <Muro p={[0, 0, -3]} w={13} h={3.7} ts={[[0, 0]]} d={0.8} /><Muro p={[0, 0, -7]} w={11} h={3.9} ts={[[0, 0]]} d={0.7} color="#c08f62" /><Muro p={[0, 0, -11.5]} w={11} h={4.1} ts={[[0, 0]]} d={0.7} color="#b58457" />
       {[-1, 1].map((s) => <Muro key={s} p={[s * 3.2, 0, -7]} giro={Math.PI / 2} w={8.6} h={3.7} color="#b98a5e" />)}
       <Uno mov="calma" ciclo={t / 4} p={[-1.35, 0, -1.7]} giro={0.6} tono={1} /><Vasija p={[1.3, 0, -2.1]} e={0.8} v={1} />
-
+      <Uno mov="carga" ciclo={(u * 0.62) / ANDA} p={[0.05, 0, -9.4 + Math.min(u, 7) * 0.62]} giro={0} tono={2} />
+      <Malla m={madera('#7a5433')} g={una('vigasT', () => junta([-5, -3.9, -2.8, -1.7, -0.6, 0.6, 1.7, 2.8, 3.9, 5].map((x, i) => new THREE.CylinderGeometry(0.115, 0.115, 1.2 + rnd(i) * 0.2, 18).rotateX(Math.PI / 2).translate(x, 2.85 + rnd(i * 3) * 0.04, -2.4))))} />
     </>
   );
 };

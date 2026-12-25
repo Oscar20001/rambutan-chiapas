@@ -83,17 +83,17 @@ const cabeza = (s: number, pintada: boolean) => {
     const hondo = 1 - cara * Math.min(0.78, 0.7 * boca + 0.75 * fosa + 0.5 * campana(ax, yy, 0.38, 0.13, 0.27, 0.11) * (1 - globo) * (1 - parpado) + 0.4 * surco + 0.45 * (1 - suave(Math.abs(al), 0, 0.2)) + 0.4 * campana(ax, yy, 0, -0.35, nar * 1.5, 0.035) + 0.35 * campana(ax, yy, 0, -0.72, lab, 0.03)) - 0.42 * (1 - casco) * suave(yy, 0.24, 0.35) - 0.3 * casco * (1 - suave(Math.abs(yy - 0.61), 0, 0.03));
     if (pintada) {
       const gasta = 0.5 + 0.5 * Math.sin(x * 13 + s) * Math.sin(y * 11 + 2) * Math.sin(z * 12);
-      c.set('#9c5a3a');
-      if (casco > 0.5) c.set(cinta > 0.5 ? '#c08a2c' : ['#8c2a1c', '#1f5f63', '#8c2a1c', '#35683c'][dib]);
-      if (adorno > 0.5) c.set(cinta > 0.5 ? '#7c2418' : '#d8c8a0');
-      if (correa > 0.5) c.set('#c08a2c');
+      c.set('#8a5238');
+      if (casco > 0.5) c.set(cinta > 0.5 ? '#a87a30' : ['#7a2a1e', '#22565a', '#7a2a1e', '#355a3a'][dib]);
+      if (adorno > 0.5) c.set(cinta > 0.5 ? '#7c2418' : '#b5a37c');
+      if (correa > 0.5) c.set('#a87a30');
       if (oreja > 0.05 && casco < 0.5) c.set(yy < -0.2 ? '#1f7a5a' : '#9c5a3a');
       if (cara > 0.5) {
         c.lerp(new THREE.Color('#6e2016'), suave(labio, 0.2, 0.5));
-        c.lerp(new THREE.Color('#ddd2b8'), globo);
+        c.lerp(new THREE.Color('#ab9d80'), globo);
         c.lerp(new THREE.Color('#1c130e'), globo * iris);
       }
-      c.lerp(new THREE.Color('#a89c88'), 0.3 * suave(gasta, 0.55, 0.8));
+      c.lerp(new THREE.Color('#a89c88'), 0.16 + 0.5 * suave(gasta, 0.45, 0.8));
       c.multiplyScalar(hondo * (0.92 + 0.12 * rnd(i)));
     } else {
       const v = hondo * (0.92 + 0.12 * rnd(i * 3)) * (0.82 + 0.18 * suave(yy, -1, 0.2));
@@ -293,13 +293,17 @@ const cuerpoG = () => {
   // cuerpo y cabeza en una sola piel, de la cola (-y) a la coronilla
   const perfil = [[-0.36, 0.02, 0.05], [-0.3, 0.065, 0.02], [-0.2, 0.1, 0.0], [-0.08, 0.125, 0.01], [0.05, 0.128, 0.02], [0.15, 0.108, 0.02], [0.22, 0.088, 0.015], [0.28, 0.09, 0.03], [0.34, 0.093, 0.045], [0.4, 0.075, 0.045], [0.435, 0.04, 0.035], [0.445, 0.002, 0.03]];
   const c = new THREE.CatmullRomCurve3(perfil.map(([y, r, z]) => V(r, y, z)));
-  const g = new THREE.CylinderGeometry(1, 1, 1, 56, 90, true);
+  const g = new THREE.CylinderGeometry(1, 1, 1, 96, 150, true);
   const a = g.attributes.position; const col = new Float32Array(a.count * 3); const k = new THREE.Color();
   for (let i = 0; i < a.count; i++) {
     const v = c.getPoint(a.getY(i) + 0.5); const an = Math.atan2(a.getX(i), a.getZ(i));
     const esc = 1 + 0.035 * Math.max(0, Math.sin(v.y * 150 + Math.cos(an * 16) * 1.5)) * (v.y < 0.3 ? 1 : 0.35);
     a.setXYZ(i, Math.sin(an) * v.x * esc, v.y, v.z + Math.cos(an) * v.x * 1.02 * esc);
-    k.set(ROJO).multiplyScalar(0.8 + 0.3 * rnd(i) + 0.12 * Math.sin(v.y * 150)); col.set([k.r, k.g, k.b], i * 3);
+    k.set(ROJO).multiplyScalar(0.8 + 0.3 * rnd(i) + 0.12 * Math.sin(v.y * 150));
+    // piel blanca de la cara, a los lados del pico, con rayitas de plumas rojas
+    const piel = 1 - suave(Math.hypot((Math.abs(an) - 0.95) / 0.62, (v.y - 0.335) / 0.052), 0.82, 1.0);
+    if (piel > 0) k.lerp(new THREE.Color(Math.sin(v.y * 330 + an * 5) > 0.86 && Math.abs(an) > 0.9 ? '#c8483c' : '#e9dccd'), piel);
+    col.set([k.r, k.g, k.b], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals(); return g;
 };
@@ -311,6 +315,8 @@ const alaG = (abierta: boolean) => plumasDe(46, (i) => {
   const giro = abierta ? j * (cap === 0 ? 1.25 : 1.0) : -0.05 + j * 0.1;
   return { l: abierta ? l : l * 0.95, w: cap === 2 ? 0.085 : 0.07, c, m: new THREE.Matrix4().compose(m, new THREE.Quaternion().setFromEuler(abierta ? new THREE.Euler(0, 0, giro) : new THREE.Euler(0.12, Math.PI / 2, giro, 'YXZ')), V(1, 1, 1)) };
 });
+/** jaula de varas para cargar una guacamaya */
+export const JaulaVaras: React.FC<{ p: P3; e?: number }> = ({ p, e = 1 }) => <Malla p={p} s={e} m={madera('#b98d55')} g={una('jvaras', () => junta([new THREE.CylinderGeometry(0.27, 0.27, 0.035, 36), ...[0.3, 0.62].map((y) => new THREE.TorusGeometry(0.262, 0.0105, 8, 48).rotateX(Math.PI / 2).translate(0, y, 0)), ...Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * TAU; const f = (r: number, y: number) => V(Math.cos(a) * r, y, Math.sin(a) * r); return new THREE.TubeGeometry(new THREE.CatmullRomCurve3([f(0.262, 0), f(0.262, 0.35), f(0.262, 0.66), f(0.17, 0.84), f(0.02, 0.92)]), 20, 0.0075, 8); }), new THREE.TorusGeometry(0.045, 0.012, 8, 20).translate(0, 0.96, 0)]))} />;
 /** posada (vuela=false) mira a +z y la percha queda en y=0; volando avanza hacia +z */
 export const Guacamaya: React.FC<{ p: P3; giro?: number; e?: number; t: number; vuela?: boolean; s?: number }> = ({ p, giro = 0, e = 1, t, vuela = false, s = 0 }) => {
   const cola = una('colaG', () => plumasDe(11, (i) => { const q = i - 5; const l = 0.62 - Math.abs(q) * 0.055; return { l, w: 0.055, c: Math.abs(q) > 3 ? AZUL : ROJO, m: new THREE.Matrix4().compose(V(q * 0.012, -0.28, -0.03 - Math.abs(q) * 0.004), new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.12, 0, q * 0.022)), V(1, 1, 1)) }; }));
@@ -322,12 +328,11 @@ export const Guacamaya: React.FC<{ p: P3; giro?: number; e?: number; t: number; 
         <mesh geometry={una('cuerpoG', cuerpoG)} material={pluMat()} castShadow receiveShadow />
         <mesh geometry={cola} material={pluMat()} castShadow />
         <group rotation={vuela ? [-1.0, 0, 0] : [0, 0, 0]} position={vuela ? [0, 0.07, 0.24] : [0, 0, 0]}>
-          {vuela && <mesh geometry={una('cabG', () => { const g = new THREE.SphereGeometry(0.094, 30, 22).translate(0, 0.33, 0.045); const n = g.attributes.position.count; const c = new THREE.Color(ROJO); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n * 3 }, (_, i) => c.toArray()[i % 3]), 3)); return g; })} material={pluMat()} />}
+          {vuela && <mesh geometry={una('cabG', () => { const g = new THREE.SphereGeometry(0.094, 30, 22).translate(0, 0.33, 0.045); const n = g.attributes.position.count; const c = new THREE.Color(ROJO); g.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n }, (_, i) => { const q = g.attributes.position; const an = Math.abs(Math.atan2(q.getX(i), q.getZ(i) - 0.045)); return Math.hypot((an - 0.95) / 0.62, (q.getY(i) - 0.335) / 0.052) < 0.95 ? new THREE.Color('#e9dccd').toArray() : c.toArray(); }).flat(), 3)); return g; })} material={pluMat()} />}
           {[-1, 1].map((l) => (
             <group key={l}>
-              <mesh material={liso('#f1e6da', 0.7)} position={[l * 0.062, 0.335, 0.085]} scale={[0.034, 0.05, 0.052]} rotation={[0, l * 0.2, 0]}><sphereGeometry args={[1, 22, 16]} /></mesh>
-              <mesh material={liso('#f3d978', 0.3)} position={[l * 0.089, 0.352, 0.09]} scale={0.0145}><sphereGeometry args={[1, 18, 14]} /></mesh>
-              <mesh material={liso('#0b0908', 0.12)} position={[l * 0.0985, 0.352, 0.0925]} scale={0.0085}><sphereGeometry args={[1, 14, 10]} /></mesh>
+              <mesh material={liso('#ead27a', 0.3)} position={[l * 0.0815, 0.35, 0.093]} rotation={[0, l * 1.02, 0]} scale={[0.0125, 0.0125, 0.006]}><sphereGeometry args={[1, 18, 14]} /></mesh>
+              <mesh material={liso('#0b0908', 0.1)} position={[l * 0.0855, 0.35, 0.0955]} rotation={[0, l * 1.02, 0]} scale={[0.0072, 0.0072, 0.005]}><sphereGeometry args={[1, 14, 10]} /></mesh>
             </group>
           ))}
           <Malla m={liso('#efe2c4', 0.35)} g={una('picoG', () => { const c = new THREE.QuadraticBezierCurve3(V(0, 0.36, 0.115), V(0, 0.365, 0.235), V(0, 0.262, 0.212)); const g = new THREE.TubeGeometry(c, 26, 0.04, 20, false); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const k = Math.floor(i / 21) / 26; const q = c.getPoint(k); const r = 1 - k ** 1.6 * 0.95; a.setXYZ(i, a.getX(i) * r * 0.85, q.y + (a.getY(i) - q.y) * r, q.z + (a.getZ(i) - q.z) * r); } g.computeVertexNormals(); return g; })} />
@@ -345,7 +350,14 @@ export const Guacamaya: React.FC<{ p: P3; giro?: number; e?: number; t: number; 
 // ---------- adobe de Paquimé ----------
 export const adobe = (color = '#c99a6c') => {
   const k = 'adobeP';
-  const map = tex(k, 512, 512, (g) => { g.fillStyle = '#d9d2c8'; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 7000; i++) { const v = rnd(i) > 0.5 ? 255 : 70; g.fillStyle = `rgba(${v},${v - 8},${v - 20},${rnd(i * 3) * 0.12})`; g.beginPath(); g.ellipse(rnd(i * 7) * 512, rnd(i * 11) * 512, 1 + rnd(i * 5) ** 5 * 22, 1 + rnd(i * 5) ** 5 * 5, 0, 0, TAU); g.fill(); } });
+  const map = tex(k, 1024, 1024, (g) => {
+    g.fillStyle = '#d3cbbf'; g.fillRect(0, 0, 1024, 1024);
+    const cada = (n: number, f: (i: number, x: number, y: number) => void) => { for (let i = 0; i < n; i++) f(i, rnd(i * 7 + n) * 1024, rnd(i * 11 + n) * 1024); };
+    g.filter = 'blur(22px)'; cada(90, (i, x, y) => { g.fillStyle = rnd(i) > 0.5 ? 'rgba(255,248,232,.22)' : 'rgba(96,74,56,.2)'; g.beginPath(); g.ellipse(x, y, 40 + rnd(i * 3) * 110, 20 + rnd(i * 5) * 50, rnd(i * 9) * 0.6, 0, TAU); g.fill(); }); g.filter = 'none';
+    cada(26000, (i, x, y) => { const v = rnd(i) > 0.5 ? 255 : 60; g.fillStyle = `rgba(${v},${v - 10},${v - 24},${rnd(i * 3) * 0.2})`; const r = 0.6 + rnd(i * 5) ** 6 * 5; g.fillRect(x, y, r, r * 0.8); });
+    g.lineCap = 'round'; cada(1500, (i, x, y) => { const [l, q] = [5 + rnd(i * 3) * 17, rnd(i * 5) * TAU]; g.strokeStyle = rnd(i) > 0.45 ? `rgba(255,236,176,${0.2 + rnd(i * 9) * 0.4})` : `rgba(84,58,34,${0.15 + rnd(i * 9) * 0.3})`; g.lineWidth = 0.8 + rnd(i * 13) * 1.3; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(q) * l, y + Math.sin(q) * l); g.stroke(); }); // paja
+    cada(34, (i, x0, y0) => { let [x, y, q] = [x0, y0, rnd(i * 3) * TAU]; g.strokeStyle = 'rgba(58,38,24,.5)'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 14; j++) { q += (rnd(i * 31 + j) - 0.5) * 1.3; x += Math.cos(q) * 13; y += Math.sin(q) * 13; g.lineTo(x, y); } g.stroke(); }); // grietas
+  });
   map.wrapS = map.wrapT = THREE.RepeatWrapping;
   return (mAdo[color] ??= new THREE.MeshStandardMaterial({ map, bumpMap: map, bumpScale: 2.4, color, roughness: 1, envMapIntensity: 0.25 }));
 };
