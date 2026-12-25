@@ -18,7 +18,9 @@ export const ambienteMundo = (li: number, x: number): { cielo: ReturnType<typeof
   if (li === 160 || li === 162) return { ...base, cielo: cieloEntre('dia', 'atardecer', 0.7), niebla: ['#e4c49a', 80, 330], sol: [18, 9, -9], fuerza: 2.6, caja: 48 };
   if (li === 161 || li === 163) return { ...base, niebla: ['#cfdbe0', 90, 340], caja: 48 };
   if (li === 131) return { ...base, cielo: cieloEntre('dia', 'noche', 0.32), niebla: ['#8e9a9c', 14, 70], fuerza: 1.3, caja: 10 };
-  if (li >= 120 && li <= 122) return { ...base, cielo: cieloEntre('atardecer', 'noche', 0.4), sol: [-4, 5, 7], fuerza: 2.3, caja: 2.2 };
+  if (li === 124) return { ...base, cielo: cieloEntre('atardecer', 'noche', 0.9), niebla: ['#1a1410', 12, 40], fuerza: 0.35, caja: 3 };
+  if (li === 125 || li === 126) return { ...base, sol: [-7, 11, 9], niebla: ['#cfd6cc', 26, 110], caja: 6 };
+  if (li >= 120 && li <= 123) return { ...base, cielo: cieloEntre('atardecer', 'noche', 0.4), sol: [-4, 5, 7], fuerza: 2.3, caja: 2.2 };
   if (li === 114 || li === 110) return { ...base, cielo: cieloEntre('dia', 'atardecer', 0.35), niebla: ['#d8cfb8', 45, 210], caja: 20 };
   if (li >= 111 && li <= 115) return { ...base, cielo: cieloEntre('dia', 'atardecer', 0.35), niebla: ['#d8cfb8', 45, 210] };
   if (li === 133) return { ...base, cielo: cieloEntre('atardecer', 'noche', 0.45), niebla: ['#5a4a48', 14, 70], fuerza: 1.2, caja: 6 };
@@ -45,6 +47,10 @@ export const TOMAS_MUNDO: Record<number, [number[], number[], number[], number[]
   120: [[0.75, 0.2, 3.9], [-0.35, 0.05, 2.9], [0, -0.02, 0.3], [0, -0.04, 0.3]],
   121: [[0.95, 0.42, 2.0], [0.62, 0.28, 1.55], [0.14, 0.0, 0.42], [0.13, -0.02, 0.42]],
   122: [[0.7, 0.3, 2.6], [0.05, 0.06, 1.75], [0.14, 0.0, 0.42], [0.06, -0.02, 0.42]],
+  123: [[0.95, 0.42, 2.0], [0.62, 0.28, 1.55], [0.14, 0.0, 0.42], [0.13, -0.02, 0.42]],
+  124: [[1.5, 0.35, 4.6], [-0.5, 0.1, 3.4], [0, 0.05, 0], [0, 0.02, 0]],
+  125: [[1.3, 1.6, 3.4], [0.35, 1.5, 2.5], [0, 1.1, -0.3], [0, 1.05, -0.2]],
+  126: [[-0.9, 1.7, 3.1], [0.5, 1.6, 2.5], [0.2, 1.08, -0.2], [0.22, 1.05, -0.15]],
   130: [[-1.9, 1.7, 7.2], [1.0, 1.55, 6.0], [-0.2, 1.65, 0], [0.2, 1.5, 0]],
   131: [[1.6, 1.8, 6.6], [-0.9, 1.9, 5.4], [0.2, 1.75, 0], [-0.3, 1.95, 0]],
   132: [[-0.9, 1.95, 4.0], [0.5, 1.8, 3.6], [-0.05, 1.0, 0.1], [0.02, 0.98, 0.15]],

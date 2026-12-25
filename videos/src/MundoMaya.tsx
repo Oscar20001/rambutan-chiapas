@@ -9,7 +9,7 @@ import { Montana } from './HuertaReal';
 import { Tronco, useCarga } from './ModelosReales';
 import { rnd, suave } from './Naturaleza';
 import { tapado } from './MundoTomas';
-import { bloque } from './Palenque';
+import { MASCARA, MascaraJade, bloque } from './Palenque';
 import { Lluvia, Nubes, Pasto, SueloReal, relieveTex, sueloTex } from './Realismo';
 import { Fuego, Humo, Jicaras, Penacho } from './Tributo';
 
@@ -685,7 +685,9 @@ const Dientes: React.FC<{ jades?: (i: number) => number; hueco?: number }> = ({ 
   );
 };
 const Sonrisa: React.FC<{ t: number; li: number; x: number }> = ({ t, li, x }) => {
-  const gira = li === 121;
+  // la 123 es la pregunta del acertijo: solo huecos, para no enseñar de qué color era la piedra
+  const vacio = li === 123;
+  const gira = li === 121 || vacio;
   const pone = li === 122 ? suave(x, 0.15, 0.55) : 1;
   const [cx, cy] = [0.118, 0.15 - 0.2 * 0.72 - 0.028];
   return (
@@ -693,7 +695,7 @@ const Sonrisa: React.FC<{ t: number; li: number; x: number }> = ({ t, li, x }) =
       <mesh geometry={una('boca', boca)} castShadow receiveShadow>
         <meshPhysicalMaterial vertexColors roughness={0.52} clearcoat={0.12} clearcoatRoughness={0.5} envMapIntensity={0.45} side={THREE.DoubleSide} />
       </mesh>
-      <Dientes jades={(i) => (gira ? (i === 1 ? 0 : 1) : i === 1 ? pone : 1)} hueco={gira ? suave(x, 0.2, 0.75) : 0} />
+      <Dientes jades={(i) => (vacio ? 0 : gira ? (i === 1 ? 0 : 1) : i === 1 ? pone : 1)} hueco={gira ? suave(x, 0.2, 0.75) : 0} />
       {gira && (
         <group position={[cx, cy, 0.43]} rotation={[0, 0.06, 0]}>
           {/* taladro: varita que gira con un cordel, con polvo de cuarzo en la punta */}
@@ -858,6 +860,48 @@ const anil = () => {
   return mergeGeometries(g)!;
 };
 const mesaBaja = () => mergeGeometries([B(3.4, 0.16, 1.7, 0, 0.62, 0), B(0.5, 0.62, 1.2, -1.2, 0, 0), B(0.5, 0.62, 1.2, 1.2, 0, 0)])!;
+const discoJade = () => new THREE.CylinderGeometry(0.034, 0.04, 0.02, 32);
+const trozoJade = () => new THREE.DodecahedronGeometry(1, 0);
+/** Artesano de cerca con sus piedras: jade en bruto, discos ya pulidos (125) y el cemento en su jícara (126) */
+const TallerJade: React.FC<{ t: number; li: number }> = ({ t, li }) => (
+  <group>
+    <SueloReal radio={160} rep={50} color="#a9a684" />
+    <Pasto n={7000} radio={9} alto={0.2} hueco={2.4} />
+    <mesh geometry={una('mesaBaja', mesaBaja)} material={piedraMat('#d8d0bf')} castShadow receiveShadow />
+    {Array.from({ length: 9 }, (_, i) => (
+      <mesh key={`t${i}`} geometry={una('trozoJade', trozoJade)} material={liso('#2f7d57', 0.55)} position={[-0.78 + (i % 3) * 0.17 + rnd(i) * 0.05, 0.82 + (i > 6 ? 0.08 : 0), -0.1 + Math.floor((i % 7) / 3) * 0.19]} rotation={[i * 1.3, i * 2.1, i]} scale={[0.075 + rnd(i * 3) * 0.03, 0.045 + rnd(i * 5) * 0.03, 0.06]} castShadow receiveShadow />
+    ))}
+    {Array.from({ length: li === 125 ? 15 : 6 }, (_, i) => (
+      <mesh key={`d${i}`} geometry={una('discoJade', discoJade)} material={jade()} position={[-0.22 + (i % 5) * 0.13, 0.79, 0.34 + Math.floor(i / 5) * 0.13]} castShadow receiveShadow />
+    ))}
+    {li === 126 && (
+      <>
+        <Vasija p={[0.3, 0.78, 0.1]} e={0.72} v={2} azul={false} />
+        <mesh position={[0.3, 0.905, 0.1]} scale={[1, 0.3, 1]} castShadow>
+          <sphereGeometry args={[0.185, 32, 12, 0, TAU, 0, Math.PI / 2]} />
+          <meshPhysicalMaterial color="#b98a45" roughness={0.35} clearcoat={0.5} />
+        </mesh>
+        <group position={[0.36, 1.0, 0.12]} rotation={[0.15, 0, 0.75]}>
+          <mesh position={[0, 0.12, 0]} material={liso('#77716a', 0.85)} castShadow>
+            <capsuleGeometry args={[0.032, 0.22, 6, 14]} />
+          </mesh>
+        </group>
+        <group position={[0.92, 0.78, 0.2]}>
+          <mesh geometry={una('anil', anil)} material={liso('#5b8a4a', 0.75)} castShadow />
+          <mesh material={liso('#9a5a34', 0.9)} castShadow>
+            <cylinderGeometry args={[0.13, 0.1, 0.16, 24]} />
+          </mesh>
+        </group>
+      </>
+    )}
+    <Tropa mov="escriba" lod={0} ciclo={t / 3.2} gente={[en([0.15, 0.62, -1.0], 0.05, 1.05, 1)]} />
+    <mesh position={[0.15, 0.47, -1.05]} material={piedraMat('#c9c0ac')} castShadow receiveShadow geometry={una('banco', () => B(1.3, 0.6, 0.9, 0, -0.45, 0))} />
+    <Selva n={30} r0={20} r1={38} />
+    {Array.from({ length: 9 }, (_, i) => (
+      <ArbolBajo key={i} position={[(i - 4) * 5 + rnd(i) * 2, 0, -10 - rnd(i * 3) * 9]} semilla={i * 2.3} escala={1.1 + rnd(i * 7) * 0.4} />
+    ))}
+  </group>
+);
 const Pigmento: React.FC<{ t: number; li: number; x: number }> = ({ t, li, x }) => {
   const fuego = li === 133;
   const c = new THREE.Color('#6f7f74').lerp(new THREE.Color('#1583b4'), suave(x, 0.15, 0.7));
@@ -1639,6 +1683,13 @@ export const MundoMaya: React.FC<{ t: number; li: number; t0: number; t1: number
   if (li === 103) return <Hule t={t} x={x} />;
   if (li < 110) return <Juego t={t} li={li} x={x} />;
   if (li < 120) return <Fuerte t={t} u={u} li={li} />;
+  if (li === 124)
+    return (
+      <group position={MASCARA.clone().negate()}>
+        <MascaraJade t={t} piedra={piedraTex!} />
+      </group>
+    );
+  if (li === 125 || li === 126) return <TallerJade t={t} li={li} />;
   if (li < 130) return <Sonrisa t={t} li={li} x={x} />;
   if (li < 132) return <Muro t={t} llueve={li === 131} />;
   if (li < 134) return <Pigmento t={t} li={li} x={x} />;
