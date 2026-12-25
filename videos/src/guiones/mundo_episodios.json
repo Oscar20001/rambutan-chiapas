@@ -662,8 +662,7 @@
     "w": "edad",
     "texto": "¿TU EDAD EN MAYA? 👇",
     "big": true,
-    "color": "#ffd84d",
-    "fila": 2
+    "color": "#ffd84d"
    },
    {
     "l": 9,
@@ -849,14 +848,6 @@
     "color": "#ffd84d"
    },
    {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
-   },
-   {
     "l": 1,
     "w": "tres",
     "texto": "3",
@@ -899,7 +890,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -937,14 +928,6 @@
     "texto": "¿DE QUÉ ERAN?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -989,7 +972,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1027,14 +1010,6 @@
     "texto": "🚫 SIN MANOS",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1079,7 +1054,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1117,14 +1092,6 @@
     "texto": "¿DE QUÉ ERAN?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1169,7 +1136,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1207,14 +1174,6 @@
     "texto": "🚫 SIN METAL",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1259,7 +1218,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1297,14 +1256,6 @@
     "texto": "🍫 ¿CÓMO LA HACÍAN?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1349,7 +1300,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1387,14 +1338,6 @@
     "texto": "😬 ¿DE QUÉ COLOR?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1439,7 +1382,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1477,14 +1420,6 @@
     "texto": "¿EN QUÉ FECHAS?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1529,7 +1464,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1567,14 +1502,6 @@
     "texto": "🌿 ¿DE QUÉ PLANTA?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1619,7 +1546,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1657,14 +1584,6 @@
     "texto": "🤔 ¿CUÁNTOS SON?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1709,7 +1628,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1747,14 +1666,6 @@
     "texto": "• = 1    ▬ = ?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1799,7 +1710,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1837,14 +1748,6 @@
     "texto": "0️⃣ ¿CÓMO LO ESCRIBÍAN?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1889,7 +1792,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -1927,14 +1830,6 @@
     "texto": "📖 ¿CÓMO SE LLAMA?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -1979,7 +1874,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",
@@ -2017,14 +1912,6 @@
     "texto": "✨ ¿QUÉ PLANETA ERA?",
     "big": true,
     "color": "#ffd84d"
-   },
-   {
-    "l": 0,
-    "w": "segundos",
-    "texto": "⏱️ TIENES 3 SEGUNDOS",
-    "fondo": "#9b1c23",
-    "fila": 3,
-    "giro": 2
    },
    {
     "l": 1,
@@ -2069,7 +1956,7 @@
    },
    {
     "l": 3,
-    "w": "comentarios",
+    "w": "atinaste",
     "texto": "¿LE ATINASTE? 👇",
     "big": true,
     "color": "#ffd84d",

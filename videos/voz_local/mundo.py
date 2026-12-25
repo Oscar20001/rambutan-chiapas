@@ -6,7 +6,7 @@ B = lambda l, w, texto, **k: {"l": l, "w": w, "texto": texto, "big": True, "colo
 S = lambda l, w, texto, fondo=CAFE, fila=2: {"l": l, "w": w, "texto": texto, "fondo": fondo, "fila": fila}
 CIERRE = "[excited] ¡Ixchel, Frutas del Soconusco! Vendemos rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! "
 LARGO = CIERRE + "[warm] Llámanos o mándanos WhatsApp al nueve, seis, dos… uno, siete, cero… siete, cinco, cinco, tres. Preséntate con tu nombre, tu negocio y tu ciudad. [warm] La temporada de venta empieza en abril: ¡contáctanos desde ya!"
-BREVE = CIERRE + "[warm] La temporada de venta empieza en abril. Teléfonos y correo, aquí en pantalla."
+BREVE = "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."  # corto: la gente se queda de 5 a 7 segundos
 NUM = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis"]
 PELOTA = "lugares.inah.gob.mx juego de pelota: solid rubber ball up to 3 kg, hips; worldhistory.org Chichen Itza ball court 168 x 70 m; en.wikipedia.org/wiki/Paso_de_la_Amada: oldest known ballcourt, Mazatan, Soconusco, ~1400 BCE"
 AVISPAS = "Popol Vuh (litcharts.com, supersummary.com): Hacavitz, wooden manikins with weapons on the palisade, four gourds full of wasps, attackers flee"
@@ -94,7 +94,7 @@ PARTES = [
   "[mysterious] Esta es la parte cinco de seis. Y mañana: ¿cómo sabían los mayas cuándo venía un eclipse?"],
   [140, 145, 146, 147, 141, 142, 142, 143, 141, 150],
   [B(0, "punto", "PUNTO · RAYA · CONCHA"), B(1, "uno", "• = 1"), B(2, "cinco", "▬ = 5"), B(3, "cero", "🐚 = 0"), B(4, "veinte", "DE 20 EN 20"), B(5, "fechas", "FECHAS EN PIEDRA"), B(6, "chiapas", "📍 CHIAPAS"), S(6, "dos", "MÁS DE 2,000 AÑOS"), B(7, "cinco", "5 TONELADAS = ▬"), S(7, "raya", "🔴 NUESTRO RAMBUTÁN", VERDE),
-   B(8, "edad", "¿TU EDAD EN MAYA? 👇", fila=2), S(9, "mañana", "MAÑANA: LOS ECLIPSES")],
+   B(8, "edad", "¿TU EDAD EN MAYA? 👇"), S(9, "mañana", "MAÑANA: LOS ECLIPSES")],
   ["punto", ("uno", 1), ("cinco", 2), ("cero", 3), ("veinte", 4), ("fechas", 5), ("chiapas", 6)]),
  (CIELO + "; " + KUK, [
   "[mysterious] De pronto, el sol se apaga. [pause] [breath] Y los mayas ya sabían que podía pasar.",
@@ -137,11 +137,11 @@ for n, (f, li, tomas, rot, cues) in enumerate(PARTES, 1):
     sfx[f"maya{n}"] = cues
 for n, (f, q, rq, a, ra, d, rd, ram, tomas) in enumerate(CORTOS, 83):
     id_ = f"cortoTacana{n}"
-    guarda(id_, f, [f"[curious] {q} Tienes tres segundos.", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste? Cuéntame en los comentarios.", f"[warm] {ram}", BREVE])
+    guarda(id_, f, [f"[curious] {q}", "[whispers] Tres… dos… uno…", f"[excited] {a}", f"[warm] {d} ¿Le atinaste?", f"[warm] {ram}", BREVE])
     eps.append({"orden": [18] * 5 + [11], "tomas": tomas, "rotulos": [
-        B(0, *rq), {"l": 0, "w": "segundos", "texto": "⏱️ TIENES 3 SEGUNDOS", "fondo": ROJO, "fila": 3, "giro": 2},
+        B(0, *rq),
         *[{"l": 1, "w": w, "texto": x, "big": True, "color": c, "fila": 2, "gigante": True} for w, x, c in (("tres", "3", "#fff"), ("dos", "2", "#fff"), ("uno", "1", "#ffb070"))],
-        B(2, *ra), S(3, *rd, VERDE, 0), B(3, "comentarios", "¿LE ATINASTE? 👇", fila=2), B(4, "rambután", "🔴 NUESTRO RAMBUTÁN")]})
+        B(2, *ra), S(3, *rd, VERDE, 0), B(3, "atinaste", "¿LE ATINASTE? 👇", fila=2), B(4, "rambután", "🔴 NUESTRO RAMBUTÁN")]})
     sfx[id_] = ra[0]
 json.dump(eps, open("src/guiones/mundo_episodios.json", "w"), ensure_ascii=False, indent=1)
 json.dump(sfx, open("voz_local/mundo_sfx.json", "w"), ensure_ascii=False, indent=1)
