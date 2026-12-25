@@ -26,7 +26,7 @@ PARTES = [
   "[warm] El águila manda en el cielo. Y en nuestra huerta, el que manda es el rambután.",
   "[curious] ¿Te pondrías ese casco? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte uno de seis. Y mañana: los guerreros jaguar."],
-  [200, 207, 202, 203, 204, 201, 205, 35, 202, 210],
+  [200, 207, 202, 208, 203, 201, 205, 35, 202, 210],
   [B(0, "traje", "¿CÓMO SE GANABA?"), S(0, "cuatro", "4 PRISIONEROS", ROJO), B(1, "guerreros", "GUERREROS ÁGUILA"), B(2, "casco", "CASCO DE ÁGUILA"), S(2, "pico", "CON EL PICO ABIERTO"), B(3, "plumas", "TRAJE DE PLUMAS"), B(4, "diecisiete", "DESDE LOS 17 AÑOS"),
    B(5, "vivo", "¡LO QUERÍAN VIVO!"), B(6, "malinalco", "TEMPLO DE MALINALCO"), S(6, "tallado", "TALLADO EN LA MONTAÑA"), B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), B(8, "casco", "¿TE LO PONDRÍAS? 👇", fila=2), S(9, "mañana", "MAÑANA: LOS GUERREROS JAGUAR")],
   ["traje", ("guerreros", 1), ("casco", 2), ("plumas", 3), ("diecisiete", 4), ("vivo", 5), ("malinalco", 6)]),

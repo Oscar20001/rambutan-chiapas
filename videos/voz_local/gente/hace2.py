@@ -96,6 +96,8 @@ def alas(z):
         k=J(f'lowerleg01.{s}')
         for x in(-.026,0,.026):cono(z,[k+[x,-.050,.060],k+[x*1.3,-.080,.088],k+[x*1.5,-.115,.082]],[.012,.009,.001],PICO,6,f'lowerleg01.{s}')
 def puesta(tipo):
+    if tipo=='cautivo':
+        t,h.tocado=h.tocado,lambda *a:None;z=h.ropa('remero');h.tocado=t;return z
     if tipo not in('aguila','jaguar'):return h.ropa(tipo)
     t,h.tocado=h.tocado,lambda *a:None
     z=h.ropa('remero');h.tocado=t
@@ -160,9 +162,26 @@ def sopla(u):
     # toca un caracol marino con las dos manos, con la cara hacia arriba
     f=u*2*pi;P=Pose((0,-SUELO-.012,0),RY(.10));P.columna(RY(.05)@RX(-.10+.02*sin(f)),None,RY(.05)@RX(-.30+.04*sin(f)))
     P.pierna('L',[.14,.073,.07],[.25,.2,1],RY(.35));P.pierna('R',[-.13,.073,-.06],[-.3,.2,1],RY(-.4))
-    h=P.en('head');b=h+np.array([0,.055,.125]);d=nrm(np.array([.0,.42+.05*sin(f),1.]));c=b+d*.17
+    h=P.en('head');b=h+np.array([0,-.005,.128]);d=nrm(np.array([.0,.42+.05*sin(f),1.]));c=b+d*.17
     P.brazo('R',c+np.array([-.075,-.01,.0]),(-1,-.5,-.1),d,.6);P.brazo('L',c+np.array([.075,-.01,.03]),(1,-.5,-.1),d,.6)
     a=np.linspace(0,1,15);r=np.interp(a,[0,.12,.45,.72,.9,1],[.010,.020,.052,.085,.055,.012]);r=r*(1+.10*np.cos(a*38));pts=[b+d*(.02+.34*x) for x in a];X,I=tubo(pts,r,16);C=np.array([(.86,.74,.60) if int(i/16)%3 else (.72,.45,.33) for i in range(len(X))]);w,I2=tubo([c+d*.03+np.array([0,.055,0]),c+d*.09+np.array([0,.095,0])],[.055,.004],8)
     return P,junta([(X,C,I),(w,np.broadcast_to((.90,.62,.52),(len(w),3)),I2)])
-CL=dict(aguilaV=(vigila,10,'aguila'),aguilaA=(ataca,25,'aguila'),aguilaM=(avanza,16,'aguila'),jaguarV=(vigila,10,'jaguar'),jaguarA=(ataca,25,'jaguar'),jaguarM=(avanza,16,'jaguar'),heroeA=(ataca,25,'guerrero'),heroeV=(vigila,10,'guerrero'),toca=(toca,16,'guerrero'),sopla=(sopla,8,'guerrero'))
+def cautivo(u):
+    # prisionero de pie, con las muñecas atadas al frente y la cabeza un poco baja
+    f=u*2*pi;b=sin(f);P=Pose((.010*b,-SUELO-.012,0),RY(.04*b));P.columna(RY(-.03)@RX(.07+.015*b),None,RY(.16*b)@RX(.20+.03*cos(f)))
+    P.pierna('L',[.12,.073,.05],[.2,.2,1],RY(.25));P.pierna('R',[-.12,.073,-.04],[-.2,.2,1],RY(-.25))
+    c=np.array([0,1.0+.005*b,.27]);P.brazo('R',c+np.array([-.042,0,0]),(-1,-.7,-.3),(.25,-.25,1.),.3);P.brazo('L',c+np.array([.042,0,.0]),(1,-.7,-.3),(-.25,-.25,1.),.3)
+    a=np.arange(16)*2*pi/16;L=[];ms=[]
+    for l in 'RL':
+        w,m=P.en('wrist.'+l),P.en('lowerarm01.'+l);d=nrm(w-m);e1=nrm(np.cross(d,[0,1,0.]));e2=np.cross(d,e1);ms.append(w-d*.02)
+        for k in(-.045,-.028,-.011):X,I=tubo([w+d*k+(e1*sin(q)+e2*cos(q))*.037 for q in a],.0085,6,True);L.append((X,np.broadcast_to((.74,.60,.36),(len(X),3)),I))
+    q=np.linspace(0,1,9)[:,None];X,I=tubo(list(ms[0]*(1-q)+ms[1]*q+np.array([0,-.10,.03])*np.sin(q*pi)),.0085,6);L.append((X,np.broadcast_to((.74,.60,.36),(len(X),3)),I))
+    return P,junta(L)
+def calma(u):
+    # señor de pie, con una mano al pecho y la otra a la cintura
+    f=u*2*pi;b=sin(f);P=Pose((.008*b,-SUELO-.012,0),RY(.05));P.columna(RY(.03*b)@RX(-.03+.015*b),None,RY(.22*b)@RX(.03*cos(f)))
+    P.pierna('L',[.13,.073,.06],[.25,.2,1],RY(.3));P.pierna('R',[-.12,.073,-.04],[-.25,.2,1],RY(-.3))
+    P.brazo('R',np.array([-.05,1.20+.006*b,.215]),(-1,-.6,-.2),(1.,.25,.1),.7);P.brazo('L',np.array([.23,.99,.17]),(1,-.4,-.5),(-.6,-.1,.8),.5)
+    return P,[]
+CL=dict(cautivo=(cautivo,10,'cautivo'),calma=(calma,10,'sabio'),aguilaV=(vigila,10,'aguila'),aguilaA=(ataca,25,'aguila'),aguilaM=(avanza,16,'aguila'),jaguarV=(vigila,10,'jaguar'),jaguarA=(ataca,25,'jaguar'),jaguarM=(avanza,16,'jaguar'),heroeA=(ataca,25,'guerrero'),heroeV=(vigila,10,'guerrero'),toca=(toca,16,'guerrero'),sopla=(sopla,8,'guerrero'))
 if __name__=='__main__':h.CLIPS=CL;h.ropa_=h.ropa;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

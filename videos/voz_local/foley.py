@@ -79,9 +79,28 @@ MAPA = {
     'cortoTacana94': [('concha', 1, 'mesa', -12)],
     'cortoTacana95': [('libro', 1, 'pagina', -13), ('codice', 1, 'pluma', -15)],
     'cortoTacana96': [('cielo', 1, 'amb:grillos', -17, 5), ('venus', 1, 'amb:grillos', -18, 4)],
+    # Los guerreros de México: caracol, jaguar, águila y grito son grabaciones CC0 de Freesound (78974, 571287, 583615, 764158)
+    'guerra1': [('aguila', 1, 'aguila', -13), ('ejercito', 1, 'marcha', -14), ('pico', 1, 'aguila', -17), ('entrenamiento', 1, 'macana', -13), ('batalla', 1, 'grito', -17), ('malinalco', 1, 'amb:fuego', -20, 4), ('cielo', 1, 'aguila', -17), ('rambutan', 1, 'hojas', -16), ('jaguar', 1, 'jaguar', -16)],
+    'guerra2': [('jaguar', 1, 'jaguar', -14), ('temidos', 1, 'marcha', -15), ('gritaba', 1, 'grito', -16), ('tambores', 1, 'amb:tambores', -17, 3), ('caracoles', 1, 'caracol', -15), ('macana', 1, 'macana', -12), ('palacio', 1, 'amb:fuego', -20, 4), ('felino', 1, 'jaguar', -15), ('rambutan', 1, 'hojas', -16)],
+    'guerra3': [('guerrero', 1, 'amb:tambores', -20, 4), ('arma', 1, 'macana', -13), ('moctezuma', 1, 'amb:fuego', -20, 4), ('pelea', 1, 'caracol', -16), ('vencio', 1, 'macana', -11), ('famosos', 1, 'macana', -13), ('noveno', 1, 'vitores', -16), ('rambutan', 1, 'hojas', -16)],
+    'guerra4': [('imperio', 1, 'marcha', -15), ('michoacan', 1, 'amb:viento', -19, 3), ('metal', 1, 'metal', -14), ('mexicas', 1, 'grito', -17), ('lago', 1, 'amb:olas', -18, 4), ('rambutan', 1, 'hojas', -16)],
+    'guerra5': [('venado', 1, 'caracol', -16), ('mixteco', 1, 'marcha', -15), ('garra', 1, 'jaguar', -15), ('libro', 1, 'pagina', -13), ('ciudades', 1, 'amb:viento', -19, 4), ('turquesa', 1, 'dedo', -14), ('rambutan', 1, 'caen', -20), ('batalla', 1, 'grito', -19)],
+    'guerra6': [('selva', 1, 'amb:grillos', -22, 3), ('batalla', 2, 'grito', -18), ('jaguar', 1, 'jaguar', -15), ('pajaro', 1, 'aguila', -17), ('fiesta', 1, 'amb:tambores', -17, 5), ('baile', 1, 'caracol', -17), ('guiaron', 1, 'hojas', -16), ('rojo', 1, 'hojas', -16)],
+    'cortoTacana97': [('traje', 1, 'aguila', -14), ('aguila', 1, 'aguila', -17)],
+    'cortoTacana98': [('templo', 1, 'amb:viento', -18, 4), ('tallaron', 1, 'corte', -13)],
+    'cortoTacana99': [('felino', 1, 'jaguar', -15), ('selvas', 1, 'jaguar', -18)],
+    'cortoTacana100': [('ruido', 1, 'grito', -17), ('tambores', 1, 'amb:tambores', -16, 4), ('caracoles', 1, 'caracol', -15)],
+    'cortoTacana101': [('peleo', 1, 'macana', -12), ('ocho', 1, 'macana', -13)],
+    'cortoTacana102': [('moctezuma', 1, 'amb:fuego', -19, 4), ('pelea', 1, 'macana', -13)],
+    'cortoTacana103': [('conquistar', 1, 'marcha', -15), ('metal', 1, 'metal', -14)],
+    'cortoTacana104': [('piramides', 1, 'amb:viento', -18, 4), ('lago', 1, 'amb:olas', -18, 3)],
+    'cortoTacana105': [('rey', 1, 'caracol', -17), ('mixteco', 1, 'pagina', -14)],
+    'cortoTacana106': [('ciudades', 1, 'marcha', -15), ('libro', 1, 'pagina', -13)],
+    'cortoTacana107': [('batalla', 1, 'grito', -17), ('jaguar', 1, 'jaguar', -15), ('pajaro', 1, 'aguila', -18)],
+    'cortoTacana108': [('pueblo', 1, 'caracol', -17), ('rio', 1, 'amb:olas', -18, 4)],
     'cortoTacana58': [('erupcion', 1, 'tierra', -15), ('crece', 1, 'hojas', -15)],
 }
-PICO = {'mordida': .22, 'corte': .06, 'cerillo': .03, 'tierra': .05, 'cascara': .11, 'rebana': .30, 'tela': .32, 'manta': .24, 'tapa': .39}
+PICO = {'mordida': .22, 'corte': .06, 'cerillo': .03, 'tierra': .05, 'cascara': .11, 'rebana': .30, 'tela': .32, 'manta': .24, 'macana': .17, 'tapa': .39}
 norm = lambda s: ''.join(c for c in unicodedata.normalize('NFD', s.lower()) if c.isalpha())
 for id in sys.argv[1:] or MAPA:
     if id not in MAPA: continue
