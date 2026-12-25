@@ -1,3 +1,4 @@
+import { CAMARA_CIENCIA, Corte, Medida, Siete, camaraCiencia } from './Ciencia';
 import React, { useMemo } from 'react';
 import * as THREE from 'three';
 import { staticFile } from 'remotion';
@@ -12,8 +13,8 @@ import type { Sitio } from './Lugares';
 
 // Lo que la voz cuenta en "Volcanes de México" y el relieve de hoy no enseña: la milpa donde nació el Parícutin, la lava
 // que baja, la silueta de la mujer dormida, la falda azul de Matlalcueye, los astronautas en El Pinacate y el lago que se secó.
-export type CapaVolcan = 'milpa' | 'crece' | 'lava' | 'mujer' | 'falda' | 'lluvia' | 'astronautas' | 'lago' | 'tunel' | 'leyenda' | 'interprete';
-export const CAPAS_VOLCAN: string[] = ['milpa', 'crece', 'lava', 'mujer', 'falda', 'lluvia', 'astronautas', 'lago', 'tunel', 'leyenda', 'interprete'];
+export type CapaVolcan = 'milpa' | 'crece' | 'lava' | 'mujer' | 'falda' | 'lluvia' | 'astronautas' | 'lago' | 'tunel' | 'leyenda' | 'interprete' | 'corte' | 'siete' | 'siete_ya' | 'ancho' | 'hondo';
+export const CAPAS_VOLCAN: string[] = ['milpa', 'crece', 'lava', 'mujer', 'falda', 'lluvia', 'astronautas', 'lago', 'tunel', 'leyenda', 'interprete', 'corte', 'siete', 'siete_ya', 'ancho', 'hondo'];
 
 const RUIDO = `
 float hv(vec2 p){ p = fract(p * vec2(0.1031, 0.1137)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); }
@@ -529,6 +530,9 @@ const Tunel: React.FC<{ s: Sitio; t: number }> = ({ s, t }) => {
 };
 
 export const EscenaVolcan: React.FC<{ capa: CapaVolcan; lugar: string; s: Sitio; t: number; x: number; nube: THREE.Texture | null }> = ({ capa, lugar, s, t, x, nube }) => {
+  if (capa === 'corte') return <Corte s={s} t={t} x={x} lugar={lugar} nube={nube} />;
+  if (capa === 'siete' || capa === 'siete_ya') return <Siete s={s} t={t} x={x} fin={capa === 'siete' ? 0.62 : 0.3} />;
+  if (capa === 'ancho' || capa === 'hondo') return <Medida s={s} x={x} cual={capa} />;
   if (capa === 'milpa' || capa === 'crece') return <Milpa key={capa} s={s} t={t} x={x} nube={nube} crece={capa === 'crece'} />;
   if (capa === 'lava') return <Lava s={s} t={t} x={x} lugar={lugar} />;
   if (capa === 'mujer') return <Mujer s={s} x={x} t={t} />;
@@ -550,6 +554,7 @@ export const EscenaVolcan: React.FC<{ capa: CapaVolcan; lugar: string; s: Sitio;
 /** Cámaras propias de las escenas cercanas (las demás usan TOMAS_LUGAR) */
 export const camaraVolcan = (capa: string | undefined, s: Sitio, x: number, giro = 1) => {
   if (capa === 'leyenda' || capa === 'interprete') return camaraLeyenda(capa, s, x, giro);
+  if (capa && CAMARA_CIENCIA.includes(capa)) return camaraCiencia(capa, s, x, giro);
   const e = suave(x);
   if (capa === 'milpa' || capa === 'crece') {
     const b = s.punto(...MILPA);

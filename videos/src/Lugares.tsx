@@ -352,7 +352,7 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
 
 export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null; detalle?: boolean; gala?: boolean; capa?: CapaTacana | CapaMexico | CapaVolcan }> = ({ capa, gala, t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave, detalle = false }) => {
   const s = sitio(lugar);
-  if (capa === 'mirador' || capa === 'mina' || capa === 'buzos' || capa === 'leyenda' || capa === 'interprete' || capa === 'milpa' || capa === 'crece' || capa === 'tunel' || capa === 'astronautas') nubes = 0; // de cerca, una nube tapa la escena
+  if (capa === 'mirador' || capa === 'mina' || capa === 'buzos' || capa === 'corte' || capa === 'siete' || capa === 'siete_ya' || capa === 'leyenda' || capa === 'interprete' || capa === 'milpa' || capa === 'crece' || capa === 'tunel' || capa === 'astronautas') nubes = 0; // de cerca, una nube tapa la escena
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
   if (!s) return null;

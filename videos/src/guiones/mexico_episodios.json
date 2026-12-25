@@ -3128,17 +3128,19 @@
    },
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 0,
+    "capa": "ancho"
    },
    {
     "k": "pinacate",
     "toma": 1,
-    "giro": -1
+    "giro": -1,
+    "capa": "hondo"
    },
    {
     "k": "pinacate",
     "toma": 0,
-    "ceniza": 1
+    "capa": "corte"
    },
    {
     "k": "pinacate",
@@ -3293,7 +3295,8 @@
   "lugares": [
    {
     "k": "luminarias",
-    "toma": 0
+    "toma": 0,
+    "capa": "siete"
    },
    {
     "k": "luminarias",
@@ -3301,7 +3304,8 @@
    },
    {
     "k": "luminarias",
-    "toma": 4
+    "toma": 0,
+    "capa": "corte"
    },
    {
     "k": "luminarias",
@@ -3332,7 +3336,8 @@
    {
     "k": "luminarias",
     "toma": 0,
-    "giro": -1
+    "giro": -1,
+    "capa": "siete_ya"
    }
   ],
   "rotulos": [
@@ -4295,7 +4300,8 @@
    },
    {
     "k": "pinacate",
-    "toma": 2
+    "toma": 0,
+    "capa": "ancho"
    }
   ],
   "rotulos": [
@@ -4395,7 +4401,8 @@
    },
    {
     "k": "pinacate",
-    "toma": 3
+    "toma": 1,
+    "capa": "hondo"
    }
   ],
   "rotulos": [
@@ -4492,7 +4499,8 @@
    {
     "k": "luminarias",
     "toma": 0,
-    "giro": -1
+    "giro": -1,
+    "capa": "siete_ya"
    },
    {
     "k": "luminarias",

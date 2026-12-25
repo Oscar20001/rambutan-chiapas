@@ -3818,7 +3818,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
           shadow-camera-far={izapa ? 80 : 500}
         />
         <directionalLight position={[15, 6, -12]} intensity={parada ? (parada.mascara ? 0 : 0.35) : 0.9} color="#ffb08a" />
-        {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', parada.cascada === undefined ? 13 : 16, parada.cascada === undefined ? 40 : 75]} />}
+        {parada && <fog attach="fog" args={[parada.noche ? '#1a2436' : parada.ceniza ? '#b8a898' : '#cfdfe8', parada.capa?.startsWith('siete') ? 34 : parada.cascada === undefined ? 13 : 16, parada.capa?.startsWith('siete') ? 90 : parada.cascada === undefined ? 40 : 75]} />}
         {parada && <Lugar3D t={t} lugar={parada.k} ceniza={parada.ceniza ? k(t0li, t0li + 2.5) * parada.ceniza : 0} vapor={parada.vapor} pieza={parada.pieza} detalle={parada.detalle} capa={parada.capa} gala={parada.gala} ave={parada.quetzal ? { pos, mira } : null} avance={Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li))} mascara={parada.mascara} lancha={parada.lancha ? Math.min(1, (t - t0li) / Math.max(1, (inicios[li + 1] ?? t0li + 7) - t0li)) : -1} cascada={parada.cascada === undefined ? -1 : parada.agua ? parada.agua[0] + (parada.agua[1] - parada.agua[0]) * k(t0li + 0.8, (inicios[li + 1] ?? t0li + 7) - 1) : 1} />}
         {mapa && <fog attach="fog" args={['#c9d7e3', 10, 32]} />}
         {reg && <fog attach="fog" args={['#cfdbe6', 28, 95]} />}
