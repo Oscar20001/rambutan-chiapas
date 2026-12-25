@@ -43,7 +43,7 @@ export const Via: React.FC<{ z?: number; largo?: number; rota?: boolean; y?: num
   const n = Math.round(largo / 0.7);
   return (
     <group position={[0, y, z]}>
-      <Malla m={liso('#8c8378', 1)} g={una(`balasto${largo}`, () => { const g = new THREE.BoxGeometry(largo, 0.2, 3.6, largo * 4, 1, 14); const a = g.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) a.setXYZ(i, a.getX(i), 0.02 + 0.07 * rnd(i) - Math.max(0, Math.abs(a.getZ(i)) - 1.4) * 0.3, a.getZ(i)); g.computeVertexNormals(); return g; })} />
+      <Malla m={liso('#5e564c', 1)} g={una(`balasto${largo}`, () => { const g = new THREE.BoxGeometry(largo, 0.2, 3.6, largo * 4, 1, 14); const a = g.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) a.setXYZ(i, a.getX(i), 0.02 + 0.07 * rnd(i) - Math.max(0, Math.abs(a.getZ(i)) - 1.4) * 0.3, a.getZ(i)); g.computeVertexNormals(); return g; })} />
       <Malla m={madera('#5c4636')} g={una(`durm${largo}${rota}`, () => junta(Array.from({ length: n }, (_, i) => caja(0.26, 0.15, 2.5).rotateY(rota ? (rnd(i) - 0.5) * 0.25 : 0).translate((i - n / 2) * 0.7, 0.13 + (rota ? rnd(i * 3) * 0.05 : 0), 0))))} />
       <Malla m={rota ? liso('#8a5638', 0.85, 0.3) : liso('#9a958e', 0.3, 0.9)} g={una(`riel${largo}${rota}`, () => junta([-0.72, 0.72].flatMap((s) => [caja(largo, 0.05, 0.08, 0, 0.36, s), caja(largo, 0.11, 0.025, 0, 0.29, s), caja(largo, 0.03, 0.14, 0, 0.22, s)])))} />
     </group>
@@ -99,8 +99,8 @@ export const Coche: React.FC<Q & { t: number; v?: number; carga?: React.ReactNod
 /** puente de fierro sobre pilotes; roto: sin el tramo de en medio */
 export const Puente: React.FC<Q & { roto?: boolean; largo?: number }> = ({ p = [0, 0, 0], r, roto = false, largo = 30 }) => (
   <group position={p} rotation={r}>
-    <Malla m={liso(roto ? '#7a5140' : '#5b5f60', 0.65, 0.5)} g={una(`pte${roto}${largo}`, () => { const g: THREE.BufferGeometry[] = []; const n = Math.round(largo / 2.5); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 2.5; if (roto && Math.abs(x) < 4.2) continue; const cae = roto && Math.abs(x) < 7 ? 1 : 0; const pieza = (q: THREE.BufferGeometry) => { if (cae) q.translate(x < 0 ? 1.25 : -1.25, 0, 0).rotateZ(x < 0 ? -0.42 : 0.42).translate(x < 0 ? -1.25 : 1.25, -0.35, 0); g.push(q.translate(x, 0, 0)); }; for (const s of [-1.3, 1.3]) { pieza(caja(2.55, 0.18, 0.16, 0, 0, s)); pieza(caja(2.55, 0.16, 0.16, 0, 2.1, s)); pieza(caja(0.14, 2.1, 0.14, -1.25, 1.05, s)); pieza(caja(3.2, 0.1, 0.08).rotateZ(i % 2 ? 0.7 : -0.7).translate(0, 1.05, s)); } pieza(caja(0.16, 0.16, 2.6, 0, -0.1, 0)); } return junta(g); })} />
-    <Malla m={madera('#5c4636')} g={una(`pteP${roto}${largo}`, () => junta(Array.from({ length: 7 }, (_, i) => (i - 3) * (largo / 7)).filter((x) => !roto || Math.abs(x) > 4.4).flatMap((x) => [-1.2, 0, 1.2].map((z) => cil(0.17, 0.2, 7, 14).rotateX(z * 0.07).translate(x, -3.6, z * 1.15)))))} />
+    <Malla m={liso(roto ? '#7a5140' : '#5b5f60', 0.65, 0.5)} g={una(`pte${roto}${largo}`, () => { const g: THREE.BufferGeometry[] = []; const n = Math.round(largo / 2.5); for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * 2.5; if (roto && Math.abs(x) < 0.4) continue; const cae = roto && Math.abs(x) < 2 ? 1 : 0; const pieza = (q: THREE.BufferGeometry) => { if (cae) q.translate(x < 0 ? 1.25 : -1.25, 0, 0).rotateZ(x < 0 ? -0.42 : 0.42).translate(x < 0 ? -1.25 : 1.25, -0.35, 0); g.push(q.translate(x, 0, 0)); }; for (const s of [-1.3, 1.3]) { pieza(caja(2.55, 0.18, 0.16, 0, 0, s)); pieza(caja(2.55, 0.16, 0.16, 0, 2.1, s)); pieza(caja(0.14, 2.1, 0.14, -1.25, 1.05, s)); pieza(caja(3.2, 0.1, 0.08).rotateZ(i % 2 ? 0.7 : -0.7).translate(0, 1.05, s)); } pieza(caja(0.16, 0.16, 2.6, 0, -0.1, 0)); for (const s of [-0.72, 0.72]) pieza(caja(2.5, 0.12, 0.09, 0, 0.3, s)); for (const q of [-0.9, -0.3, 0.3, 0.9]) pieza(caja(0.22, 0.14, 2.3, q, 0.16, 0)); } return junta(g); })} />
+    <Malla m={madera('#5c4636')} g={una(`pteP${roto}${largo}`, () => junta(Array.from({ length: 7 }, (_, i) => (i - 3) * (largo / 7)).filter((x) => !roto || Math.abs(x) > 1.5).flatMap((x) => [-1.2, 0, 1.2].map((z) => cil(0.17, 0.2, 7, 14).rotateX(z * 0.07).translate(x, -3.6, z * 1.15)))))} />
   </group>
 );
 
@@ -147,11 +147,11 @@ export const Hormiga: React.FC<Q> = ({ p, r, e = 1 }) => (
 /** lagartija (mira hacia +x), un metro de largo */
 export const Lagartija: React.FC<Q> = ({ p, r, e = 1 }) => (
   <group position={p} rotation={r} scale={e}>
-    <Malla m={liso('#6b5a2c', 0.5)} g={una('lagart', () => junta([
-      cuerpo([[0.55, 0.03, 0.02], [0.42, 0.045, 0], [0.3, 0.03, -0.01], [0.12, 0.03, 0.01], [-0.06, 0.02, 0], [-0.25, 0, -0.04], [-0.42, 0, 0.06], [-0.56, 0.0, 0.2]], (u) => (u < 0.03 ? 0.024 : u < 0.13 ? 0.055 : u < 0.2 ? 0.036 : u < 0.5 ? 0.05 + 0.02 * Math.sin(((u - 0.2) / 0.3) * Math.PI) : 0.045 * (1 - (u - 0.5) * 1.9) + 0.003), 90, 18, 0.8),
+    <Malla m={liso('#3b3013', 0.5)} g={una('lagart', () => junta([
+      cuerpo([[0.55, 0.03, 0.02], [0.42, 0.045, 0], [0.3, 0.03, -0.01], [0.12, 0.03, 0.01], [-0.06, 0.02, 0], [-0.25, 0, -0.04], [-0.42, 0, 0.06], [-0.56, 0.0, 0.2]], (u) => { const K: [number, number][] = [[0, 0.006], [0.015, 0.02], [0.05, 0.034], [0.1, 0.05], [0.14, 0.046], [0.18, 0.035], [0.24, 0.044], [0.33, 0.062], [0.42, 0.06], [0.5, 0.042], [0.6, 0.028], [0.78, 0.014], [1, 0.002]]; const n = K.findIndex(([k]) => k >= u); if (n < 1) return K[0][1]; const [[a, p], [b, q]] = [K[n - 1], K[n]]; const f = (u - a) / (b - a); return p + (q - p) * f * f * (3 - 2 * f); }, 90, 18, 0.8),
       ...[-1, 1].flatMap((s) => [[0.2, 1], [-0.08, -1]].flatMap(([x, d]) => [new THREE.TubeGeometry(curva([[x, 0.02, s * 0.03], [x + d * 0.03, 0.05, s * 0.12], [x + d * 0.1, -0.02, s * 0.16]]), 18, 0.015, 9), ...[-1, 0, 1].map((k) => new THREE.TubeGeometry(curva([[x + d * 0.1, -0.02, s * 0.16], [x + d * 0.13 + 0.01, -0.025, s * 0.17 + k * 0.022], [x + d * 0.16, -0.03, s * 0.17 + k * 0.04]]), 8, 0.0055, 6))])),
     ]))} />
-    <Malla m={liso('#0c0805', 0.15)} g={una('lagO', () => junta([-1, 1].map((s) => new THREE.SphereGeometry(0.013, 12, 10).translate(0.5, 0.062, s * 0.034))))} />
+    <Malla m={liso('#0c0805', 0.15)} g={una('lagO', () => junta([-1, 1].map((s) => new THREE.SphereGeometry(0.013, 12, 10).translate(0.475, 0.066, s * 0.036))))} />
   </group>
 );
 

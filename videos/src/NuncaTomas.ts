@@ -1,5 +1,6 @@
 import type { ambienteMundo } from './MundoTomas';
 import { cieloEntre } from './Naturaleza';
+import { nublar } from './Realismo';
 
 // Cámaras y cielo de "Chiapas nunca contado"; tomas 600 a 658
 type P3 = [number, number, number];
@@ -10,11 +11,11 @@ export const ambienteNunca = (li: number): ReturnType<typeof ambienteMundo> => {
   const alba = { cielo: cieloEntre('amanecer', 'dia', 0.45), estrellas: 0, niebla: niebla('#e2cdb4', 40, 260), sol: [-10, 9, 9] as P3, fuerza: 2.9, caja: 14 };
   const tarde = { ...dia, cielo: cieloEntre('dia', 'atardecer', 0.7), niebla: niebla('#e0bf9a', 50, 300), sol: [-12, 9, 9] as P3, fuerza: 2.9 };
   const cerca = { ...dia, sol: [-3, 5, 5] as P3, caja: 4 };
-  const lluvia = { ...dia, niebla: niebla('#aebdbc', 10, 80), fuerza: 1.5 };
+  const lluvia = { ...dia, cielo: nublar(dia.cielo, 0.7), niebla: niebla('#aebdbc', 10, 80), fuerza: 1.5 };
   if ([601, 611, 641].includes(li)) return { ...tarde, caja: 30 };
   if (li === 603) return lluvia;
-  if (li === 655) return { ...lluvia, niebla: niebla('#76858a', 14, 75), fuerza: 1.1, caja: 18 };
-  if (li === 612) return { ...dia, niebla: niebla('#c2cfcc', 20, 190), fuerza: 2.0 };
+  if (li === 655) return { ...lluvia, cielo: nublar(dia.cielo, 0.95), niebla: niebla('#76858a', 14, 75), fuerza: 1.1, caja: 18 };
+  if (li === 612) return { ...dia, cielo: nublar(dia.cielo, 0.45), niebla: niebla('#c2cfcc', 20, 190), fuerza: 2.0 };
   if (li === 604 || li === 605 || li === 635) return { ...tarde, sol: [-4, 6, 8], fuerza: 1.5, caja: 8 };
   if ([606, 608, 620, 622, 632, 636, 638].includes(li)) return noche;
   if (li === 645) return { ...noche, fuerza: 0.35, niebla: niebla('#140d08', 5, 13) };
@@ -71,12 +72,12 @@ export const TOMAS_NUNCA: Record<number, [number[], number[], number[], number[]
   645: [[0.35, 1.4, 2.4], [-0.15, 1.35, 1.7], [0.1, 1.05, -2], [0.12, 1.05, -2]],
   646: [[0.4, 1.5, 1.55], [-0.12, 1.4, 1.1], [0, 1.2, 0], [0, 1.18, 0]],
   647: [[0.4, 1.45, 1.4], [-0.15, 1.35, 1.0], [0, 1.17, 0], [0, 1.18, 0]],
-  650: [[0.9, 1.4, 4.4], [-0.4, 1.6, 4.0], [0.15, 1.3, -2], [0.15, 1.4, -2]],
+  650: [[0.7, 1.5, 4.4], [-0.4, 1.7, 4.0], [0.15, 1.3, -2], [0.15, 1.4, -2]],
   651: [[-0.9, 1.2, 5.6], [-0.2, 1.7, 5.4], [1.0, 1.9, -5], [0.8, 2.2, -4]],
   652: [[0.9, 1.7, 4.4], [-0.4, 1.8, 3.6], [0.1, 1.2, -2], [0.1, 1.3, -2]],
-  653: [[0.9, 1.9, 4.6], [0.2, 2.0, 3.8], [0.2, 1.8, -3], [0.1, 1.8, -3]],
+  653: [[1.0, 1.8, 5.2], [0.3, 1.9, 4.5], [0.5, 1.9, -3], [0.4, 1.9, -3]],
   654: [[1.2, 1.9, 5.4], [-0.3, 2.2, 4.8], [0, 1.7, -3], [0.3, 1.8, -3]],
-  655: [[1.4, 2.2, 5.4], [-0.6, 2.6, 4.6], [0, 1.8, -9], [0, 1.9, -9]],
+  655: [[1.0, 2.4, 4.6], [-0.4, 2.7, 3.8], [0, 1.6, -7], [0, 1.5, -7]],
   656: [[1.0, 1.4, 3.9], [-0.1, 1.6, 3.3], [0, 1.2, -2], [0, 1.3, -2]],
   657: [[0.8, 1.6, 4.2], [-0.2, 1.7, 3.6], [0, 1.6, -3], [0, 1.7, -3]],
 };

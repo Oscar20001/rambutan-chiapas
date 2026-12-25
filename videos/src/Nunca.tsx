@@ -1,8 +1,9 @@
 import React from 'react';
 import * as THREE from 'three';
+import { Animal } from './animajs/Animal';
 import { Caballo } from './Caballos';
 import { Objeto } from './Frutas3D';
-import { Campo, Cueva, Hoguera, Letrero, Piso, piedra, Plaza, Puesto, Salon, Vela } from './Frutas';
+import { Campo, Cueva, Hoguera, Letrero, Piso, piedra, Plaza, Salon, Vela } from './Frutas';
 import { Bruma, caja, cal, Cerros, Fachada, Halo, junta, Malla, Motas, Rio, TAU, Uno, V } from './Leyendas';
 import { useCarga } from './ModelosReales';
 import { ArbolBajo, en, hayPiedra, k01, liso, madera, monolito, Selva, tex, traePiedra, una } from './MundoMaya';
@@ -458,7 +459,7 @@ const Arana: React.FC<{ p?: P3; r?: P3; e?: number }> = ({ p, r, e = 1 }) => (
 const Resina = (): THREE.Material => liso('#e08a1c', 0.1);
 const vitrina = (t: number, hijos: React.ReactNode) => (
   <>
-    <Campo t={t} pasto={0} selva={26} r0={10} /><Mesa w={2.6} />
+    <Campo t={t} pasto={9000} radio={11} alto={0.35} selva={30} r0={9} /><Mesa w={2.6} />
     <Malla m={monolito('#5f5648')} g={una('bancoA', () => { const g = new THREE.IcosahedronGeometry(1, 5); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const v = V(a.getX(i), a.getY(i), a.getZ(i)); const k = 1 + 0.12 * Math.sin(v.x * 4 + v.z * 3) + 0.05 * Math.sin(v.z * 11 + v.y * 7); a.setXYZ(i, v.x * k * 0.5, Math.min(0.05, v.y * k * 0.14), v.z * k * 0.3); } g.computeVertexNormals(); return g; })} p={[0, 0.9, 0]} />
     {hijos}
     <pointLight color="#ffb860" intensity={3.2} distance={3} position={[0, 1.25, -0.6]} /><pointLight color="#fff0d8" intensity={3} distance={4} position={[0.7, 1.9, 1.1]} />
@@ -477,9 +478,9 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Campo t={t} color="#4e5a34" pasto={8000} radio={8} alto={0.3} selva={34} r0={9} hueco={0.1} />
         <Malla m={madera('#7f6a54')} g={una('algarrobo', () => { const q = new THREE.CylinderGeometry(0.62, 0.86, 9, 90, 120); const a = q.attributes.position; for (let i = 0; i < a.count; i++) { const [X, Y, Z] = [a.getX(i), a.getY(i), a.getZ(i)]; const h = Math.atan2(X, Z); const k = 1 + 0.03 * Math.sin(h * 9 + Y * 1.5) + 0.018 * Math.sin(h * 27 + Y * 5); a.setXYZ(i, X * k, Y, Z * k); } q.computeVertexNormals(); return q.translate(0, 4, 0); })} p={[0, 0, -0.75]} />
-        <Malla m={Resina()} g={una('resinaT', () => junta([-0.22, 0.02, 0.27].map((a, i) => { const L = [1.1, 1.6, 0.9][i]; const c = new THREE.CatmullRomCurve3(Array.from({ length: 14 }, (_, j) => { const Y = 2.35 - (j / 13) * L; return V(Math.sin(a) * 0.79 + 0.015 * Math.sin(Y * 9 + i), Y, Math.cos(a) * 0.79 - 0.75); })); const q = new THREE.TubeGeometry(c, 70, 1, 16); const s = q.attributes.position; for (let j = 0; j <= 70; j++) { const v = j / 70; const o = c.getPointAt(v); const k = (0.035 + 0.02 * Math.sin(v * 9 + i)) * (0.7 + 0.8 * v) * Math.sqrt(Math.max(0, 1 - Math.max(0, v - 0.93) * 14)) + 0.004; for (let w = 0; w <= 16; w++) { const n = j * 17 + w; s.setXYZ(n, o.x + (s.getX(n) - o.x) * k, o.y + (s.getY(n) - o.y) * k, o.z + (s.getZ(n) - o.z) * k * 0.75); } } q.computeVertexNormals(); return q; })))} />
+        <Malla m={Resina()} g={una('resinaT', () => junta([-0.22, 0.02, 0.27].map((a, i) => { const L = [1.1, 0.86, 0.9][i]; const c = new THREE.CatmullRomCurve3(Array.from({ length: 14 }, (_, j) => { const Y = 2.35 - (j / 13) * L; return V(Math.sin(a) * 0.79 + 0.015 * Math.sin(Y * 9 + i), Y, Math.cos(a) * 0.79 - 0.75); })); const q = new THREE.TubeGeometry(c, 70, 1, 16); const s = q.attributes.position; for (let j = 0; j <= 70; j++) { const v = j / 70; const o = c.getPointAt(v); const k = (0.035 + 0.02 * Math.sin(v * 9 + i)) * (0.7 + 0.8 * v) * Math.sqrt(Math.max(0, 1 - Math.max(0, v - 0.93) * 14)) + 0.004; for (let w = 0; w <= 16; w++) { const n = j * 17 + w; s.setXYZ(n, o.x + (s.getX(n) - o.x) * k, o.y + (s.getY(n) - o.y) * k, o.z + (s.getZ(n) - o.z) * k * 0.75); } } q.computeVertexNormals(); return q; })))} />
         <mesh position={[0.03, 1.42 - 0.42 * cae, 0.09]} scale={[0.09 + 0.05 * cae, 0.13 + 0.05 * cae, 0.07 + 0.03 * cae]} renderOrder={3}><sphereGeometry args={[1, 36, 26]} /><meshPhysicalMaterial color="#e88a18" emissive="#8a3a04" emissiveIntensity={0.4} transparent opacity={0.6} roughness={0.08} clearcoat={1} depthWrite={false} /></mesh>
-        <Hormiga p={[0.03, 1.0 - 0.02 * Math.sin(t * 9) * (1 - cae), 0.1]} r={[Math.PI / 2 - 0.1, 0, Math.PI / 2 + 0.08 * Math.sin(t * 11) * (1 - cae)]} e={0.14} />
+        <Hormiga p={[0.03, 1.02 - 0.02 * Math.sin(t * 9) * (1 - cae), 0.115]} r={[Math.PI / 2 - 0.1, 0, Math.PI / 2 + 0.08 * Math.sin(t * 11) * (1 - cae)]} e={0.17} />
         <pointLight color="#ffca80" intensity={4} distance={4} position={[0.8, 2, 1.4]} />
       </>
     );
@@ -490,8 +491,9 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Campo t={t} pasto={0} selva={0} /><Selva n={22} r0={9} r1={22} centro={[0, 2.1, -6]} />
-        {[['#4a3524', 2.0, 2.45], ['#7a5636', 1.55, 2.0], ['#94745a', 0.95, 1.55], ['#6b5a52', 0.35, 0.95], ['#4c4448', -0.6, 0.35]].map(([c, a, b], i) => <Malla key={i} m={monolito(c as string)} g={una(`capa${i}`, () => { const q = new THREE.BoxGeometry(9, (b as number) - (a as number), 4, 90, 6, 10); const s = q.attributes.position; for (let j = 0; j < s.count; j++) { const X = s.getX(j); s.setXYZ(j, X, s.getY(j) + 0.07 * Math.sin(X * 1.3 + i) + 0.03 * Math.sin(X * 3.7 + i * 2), s.getZ(j) + (s.getZ(j) > 0 ? 0.08 * Math.sin(X * 5 + s.getY(j) * 9 + i) + 0.05 * rnd(j) : 0)); } q.computeVertexNormals(); return q; })} p={[0, ((a as number) + (b as number)) / 2, -2.4]} />)}
+        {[['#4a3524', 2.0, 2.45], ['#7a5636', 1.55, 2.0], ['#94745a', 0.95, 1.55], ['#6b5a52', 0.35, 0.95], ['#4c4448', -0.6, 0.35]].map(([c, a, b], i) => <Malla key={i} m={monolito(c as string)} g={una(`capa${i}`, () => { const q = new THREE.BoxGeometry(9, (b as number) - (a as number), 4, 90, 6, 10); const s = q.attributes.position; for (let j = 0; j < s.count; j++) { const X = s.getX(j); s.setXYZ(j, X, s.getY(j) + 0.07 * Math.sin(X * 1.3 + i) + 0.03 * Math.sin(X * 3.7 + i * 2), s.getZ(j) + (s.getZ(j) > 0 ? 0.08 * Math.sin(X * 5 + s.getY(j) * 9 + i) + 0.05 * rnd(j) : 0)); q.attributes.uv.setXY(j, X * 0.45 + i * 0.37, (s.getY(j) + (a as number)) * 0.45); } q.computeVertexNormals(); return q; })} p={[0, ((a as number) + (b as number)) / 2, -2.4]} />)}
         {[[0, 0.72, 0.17, 1], [-0.72, 0.62, 0.1, 2], [0.75, 0.8, 0.11, 4], [0.35, 0.5, 0.07, 5], [-0.33, 0.86, 0.065, 6]].map(([a, b, e, s], i) => <Ambar key={i} p={[a, b, -0.3]} r={[0.3 * i, i, 0]} e={e * (0.7 + 0.3 * suave(x, 0, 0.6))} s={s} claro={i === 0} />)}
+        <Malla m={liso('#2e2219', 1)} g={una('capaF', () => caja(9, 2.9, 3.6, 0, 0.95, -2.62))} />
         <Malla m={liso('#4f7a34', 1)} g={una('pastoC', () => caja(9, 0.08, 3.9, 0, 2.47, -2.4))} />
         {Array.from({ length: 5 }, (_, i) => <ArbolBajo key={i} position={[(i - 2) * 1.7, 2.45, -2.6 - rnd(i)]} semilla={i * 3} escala={0.8 + rnd(i) * 0.3} />)}
         <pointLight color="#ffb050" intensity={5} distance={3} position={[0, y0 - 0.2, 0.7]} /><pointLight color="#fff0dc" intensity={9} distance={7} position={[-1.2, 1.6, 2.2]} />
@@ -500,18 +502,19 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
   }
   if (li === 644) {
     const k = suave(x, 0.42, 0.56);
-    return vitrina(t, <><group position={[-1.6 * k, 0, 0]}><Ambar p={[-0.3, 1.12, 0.1]} r={[0, g, 0]} e={0.17} s={2} claro={false}><Hormiga r={[0.9, 0.4, 0.2]} e={0.9} p={[0, 0, 0.1]} /></Ambar><Ambar p={[0.06, 1.17, 0.0]} r={[0, g, 0]} e={0.19} s={4} claro={false}><Arana r={[1.15, 0.3, 0]} e={1.05} p={[0.05, 0, 0.05]} /></Ambar><Ambar p={[0.4, 1.11, 0.12]} r={[0, g, 0]} e={0.17} s={6} claro={false}><Alacran r={[1.0, 0.35, 0]} e={0.8} p={[0, -0.05, 0.1]} /></Ambar></group><group position={[1.6 * (1 - k), 0, 0]}><Ambar p={[0, 1.2, 0.02]} r={[0, g * 0.7, 0]} e={0.29} s={1}><Lagartija r={[1.05, 0.25, 0.12]} e={1.5} p={[0.02, 0, 0.1]} /></Ambar></group></>);
+    return vitrina(t, <><group position={[-1.6 * k, 0, 0]}><Ambar p={[-0.3, 1.12, 0.1]} r={[0, g, 0]} e={0.17} s={2} claro={false}><Hormiga r={[0.9, 0.4, 0.2]} e={0.9} p={[0, 0, 0.1]} /></Ambar><Ambar p={[0.06, 1.17, 0.0]} r={[0, g, 0]} e={0.19} s={4} claro={false}><Arana r={[1.15, 0.3, 0]} e={1.05} p={[0.05, 0, 0.05]} /></Ambar><Ambar p={[0.4, 1.11, 0.12]} r={[0, g, 0]} e={0.17} s={6} claro={false}><Alacran r={[1.0, 0.35, 0]} e={0.8} p={[0, -0.05, 0.1]} /></Ambar></group><group position={[1.6 * (1 - k), 0, 0]}><Ambar p={[0, 1.2, 0.02]} r={[0, g * 0.7, 0]} e={0.29} s={1}><Lagartija r={[1.05, 0.25, 0.12]} e={1.3} p={[-0.02, 0.02, 0.12]} /></Ambar></group></>);
   }
   if (li === 645)
     return (
       <>
         <Piso radio={30} rep={12} color="#5e4c3c" />
         {piedra('tunel', 70, (i) => { const f = Math.floor(i / 10); const a = -0.15 + ((i % 10) / 9) * (Math.PI + 0.3); return { p: [Math.cos(a) * 1.75, Math.max(0, Math.sin(a)) * 2.1 + 0.15, 1.8 - f * 1.15], e: [0.62 + rnd(i) * 0.2, 0.55 + rnd(i * 3) * 0.2, 0.8] }; }, '#6d5a4a')}
+        <mesh position={[0, 1, -2]} material={liso('#1d150f', 1)}><sphereGeometry args={[7.5, 40, 24]} /></mesh>
         {piedra('fondoT', 12, (i) => ({ p: [((i % 4) - 1.5) * 0.8, Math.floor(i / 4) * 0.85 + 0.2, -5.4], e: [0.7, 0.62, 0.5] }), '#4a3e36')}
         <Malla m={madera('#6e4e32')} g={una('ademe', () => junta([0.7, -1.9, -4.2].flatMap((z) => [caja(0.15, 2.05, 0.15, -1.08, 1.02, z), caja(0.15, 2.05, 0.15, 1.08, 1.02, z), caja(2.5, 0.16, 0.17, 0, 2.08, z)])))} />
         <Uno mov="rielero" ciclo={t / 1.7} p={[-0.3, 0, -1.9]} giro={0.75} tono={1} e={0.94} /><Uno mov="peonP" ciclo={t / 5} p={[0.62, 0, -2.6]} giro={-0.3} tono={2} e={0.95} />
         {[[0.98, 0.95, -0.35], [-0.98, 0.7, -0.5], [1.0, 1.4, -1.0], [0.92, 0.45, 0.1]].map(([a, b, c], i) => <Ambar key={i} p={[a, b, c]} r={[i, i * 2, 0]} e={0.07 + 0.02 * (i % 2)} s={i + 1} claro={i < 2} />)}
-        <Linterna p={[0.42, 0.0, -0.6]} t={t} luz={14} e={1.1} /><Vela p={[-0.75, 0.0, -0.7]} t={t} />
+        <Linterna p={[0.55, 0.0, -0.9]} t={t} luz={7} e={0.95} /><Vela p={[-0.75, 0.0, -0.7]} t={t} />
         <pointLight color="#ffb868" intensity={14} distance={7} position={[0.2, 1.7, 0.6]} /><pointLight color="#ff9a48" intensity={9} distance={6} position={[0.1, 1.5, -3.4]} />
         <Motas t={t} n={26} caja={[2.4, 2, 5]} p={[0, 0, -1.5]} color="#ffd8a0" e={0.02} sube={0.01} />
       </>
@@ -539,7 +542,7 @@ const Carro: React.FC<{ p: P3; t: number; v?: number; children?: React.ReactNode
 const Estacion: React.FC<{ p: P3; nombre?: string }> = ({ p, nombre = 'TAPACHULA' }) => (
   <group position={p}>
     <Malla m={cal('#e4c67e')} g={una('estM', () => caja(13, 3.6, 4, 0, 1.8, -2.4))} /><Malla m={monolito('#c4b698')} g={una('estA', () => caja(15, 0.5, 3.4, 0, 0.2, 1.1))} />
-    <Malla m={madera('#7a4a2c')} g={una('estP', () => junta([...[-6, -3, 0, 3, 6].map((x) => caja(0.16, 3.0, 0.16, x, 1.9, 2.3)), ...[-6, -3, 0, 3, 6].flatMap((x) => [-1, 1].map((s) => caja(0.1, 0.9, 0.1).rotateZ(s * 0.8).translate(x + s * 0.35, 3.05, 2.3))), caja(14.4, 0.16, 0.16, 0, 3.4, 2.3), ...[-4.5, 0, 4.5].map((x) => caja(1.3, 2.4, 0.1, x, 1.6, -0.38))]))} />
+    <Malla m={madera('#7a4a2c')} g={una('estP', () => junta([...[-7, -4.3, -1.5, 1.5, 4.3, 7].map((x) => caja(0.16, 3.0, 0.16, x, 1.9, 2.3)), ...[-7, -4.3, -1.5, 1.5, 4.3, 7].flatMap((x) => [-1, 1].map((s) => caja(0.1, 0.9, 0.1).rotateZ(s * 0.8).translate(x + s * 0.35, 3.05, 2.3))), caja(14.4, 0.16, 0.16, 0, 3.4, 2.3), ...[-4.5, 0, 4.5].map((x) => caja(1.3, 2.4, 0.1, x, 1.6, -0.38))]))} />
     <Malla m={liso('#8f3a2c', 0.7, 0.2)} g={una('estT', () => junta([caja(15, 0.1, 3.6).rotateX(0.16).translate(0, 3.72, 1.2), caja(14, 0.1, 5.2).rotateX(0.001).translate(0, 4.05, -2.4)]))} />
     <Letrero p={[0, 2.72, 2.42]} texto={nombre} w={2.6} h={0.5} color="#f4ead0" tinta="#26221f" />
   </group>
@@ -551,9 +554,9 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Campo t={t} cerros={false} color="#6f6a42" pasto={9000} radio={11} alto={0.26} selva={30} r0={11} hueco={0.25} tierra="#9f7c58" /><Sierra t={t} />
-        <Carro p={[0.35, 0, -4.4 + d]} t={t} v={0.8}><Baul p={[-0.25, 0.9, 0.3]} giro={1.4} /><Baul p={[0.3, 0.9, -0.55]} giro={0.2} color="#6d4a30" /><Saco p={[0.35, 0.9, 0.5]} /></Carro>
-        <Caballo tipo="caballo" ciclo={(t * 0.8) / 1.7} paso="paso" t={t} position={[0.35, 0, -1.3 + d]} giro={0} />
-        <Uno mov="viajero" ciclo={t / 1.2} p={[-1.0, 0, -2.0 + d]} giro={0} tono={1} /><Uno mov="peonM" ciclo={t / 1.2 + 0.4} p={[1.55, 0, -1.7 + d]} giro={0} tono={2} />
+        <Carro p={[0.55, 0, -6.1 + d]} t={t} v={0.8}><Baul p={[-0.25, 0.9, 0.3]} giro={1.4} /><Baul p={[0.3, 0.9, -0.55]} giro={0.2} color="#6d4a30" /><Saco p={[0.35, 0.9, 0.5]} /></Carro>
+        <Animal pack="equines" k="horse" act="walk" s={(t * 0.8) / 1.59} p={[0.55, 0, -3.2 + d]} giro={0} semilla={3} />
+        <Uno mov="viajero" ciclo={t / 1.2} p={[-0.62, 0, -2.9 + d]} giro={0} tono={1} /><Uno mov="peonM" ciclo={t / 1.2 + 0.4} p={[1.45, 0, -3.4 + d]} giro={0} tono={2} />
         {pantano(16, 8)}<Bruma t={t} n={8} ancho={8} z0={-8} z1={-2} y={0.2} o={0.14} color="#d8c09a" />
       </>
     );
@@ -581,11 +584,10 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Campo t={t} color="#8a7c50" pasto={0} selva={22} r0={24} tierra="#b89a70" />
-        <Estacion p={[1.4, 0, -4.4]} />
+        <Estacion p={[0.7, 0, -4.8]} />
         <Via largo={60} z={-1.2} />
-        {[['viajero', -1.3, -2.6, 0.15, 1], ['sola', -0.45, -2.5, 0.1, 2], ['catrin', 0.45, -2.7, -0.1, 2], ['nino', 0.95, -2.4, 0, 0], ['presume', 1.6, -2.7, -0.2, 1], ['peonP', 2.4, -2.6, -0.3, 1]].map(([m, a, c, g, s], i) => <Uno key={i} mov={m as 'sola'} ciclo={t / (m === 'viajero' ? 1.6 : 5) + i * 0.3} p={[a as number, 0.45, c as number]} giro={g as number} tono={s as number} e={m === 'nino' ? 0.72 : 1} />)}
-        <group position={[-7.4 + 3.6 * suave(x, 0, 0.8), 0, -1.2]}><Locomotora t={t} v={x < 0.8 ? 1.1 : 0} /></group>
-        <Puesto p={[2.4, 0, 1.2]} giro={-0.6} a="#2f7a5a" b="#f0e4c8"><Objeto k="canasta" p={[0, 0.72, 0]} e={1.6} /></Puesto>
+        {[['viajero', -0.75, -3.1, 0.1, 5], ['sola', 0.0, -3.0, 0.05, 2], ['catrin', 0.75, -3.2, -0.1, 2], ['nino', 1.2, -2.9, -0.1, 0], ['presume', 1.75, -3.2, -0.2, 1], ['peonP', 2.5, -3.1, -0.3, 1]].map(([m, a, c, g, s], i) => <Uno key={i} mov={m as 'sola'} ciclo={t / (m === 'viajero' ? 1.6 : 5) + i * 0.3} p={[a as number, 0.45, c as number]} giro={g as number} tono={s as number} e={m === 'nino' ? 0.72 : 1} />)}
+        <group position={[-11.2 + 4.6 * suave(x, 0, 0.8), 0, -1.2]}><Locomotora t={t} v={x < 0.8 ? 1.1 : 0} /></group>
       </>
     );
   if (li === 654) {
@@ -594,7 +596,7 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Campo t={t} cerros={false} color="#6f6a42" pasto={7000} radio={11} alto={0.2} selva={28} r0={18} hueco={0.2} /><Sierra t={t} />
         <group position={[0, 0, -2.6]} rotation={[0, -0.42, 0]}><Via largo={80} />{[8.6, 0.4, -7.8, -16].map((a, i) => <Coche key={i} p={[d + a, 0, 0]} t={t} v={1.7} carga={sacosCoche} />)}<Locomotora p={[d + 19.8, 0, 0]} t={t} v={1.7} /></group>
-        <Uno mov="peonP" ciclo={t / 5} p={[-0.75, 0, 0.35]} giro={0.3} tono={1} /><Saco p={[-1.3, 0, 0.7]} giro={0.4} /><Saco p={[-1.05, 0, 1.2]} giro={-0.2} e={0.95} />
+        <Uno mov="peonP" ciclo={t / 5} p={[-0.35, 0, 0.2]} giro={0.3} tono={1} /><Saco p={[0.35, 0, 0.6]} giro={-0.3} /><Saco p={[0.85, 0, 0.45]} giro={0.2} e={0.95} />
       </>
     );
   }
@@ -604,8 +606,7 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Rio t={t * 2.6} dia />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28 + 0.04 * s, -11]}><planeGeometry args={[60, 17]} /><meshStandardMaterial color="#6e5134" roughness={0.35} transparent opacity={0.86} /></mesh>
-        <Puente p={[0, 2.0, -9]} r={[0, 0.16, 0]} roto largo={26} />
-        <group position={[-4.6, 2.18, -8.3]} rotation={[0, 0.16, -0.06]}><Via largo={0.7 * 10} rota /></group>
+        <Puente p={[0.2, 1.5, -7]} r={[0, 0.22, 0]} roto largo={26} />
         {Array.from({ length: 9 }, (_, i) => { const f = (t * 0.17 + rnd(i)) % 1; return <group key={i} position={[-14 + f * 28, -0.2 + 0.1 * Math.sin(t * 3 + i), -5.5 - rnd(i * 3) * 9]} rotation={[0.2, rnd(i * 5) * 3 + t * 0.3, 0.1]}><Malla m={madera('#5a4330')} g={una('troncoF', () => new THREE.CylinderGeometry(0.14, 0.2, 2.6, 14).rotateZ(Math.PI / 2))} /></group>; })}
         {Array.from({ length: 16 }, (_, i) => <Halo key={i} p={[((t * 3.4 + rnd(i) * 26) % 26) - 13, -0.1, -5 - rnd(i * 7) * 9]} e={0.9 + rnd(i) * 0.8} color="#d8c8b0" o={0.24} />)}
         <Lluvia t={t} fuerza={1} centro={V(0, 0, -3)} radio={11} alto={10} n={2200} suelo={0} />
@@ -620,9 +621,9 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
       <Campo t={t} cerros={false} color="#7a7a48" pasto={15000} radio={11} alto={0.34} selva={30} r0={14} hueco={0.25} /><Sierra t={t} />
       <group rotation={[0, Math.PI / 2 - 0.1, 0]} position={[0.3, 0, -10]}><Via largo={34} rota /></group>
       {li === 656 ? (
-        <><Uno mov="cano" ciclo={t / 6} p={[-0.85, 0, -1.3]} giro={0.4} tono={1} /><Uno mov="sola" ciclo={t / 6 + 0.4} p={[-1.55, 0, -1.8]} giro={0.45} tono={2} /><Uno mov="nino" ciclo={t / 5} p={[0.75, 0.1, -1.0]} giro={-0.75} tono={0} e={0.72} /></>
+        <><Uno mov="cano" ciclo={t / 6} p={[-0.42, 0.12, -1.7]} giro={0.4} tono={1} /><Uno mov="sola" ciclo={t / 6 + 0.4} p={[-1.0, 0, -2.2]} giro={0.45} tono={2} /><Uno mov="nino" ciclo={t / 5} p={[0.75, 0.1, -1.0]} giro={-0.75} tono={0} e={0.72} /></>
       ) : (
-        <><group position={[0, 0, -12.5]} rotation={[0, -Math.PI / 2 - 0.1, 0]}><Locomotora t={t} v={1.0} p={[u * 0.6, 0, 0]} /></group><Uno mov="viajero" ciclo={t / 6} p={[-0.95, 0, -0.9]} giro={0.3} tono={2} /><Uno mov="sola" ciclo={t / 5} p={[-1.65, 0, -1.4]} giro={0.35} tono={1} /><Uno mov="nino" ciclo={t / 4} p={[1.25, 0, -1.0]} giro={-0.4} tono={0} e={0.72} /></>
+        <><group position={[0, 0, -12.5]} rotation={[0, -Math.PI / 2 - 0.1, 0]}><Locomotora t={t} v={1.0} p={[u * 0.6, 0, 0]} /></group><Uno mov="viajero" ciclo={t / 6} p={[-0.95, 0, -1.7]} giro={0.3} tono={2} /><Uno mov="sola" ciclo={t / 5} p={[-1.5, 0, -2.4]} giro={0.35} tono={1} /><Uno mov="nino" ciclo={t / 4} p={[1.15, 0, -1.9]} giro={-0.4} tono={0} e={0.72} /></>
       )}
     </>
   );
