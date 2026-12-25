@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { staticFile } from 'remotion';
 import { CiudadYaxchilan, MASCARA } from './Palenque';
-import { Modelo } from './ModelosReales';
+import { Modelo, useCarga } from './ModelosReales';
 import { rnd } from './Naturaleza';
 
 // Escaneos reales de piezas mayas (autores y licencias en public/modelos/mayas/CREDITOS.md), de cerca y con luz rasante de antorcha.
@@ -163,6 +163,18 @@ export const PiezaMaya: React.FC<{ t: number; pieza: Pieza; x: number; fondo: TH
       <spotLight position={[-3.6 + 2.6 * x, 2.4, 2.6]} target={mira} angle={0.75} penumbra={0.8} intensity={(pieza === 'pakal' ? 34 : 95) * (1 + parpadeo)} color="#ffc684" distance={16} decay={2} castShadow shadow-mapSize={[1536, 1536]} shadow-bias={-0.0006} shadow-normalBias={0.012} />
       <Polvo t={t} />
       <pointLight position={[3, -0.8, 3]} intensity={pieza === 'pakal' ? 4 : 9} color="#9fc4d8" distance={14} decay={2} />
+    </group>
+  );
+};
+
+/** El jaguar del modelo, vivo (se mueve solo). Alto en metros */
+export const JaguarVivo: React.FC<{ t: number; position: [number, number, number]; giro?: number; alto?: number }> = ({ t, position, giro = 0, alto = 1.2 }) => {
+  const ok = useCarga(() => !!listas.jaguar, () => traePieza('jaguar'));
+  if (!ok) return null;
+  mezclas.jaguar!.setTime((t * 0.9) % 14);
+  return (
+    <group position={position} rotation={[0, giro, 0]} scale={alto}>
+      <primitive object={listas.jaguar!} />
     </group>
   );
 };

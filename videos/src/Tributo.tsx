@@ -16,6 +16,8 @@ import { Vivero } from './Vivero';
 import { HuertaReal, TOMAS_HUERTA } from './HuertaReal';
 import { MundoMaya } from './MundoMaya';
 import { TOMAS_MUNDO } from './MundoTomas';
+import { TOMAS_GUERRA } from './GuerraTomas';
+import { Guerreros } from './Guerreros';
 import { Armero, Atuendo, DiscoPlumas, EstandarteMaya, Guardia } from './EquipoMaya';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
@@ -1938,7 +1940,7 @@ const Armadura: React.FC<{ t: number; v: 0 | 1 | 2; position: [number, number, n
   </group>
 );
 /** una flecha que vuela de a hacia b mientras u va de 0 a 1 */
-const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number; escala?: number }> = ({ a, b, u, escala = 3.2 }) => {
+export const Flecha: React.FC<{ a: THREE.Vector3; b: THREE.Vector3; u: number; escala?: number }> = ({ a, b, u, escala = 3.2 }) => {
   const p = a.clone().lerp(b, u);
   p.y += Math.sin(u * Math.PI) * 1.2;
   const dir = b.clone().sub(a).normalize();
@@ -2431,6 +2433,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
   const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 200) return <Guerreros t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 100) return <MundoMaya t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 20) return <HuertaReal t={t} li={li} t0={t0} t1={t1} />;
   // el lago trae su propio paisaje: nada de lo demás queda a la vista
@@ -2734,6 +2737,7 @@ export const TOMAS_LEYENDA: Record<number, [number[], number[], number[], number
 export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number[]]> = {
   ...TOMAS_HUERTA,
   ...TOMAS_MUNDO,
+  ...TOMAS_GUERRA,
   0: [[1.2, 0.7, 3.6], [2.2, 2.6, 6.5], [0, 0.6, 0], [-4, 1.8, -12]],
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
   2: [[M.x - 2, 1.5, -0.3], [M.x - 2, 1.05, -0.55], [M.x - 2, 0, -1.05], [M.x - 2, 0, -1.0]],

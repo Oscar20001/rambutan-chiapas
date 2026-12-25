@@ -16,12 +16,13 @@ import { Fuego, Humo, Jicaras, Penacho } from './Tributo';
 // "El mundo de los mayas": la cancha de pelota, las avispas del Popol Vuh, los dientes con jade, el azul maya,
 // los números y el cielo. Medidas en metros; las tomas 120 a 122 (sonrisa) van muy ampliadas.
 type P3 = [number, number, number];
-const k01 = (x: number) => Math.min(1, Math.max(0, x));
+export const k01 = (x: number) => Math.min(1, Math.max(0, x));
 const TAU = Math.PI * 2;
 
 let piedraTex: THREE.Texture | null = null;
 let cortezaTex: THREE.Texture | null = null;
-const traePiedra = async () => {
+export const hayPiedra = () => !!piedraTex;
+export const traePiedra = async () => {
   const t = await new THREE.TextureLoader().loadAsync(staticFile('relieves/piedra.jpg'));
   t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.colorSpace = THREE.SRGBColorSpace;
@@ -34,11 +35,11 @@ const traePiedra = async () => {
   piedraTex = t;
 };
 const mats: Record<string, THREE.MeshStandardMaterial> = {};
-const piedraMat = (color = '#f0eadc') => (mats[color] ??= new THREE.MeshStandardMaterial({ map: piedraTex, vertexColors: true, color, roughness: 1, envMapIntensity: 0.2 }));
-const liso = (color: string, roughness = 0.8, metalness = 0) => (mats[`${color}|${roughness}|${metalness}`] ??= new THREE.MeshStandardMaterial({ color, roughness, metalness, envMapIntensity: 0.5, side: THREE.DoubleSide }));
+export const piedraMat = (color = '#f0eadc') => (mats[color] ??= new THREE.MeshStandardMaterial({ map: piedraTex, vertexColors: true, color, roughness: 1, envMapIntensity: 0.2 }));
+export const liso = (color: string, roughness = 0.8, metalness = 0) => (mats[`${color}|${roughness}|${metalness}`] ??= new THREE.MeshStandardMaterial({ color, roughness, metalness, envMapIntensity: 0.5, side: THREE.DoubleSide }));
 const hechas: Record<string, THREE.BufferGeometry> = {};
-const una = (k: string, f: () => THREE.BufferGeometry) => (hechas[k] ??= f());
-const B = (w: number, h: number, d: number, x: number, y: number, z: number, talud = 0, tono = 1) => bloque(w, h, d, x, y, z, talud, tono, 2.6);
+export const una = (k: string, f: () => THREE.BufferGeometry) => (hechas[k] ??= f());
+export const B = (w: number, h: number, d: number, x: number, y: number, z: number, talud = 0, tono = 1) => bloque(w, h, d, x, y, z, talud, tono, 2.6);
 const lienzo = (w: number, h: number, pinta: (g: CanvasRenderingContext2D) => void) => {
   const c = document.createElement('canvas');
   c.width = w;
@@ -50,7 +51,7 @@ const lienzo = (w: number, h: number, pinta: (g: CanvasRenderingContext2D) => vo
   return t;
 };
 const texs: Record<string, THREE.Texture> = {};
-const tex = (k: string, w: number, h: number, p: (g: CanvasRenderingContext2D) => void) => (texs[k] ??= lienzo(w, h, p));
+export const tex = (k: string, w: number, h: number, p: (g: CanvasRenderingContext2D) => void) => (texs[k] ??= lienzo(w, h, p));
 const roca = (relieve: boolean) => {
   const t = tex(relieve ? 'rocaB' : 'roca', 512, 512, (g) => {
     g.fillStyle = relieve ? '#999' : '#cdc1a6';
@@ -73,8 +74,8 @@ const roca = (relieve: boolean) => {
   return t;
 };
 /** Piedra labrada de una sola pieza: estelas, altares, la cabeza de la serpiente y el aro */
-const monolito = (color = '#ffffff') => (mats[`mono${color}`] ??= new THREE.MeshStandardMaterial({ map: roca(false), bumpMap: roca(true), bumpScale: 1.6, color, roughness: 0.95, envMapIntensity: 0.25, side: THREE.DoubleSide }));
-const madera = (color = '#c98f5c') => (mats[`mad${color}`] ??= new THREE.MeshStandardMaterial({ map: cortezaTex, color, roughness: 0.95, envMapIntensity: 0.2 }));
+export const monolito = (color = '#ffffff') => (mats[`mono${color}`] ??= new THREE.MeshStandardMaterial({ map: roca(false), bumpMap: roca(true), bumpScale: 1.6, color, roughness: 0.95, envMapIntensity: 0.25, side: THREE.DoubleSide }));
+export const madera = (color = '#c98f5c') => (mats[`mad${color}`] ??= new THREE.MeshStandardMaterial({ map: cortezaTex, color, roughness: 0.95, envMapIntensity: 0.2 }));
 const brillo = () =>
   tex('brillo', 128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -85,11 +86,11 @@ const brillo = () =>
     g.fillStyle = r;
     g.fillRect(0, 0, 128, 128);
   });
-const en = (p: P3, giro: number, escala = 1, tono = 0): Persona => ({ m: new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, giro, 0)), new THREE.Vector3().setScalar(escala)), tono });
+export const en = (p: P3, giro: number, escala = 1, tono = 0): Persona => ({ m: new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, giro, 0)), new THREE.Vector3().setScalar(escala)), tono });
 
 /** El tronco del modelo termina en corte recto: va enterrado para que nunca flote */
-const ArbolBajo: React.FC<{ position: P3; semilla: number; escala?: number }> = ({ position: [x, y, z], semilla, escala = 1 }) => <ArbolSombra position={[x, y - 0.75 * escala, z]} semilla={semilla} escala={escala} />;
-const Selva: React.FC<{ n?: number; r0?: number; r1?: number; hueco?: number; centro?: P3 }> = ({ n = 34, r0 = 52, r1 = 78, hueco = 0, centro = [0, 0, 0] }) => (
+export const ArbolBajo: React.FC<{ position: P3; semilla: number; escala?: number }> = ({ position: [x, y, z], semilla, escala = 1 }) => <ArbolSombra position={[x, y - 0.75 * escala, z]} semilla={semilla} escala={escala} />;
+export const Selva: React.FC<{ n?: number; r0?: number; r1?: number; hueco?: number; centro?: P3 }> = ({ n = 34, r0 = 52, r1 = 78, hueco = 0, centro = [0, 0, 0] }) => (
   <group position={centro}>
     {Array.from({ length: n }, (_, i) => {
       const a = (i / n) * TAU + rnd(i) * 0.12;
@@ -812,7 +813,7 @@ const mural = () =>
     }
   });
 const vasija = (perfil: number[][]) => new THREE.LatheGeometry(perfil.map(([a, b]) => new THREE.Vector2(a, b)), 56);
-const Vasija: React.FC<{ p: P3; e?: number; v?: number; azul?: boolean }> = ({ p, e = 1, v = 0, azul = true }) => (
+export const Vasija: React.FC<{ p: P3; e?: number; v?: number; azul?: boolean }> = ({ p, e = 1, v = 0, azul = true }) => (
   <group position={p} scale={e} rotation={[0, v * 2.1, 0]}>
     <mesh geometry={una(`vasija${v}`, () => vasija(v === 0 ? [[0, 0], [0.16, 0.0], [0.2, 0.03], [0.28, 0.2], [0.27, 0.36], [0.17, 0.48], [0.14, 0.54], [0.19, 0.6], [0.175, 0.6], [0.125, 0.54], [0.15, 0.46]] : v === 1 ? [[0, 0], [0.14, 0], [0.145, 0.02], [0.15, 0.5], [0.16, 0.52], [0.14, 0.52], [0.135, 0.06], [0, 0.05]] : [[0, 0.02], [0.13, 0.03], [0.27, 0.12], [0.33, 0.22], [0.315, 0.22], [0.25, 0.14], [0.12, 0.06], [0, 0.05]]))} material={liso(azul ? AZUL : '#a5532c', 0.55)} castShadow receiveShadow />
     {v < 2 &&

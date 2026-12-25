@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana101",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Tlahuicole (Durán and later chronicles: heavy club, refused freedom, eight rivals, fell to the ninth)"
+  ],
+  "lineas": [
+    "[curious] Amarrado a una piedra, este guerrero peleó contra varios rivales. [pause] ¿A cuántos venció?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡A ocho! [amazed] Uno por uno.",
+    "[warm] Se llamaba Tlahuicole, y era de Tlaxcala. ¿Le atinaste?",
+    "[warm] Nuestra huerta también es de campeones: ¡puro rambután!",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}
