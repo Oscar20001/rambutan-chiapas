@@ -215,7 +215,7 @@ def presumeP(u):
     # enseña su piña con las dos manos, muy orgulloso
     f=u*2*pi;b=sin(f);P=Pose((.012*b,-SUELO-.008,0),RY(.10*b));P.columna(RY(.12*b)@RX(-.06),None,RY(.30*b)@RX(-.06));pie(P);c=np.array([.02*b,1.17+.012*cos(2*f),.36])
     for l,s in(('L',1),('R',-1)):P.brazo(l,c+np.array([s*.085,-.065,.0]),(s,-.7,-.5),(-s*.35,.1,1.),.75)
-    return P,junta(pinna(c,RY(.35*b)@RX(-.06),1.15))
+    return P,None  # la piña la pone la escena (Frutas3D.Pina) en c
 def manos(u):
     # trabaja con las dos manos a la altura del pecho: polinizar o injertar
     f=u*2*pi;b=sin(f);P=Pose((.006*b,-SUELO-.010,0),RY(.05));P.columna(RY(.04*b)@RX(.10),None,RY(.05*b)@RX(.20+.03*b));pie(P);c=np.array([.0,1.20,.38])
