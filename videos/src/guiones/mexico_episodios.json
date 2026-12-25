@@ -3314,12 +3314,12 @@
    },
    {
     "k": "luminarias",
-    "toma": 1,
+    "toma": 6,
     "capa": "lago"
    },
    {
     "k": "luminarias",
-    "toma": 1,
+    "toma": 6,
     "giro": -1
    },
    {
@@ -4515,7 +4515,7 @@
    },
    {
     "k": "luminarias",
-    "toma": 1
+    "toma": 6
    }
   ],
   "rotulos": [
@@ -4603,7 +4603,7 @@
   "lugares": [
    {
     "k": "luminarias",
-    "toma": 1
+    "toma": 6
    },
    {
     "k": "luminarias",
@@ -4616,7 +4616,7 @@
    },
    {
     "k": "luminarias",
-    "toma": 1,
+    "toma": 6,
     "giro": -1
    }
   ],
