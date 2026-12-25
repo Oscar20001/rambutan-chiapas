@@ -1,0 +1,176 @@
+{
+ "fruta1": [
+  "animal",
+  [
+   "perezoso",
+   1
+  ],
+  [
+   "entero",
+   2
+  ],
+  [
+   "caminaba",
+   3
+  ],
+  [
+   "desaparecieron",
+   4
+  ],
+  [
+   "aguacate",
+   5
+  ],
+  [
+   "semillas",
+   6
+  ]
+ ],
+ "fruta2": [
+  "ocho",
+  [
+   "mar",
+   1
+  ],
+  [
+   "ataulfo",
+   2
+  ],
+  [
+   "árboles",
+   3
+  ],
+  [
+   "ramita",
+   4
+  ],
+  [
+   "miel",
+   5
+  ],
+  [
+   "trece",
+   6
+  ]
+ ],
+ "fruta3": [
+  "abre",
+  [
+   "vainilla",
+   1
+  ],
+  [
+   "chocolate",
+   2
+  ],
+  [
+   "fruto",
+   3
+  ],
+  [
+   "abeja",
+   4
+  ],
+  [
+   "manos",
+   5
+  ],
+  [
+   "flor",
+   6
+  ]
+ ],
+ "fruta4": [
+  "plátano",
+  [
+   "aroma",
+   1
+  ],
+  [
+   "hongo",
+   2
+  ],
+  [
+   "trenes",
+   3
+  ],
+  [
+   "perdido",
+   4
+  ],
+  [
+   "cavendish",
+   5
+  ],
+  [
+   "clones",
+   6
+  ]
+ ],
+ "fruta5": [
+  "cortes",
+  [
+   "savia",
+   1
+  ],
+  [
+   "cocían",
+   2
+  ],
+  [
+   "reglas",
+   3
+  ],
+  [
+   "general",
+   4
+  ],
+  [
+   "hule",
+   5
+  ],
+  [
+   "horas",
+   6
+  ]
+ ],
+ "fruta6": [
+  "fiesta",
+  [
+   "isla",
+   1
+  ],
+  [
+   "barco",
+   2
+  ],
+  [
+   "costar",
+   3
+  ],
+  [
+   "mesa",
+   4
+  ],
+  [
+   "rey",
+   5
+  ],
+  [
+   "mercado",
+   6
+  ]
+ ],
+ "cortoTacana133": "perezoso",
+ "cortoTacana134": "once",
+ "cortoTacana135": "ataulfo",
+ "cortoTacana136": "filipinas",
+ "cortoTacana137": "vainilla",
+ "cortoTacana138": "doce",
+ "cortoTacana139": "clon",
+ "cortoTacana140": "hongo",
+ "cortoTacana141": "chicozapote",
+ "cortoTacana142": "casadas",
+ "cortoTacana143": "piña",
+ "cortoTacana144": "sudamérica"
+}

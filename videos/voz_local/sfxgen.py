@@ -313,6 +313,7 @@ MEX.update(json.load(open("/home/user/rambutan-chiapas/videos/voz_local/mundo_sf
 MEX.update(json.load(open("/home/user/rambutan-chiapas/videos/voz_local/guerra_sfx.json")))
 MEX.update(json.load(open("/home/user/rambutan-chiapas/videos/voz_local/leyendas_sfx.json")))
 MEX.update(json.load(open("/home/user/rambutan-chiapas/videos/voz_local/piratas_sfx.json")))
+MEX.update(json.load(open("/home/user/rambutan-chiapas/videos/voz_local/frutas_sfx.json")))
 def mexico(cues):
     golpes = [IMP, TAM, BRI, TAM, IMP, BRI]
     return cielo(cues[0], [golpes[i](*c) for i, c in enumerate(cues[1:])])

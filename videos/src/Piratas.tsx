@@ -39,7 +39,7 @@ const trae = (k: Nombre) =>
     });
     listos[k] = ps;
   });
-const Modelo: React.FC<{ k: Nombre; p?: P3; r?: P3; e?: number | P3; filtro?: RegExp; sombra?: boolean }> = ({ k, p, r, e, filtro, sombra = true }) => {
+export const Modelo: React.FC<{ k: Nombre; p?: P3; r?: P3; e?: number | P3; filtro?: RegExp; sombra?: boolean }> = ({ k, p, r, e, filtro, sombra = true }) => {
   const ok = useCarga(() => !!listos[k], () => trae(k));
   return ok ? (
     <group position={p} rotation={r} scale={e}>
@@ -108,7 +108,7 @@ const espuma = () =>
   });
 const LARGO = { galeon: 31, corsario: 34, mediano: 22 };
 const TOPE: Record<string, P3> = { galeon: [0, 30, 1.6], corsario: [0, 30, 0.4], mediano: [0, 22.5, 1.4] };
-const Barco: React.FC<{ k: 'galeon' | 'corsario' | 'mediano'; p: P3; giro?: number; t: number; e?: number; vaiven?: number; bandera?: Seña; farol?: boolean; sombra?: boolean; fase?: number }> = ({ k, p, giro = 0, t, e = 1, vaiven = 1, bandera, farol, sombra = true, fase = 0 }) => (
+export const Barco: React.FC<{ k: 'galeon' | 'corsario' | 'mediano'; p: P3; giro?: number; t: number; e?: number; vaiven?: number; bandera?: Seña; farol?: boolean; sombra?: boolean; fase?: number }> = ({ k, p, giro = 0, t, e = 1, vaiven = 1, bandera, farol, sombra = true, fase = 0 }) => (
   <group position={[p[0], p[1] + Math.sin(t * 0.8 + fase) * 0.22 * vaiven, p[2]]} rotation={[0, giro, 0]} scale={e}>
     <group rotation={[Math.sin(t * 0.7 + fase) * 0.022 * vaiven, 0, Math.sin(t * 0.55 + 1 + fase) * 0.035 * vaiven]}>
       <Modelo k={k} sombra={sombra} />
@@ -119,19 +119,19 @@ const Barco: React.FC<{ k: 'galeon' | 'corsario' | 'mediano'; p: P3; giro?: numb
   </group>
 );
 /** mar abierto: la orilla queda detrás de la cámara (z = orilla) y el agua se va hacia −z */
-const Oceano: React.FC<{ t: number; orilla?: number; color?: string }> = ({ t, orilla = 60, color = '#0f3442' }) => (
+export const Oceano: React.FC<{ t: number; orilla?: number; color?: string }> = ({ t, orilla = 60, color = '#0f3442' }) => (
   <>
     <group rotation={[0, Math.PI, 0]}><Mar t={t} position={[0, 0, -orilla]} /></group>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.6, -500]}><planeGeometry args={[2400, 1100]} /><meshStandardMaterial color={color} roughness={0.35} envMapIntensity={0.5} /></mesh>
   </>
 );
-const Playa: React.FC<{ t: number; orilla?: number; arena?: string }> = ({ t, orilla = -7, arena = '#e0cda2' }) => (
+export const Playa: React.FC<{ t: number; orilla?: number; arena?: string }> = ({ t, orilla = -7, arena = '#e0cda2' }) => (
   <>
     <Oceano t={t} orilla={orilla} />
     <group position={[0, -0.05, orilla + 60 - 0.6]}><mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={arenaMat(arena)}><planeGeometry args={[320, 124]} /></mesh></group>
   </>
 );
-const arenaMat = (c: string) => {
+export const arenaMat = (c: string) => {
   const m = tex('arenaP', 512, 512, (g) => {
     g.fillStyle = '#e9e2d2';
     g.fillRect(0, 0, 512, 512);
@@ -157,7 +157,7 @@ const cascoGeo = () =>
   });
 const cascoMat = () => (cascoM.m ??= Object.assign(madera('#9a7048').clone(), { side: THREE.DoubleSide }) as THREE.MeshStandardMaterial);
 const cascoM: { m?: THREE.MeshStandardMaterial } = {};
-const Lancha: React.FC<{ p: P3; giro?: number; ladeo?: number; children?: React.ReactNode }> = ({ p, giro = 0, ladeo = 0, children }) => (
+export const Lancha: React.FC<{ p: P3; giro?: number; ladeo?: number; children?: React.ReactNode }> = ({ p, giro = 0, ladeo = 0, children }) => (
   <group position={p} rotation={[0, giro, ladeo]}>
     <Malla g={cascoGeo()} m={cascoMat()} />
     <Malla g={una('bancas', () => junta([[-1.5, 1.28], [-0.3, 1.5], [0.9, 1.44]].map(([z, w]) => caja(w, 0.05, 0.28, 0, 0.44, z))))} m={madera('#b08a5c')} />
@@ -167,7 +167,7 @@ const Lancha: React.FC<{ p: P3; giro?: number; ladeo?: number; children?: React.
 );
 
 // ---------- humo, disparos y tesoro ----------
-const Humo: React.FC<{ p: P3; t: number; n?: number; e?: number; alto?: number; o?: number; color?: string; viento?: number }> = ({ p, t, n = 12, e = 2.6, alto = 9, o = 0.4, color = '#4a4240', viento = 2.4 }) => (
+export const Humo: React.FC<{ p: P3; t: number; n?: number; e?: number; alto?: number; o?: number; color?: string; viento?: number }> = ({ p, t, n = 12, e = 2.6, alto = 9, o = 0.4, color = '#4a4240', viento = 2.4 }) => (
   <group position={p}>
     {Array.from({ length: n }, (_, i) => {
       const f = (t * 0.16 + i / n + rnd(i) * 0.05) % 1;
@@ -192,8 +192,8 @@ const Chapuzon: React.FC<{ p: P3; f: number; e?: number }> = ({ p, f, e = 1 }) =
       {Array.from({ length: 16 }, (_, i) => { const v = 5 + rnd(i) * 5; const y = v * f - 4.9 * f * f; return y > -0.2 && <sprite key={i} position={[(rnd(i * 3) - 0.5) * 2.4 * f * e, y * e, (rnd(i * 5) - 0.5) * 2.4 * f * e]} scale={e * (0.7 + f)}><spriteMaterial map={velo()} color="#eef7f7" transparent opacity={0.75 * (1 - f / 1.6)} depthWrite={false} /></sprite>; })}
     </group>
   );
-const oro = () => liso('#e0a83a', 0.28, 1);
-const plata = () => liso('#c9ccd0', 0.32, 0.95);
+export const oro = () => liso('#e0a83a', 0.28, 1);
+export const plata = () => liso('#c9ccd0', 0.32, 0.95);
 const Lingotes: React.FC<{ p: P3; n?: [number, number, number]; giro?: number; e?: number; m?: THREE.Material }> = ({ p, n = [4, 3, 3], giro = 0, e = 1, m }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
     <Malla m={m ?? plata()} g={una(`ling${n}`, () => {
@@ -207,13 +207,13 @@ const Lingotes: React.FC<{ p: P3; n?: [number, number, number]; giro?: number; e
   </group>
 );
 /** montón de monedas: disco por disco sobre un casquete */
-const Monedas: React.FC<{ p: P3; r?: P3; n?: number; m?: THREE.Material; e?: number }> = ({ p, r = [0.4, 0.16, 0.22], n = 420, m, e = 1 }) => (
+export const Monedas: React.FC<{ p: P3; r?: P3; n?: number; m?: THREE.Material; e?: number }> = ({ p, r = [0.4, 0.16, 0.22], n = 420, m, e = 1 }) => (
   <Malla p={p} s={e} m={m ?? oro()} g={una(`mon${r}${n}`, () => junta(Array.from({ length: n }, (_, i) => {
     const a = rnd(i) * TAU; const k = Math.sqrt(rnd(i * 3));
     return new THREE.CylinderGeometry(0.019, 0.019, 0.004, 12).rotateX((rnd(i * 5) - 0.5) * 1.5).rotateZ((rnd(i * 7) - 0.5) * 1.5).translate(Math.cos(a) * k * r[0], r[1] * (1 - k * k) * (0.82 + 0.2 * rnd(i * 9)), Math.sin(a) * k * r[2]);
   })))} />
 );
-const Cofre: React.FC<{ p: P3; giro?: number; e?: number; abre?: number; lleno?: 'oro' | 'plata' }> = ({ p, giro = 0, e = 1, abre = 0, lleno }) => (
+export const Cofre: React.FC<{ p: P3; giro?: number; e?: number; abre?: number; lleno?: 'oro' | 'plata' }> = ({ p, giro = 0, e = 1, abre = 0, lleno }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
     <Modelo k="cofre" filtro={/bottom|handle/} />
     <group position={[0, 0.41, -0.26]} rotation={[-abre * 1.75, 0, 0]}><group position={[0, -0.41, 0.26]}><Modelo k="cofre" filtro={/lid/} /></group></group>
@@ -224,7 +224,7 @@ const Cofre: React.FC<{ p: P3; giro?: number; e?: number; abre?: number; lleno?:
 /** cadena de oro de eslabones, colgada entre dos puntos */
 const cadena = () => una('cadenaO', () => junta(Array.from({ length: 38 }, (_, i) => { const u = i / 37; const x = (u - 0.5) * 0.9; return new THREE.TorusGeometry(0.024, 0.006, 8, 16).scale(1.25, 0.8, 1).rotateX(i % 2 ? Math.PI / 2 : 0).rotateZ(Math.sinh(x * 3) * 0.5).translate(x, 0.24 * (Math.cosh(x * 3) - 1), 0); })));
 /** rollo de seda con brillo */
-const seda = (c: string) => (sedas[c] ??= new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#fff1d8'), envMapIntensity: 0.8, side: THREE.DoubleSide }));
+export const seda = (c: string) => (sedas[c] ??= new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.42, sheen: 0.35, sheenRoughness: 0.4, sheenColor: new THREE.Color('#fff1d8'), envMapIntensity: 0.8, side: THREE.DoubleSide }));
 const sedas: Record<string, THREE.Material> = {};
 const Rollos: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro = 0, e = 1 }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
@@ -235,13 +235,13 @@ const Rollos: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro = 0, e
     ))}
   </group>
 );
-const Costal: React.FC<{ p: P3; color: string; e?: number }> = ({ p, color, e = 1 }) => (
+export const Costal: React.FC<{ p: P3; color: string; e?: number }> = ({ p, color, e = 1 }) => (
   <group position={p} scale={e}>
     <Malla m={liso('#b89a68', 0.98)} g={una('costal', () => { const g = new THREE.LatheGeometry([[0, 0], [0.24, 0], [0.31, 0.08], [0.33, 0.24], [0.3, 0.42], [0.27, 0.5], [0.33, 0.56], [0.345, 0.52], [0.31, 0.46]].map(([x, y]) => new THREE.Vector2(x, y)), 40); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const n = Math.atan2(a.getZ(i), a.getX(i)); const f = 1 + 0.03 * Math.sin(n * 9 + a.getY(i) * 9) + 0.02 * Math.sin(n * 17); a.setXYZ(i, a.getX(i) * f, a.getY(i), a.getZ(i) * f); } g.computeVertexNormals(); return g; })} />
     <Malla m={liso(color, 0.95)} g={una('especia', () => { const g = new THREE.ConeGeometry(0.3, 0.2, 40, 8); const a = g.attributes.position; for (let i = 0; i < a.count; i++) a.setY(i, a.getY(i) + (rnd(i) - 0.5) * 0.014); g.computeVertexNormals(); return g; })} p={[0, 0.57, 0]} />
   </group>
 );
-const Linterna: React.FC<{ p: P3; t: number; luz?: number; e?: number }> = ({ p, t, luz = 12, e = 1 }) => {
+export const Linterna: React.FC<{ p: P3; t: number; luz?: number; e?: number }> = ({ p, t, luz = 12, e = 1 }) => {
   const f = 0.9 + 0.07 * Math.sin(t * 9 + p[0]) + 0.03 * Math.sin(t * 23);
   return (
     <group position={p} rotation={[Math.sin(t * 0.9) * 0.05, 0, Math.sin(t * 0.7) * 0.07]} scale={e}>
@@ -268,7 +268,7 @@ const ConAntorcha: React.FC<{ p: P3; giro: number; ciclo: number; t: number; ton
 
 // ---------- interiores y edificios ----------
 /** bodega de un barco: costillas, tablas y linterna colgada */
-const Bodega: React.FC<{ t: number; luz?: number }> = ({ t, luz = 16 }) => (
+export const Bodega: React.FC<{ t: number; luz?: number }> = ({ t, luz = 16 }) => (
   <group rotation={[0, 0, Math.sin(t * 0.6) * 0.018]}>
     <Malla m={madera('#7c5a3a')} g={una('bodPiso', () => junta(Array.from({ length: 22 }, (_, i) => caja(0.29, 0.07, 9, (i - 10.5) * 0.3, -0.035 - rnd(i) * 0.012, -1))))} />
     <Malla m={cascoMat()} g={una('bodCasco', () => { const g: THREE.BufferGeometry[] = []; for (const s of [-1, 1]) for (let i = 0; i < 11; i++) { const y = i * 0.29; const x = 2.15 + 1.05 * Math.sin(Math.min(1, y / 2.4) * 1.45); const y2 = y + 0.29; const x2 = 2.15 + 1.05 * Math.sin(Math.min(1, y2 / 2.4) * 1.45); const an = Math.atan2(x2 - x, y2 - y); g.push(new THREE.BoxGeometry(0.06, 0.3, 9).rotateZ(-s * an).translate((s * (x + x2)) / 2, (y + y2) / 2, -1)); } g.push(caja(7, 3.4, 0.1, 0, 1.6, -5.4)); return junta(g); })} />
@@ -280,7 +280,7 @@ const Bodega: React.FC<{ t: number; luz?: number }> = ({ t, luz = 16 }) => (
   </group>
 );
 /** casa de piedra con azotea plana y pretil, como en Campeche */
-const CasaPlana: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?: string }> = ({ p, giro = 0, w = 7, h = 4, color = '#e2d6bc' }) => (
+export const CasaPlana: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?: string }> = ({ p, giro = 0, w = 7, h = 4, color = '#e2d6bc' }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla m={cal(color)} g={una(`plana${w}${h}`, () => junta([caja(w, h, 6, 0, h / 2, -3), caja(w, 0.46, 0.3, 0, h + 0.23, -0.15), caja(w, 0.75, 0.3, 0, h + 0.375, -5.85), caja(0.3, 0.75, 6, -w / 2 + 0.15, h + 0.375, -3), caja(0.3, 0.75, 6, w / 2 - 0.15, h + 0.375, -3), caja(w + 0.24, 0.16, 0.5, 0, h - 0.05, -0.05)]))} />
     <Malla m={monolito('#c8b896')} g={una(`planaM${w}`, () => junta([-0.28, 0.28].flatMap((k, i) => [caja(0.18, i ? 1.5 : 2.4, 0.14, k * w - 0.62, i ? 1.75 : 1.2, 0.04), caja(0.18, i ? 1.5 : 2.4, 0.14, k * w + 0.62, i ? 1.75 : 1.2, 0.04), caja(1.6, 0.22, 0.18, k * w, i ? 2.55 : 2.5, 0.05)])))} />
@@ -293,7 +293,7 @@ const Fuerte: React.FC<{ n: string; p: P3; giro?: number; e?: number | P3 }> = (
 const Muro: React.FC<{ x0: number; n: number; z?: number; hasta?: number }> = ({ x0, n, z = 0, hasta = n }) => (
   <>{Array.from({ length: n }, (_, i) => i < hasta && <Fuerte key={i} n={i % 2 ? 'wall_thin_straight_01' : 'wall_thin_straight_02'} p={[x0 + i * 14.8, 0, z]} giro={Math.PI / 2} />)}</>
 );
-const Mesa: React.FC<{ p?: P3; w?: number }> = ({ p = [0, 0, 0], w = 1.9 }) => (
+export const Mesa: React.FC<{ p?: P3; w?: number }> = ({ p = [0, 0, 0], w = 1.9 }) => (
   <group position={p}><Malla m={madera('#9a7148')} g={una(`mesaP${w}`, () => junta([...Array.from({ length: 5 }, (_, i) => caja(w, 0.06, 0.195, 0, 0.82, (i - 2) * 0.2)), ...[-1, 1].flatMap((a) => [-1, 1].map((b) => caja(0.1, 0.8, 0.1, a * (w / 2 - 0.12), 0.4, b * 0.38))), caja(w - 0.3, 0.1, 0.06, 0, 0.7, 0.42)]))} /></group>
 );
 const Cruz: React.FC<{ p: P3; e?: number }> = ({ p, e = 1 }) => (
@@ -325,7 +325,7 @@ const Vasija: React.FC<{ p: P3; t: number; k: number; e?: number; morado?: numbe
   );
 };
 /** tela teñida colgada de una cuerda */
-const Tela: React.FC<{ p: P3; t: number; color: string; w?: number; h?: number; giro?: number }> = ({ p, t, color, w = 1.3, h = 2.1, giro = 0 }) => {
+export const Tela: React.FC<{ p: P3; t: number; color: string; w?: number; h?: number; giro?: number }> = ({ p, t, color, w = 1.3, h = 2.1, giro = 0 }) => {
   const g = useMemo(() => new THREE.PlaneGeometry(w, h, 18, 22).translate(0, -h / 2, 0), [w, h]);
   const a = g.attributes.position;
   for (let i = 0; i < a.count; i++) { const [x, y] = [a.getX(i), a.getY(i)]; const c = -y / h; a.setZ(i, 0.05 * Math.sin(x * 11 + p[0] * 5) * (0.5 + c) + 0.16 * c * Math.sin(t * 1.5 + p[0] + x * 1.4 - y)); }

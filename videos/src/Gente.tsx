@@ -7,7 +7,7 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV';
+export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV' | 'catrin' | 'catrinP' | 'nino' | 'cano';
 // el segundo archivo (gente2) solo se baja en los videos que lo usan
 const EN2: Movimiento[] = ['pelota', 'observa', 'escriba', 'vierte', 'huye'];
 const EN7: Movimiento[] = ['heroeV', 'toca', 'sopla', 'cautivo', 'calma'];
@@ -15,11 +15,13 @@ const EN8: Movimiento[] = ['charroV', 'charroM', 'charroO', 'charroJ', 'peonF', 
 const EN9: Movimiento[] = ['sola', 'peina', 'cura', 'presume'];
 const EN10: Movimiento[] = ['pirataV', 'pirataA', 'pirataM', 'pirataC', 'tala']; // gente10 y 11 (hace4.py): piratas y defensores
 const EN11: Movimiento[] = ['capitan', 'galan', 'dueloA', 'dueloB', 'dispara', 'duerme', 'rivalV'];
-const juego = (m: Movimiento) => (EN10.includes(m) ? 9 : EN11.includes(m) ? 10 : EN8.includes(m) ? 7 : EN9.includes(m) ? 8 : EN7.includes(m) ? 6 : m.startsWith('aguila') ? 4 : m.startsWith('jaguar') || m === 'heroeA' ? 5 : m === 'arrodilla' ? 3 : m === 'princesa' || m === 'interprete' ? 2 : EN2.includes(m) ? 1 : 0); // gente3: cuerpo de mujer; gente4: el guerrero de rodillas; gente5 y 6: guerreros águila y jaguar con macuahuitl (V en guardia, A ataca, M marcha); gente7: el héroe quieto, el tambor y el caracol
+const EN12: Movimiento[] = ['catrin', 'catrinP']; // gente12 y 13 (hace4.py): señores elegantes; el niño y el ingeniero
+const EN13: Movimiento[] = ['nino', 'cano'];
+const juego = (m: Movimiento) => (EN12.includes(m) ? 11 : EN13.includes(m) ? 12 : EN10.includes(m) ? 9 : EN11.includes(m) ? 10 : EN8.includes(m) ? 7 : EN9.includes(m) ? 8 : EN7.includes(m) ? 6 : m.startsWith('aguila') ? 4 : m.startsWith('jaguar') || m === 'heroeA' ? 5 : m === 'arrodilla' ? 3 : m === 'princesa' || m === 'interprete' ? 2 : EN2.includes(m) ? 1 : 0); // gente3: cuerpo de mujer; gente4: el guerrero de rodillas; gente5 y 6: guerreros águila y jaguar con macuahuitl (V en guardia, A ataca, M marcha); gente7: el héroe quieto, el tambor y el caracol
 type Trozo = [number, number]; // desplazamiento en bytes y cantidad
 type Clip = { N: number; nr: number; p: Trozo; n: Trozo; rp: Trozo; rn: Trozo; rc: Trozo; ru: Trozo; ri: Trozo; lod: Trozo[] };
 type Datos = { cuerpo: { n: number; uv: Trozo; i: Trozo; lod: Trozo[] }; clips: Record<Movimiento, Clip> };
-const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = Array.from({ length: 11 }, () => null);
+const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = Array.from({ length: 13 }, () => null);
 const pielMat = new THREE.MeshStandardMaterial({ color: '#ad8058', roughness: 0.68, envMapIntensity: 0.5 });
 // costuras del algodón acolchado, en rombos; el resto de la ropa cae en el blanco del centro
 const acolchado = (() => {
@@ -117,7 +119,7 @@ const TropaCarga: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; l
 };
 const S = new THREE.Matrix4().makeScale(-1, 1, 1);
 // el Sombrerón no enseña la cara y el que guía la carreta es puro hueso
-const tonoFijo = (m: Movimiento) => (m.startsWith('charro') ? '#060505' : m === 'guia' ? '#e0d2ae' : null);
+const tonoFijo = (m: Movimiento) => (m.startsWith('charro') ? '#060505' : m === 'guia' ? '#e0d2ae' : m === 'nino' ? '#7a5036' : null);
 const TONOS_EU = ['#e6b48c', '#d9a37a', '#cf9468', '#efc29c'];
 const TONOS = ['#ad8058', '#9d7049', '#b98c66', '#916643'];
 const TropaLista: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; lod?: 0 | 1 | 2; espejo?: boolean; sombra?: boolean }> = ({ mov, ciclo, gente, lod = 0, espejo, sombra = lod < 2 }) => {
@@ -132,7 +134,7 @@ const TropaLista: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; l
   gente.forEach(({ m, tono = 0 }, i) => {
     const M = espejo ? S.clone().multiply(m).multiply(S) : m;
     inst.forEach((o) => o.setMatrixAt(i, M));
-    c.set(tonoFijo(mov) ?? (juego(mov) > 8 ? TONOS_EU : TONOS)[tono % 4]);
+    c.set(tonoFijo(mov) ?? (juego(mov) > 8 && juego(mov) < 12 ? TONOS_EU : TONOS)[tono % 4]);
     inst[0].setColorAt(i, c.setRGB(c.r / base.r, c.g / base.g, c.b / base.b));
   });
   for (const o of inst) {

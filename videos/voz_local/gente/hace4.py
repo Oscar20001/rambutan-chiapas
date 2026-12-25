@@ -99,7 +99,21 @@ def rival():
 def vecino():
     # defensor de Campeche: camisa, coleto de cuero y sombrero de ala
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);cuerpo(z,(.66,.60,.50),(.13,.075,.045));chaleco(z,(.42,.25,.10),.0);faja(z,(.09,.055,.03),.08,False);cuello(z,(.66,.60,.50));sombrero(z,(.16,.10,.055),.225);return z
-TR=dict(pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
+def pantalon(z,camisa,calzon,cb=BOTA):
+    # camisa y pantalón largo con zapato bajo
+    traje(z,lambda p:np.array(camisa) if p[1]>.075 else np.array(calzon)*(1+.10*sin(p[1]*50+p[0]*18)),.026,0,-.735,.70);botas(z,cb,-.70,.016);zapato(z,cb)
+def catrin():
+    # señor elegante: levita oscura, corbatín blanco y sombrero de copa
+    z=limpia(set(range(11,19)));pelo(z,CAFE2,.06);barba(z,CAFE2,False);pantalon(z,LINO,(.20,.19,.18));casaca(z,(.030,.032,.045),(.055,.055,.07),True);cuello(z,(.030,.032,.045),.050,.080,.058)
+    cono(z,[(0,.520,.112),(.004,.480,.142),(0,.430,.152)],[.030,.036,.030],HUE,12,'spine01');c=(0,.795,.004);R=rot((1,0,0),-.05)
+    revol(z,[(.112,-.018),(.150,-.018),(.182,-.010),(.190,.002),(.180,-.002),(.124,-.002),(.119,.030),(.113,.110),(.121,.200),(.117,.207),(.001,.207)],(.020,.019,.022),52,R=R,c=c);revol(z,[(.1245,.002),(.126,.016),(.1205,.034)],(.10,.09,.09),44,R=R,c=c);return z
+def nino():
+    # niño: camisa de manta, calzón corto y descalzo
+    z=limpia(set(range(11,19)));pelo(z,NEG,.0);traje(z,lambda p:np.array((.66,.61,.50) if p[1]>.03 else (.30,.24,.17))*(1+.06*sin(p[1]*70+p[0]*30)),.028,0,-.50,.60);cuello(z,(.66,.61,.50),.022);return z
+def cano():
+    # ingeniero de campo de los años sesenta: camisa clara, pantalón caqui y sombrero de palma
+    z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.62,.66,.70),(.36,.28,.17));faja(z,(.10,.055,.03),.085,False);cuello(z,(.62,.66,.70),.034);sombrero(z,(.62,.48,.26),.215,False,None,(.12,.07,.04));return z
+TR=dict(catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
 def puesta(t):return TR[t]()
 # ---------- utilería ----------
 def sable(a,d,filo,L=.74,curva=.10):
@@ -176,5 +190,35 @@ def duerme(u):
     # guardia dormido, sentado contra la pared, cabeza caída
     b=sin(u*2*pi);P=Pose((0,-H[0][1]+.16,0),RY(0));P.columna(RX(-.16+.015*b),None,RY(.25)@RX(.62+.03*b));P.pierna('L',[.17,.085,.80],[.3,.6,1],RX(-1.1)@RY(.3));P.pierna('R',[-.16,.078,.46],[-.35,1,.4],RY(-.3))
     P.brazo('L',np.array([.20,.24,.34]),(1,-.4,-.4),(-.2,.1,1.),.4);P.brazo('R',np.array([-.10,.30,.36]),(-1,-.4,-.4),(.5,.1,1.),.5);d=nrm(np.array([.10,1,-.24]));return P,mosquete(np.array([-.42,.52,.10]),d)
-CL=dict(duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
+def baston(u):
+    # muy derecho, con bastón
+    P,_=galan(u);f=u*2*pi;M=np.array([-.34,.93,.25]);d=np.array([-.02,-1,.05]);return P,junta([varilla(M+d*.93,M-d*.03,.010,.012,(.10,.055,.03),10),varilla(M-d*.03,M-d*.075,.021,.017,ORO,12)])
+def pinna(c,g,e=1.):
+    # piña para llevar en las manos
+    L=[];Q=[];I=[];K=[];m=20;n=16
+    for i in range(n):
+        v=i/(n-1);r=.078*e*sin(pi*min(1,.13+v*.76))**.55
+        for j in range(m):
+            a=j*2*pi/m;k=1+.07*sin(a*10+i*pi);Q.append([sin(a)*r*k,(v-.5)*.21*e,cos(a)*r*k]);K.append(np.array((.62,.27,.035))*(1-.45*((i+j)%2))*(1-.25*v)+np.array((.02,.06,.0))*v)
+    for i in range(n-1):
+        for j in range(m):a,b=i*m+j,i*m+(j+1)%m;I+=[[a,b,a+m],[b,b+m,a+m]]
+    L.append((c+np.array(Q)@g.T,np.array(K),I))
+    for i in range(26):
+        v=i/26;a=i*2.4;out=np.array([sin(a),0,cos(a)]);lado=np.array([cos(a),0,-sin(a)]);l=(.10+.07*v)*e;W=[(0,.0),(.35,.35),(.7,.75),(1,1)];Q=[]
+        for u,_ in W:
+            o=np.array([0,.10*e,0])+out*(.030*e*(1-v)+l*(.75-.62*v)*u**1.2)+np.array([0,1,0])*l*(.45+.5*v)*(u-.25*u*u*(1-v));w=.014*e*(1-u)**.6+.0006;Q+=[o-lado*w,o+lado*w]
+        I=[]
+        for q in range(3):k=q*2;I+=[[k,k+1,k+2],[k+1,k+3,k+2],[k+1,k,k+2],[k+3,k+1,k+2]]
+        L.append((c+np.array(Q)@g.T,np.array([np.array((.06,.17,.065))*(1+.5*(q//2)/3) for q in range(8)]),I))
+    return L
+def presumeP(u):
+    # enseña su piña con las dos manos, muy orgulloso
+    f=u*2*pi;b=sin(f);P=Pose((.012*b,-SUELO-.008,0),RY(.10*b));P.columna(RY(.12*b)@RX(-.06),None,RY(.30*b)@RX(-.06));pie(P);c=np.array([.02*b,1.17+.012*cos(2*f),.36])
+    for l,s in(('L',1),('R',-1)):P.brazo(l,c+np.array([s*.085,-.065,.0]),(s,-.7,-.5),(-s*.35,.1,1.),.75)
+    return P,junta(pinna(c,RY(.35*b)@RX(-.06),1.15))
+def manos(u):
+    # trabaja con las dos manos a la altura del pecho: polinizar o injertar
+    f=u*2*pi;b=sin(f);P=Pose((.006*b,-SUELO-.010,0),RY(.05));P.columna(RY(.04*b)@RX(.10),None,RY(.05*b)@RX(.20+.03*b));pie(P);c=np.array([.0,1.20,.38])
+    P.brazo('L',c+np.array([.055,.0+.006*b,.01]),(1,-.8,-.3),(-.5,.45,.75),.85);P.brazo('R',c+np.array([-.060+.014*sin(2*f),-.015+.012*cos(2*f),.0]),(-1,-.8,-.3),(.45,.55,.7),.85);return P,None
+CL=dict(catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
 if __name__=='__main__':exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana137",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "linnean.org Edmond Albius (12 años, 1841); en.wikipedia.org/wiki/Vanilla (totonacas 1185, flor de un día, abejas Eulaema, segunda especia más cara)"
+  ],
+  "lineas": [
+    "[curious] Esta flor es una orquídea, y le da sabor a tu helado. [pause] ¿Qué es?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡La vainilla! [amazed] Y nació en México.",
+    "[warm] Los totonacas la cultivan desde hace ochocientos años. ¿Le atinaste?",
+    "[warm] De postre también va muy bien el rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}
