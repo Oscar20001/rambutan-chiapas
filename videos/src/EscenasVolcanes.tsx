@@ -567,7 +567,7 @@ export const camaraVolcan = (capa: string | undefined, s: Sitio, x: number, giro
     const q = 1.45 - 1.36 * e; // de adentro del cerro a la luz del cráter
     const pos = boca.clone().add(d.clone().multiplyScalar(q));
     pos.y += -0.005 + 0.02 * suave((0.3 - q) / 0.2);
-    return { pos, mira: q > 0 ? boca.clone().add(d.clone().multiplyScalar(-1)).setY(boca.y - 0.01 + 0.42 * suave((0.42 - q) / 0.33)) : new THREE.Vector3(c.x, boca.y - 0.11, c.z).lerp(boca.clone().add(d.clone().multiplyScalar(-1)).setY(boca.y - 0.11), 1 + q * 2) };
+    return { pos, mira: q > 0 ? boca.clone().add(d.clone().multiplyScalar(-1)).setY(boca.y - 0.01 + 0.13 * suave((0.42 - q) / 0.33)) : new THREE.Vector3(c.x, boca.y - 0.11, c.z).lerp(boca.clone().add(d.clone().multiplyScalar(-1)).setY(boca.y - 0.11), 1 + q * 2) };
   }
   return null;
 };
