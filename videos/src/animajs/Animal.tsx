@@ -61,12 +61,18 @@ const Vivo: React.FC<Q> = ({ pack, k, act, s, p, giro = 0, escala = 1, tinte = [
   ojo.lookAt(pose.position);
   ojo.updateMatrixWorld();
   vista.update(ojo);
+  // la librería mide su lugar en el mundo al empezar: sin soltarlo de la escena, desde el segundo cuadro el animal sale descolocado
+  const padre = dentro.parent;
+  dentro.parent = null;
+  dentro.matrix.identity();
   grupo.reset(vista);
+  dentro.parent = padre;
   grupo.place(pose);
   grupo.finish();
   const f = new THREE.Vector3(pose.forward.x, 0, pose.forward.z).normalize();
   const suelo = new THREE.Matrix4().makeBasis(new THREE.Vector3(f.z, 0, -f.x), new THREE.Vector3(0, 1, 0), f).setPosition(pose.position.x, 0, pose.position.z).invert();
   dentro.matrix.copy(suelo);
+  dentro.matrixWorldNeedsUpdate = true;
   const nuevas: THREE.SkinnedMesh[] = [];
   dentro.traverse((o) => {
     const m = o as THREE.Mesh;
