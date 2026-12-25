@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana130",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "poresto.com (2,560 m, 8 bastions, 4 gates, 1686-1704); ebsco Historic Fortified Town of Campeche (1685 attack, UNESCO 1999); kiddle Murallas de Campeche (8.4 m)"
+  ],
+  "lineas": [
+    "[curious] La muralla de Campeche tenía ocho fuertes en las esquinas. [pause] ¿Cómo se llaman?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Baluartes! [amazed] Desde ahí disparaban los cañones.",
+    "[warm] Hoy quedan siete, y los puedes visitar. ¿Le atinaste?",
+    "[warm] Y a nosotros nos puedes visitar en la temporada del rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

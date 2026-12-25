@@ -2,6 +2,7 @@ import mexico from './guiones/mexico_episodios.json';
 import mundoMaya from './guiones/mundo_episodios.json';
 import guerraMexico from './guiones/guerra_episodios.json';
 import leyendasChiapas from './guiones/leyenda_episodios.json';
+import piratasMexico from './guiones/pirata_episodios.json';
 import React, { useMemo } from 'react';
 import { ThreeCanvas } from '@remotion/three';
 import * as THREE from 'three';
@@ -20,6 +21,7 @@ import { Izapa3D } from './Modelos';
 import { Lugar3D, Parada, camaraLugar, useSitios } from './Lugares';
 import { ambienteGuerra } from './GuerraTomas';
 import { ambienteLeyenda } from './LeyendasTomas';
+import { ambientePirata } from './PiratasTomas';
 import { ambienteMundo } from './MundoTomas';
 import { Costa3D, TOMAS_COSTA } from './Costa';
 import { Tributo3D, TOMAS_TRIBUTO, TOMAS_RUTA, TOMAS_LEYENDA, TOMAS_CAPITAL, TOMAS_IXIMCHE, TOMAS_LAGO, TOMAS_PIPIL, TOMAS_FINAL } from './Tributo';
@@ -3414,6 +3416,7 @@ export const EPISODIOS: Episodio[] = [
   ...(mundoMaya as Episodio[]),
   ...(guerraMexico as Episodio[]),
   ...(leyendasChiapas as Episodio[]),
+  ...(piratasMexico as Episodio[]),
 ];
 
 // los episodios de lugares reales esperan a que carguen el relieve y la foto de satélite
@@ -3579,7 +3582,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
   if (parada) cielo = parada.noche ? cieloEntre('noche', 'noche', 0) : cieloEntre('dia', parada.ceniza || parada.tarde ? 'atardecer' : 'dia', parada.tarde ? 0.85 : parada.ceniza ? 0.35 : 0);
 
   // la serie "El mundo de los mayas" trae su propio cielo
-  const mundo = tributo && lt >= 300 ? ambienteLeyenda(lt) : tributo && lt >= 200 ? ambienteGuerra(lt) : tributo && lt >= 100 ? ambienteMundo(lt, k(t0li, inicios[li + 1] ?? t0li + 8)) : null;
+  const mundo = tributo && lt >= 400 ? ambientePirata(lt) : tributo && lt >= 300 ? ambienteLeyenda(lt) : tributo && lt >= 200 ? ambienteGuerra(lt) : tributo && lt >= 100 ? ambienteMundo(lt, k(t0li, inicios[li + 1] ?? t0li + 8)) : null;
   if (mundo) [cielo, estrellas] = [mundo.cielo, mundo.estrellas];
 
   // momentos clave

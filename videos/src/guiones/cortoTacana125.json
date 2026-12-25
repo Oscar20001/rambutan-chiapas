@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana125",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Sack_of_Campeche_(1663) (more than 20 ships, 1,000 men landed at night, 150 militia on flat roofs, two hours, 14 ships taken, Henry Morgan)"
+  ],
+  "lineas": [
+    "[curious] Mil piratas atacan Campeche, y hay ciento cincuenta defensores. [pause] ¿Desde dónde pelean?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Desde las azoteas! [amazed] Las casas eran de piedra.",
+    "[warm] Aguantaron dos horas, en mil seiscientos sesenta y tres. ¿Le atinaste?",
+    "[warm] Desde arriba también se ve bonita nuestra huerta de rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana123",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Thomas_Cavendish%27s_circumnavigation (Santa Ana, 600 tons, no cannons, Nov 4 1587 near Cabo San Lucas, burned Nov 17, survivors to Acapulco Dec 7)"
+  ],
+  "lineas": [
+    "[curious] Este galeón cruzó el Pacífico cargado de oro y seda. Pero le faltaba algo. [pause] ¿Qué era?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Los cañones! [amazed] Así cabía más carga.",
+    "[warm] Y por eso lo atraparon los piratas, en Baja California. ¿Le atinaste?",
+    "[warm] Tú carga tu tráiler sin miedo: hay rambután de sobra.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

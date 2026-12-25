@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana124",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Thomas_Cavendish%27s_circumnavigation (Santa Ana, 600 tons, no cannons, Nov 4 1587 near Cabo San Lucas, burned Nov 17, survivors to Acapulco Dec 7)"
+  ],
+  "lineas": [
+    "[curious] El galeón Santa Ana venía de Asia hacia Acapulco. [pause] ¿De qué país venía?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡De Filipinas! [amazed] Tardaban meses en cruzar el mar.",
+    "[warm] Traía seda, especias y oro. ¿Le atinaste?",
+    "[warm] De Asia también viene el rambután que hoy crece en Chiapas.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

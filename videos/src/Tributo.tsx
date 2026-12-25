@@ -20,6 +20,8 @@ import { TOMAS_GUERRA } from './GuerraTomas';
 import { Guerreros } from './Guerreros';
 import { Leyendas } from './Leyendas';
 import { TOMAS_CHIAPAS } from './LeyendasTomas';
+import { Piratas } from './Piratas';
+import { TOMAS_PIRATAS } from './PiratasTomas';
 import { Armero, Atuendo, DiscoPlumas, EstandarteMaya, Guardia } from './EquipoMaya';
 
 // Parte 8: el tributo del Soconusco a Tenochtitlan (Códice Mendoza), contado sin personas:
@@ -2435,6 +2437,7 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
   const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 400) return <Piratas t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 300) return <Leyendas t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 200) return <Guerreros t={t} li={li} t0={t0} t1={t1} />;
   if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 100) return <MundoMaya t={t} li={li} t0={t0} t1={t1} />;
@@ -2742,6 +2745,7 @@ export const TOMAS_TRIBUTO: Record<number, [number[], number[], number[], number
   ...TOMAS_MUNDO,
   ...TOMAS_GUERRA,
   ...TOMAS_CHIAPAS,
+  ...TOMAS_PIRATAS,
   0: [[1.2, 0.7, 3.6], [2.2, 2.6, 6.5], [0, 0.6, 0], [-4, 1.8, -12]],
   1: [[4.6, 1.0, -0.2], [5.4, 1.4, -2.0], [7, 2.4, -7], [7, 2.9, -7]],
   2: [[M.x - 2, 1.5, -0.3], [M.x - 2, 1.05, -0.55], [M.x - 2, 0, -1.05], [M.x - 2, 0, -1.0]],

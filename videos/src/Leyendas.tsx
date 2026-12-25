@@ -14,20 +14,20 @@ import { Fuego } from './Tributo';
 // "Leyendas de Chiapas": el Sombrerón, la Tisigua, la carreta de San Pascual, la cueva de Mactumatzá, el Cadejo y la Xtabay. En metros; tomas 300 a 357
 type P3 = [number, number, number];
 type T = { t: number; u: number; li: number; x: number };
-const TAU = Math.PI * 2;
+export const TAU = Math.PI * 2;
 const ANDA = 0.96; // metros por ciclo de las clips que caminan (hace3.py)
-const V = (a: number, b: number, c: number) => new THREE.Vector3(a, b, c);
-const Malla: React.FC<{ g: THREE.BufferGeometry; m: THREE.Material; p?: P3; r?: P3; s?: number | P3; sombra?: boolean }> = ({ g, m, p, r, s, sombra = true }) => <mesh geometry={g} material={m} position={p} rotation={r} scale={s} castShadow={sombra} receiveShadow />;
-const caja = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
-const junta = (g: THREE.BufferGeometry[]) => mergeGeometries(g.map((q) => (q.index ? q.toNonIndexed() : q)))!;
+export const V = (a: number, b: number, c: number) => new THREE.Vector3(a, b, c);
+export const Malla: React.FC<{ g: THREE.BufferGeometry; m: THREE.Material; p?: P3; r?: P3; s?: number | P3; sombra?: boolean }> = ({ g, m, p, r, s, sombra = true }) => <mesh geometry={g} material={m} position={p} rotation={r} scale={s} castShadow={sombra} receiveShadow />;
+export const caja = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
+export const junta = (g: THREE.BufferGeometry[]) => mergeGeometries(g.map((q) => (q.index ? q.toNonIndexed() : q)))!;
 /** resplandor suave que siempre mira a la cámara */
-const Halo: React.FC<{ p: P3; e: number; color?: string; o?: number }> = ({ p, e, color = '#ffb45c', o = 0.55 }) => (
+export const Halo: React.FC<{ p: P3; e: number; color?: string; o?: number }> = ({ p, e, color = '#ffb45c', o = 0.55 }) => (
   <sprite position={p} scale={e}><spriteMaterial map={brillo()} color={color} transparent opacity={o} depthWrite={false} blending={THREE.AdditiveBlending} fog={false} /></sprite>
 );
-const luzMat = (color: string, k = 1.6) => (una2[`${color}${k}`] ??= new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), toneMapped: false, side: THREE.DoubleSide }));
+export const luzMat = (color: string, k = 1.6) => (una2[`${color}${k}`] ??= new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), toneMapped: false, side: THREE.DoubleSide }));
 const una2: Record<string, THREE.MeshBasicMaterial> = {};
 /** neblina: velos horizontales que se cruzan despacio */
-const Bruma: React.FC<{ t: number; n?: number; ancho?: number; z0?: number; z1?: number; y?: number; o?: number; color?: string; e?: number }> = ({ t, n = 14, ancho = 14, z0 = -10, z1 = 2, y = 0.4, o = 0.1, color = '#aebbd8', e = 5 }) => (
+export const Bruma: React.FC<{ t: number; n?: number; ancho?: number; z0?: number; z1?: number; y?: number; o?: number; color?: string; e?: number }> = ({ t, n = 14, ancho = 14, z0 = -10, z1 = 2, y = 0.4, o = 0.1, color = '#aebbd8', e = 5 }) => (
   <>
     {Array.from({ length: n }, (_, i) => (
       <sprite key={i} position={[((rnd(i * 3) + t * (0.008 + rnd(i) * 0.012)) % 1) * ancho - ancho / 2, y + rnd(i * 7) * 0.5, z0 + rnd(i * 5) * (z1 - z0)]} scale={[e * (1 + rnd(i * 9)), e * 0.32, 1]}>
@@ -36,7 +36,7 @@ const Bruma: React.FC<{ t: number; n?: number; ancho?: number; z0?: number; z1?:
     ))}
   </>
 );
-const velo = () =>
+export const velo = () =>
   tex('velo', 128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
     r.addColorStop(0, 'rgba(255,255,255,.9)');
@@ -56,14 +56,14 @@ const lunaTex = () =>
       g.fill();
     }
   });
-const LunaLlena: React.FC<{ p?: P3; r?: number }> = ({ p = [-9, 22, -70], r = 4.2 }) => (
+export const LunaLlena: React.FC<{ p?: P3; r?: number }> = ({ p = [-9, 22, -70], r = 4.2 }) => (
   <group position={p}>
     <mesh><sphereGeometry args={[r, 40, 28]} /><meshBasicMaterial map={lunaTex()} fog={false} toneMapped={false} /></mesh>
     <Halo p={[0, 0, 0.5]} e={r * 7} color="#b9cbff" o={0.4} />
   </group>
 );
 /** partículas que suben despacio: polvo, luciérnagas o brasas */
-const Motas: React.FC<{ t: number; n?: number; caja?: P3; p?: P3; color?: string; e?: number; sube?: number }> = ({ t, n = 26, caja: [a, b, c] = [8, 3, 6], p = [0, 0, 0], color = '#d8ff8a', e = 0.09, sube = 0.05 }) => (
+export const Motas: React.FC<{ t: number; n?: number; caja?: P3; p?: P3; color?: string; e?: number; sube?: number }> = ({ t, n = 26, caja: [a, b, c] = [8, 3, 6], p = [0, 0, 0], color = '#d8ff8a', e = 0.09, sube = 0.05 }) => (
   <group position={p}>
     {Array.from({ length: n }, (_, i) => (
       <sprite key={i} position={[(rnd(i) - 0.5) * a + Math.sin(t * 0.7 + i) * 0.3, ((rnd(i * 3) + t * sube * (0.5 + rnd(i * 13))) % 1) * b, (rnd(i * 5) - 0.5) * c]} scale={e * (0.6 + rnd(i * 7))}>
@@ -108,7 +108,7 @@ const conRep = (m: THREE.Texture, a: number, b: number, srgb = true) => {
 };
 const empMat = () => (mats.emp ??= new THREE.MeshStandardMaterial({ map: conRep(empedrado(false), 2.6, 14), bumpMap: conRep(empedrado(true), 2.6, 14, false), bumpScale: 3, roughness: 0.62, envMapIntensity: 0.6 }));
 /** muro encalado con manchas de humedad */
-const cal = (color: string) =>
+export const cal = (color: string) =>
   (mats[`cal${color}`] ??= new THREE.MeshStandardMaterial({
     map: tex(`cal${color}`, 512, 512, (g) => {
       g.fillStyle = color;
@@ -174,7 +174,7 @@ export const Farol: React.FC<{ p: P3; t: number; luz?: number; e?: number; brazo
   );
 };
 /** fachada que mira a +z: puerta a la izquierda, ventana a la derecha */
-const Fachada: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?: string; banda?: string; luz?: boolean; puerta?: string; ventana?: 'abierta' | 'cerrada' }> = ({ p, giro = 0, w = 6, h = 3.5, color = '#e6dcc4', banda = '#8f3a2a', luz = false, puerta = '#8d6a48', ventana = 'abierta' }) => (
+export const Fachada: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?: string; banda?: string; luz?: boolean; puerta?: string; ventana?: 'abierta' | 'cerrada' }> = ({ p, giro = 0, w = 6, h = 3.5, color = '#e6dcc4', banda = '#8f3a2a', luz = false, puerta = '#8d6a48', ventana = 'abierta' }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla g={una(`muroL${w}${h}`, () => caja(w, h, 4, 0, h / 2, -2))} m={cal(color)} />
     <Malla g={una(`zocalo${w}`, () => caja(w + 0.02, 0.85, 0.06, 0, 0.425, 0.02))} m={cal(banda)} />
@@ -199,7 +199,7 @@ const Fachada: React.FC<{ p: P3; giro?: number; w?: number; h?: number; color?: 
   </group>
 );
 const PINTAS = [['#e8dfc8', '#8f3a2a'], ['#c9a05c', '#7a3420'], ['#a9b8b0', '#3e5a62'], ['#d8b49c', '#7c3a34'], ['#e9e2d2', '#36586a'], ['#c98f6c', '#5a3020']];
-const Iglesia: React.FC<{ p: P3; t: number; abierta?: number }> = ({ p, t, abierta = 0 }) => {
+export const Iglesia: React.FC<{ p: P3; t: number; abierta?: number }> = ({ p, t, abierta = 0 }) => {
   const blanco = cal('#f0ead8');
   return (
     <group position={p}>
@@ -228,7 +228,7 @@ const Iglesia: React.FC<{ p: P3; t: number; abierta?: number }> = ({ p, t, abier
     </group>
   );
 };
-const Calle: React.FC<{ t: number; luces?: boolean; cerradas?: boolean; iglesia?: boolean }> = ({ t, luces = true, cerradas = false, iglesia = true }) => (
+export const Calle: React.FC<{ t: number; luces?: boolean; cerradas?: boolean; iglesia?: boolean }> = ({ t, luces = true, cerradas = false, iglesia = true }) => (
   <>
     <SueloReal radio={120} rep={40} color="#7d745c" />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.03, -14]} receiveShadow material={empMat()}><planeGeometry args={[9, 54]} /></mesh>
@@ -243,7 +243,7 @@ const Calle: React.FC<{ t: number; luces?: boolean; cerradas?: boolean; iglesia?
     <Bruma t={t} z0={-26} z1={-3} ancho={9} y={0.3} />
   </>
 );
-const Cerros: React.FC<{ color?: string; z?: number }> = ({ color = '#33465a', z = -95 }) => (
+export const Cerros: React.FC<{ color?: string; z?: number }> = ({ color = '#33465a', z = -95 }) => (
   <>
     {[[-46, 30, 21], [8, 42, 27], [58, 34, 19]].map(([x, r, h], i) => (
       <Malla key={i} sombra={false} g={una(`cerroL${i}`, () => { const g = new THREE.ConeGeometry(1, 1, 60, 16, true); const p = g.attributes.position; for (let j = 0; j < p.count; j++) { const [a, b, c] = [p.getX(j), p.getY(j) + 0.5, p.getZ(j)]; const f = 1 + 0.16 * Math.sin(Math.atan2(c, a) * 5 + i * 2) + 0.07 * Math.sin(Math.atan2(c, a) * 13 + b * 9); p.setXYZ(j, a * f * 1.2, b ** 1.25, c * f); } g.computeVertexNormals(); return g; })} m={liso(color, 1)} p={[x, -1, z - i * 6]} s={[r, h, r * 0.7]} />
@@ -265,7 +265,7 @@ const Pisadas: React.FC<{ u: number; z0: number; n?: number; ritmo?: number }> =
     })}
   </>
 );
-const Uno: React.FC<{ mov: Movimiento; ciclo: number; p: P3; giro?: number; e?: number; tono?: number }> = ({ mov, ciclo, p, giro = 0, e = 1, tono = 0 }) => <Tropa mov={mov} lod={0} ciclo={ciclo} gente={[en(p, giro, e, tono)]} />;
+export const Uno: React.FC<{ mov: Movimiento; ciclo: number; p: P3; giro?: number; e?: number; tono?: number }> = ({ mov, ciclo, p, giro = 0, e = 1, tono = 0 }) => <Tropa mov={mov} lod={0} ciclo={ciclo} gente={[en(p, giro, e, tono)]} />;
 
 // ---------- trenza de crin, con listón ----------
 const trenza = () =>

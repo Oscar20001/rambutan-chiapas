@@ -1,0 +1,176 @@
+{
+ "pirata1": [
+  "niebla",
+  [
+   "drake",
+   1
+  ],
+  [
+   "plata",
+   2
+  ],
+  [
+   "huatulco",
+   3
+  ],
+  [
+   "vajilla",
+   4
+  ],
+  [
+   "quema",
+   5
+  ],
+  [
+   "cruz",
+   6
+  ]
+ ],
+ "pirata2": [
+  "galeón",
+  [
+   "seda",
+   1
+  ],
+  [
+   "pacífico",
+   2
+  ],
+  [
+   "cañón",
+   3
+  ],
+  [
+   "mercancía",
+   4
+  ],
+  [
+   "fuego",
+   5
+  ],
+  [
+   "queman",
+   6
+  ]
+ ],
+ "pirata3": [
+  "duermen",
+  [
+   "piratas",
+   1
+  ],
+  [
+   "veinte",
+   2
+  ],
+  [
+   "defensores",
+   3
+  ],
+  [
+   "azoteas",
+   4
+  ],
+  [
+   "morgan",
+   5
+  ],
+  [
+   "catorce",
+   6
+  ]
+ ],
+ "pirata4": [
+  "veracruz",
+  [
+   "robados",
+   1
+  ],
+  [
+   "lorencillo",
+   2
+  ],
+  [
+   "dormidos",
+   3
+  ],
+  [
+   "mil",
+   4
+  ],
+  [
+   "isla",
+   5
+  ],
+  [
+   "duelo",
+   6
+  ]
+ ],
+ "pirata5": [
+  "muralla",
+  [
+   "campeche",
+   1
+  ],
+  [
+   "piedra",
+   2
+  ],
+  [
+   "dieciocho",
+   3
+  ],
+  [
+   "muro",
+   4
+  ],
+  [
+   "cañones",
+   5
+  ],
+  [
+   "siete",
+   6
+  ]
+ ],
+ "pirata6": [
+  "árbol",
+  [
+   "rojo",
+   1
+  ],
+  [
+   "tinte",
+   2
+  ],
+  [
+   "leñadores",
+   3
+  ],
+  [
+   "pantanos",
+   4
+  ],
+  [
+   "células",
+   5
+  ],
+  [
+   "mexicano",
+   6
+  ]
+ ],
+ "cortoTacana121": "seis",
+ "cortoTacana122": "cruz",
+ "cortoTacana123": "cañones",
+ "cortoTacana124": "filipinas",
+ "cortoTacana125": "azoteas",
+ "cortoTacana126": "catorce",
+ "cortoTacana127": "robados",
+ "cortoTacana128": "duelo",
+ "cortoTacana129": "muralla",
+ "cortoTacana130": "baluartes",
+ "cortoTacana131": "árbol",
+ "cortoTacana132": "rojo"
+}

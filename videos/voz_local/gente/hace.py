@@ -11,12 +11,12 @@ for l in open(D+'base.obj'):
     elif l[:2]=='f ':F.setdefault(g,[]).append([tuple(int(y)-1 for y in x.split('/')[:2]) for x in l.split()[1:]])
 V=np.array(V);T=np.array(T)
 MUJER=bool(os.environ.get('MUJER'))  # MUJER=1: cuerpo de mujer (princesa, interprete)
-for n,k in((('asian-female-young',1),('universal-female-young-averagemuscle-averageweight',1)) if MUJER else (('asian-male-young',1),('universal-male-young-averagemuscle-averageweight',1),('universal-male-young-maxmuscle-averageweight',.55))):
+for n,k in((('asian-female-young',1),('universal-female-young-averagemuscle-averageweight',1)) if MUJER else (('caucasian-male-young' if os.environ.get('EURO') else 'asian-male-young',1),('universal-male-young-averagemuscle-averageweight',1),('universal-male-young-maxmuscle-averageweight',.55))):
     for l in open(D+n+'.target'):
         p=l.split()
         if len(p)==4 and p[0].isdigit():V[int(p[0])]+=k*np.array([float(x) for x in p[1:]])
 V/=10
-if MUJER:V*=1.6283/np.ptp(V[:13380,1]);V[:,1]+=-.8188-V[:13380,1].min()  # misma estatura que el hombre, para que la ropa caiga igual (al ponerla: escala .92)
+if MUJER or os.environ.get('EURO'):V*=1.6283/np.ptp(V[:13380,1]);V+=[0,-.8188-V[:13380,1].min(),0 if MUJER else -.010]  # misma estatura que el hombre, para que la ropa caiga igual (al ponerla: escala .92)
 R=json.load(open(D+'rig.json'));W0=json.load(open(D+'w.mhw'))['weights']
 B=[];
 def orden(k):

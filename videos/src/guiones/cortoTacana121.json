@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana121",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/Francis_Drake%27s_circumnavigation (Guatulco 1579, six days unloading silver); Thomas_Cavendish%27s_circumnavigation (burned Huatulco, Aug 1587); theeyehuatulco.com (legend of the cross)"
+  ],
+  "lineas": [
+    "[curious] Drake robó tanta plata de un barco, que tardaron varios días en pasarla al suyo. [pause] ¿Cuántos días?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡Seis días! [amazed] La usaron como peso, en el fondo del barco.",
+    "[warm] Después atacó Huatulco, en Oaxaca. ¿Le atinaste?",
+    "[warm] Nosotros cargamos un tráiler de rambután mucho más rápido.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

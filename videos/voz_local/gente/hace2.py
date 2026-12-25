@@ -15,8 +15,9 @@ def fino(P,I,Wt):
     J_=[]
     for a,b,c in I:x,y,z=med(a,b),med(b,c),med(c,a);J_+=[[a,x,z],[x,b,y],[z,y,c],[x,y,z]]
     return np.array(P),np.array(J_),np.array(Wt)
+TOPE=.590 if os.environ.get('EURO') else .545
 def traje(z,color,sep=.017,veces=1,hasta=-.60,manos=.70):
-    fs=[t for t in tri(F['helper-tights']) if all(V[c[0]][1]<.545 and V[c[0]][1]>hasta and abs(V[c[0]][0])<manos and not(V[c[0]][1]>.50 and abs(V[c[0]][0])<.055) for c in t)]
+    fs=[t for t in tri(F['helper-tights']) if all(V[c[0]][1]<TOPE and V[c[0]][1]>hasta and abs(V[c[0]][0])<manos and not(V[c[0]][1]>TOPE-.045 and abs(V[c[0]][0])<.055) for c in t)]
     ids=sorted({c[0] for t in fs for c in t});m={v:i for i,v in enumerate(ids)};I=np.array([[m[c[0]] for c in t] for t in fs]);P=V[ids];Wt=W[ids];P=P+normales(P,I)*sep
     for _ in range(veces):P,I,Wt=fino(P,I,Wt)
     z.mete(P,np.array([color(p) for p in P]),Wt,I)
