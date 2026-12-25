@@ -152,7 +152,7 @@ const cerro = () => {
     const capas = Math.sin(y * 0.55 + Math.sin(a * 0.2)) * 0.6;
     const z = -y * 0.42 - filo + capas - hueco * 7.5 + (rnd(i * 1.7) - 0.5) * 0.28 + Math.abs(a) * 0.12;
     p.setXYZ(i, a, y - 2 + cresta * (y / 74), z);
-    uv.setXY(i, a / 9, y / 9);
+    uv.setXY(i, a / 4.5, y / 4.5);
   }
   g.computeVertexNormals();
   return g;
@@ -217,7 +217,7 @@ const Boca: React.FC = () => {
   return (
     <group position={[0, 3.32, 1.55]}>
       <mesh position={[0, 1.15, 0.02]}><planeGeometry args={[1.7, 2.3]} /><meshBasicMaterial color="#0c0705" /></mesh>
-      {[-1, 1].map((s) => <Malla key={s} g={B(0.62, 2.35, 0.5, s * 1.15, 0, 0, 0.1)} m={piedraMat('#e6d6b6')} />)}
+      {[-1, 1].map((s) => <Malla key={s} g={B(0.62, 2.35, 0.5, s * 1.15, 0, 0, 0.1)} m={monolito('#e6d6b6')} />)}
       <Malla g={una('labio', () => new THREE.TorusGeometry(1.22, 0.3, 16, 48, Math.PI))} m={m} p={[0, 2.05, 0.12]} s={[1, 0.62, 1]} />
       <Malla g={una('labio2', () => new THREE.TorusGeometry(1.0, 0.09, 12, 48, Math.PI))} m={rojo} p={[0, 2.03, 0.36]} s={[1, 0.6, 1]} />
       {[-0.72, -0.36, 0.36, 0.72].map((a) => <Malla key={a} g={diente} m={liso('#f3ead2', 0.5)} p={[a, 2.12 - Math.abs(a) * 0.1, 0.34]} s={Math.abs(a) > 0.5 ? 1.35 : 0.8} />)}
@@ -237,9 +237,9 @@ const Malinalco: React.FC<T> = ({ t, li }) => (
   <>
     <Llano color="#b9b48c" pasto={[0, 0, 12]} radio={12} alto={0.2} />
     <Malla g={una('cerroMal', cerro)} m={monolito('#cdbfa2')} p={[0, 0, -3]} />
-    <Malla g={una('malinalco', malinalco)} m={piedraMat('#e9dcc0')} />
-    <Malla g={una('tamborMal', () => rueda(4.1, 4.3, 3.4, 3.3, -2.9))} m={piedraMat('#e4d5b6')} />
-    <Malla g={una('cornisaMal', () => rueda(4.5, 4.4, 0.32, 6.6, -2.9))} m={piedraMat('#c98f6c')} />
+    <Malla g={una('malinalco', malinalco)} m={monolito('#e2d3b4')} />
+    <Malla g={una('tamborMal', () => rueda(4.1, 4.3, 3.4, 3.3, -2.9))} m={monolito('#dccba8')} />
+    <Malla g={una('cornisaMal', () => rueda(4.5, 4.4, 0.32, 6.6, -2.9))} m={monolito('#c98f6c')} />
     <TechoCono p={[0, 6.7, -2.9]} r={5.4} h={4.6} />
     <Boca />
     <JaguarPiedra p={[-3.6, 0.5, 5.4]} giro={0.12} />
@@ -435,7 +435,7 @@ const Temalacatl: React.FC = () => (
   <group>
     <Malla g={una('temal', () => rueda(2.05, 2.15, 0.72, 0))} m={piedraMat('#d6c6a6')} />
     <mesh position={[0, 0.73, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><circleGeometry args={[2.03, 64]} /><meshStandardMaterial map={soleTex()} roughness={0.95} envMapIntensity={0.2} /></mesh>
-    <Malla g={una('argolla', () => new THREE.TorusGeometry(0.16, 0.045, 12, 32))} m={monolito('#bfae90')} p={[0, 0.78, 0]} />
+    <Malla g={una('argolla', () => new THREE.TorusGeometry(0.16, 0.045, 12, 32))} m={monolito('#bfae90')} p={[-0.85, 0.78, 0.95]} />
   </group>
 );
 const Tlahuicole: React.FC<T> = ({ t, u, li, x }) => {
@@ -470,7 +470,7 @@ const Tlahuicole: React.FC<T> = ({ t, u, li, x }) => {
         <>
           <Temalacatl />
           <Tropa mov={li === 220 ? 'heroeV' : 'heroeA'} lod={0} ciclo={t / (li === 220 ? 3.6 : 1.7)} gente={[en([0, 0.73, 0.25], li === 220 ? 0.15 : 0.55, 1.08, 1)]} />
-          {pelea && <Soga a={[0.12, 0.84, 0.05]} b={[0.05, 1.72, 0.12]} cae={-0.02} r={0.022} />}
+          {pelea && <Soga a={[-0.85, 0.88, 0.95]} b={[-0.1, 1.74, 0.42]} cae={0.14} r={0.028} />}
           {li === 224 && <Gente mov="jaguarA" lod={0} compases={2} ciclo={t / 2.1} quienes={[{ p: [1.5, 0, 2.3], giro: Math.PI + 0.55, fase: 0.1 }, { p: [-1.75, 0, 1.9], giro: Math.PI - 0.8, fase: 0.6 }]} />}
           {li === 225 && x > 0.6 && <Tropa mov="aguilaA" lod={0} ciclo={t / 1.8} gente={[en([1.4, 0, 2.3], Math.PI + 0.55, 1.04)]} />}
           {/* un escudo de pie por cada rival vencido */}
@@ -592,7 +592,7 @@ const Purepechas: React.FC<T> = ({ t, u, li }) => {
     return (
       <>
         <Llano color="#a9ab80" pasto={[0, 0, 9]} radio={15} alto={0.32} />
-        <Malla g={una('lomaF', () => new THREE.SphereGeometry(1, 64, 24, 0, TAU, 0, Math.PI / 2))} m={liso('#7d8a56', 1)} p={[0, -2, -14]} s={[60, 7.2, 22]} />
+        <Malla g={una('lomaF', () => new THREE.SphereGeometry(1, 64, 24, 0, TAU, 0, Math.PI / 2))} m={liso('#5b6a38', 1)} p={[0, -2, -14]} s={[60, 7.2, 22]} />
         <Malla g={una('muralla', muralla)} m={piedraMat('#c0ad90')} p={[0, 4.6, -11]} />
         <Tropa mov="guardia" lod={1} ciclo={t / 3} gente={[-4, -2, 0, 2, 4].flatMap((i) => [-1.1, 1.1].map((d, k) => en([i * 8 + d, 4.6 - Math.abs(i) * 0.9 + 8.4, -9.4 - Math.abs(i) * 1.6], 0, 1.05, k + 2)))} />
         <Estandartes t={t} ps={[-16, 0, 16].map((a): P3 => [a, 13 - Math.abs(a / 8) * 0.9, -11 - Math.abs(a / 8) * 1.6])} />
@@ -639,8 +639,8 @@ const Purepechas: React.FC<T> = ({ t, u, li }) => {
       {/* la gran plataforma junto al lago, con sus cinco yácatas */}
       <Agua t={t} tam={420} color="#3b7f8c" position={[0, -7, -200]} />
       <Malla g={una('plataformaY', () => B(150, 9, 46, 0, 0, 0, 1.4, 1))} m={piedraMat('#b7a68b')} p={[0, -9, -8]} />
-      <Malla g={una('lomaY', loma)} m={liso('#8c9560', 1)} p={[0, -9, 40]} />
-      <Malla g={una('pastoY', () => new THREE.PlaneGeometry(148, 44).rotateX(-Math.PI / 2))} m={liso('#93a062', 1)} p={[0, 0.02, -8]} />
+      <Malla g={una('lomaY', loma)} m={liso('#66723f', 1)} p={[0, -9, 40]} />
+      <Malla g={una('pastoY', () => new THREE.PlaneGeometry(148, 44).rotateX(-Math.PI / 2))} m={liso('#6a783f', 1)} p={[0, 0.02, -8]} />
       <Pasto n={18000} radio={li === 235 ? 15 : 22} alto={0.24} centro={[0, 0.02, li === 235 ? 6 : 4]} />
       {(li === 231 ? [0, -28, 28] : [-56, -28, 0, 28, 56]).map((a) => <Yacata key={a} p={[a, 0, li === 235 ? -20 : -12]} />)}
       {li === 235 && (
