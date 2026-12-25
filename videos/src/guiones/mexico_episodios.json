@@ -911,7 +911,7 @@
    {
     "k": "nevado",
     "toma": 3,
-    "detalle": true
+    "capa": "buzos"
    },
    {
     "k": "nevado",
@@ -2273,7 +2273,7 @@
    {
     "k": "nevado",
     "toma": 5,
-    "capa": "subida"
+    "capa": "buzos"
    }
   ],
   "rotulos": [

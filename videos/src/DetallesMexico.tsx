@@ -275,7 +275,7 @@ const petateMat = () => {
   return new THREE.MeshStandardMaterial({ map: tx, roughness: 0.95 });
 };
 // cetro en forma de rayo: mango recto y cuerpo quebrado, tallado en una tabla
-const cetroGeo = (() => {
+export const cetroGeo = (() => {
   const eje = [[0, -0.27], [0, -0.06], [0.032, 0.0], [-0.03, 0.065], [0.03, 0.13], [-0.026, 0.195], [0.0, 0.29]];
   const w = [0.013, 0.014, 0.02, 0.021, 0.02, 0.017, 0.001];
   const f = new THREE.Shape();
@@ -283,7 +283,7 @@ const cetroGeo = (() => {
   for (let k = eje.length - 1; k >= 0; k--) f.lineTo(eje[k][0] + w[k], eje[k][1] + (k > 1 && k < 6 ? 0.008 : 0));
   return new THREE.ExtrudeGeometry(f, { depth: 0.014, bevelEnabled: true, bevelSize: 0.004, bevelThickness: 0.004, bevelSegments: 3 }).rotateX(-Math.PI / 2);
 })();
-const vetas = () => {
+export const vetas = () => {
   const c = document.createElement('canvas');
   c.width = 256;
   c.height = 512;

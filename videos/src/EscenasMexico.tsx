@@ -1,3 +1,4 @@
+import { Buzos, camaraBuzos } from './Buzos';
 import React, { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -9,7 +10,7 @@ import type { Sitio } from './Lugares';
 
 // Lo que la voz menciona en "México desde el cielo" y no se veía en el relieve: hielo, estrella, torre de lava,
 // mina de cobre, mirador de Divisadero, pueblo al pie del volcán, Tláloc y la gente que sube con ofrendas.
-export type CapaMexico = 'aldea' | 'estrella' | 'torre' | 'torre_fria' | 'mina' | 'mirador' | 'tlaloc' | 'subida' | 'hoy';
+export type CapaMexico = 'aldea' | 'estrella' | 'torre' | 'torre_fria' | 'mina' | 'mirador' | 'tlaloc' | 'subida' | 'hoy' | 'buzos';
 
 const std = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.9, envMapIntensity: 0.25, ...extra });
 // tablas con veta: la caja repite la textura a lo largo de cada cara
@@ -641,10 +642,11 @@ const Subida: React.FC<{ s: Sitio; t: number }> = ({ s, t }) => {
 };
 
 export const EscenaMexico: React.FC<{ capa: CapaMexico; s: Sitio; t: number; x: number; nube: THREE.Texture | null; piedra: THREE.Texture | null }> = ({ capa, s, t, x, nube, piedra }) =>
-  capa === 'aldea' ? <Aldea s={s} piedra={piedra} /> : capa === 'estrella' ? <Estrella s={s} t={t} x={x} /> : capa === 'torre' || capa === 'torre_fria' ? <Torre s={s} t={t} x={x} nube={nube} fria={capa === 'torre_fria'} /> : capa === 'mina' && piedra ? <Mina s={s} t={t} x={x} piedra={piedra} /> : capa === 'mirador' ? <Mirador s={s} /> : capa === 'subida' ? <Subida s={s} t={t} /> : capa === 'tlaloc' ? <LluviaLagunas s={s} t={t} fuerza={Math.min(1, 0.35 + x)} /> : capa === 'hoy' ? <LluviaLagunas s={s} t={t} fuerza={0.45} /> : null;
+  capa === 'aldea' ? <Aldea s={s} piedra={piedra} /> : capa === 'estrella' ? <Estrella s={s} t={t} x={x} /> : capa === 'torre' || capa === 'torre_fria' ? <Torre s={s} t={t} x={x} nube={nube} fria={capa === 'torre_fria'} /> : capa === 'mina' && piedra ? <Mina s={s} t={t} x={x} piedra={piedra} /> : capa === 'mirador' ? <Mirador s={s} /> : capa === 'subida' ? <Subida s={s} t={t} /> : capa === 'buzos' ? <Buzos s={s} t={t} x={x} piedra={piedra} /> : capa === 'tlaloc' ? <LluviaLagunas s={s} t={t} fuerza={Math.min(1, 0.35 + x)} /> : capa === 'hoy' ? <LluviaLagunas s={s} t={t} fuerza={0.45} /> : null;
 
 /** Cámaras propias de las escenas cercanas (las demás usan TOMAS_LUGAR) */
 export const camaraMexico = (capa: CapaMexico, s: Sitio, x: number, giro = 1) => {
+  if (capa === 'buzos') return camaraBuzos(s, x, giro);
   if (capa === 'mina') {
     const b = s.punto(...MINA).add(new THREE.Vector3(0, 0.12, 0));
     const R = new THREE.Matrix4().makeRotationY(GIRO_MINA);
