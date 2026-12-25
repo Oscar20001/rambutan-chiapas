@@ -184,5 +184,5 @@ def calma(u):
     P.pierna('L',[.13,.073,.06],[.25,.2,1],RY(.3));P.pierna('R',[-.12,.073,-.04],[-.25,.2,1],RY(-.3))
     P.brazo('R',np.array([-.05,1.20+.006*b,.215]),(-1,-.6,-.2),(1.,.25,.1),.7);P.brazo('L',np.array([.23,.99,.17]),(1,-.4,-.5),(-.6,-.1,.8),.5)
     return P,[]
-CL=dict(cautivo=(cautivo,10,'cautivo'),calma=(calma,10,'sabio'),aguilaV=(vigila,10,'aguila'),aguilaA=(ataca,25,'aguila'),aguilaM=(avanza,16,'aguila'),jaguarV=(vigila,10,'jaguar'),jaguarA=(ataca,25,'jaguar'),jaguarM=(avanza,16,'jaguar'),heroeA=(ataca,25,'guerrero'),heroeV=(vigila,10,'guerrero'),toca=(toca,16,'guerrero'),sopla=(sopla,8,'guerrero'))
+CL=dict(cautivo=(cautivo,10,'cautivo'),cueva=(calma,14,'cautivo'),cuevaO=(h.observa,24,'cautivo'),calma=(calma,10,'sabio'),aguilaV=(vigila,10,'aguila'),aguilaA=(ataca,25,'aguila'),aguilaM=(avanza,16,'aguila'),jaguarV=(vigila,10,'jaguar'),jaguarA=(ataca,25,'jaguar'),jaguarM=(avanza,16,'jaguar'),heroeA=(ataca,25,'guerrero'),heroeV=(vigila,10,'guerrero'),toca=(toca,16,'guerrero'),sopla=(sopla,8,'guerrero'))
 if __name__=='__main__':h.CLIPS=CL;h.ropa_=h.ropa;exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

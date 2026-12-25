@@ -7,7 +7,7 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV' | 'catrin' | 'catrinP' | 'nino' | 'cano';
+export type Movimiento = 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV' | 'catrin' | 'catrinP' | 'nino' | 'cano' | 'cueva' | 'cuevaO';
 // el segundo archivo (gente2) solo se baja en los videos que lo usan
 const EN2: Movimiento[] = ['pelota', 'observa', 'escriba', 'vierte', 'huye'];
 const EN7: Movimiento[] = ['heroeV', 'toca', 'sopla', 'cautivo', 'calma'];
@@ -17,11 +17,12 @@ const EN10: Movimiento[] = ['pirataV', 'pirataA', 'pirataM', 'pirataC', 'tala'];
 const EN11: Movimiento[] = ['capitan', 'galan', 'dueloA', 'dueloB', 'dispara', 'duerme', 'rivalV'];
 const EN12: Movimiento[] = ['catrin', 'catrinP']; // gente12 y 13 (hace4.py): señores elegantes; el niño y el ingeniero
 const EN13: Movimiento[] = ['nino', 'cano'];
-const juego = (m: Movimiento) => (EN12.includes(m) ? 11 : EN13.includes(m) ? 12 : EN10.includes(m) ? 9 : EN11.includes(m) ? 10 : EN8.includes(m) ? 7 : EN9.includes(m) ? 8 : EN7.includes(m) ? 6 : m.startsWith('aguila') ? 4 : m.startsWith('jaguar') || m === 'heroeA' ? 5 : m === 'arrodilla' ? 3 : m === 'princesa' || m === 'interprete' ? 2 : EN2.includes(m) ? 1 : 0); // gente3: cuerpo de mujer; gente4: el guerrero de rodillas; gente5 y 6: guerreros águila y jaguar con macuahuitl (V en guardia, A ataca, M marcha); gente7: el héroe quieto, el tambor y el caracol
+const EN14: Movimiento[] = ['cueva', 'cuevaO']; // gente14 (hace2.py): gente de hace once mil años, con taparrabo
+const juego = (m: Movimiento) => (EN12.includes(m) ? 11 : EN14.includes(m) ? 13 : EN13.includes(m) ? 12 : EN10.includes(m) ? 9 : EN11.includes(m) ? 10 : EN8.includes(m) ? 7 : EN9.includes(m) ? 8 : EN7.includes(m) ? 6 : m.startsWith('aguila') ? 4 : m.startsWith('jaguar') || m === 'heroeA' ? 5 : m === 'arrodilla' ? 3 : m === 'princesa' || m === 'interprete' ? 2 : EN2.includes(m) ? 1 : 0); // gente3: cuerpo de mujer; gente4: el guerrero de rodillas; gente5 y 6: guerreros águila y jaguar con macuahuitl (V en guardia, A ataca, M marcha); gente7: el héroe quieto, el tambor y el caracol
 type Trozo = [number, number]; // desplazamiento en bytes y cantidad
 type Clip = { N: number; nr: number; p: Trozo; n: Trozo; rp: Trozo; rn: Trozo; rc: Trozo; ru: Trozo; ri: Trozo; lod: Trozo[] };
 type Datos = { cuerpo: { n: number; uv: Trozo; i: Trozo; lod: Trozo[] }; clips: Record<Movimiento, Clip> };
-const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = Array.from({ length: 13 }, () => null);
+const juegos: ({ datos: Datos; bin: ArrayBuffer } | null)[] = Array.from({ length: 14 }, () => null);
 const pielMat = new THREE.MeshStandardMaterial({ color: '#ad8058', roughness: 0.68, envMapIntensity: 0.5 });
 // costuras del algodón acolchado, en rombos; el resto de la ropa cae en el blanco del centro
 const acolchado = (() => {

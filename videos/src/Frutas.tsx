@@ -178,7 +178,7 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
         <Perezoso act="walk" s={t} p={[-3.4 + u * 0.95, 0, -4.2]} giro={Math.PI / 2} e={2.2} />
         <Perezoso act="walk" s={t * 0.95 + 2} p={[-9.4 + u * 0.95, 0, -10]} giro={Math.PI / 2 - 0.1} e={1.9} />
         {piedra('rocas501', 6, (i) => ({ p: [(i - 2.5) * 0.75, 0.1, 1.7 + (i % 2) * 0.4], e: [0.55, 0.45 + rnd(i) * 0.3, 0.45] }))}
-        <Uno mov="calma" ciclo={t / 5} p={[-0.95, 0, 1.0]} giro={2.7} tono={1} /><Uno mov="calma" ciclo={t / 4.6 + 0.4} p={[1.1, 0, 1.2]} giro={-2.8} tono={3} />
+        <Uno mov="cuevaO" ciclo={t / 5} p={[-0.95, 0, 1.0]} giro={2.7} tono={1} /><Uno mov="cuevaO" ciclo={t / 4.6 + 0.4} p={[1.1, 0, 1.2]} giro={-2.8} tono={3} />
         <Motas t={t} n={20} caja={[9, 3, 5]} color="#fff0c0" e={0.05} />
       </>
     );
@@ -232,7 +232,7 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
         <Cueva t={t} />
         <Fogon t={t} position={[0, 0, -0.6]} humo={0.6} alto={4} />
         <pointLight color="#ff9a48" intensity={22} distance={9} decay={1.6} position={[0, 0.9, -0.2]} />
-        <Uno mov="calma" ciclo={t / 5} p={[-1.2, 0, -0.9]} giro={0.8} tono={1} /><Uno mov="calma" ciclo={t / 5.4 + 0.5} p={[1.2, 0, -1.0]} giro={-0.8} tono={3} /><Uno mov="calma" ciclo={t / 5.2 + 0.3} p={[0.15, 0, -2.1]} giro={0} tono={2} e={0.95} />
+        <Uno mov="cueva" ciclo={t / 5} p={[-0.92, 0, -0.9]} giro={0.8} tono={1} /><Uno mov="cueva" ciclo={t / 5.4 + 0.5} p={[0.95, 0, -1.0]} giro={-0.8} tono={3} /><Uno mov="cuevaO" ciclo={t / 5.2 + 0.3} p={[0.15, 0, -2.1]} giro={0} tono={2} e={0.95} />
         <Objeto k="canasta" p={[-0.35, 0, 0.75]} e={1.7} />{capas(0.44, 0.3, 0.12, 0.17, 1, (q, i) => <Aguacate p={[q[0] - 0.35, q[1], q[2] + 0.75]} r={[1.5, i, 0]} e={1.1} />)}
         <MedioAguacate p={[0.35, 0.05, 0.95]} r={[-1.25, 0.3, 0]} e={1.6} />
         {Array.from({ length: 6 }, (_, i) => <Hueso key={i} p={[0.7 + rnd(i) * 0.5, 0.03, 0.4 + rnd(i * 3) * 0.6]} r={[i, i, 0]} e={1.2} />)}
@@ -423,7 +423,7 @@ const Vainilla: React.FC<T> = ({ t, u, li, x }) => {
     );
   return (
     <Cerca t={t}>
-      {[-0.42, -0.14, 0.14].map((a, i) => <Vainas key={i} p={[a - 0.1, 0.89, -0.2 + i * 0.05]} r={[Math.PI / 2 * -1 + Math.PI, 0.1 * i, 0.12 * (i - 1)]} e={3.0} n={12} seca />)}
+      {[-0.42, -0.14, 0.14].map((a, i) => <Vainas key={i} p={[a - 0.1, 0.89, -0.05 + i * 0.05]} r={[-Math.PI / 2, 0, 0.35 + 0.12 * (i - 1)]} e={3.0} n={12} seca />)}
       <FlorVainilla p={[0.42, 1.02, 0.22]} r={[-0.55, -0.25, 0.2]} e={4.2} />
       <Monedas p={[0.58, 0.85, -0.22]} r={[0.2, 0.12, 0.14]} n={260} />
       <pointLight color="#ffe2b0" intensity={5} distance={5} position={[0.9, 1.9, 1.5]} />
@@ -565,14 +565,14 @@ const Chicle: React.FC<T> = ({ t, u, li, x }) => {
         <Malla m={cal('#a83a26')} g={una('casaMf', () => junta([caja(9.02, 0.7, 0.52, 0, 0.35, -2.98), caja(9.02, 0.24, 0.56, 0, 3.4, -2.98)]))} />
         {li === 543 ? (
           <>
-            <Uno mov="princesa" ciclo={t / 5} p={[-0.15, 0, 0]} giro={0.2 + 0.5 * Math.sin(t * 0.9)} tono={2} e={0.94} />
+            <Uno mov="interprete" ciclo={t / 4.5} p={[0.05, 0, -0.1]} giro={-0.25} tono={2} e={0.94} />
             <Tela p={[1.35, 2.75, 0.5]} t={t} color="#b8452c" w={1.5} h={2.7} /><Tela p={[-1.95, 2.75, 0.35]} t={t} color="#2f7a6a" w={1.3} h={2.7} />
             <group position={[-1.0, 0, 0.55]}><Malla m={monolito('#b9a98a')} g={una('bancoP', () => caja(0.7, 0.42, 0.5, 0, 0.21, 0))} /><Objeto k="tazon" p={[0, 0.42, 0]} e={1.5} /><Bolas p={[0, 0.48, 0]} n={14} r={0.13} e={1.2} /></group>
             <pointLight color="#ffb870" intensity={7} distance={7} position={[1.2, 2.2, 1.6]} />
           </>
         ) : (
           <>
-            <Uno mov="interprete" ciclo={t / 4.5} p={[-0.78, 0, -0.2]} giro={0.3} tono={2} e={0.94} /><Uno mov="observa" ciclo={t / 5} p={[0.02, 0, -0.9]} giro={0} tono={1} /><Uno mov="princesa" ciclo={t / 5 + 0.3} p={[0.72, 0, -0.1]} giro={-0.3} tono={3} e={0.94} />
+            <Uno mov="interprete" ciclo={t / 4.5} p={[-0.78, 0, -0.2]} giro={0.3} tono={2} e={0.94} /><Uno mov="observa" ciclo={t / 5} p={[0.02, 0, -0.9]} giro={0} tono={1} /><Uno mov="interprete" ciclo={t / 5 + 0.3} p={[0.72, 0, -0.1]} giro={-0.3} tono={3} e={0.94} />
             <group position={[0, 0, 1.0]}><Malla m={monolito('#b9a98a')} g={una('bancoP2', () => caja(0.9, 0.42, 0.5, 0, 0.21, 0))} /><Objeto k="tazon" p={[0, 0.42, 0]} e={1.9} /><Bolas p={[0, 0.5, 0]} n={18} r={0.16} e={1.4} /></group>
           </>
         )}
