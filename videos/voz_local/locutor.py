@@ -92,6 +92,24 @@ def estabilidad(x: np.ndarray) -> tuple[float, int]:
     return caida, huecos
 
 
+def sostiene(x: np.ndarray, meta=-5.0, tope=6.0) -> np.ndarray:
+    """Solo volumen: si la frase se apaga al final, lo sube poco a poco en el último segundo (máximo 6 dB)."""
+    falta = meta - estabilidad(x)[0]
+    if not 0 < falta < 40:
+        return x
+    w = int(SR * 0.02)
+    e = np.array([np.sqrt(np.mean(x[i * w:(i + 1) * w] ** 2)) + 1e-9 for i in range(len(x) // w)])
+    v = np.where(20 * np.log10(e) > 20 * np.log10(np.percentile(e, 95)) - 30)[0]
+    fin, ini = (v[-1] + 1) * w, max(0, (v[-1] + 1) * w - SR)
+    rampa = np.zeros(len(x))
+    alto = max(1, fin - SR // 2 - ini)
+    rampa[ini:] = np.clip(np.arange(len(x) - ini) / alto, 0, 1) * min(falta, tope)
+    baja = np.arange(len(x) - fin)
+    rampa[fin:] = np.maximum(0, rampa[fin:] - baja / (SR * 0.02))  # el aire después de la palabra no sube
+    y = x * 10 ** (rampa / 20)
+    return (y * min(1.0, 0.97 / (np.max(np.abs(y)) + 1e-9))).astype(np.float32)
+
+
 class Perezoso:
     """Modelo que solo se carga (6 GB) si de verdad hay una frase nueva por grabar."""
 
@@ -236,7 +254,7 @@ def main():
                 if sim >= umbral and caida > -8.5 and huecos == 0:
                     break
             sim, x, oido, _ = mejor
-            x = nivela(x) * (1.0 if mejor[3] == 9.0 else 10 ** (fuerza / 20))
+            x = sostiene(nivela(x)) * (1.0 if mejor[3] == 9.0 else 10 ** (fuerza / 20))
             x = np.clip(x, -0.97, 0.97).astype(np.float32)
             # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
