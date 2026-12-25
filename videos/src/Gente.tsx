@@ -104,7 +104,9 @@ const posa = (m: Malla, ciclo: number) => {
 
 export type Persona = { m: THREE.Matrix4; tono?: number };
 /** Copias que se mueven al mismo compás. `espejo` cambia la mano (los remeros del otro lado). */
-export const Tropa: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; lod?: 0 | 1 | 2; espejo?: boolean; sombra?: boolean }> = (q) => {
+// la clave vuelve a cargar cuando el movimiento cambia a uno que vive en otro archivo
+export const Tropa: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; lod?: 0 | 1 | 2; espejo?: boolean; sombra?: boolean }> = (q) => <TropaCarga key={juego(q.mov)} {...q} />;
+const TropaCarga: React.FC<{ mov: Movimiento; ciclo: number; gente: Persona[]; lod?: 0 | 1 | 2; espejo?: boolean; sombra?: boolean }> = (q) => {
   const ok = useCarga(() => !!juegos[juego(q.mov)], () => trae(juego(q.mov)));
   return ok && q.gente.length ? <TropaLista {...q} /> : null;
 };
