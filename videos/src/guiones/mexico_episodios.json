@@ -2387,25 +2387,31 @@
   "lugares": [
    {
     "k": "paricutin",
-    "toma": 0
-   },
-   {
-    "k": "paricutin",
-    "toma": 1
-   },
-   {
-    "k": "paricutin",
     "toma": 0,
-    "giro": -1
-   },
-   {
-    "k": "paricutin",
-    "toma": 2
+    "capa": "milpa"
    },
    {
     "k": "paricutin",
     "toma": 1,
+    "ceniza": 0.35
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "capa": "milpa",
     "giro": -1
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "capa": "crece"
+   },
+   {
+    "k": "paricutin",
+    "toma": 4,
+    "capa": "lava",
+    "giro": -1,
+    "ceniza": 0.5
    },
    {
     "k": "paricutin",
@@ -2414,17 +2420,19 @@
    },
    {
     "k": "paricutin",
-    "toma": 0
+    "toma": 2
    },
    null,
    {
     "k": "paricutin",
-    "toma": 1
+    "toma": 0,
+    "capa": "crece",
+    "giro": -1
    },
    {
-    "k": "paricutin",
-    "toma": 0,
-    "giro": -1
+    "k": "izta",
+    "toma": 4,
+    "capa": "mujer"
    }
   ],
   "rotulos": [
@@ -2580,13 +2588,13 @@
    },
    {
     "k": "izta",
-    "toma": 0,
+    "toma": 4,
+    "capa": "mujer",
     "giro": -1
    },
    {
     "k": "izta",
-    "toma": 0,
-    "detalle": true
+    "toma": 3
    },
    {
     "k": "izta",
@@ -2606,14 +2614,14 @@
    null,
    {
     "k": "izta",
-    "toma": 2,
-    "giro": -1,
-    "detalle": true
+    "toma": 4,
+    "capa": "mujer"
    },
    {
-    "k": "izta",
-    "toma": 0,
-    "giro": -1
+    "k": "colima",
+    "toma": 1,
+    "capa": "lava",
+    "ceniza": 0.6
    }
   ],
   "rotulos": [
@@ -2754,7 +2762,9 @@
   "lugares": [
    {
     "k": "colima",
-    "toma": 0
+    "toma": 3,
+    "capa": "lava",
+    "noche": true
    },
    {
     "k": "colima",
@@ -2778,22 +2788,26 @@
    },
    {
     "k": "colima",
-    "toma": 2,
-    "giro": -1
+    "toma": 0,
+    "ceniza": 1
    },
    {
     "k": "colima",
-    "toma": 0
+    "toma": 1,
+    "capa": "lava",
+    "giro": -1
    },
    null,
    {
     "k": "colima",
-    "toma": 1
+    "toma": 2,
+    "ceniza": 0.4,
+    "giro": -1
    },
    {
-    "k": "colima",
+    "k": "malinche",
     "toma": 0,
-    "giro": -1
+    "capa": "falda"
    }
   ],
   "rotulos": [
@@ -2943,11 +2957,13 @@
    {
     "k": "malinche",
     "toma": 0,
+    "capa": "falda",
     "giro": -1
    },
    {
     "k": "malinche",
-    "toma": 2
+    "toma": 0,
+    "capa": "lluvia"
    },
    {
     "k": "malinche",
@@ -2956,22 +2972,23 @@
    },
    {
     "k": "malinche",
-    "toma": 2,
-    "giro": -1
-   },
-   {
-    "k": "malinche",
-    "toma": 0
-   },
-   null,
-   {
-    "k": "malinche",
-    "toma": 1
+    "toma": 2
    },
    {
     "k": "malinche",
     "toma": 0,
     "giro": -1
+   },
+   null,
+   {
+    "k": "malinche",
+    "toma": 2,
+    "capa": "falda"
+   },
+   {
+    "k": "pinacate",
+    "toma": 0,
+    "capa": "astronautas"
    }
   ],
   "rotulos": [
@@ -3105,20 +3122,22 @@
   "lugares": [
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 0,
+    "capa": "astronautas"
    },
    {
     "k": "pinacate",
-    "toma": 1
+    "toma": 3
    },
    {
     "k": "pinacate",
     "toma": 0,
+    "capa": "astronautas",
     "giro": -1
    },
    {
     "k": "pinacate",
-    "toma": 2
+    "toma": 0
    },
    {
     "k": "pinacate",
@@ -3127,22 +3146,22 @@
    },
    {
     "k": "pinacate",
-    "toma": 2,
-    "giro": -1
+    "toma": 0,
+    "ceniza": 1
    },
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 2
    },
    null,
    {
     "k": "pinacate",
-    "toma": 1
+    "toma": 1,
+    "capa": "astronautas"
    },
    {
-    "k": "pinacate",
-    "toma": 0,
-    "giro": -1
+    "k": "luminarias",
+    "toma": 0
    }
   ],
   "rotulos": [
@@ -3287,16 +3306,21 @@
    },
    {
     "k": "luminarias",
-    "toma": 1
+    "toma": 3
    },
    {
     "k": "luminarias",
-    "toma": 0,
-    "giro": -1
+    "toma": 4
    },
    {
     "k": "luminarias",
-    "toma": 2
+    "toma": 1,
+    "capa": "tunel"
+   },
+   {
+    "k": "luminarias",
+    "toma": 1,
+    "capa": "lago"
    },
    {
     "k": "luminarias",
@@ -3305,17 +3329,14 @@
    },
    {
     "k": "luminarias",
-    "toma": 2,
-    "giro": -1
-   },
-   {
-    "k": "luminarias",
-    "toma": 0
+    "toma": 2
    },
    null,
    {
-    "k": "luminarias",
-    "toma": 1
+    "k": "colima",
+    "toma": 3,
+    "capa": "lava",
+    "noche": true
    },
    {
     "k": "luminarias",
@@ -3444,19 +3465,23 @@
   "lugares": [
    {
     "k": "paricutin",
-    "toma": 0
-   },
-   {
-    "k": "paricutin",
-    "toma": 1
-   },
-   {
-    "k": "paricutin",
-    "toma": 2
+    "toma": 0,
+    "capa": "milpa"
    },
    {
     "k": "paricutin",
     "toma": 0,
+    "capa": "crece"
+   },
+   {
+    "k": "paricutin",
+    "toma": 1,
+    "ceniza": 0.5
+   },
+   {
+    "k": "paricutin",
+    "toma": 0,
+    "capa": "crece",
     "giro": -1
    }
   ],
@@ -3553,8 +3578,9 @@
   "lugares": [
    {
     "k": "paricutin",
-    "toma": 3,
-    "detalle": true
+    "toma": 4,
+    "capa": "lava",
+    "ceniza": 0.5
    },
    {
     "k": "paricutin",
@@ -3665,7 +3691,8 @@
   "lugares": [
    {
     "k": "izta",
-    "toma": 0
+    "toma": 4,
+    "capa": "mujer"
    },
    {
     "k": "izta",
@@ -3673,12 +3700,12 @@
    },
    {
     "k": "izta",
-    "toma": 2
+    "toma": 0,
+    "giro": -1
    },
    {
     "k": "izta",
-    "toma": 0,
-    "giro": -1
+    "toma": 3
    }
   ],
   "rotulos": [
@@ -3774,23 +3801,22 @@
   "lugares": [
    {
     "k": "izta",
-    "toma": 0,
-    "detalle": true
+    "toma": 4,
+    "capa": "mujer"
    },
    {
     "k": "izta",
-    "toma": 2
-   },
-   {
-    "k": "izta",
-    "toma": 2,
-    "detalle": true
+    "toma": 1
    },
    {
     "k": "izta",
     "toma": 2,
-    "giro": -1,
     "detalle": true
+   },
+   {
+    "k": "izta",
+    "toma": 2,
+    "giro": -1
    }
   ],
   "rotulos": [
@@ -3899,6 +3925,7 @@
    {
     "k": "colima",
     "toma": 0,
+    "ceniza": 0.7,
     "giro": -1
    }
   ],
@@ -3995,20 +4022,24 @@
   "lugares": [
    {
     "k": "colima",
-    "toma": 1
-   },
-   {
-    "k": "colima",
-    "toma": 2
-   },
-   {
-    "k": "colima",
-    "toma": 0
+    "toma": 3,
+    "capa": "lava",
+    "ceniza": 0.7
    },
    {
     "k": "colima",
     "toma": 1,
-    "giro": -1
+    "capa": "lava"
+   },
+   {
+    "k": "colima",
+    "toma": 3,
+    "capa": "lava",
+    "noche": true
+   },
+   {
+    "k": "colima",
+    "toma": 2
    }
   ],
   "rotulos": [
@@ -4104,7 +4135,8 @@
   "lugares": [
    {
     "k": "malinche",
-    "toma": 0
+    "toma": 0,
+    "capa": "falda"
    },
    {
     "k": "malinche",
@@ -4112,12 +4144,11 @@
    },
    {
     "k": "malinche",
-    "toma": 2
+    "toma": 0
    },
    {
     "k": "malinche",
-    "toma": 0,
-    "giro": -1
+    "toma": 2
    }
   ],
   "rotulos": [
@@ -4221,11 +4252,12 @@
    },
    {
     "k": "malinche",
-    "toma": 0
+    "toma": 0,
+    "capa": "lluvia"
    },
    {
     "k": "malinche",
-    "toma": 1,
+    "toma": 0,
     "giro": -1
    }
   ],
@@ -4322,7 +4354,8 @@
   "lugares": [
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 0,
+    "capa": "astronautas"
    },
    {
     "k": "pinacate",
@@ -4330,12 +4363,11 @@
    },
    {
     "k": "pinacate",
-    "toma": 2
+    "toma": 0
    },
    {
     "k": "pinacate",
-    "toma": 0,
-    "giro": -1
+    "toma": 2
    }
   ],
   "rotulos": [
@@ -4431,7 +4463,7 @@
   "lugares": [
    {
     "k": "pinacate",
-    "toma": 1
+    "toma": 0
    },
    {
     "k": "pinacate",
@@ -4439,12 +4471,11 @@
    },
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 1
    },
    {
     "k": "pinacate",
-    "toma": 1,
-    "giro": -1
+    "toma": 3
    }
   ],
   "rotulos": [
@@ -4544,16 +4575,16 @@
    },
    {
     "k": "luminarias",
-    "toma": 1
-   },
-   {
-    "k": "luminarias",
-    "toma": 2
+    "toma": 3
    },
    {
     "k": "luminarias",
     "toma": 0,
     "giro": -1
+   },
+   {
+    "k": "luminarias",
+    "toma": 1
    }
   ],
   "rotulos": [
@@ -4657,7 +4688,8 @@
    },
    {
     "k": "luminarias",
-    "toma": 0
+    "toma": 1,
+    "capa": "tunel"
    },
    {
     "k": "luminarias",

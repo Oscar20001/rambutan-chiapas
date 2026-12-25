@@ -20,6 +20,7 @@ TAGS = re.compile(r"\[[a-z-]+\]")
 
 def norm(s: str) -> str:
     s = TAGS.sub(" ", s.lower())
+    s = re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", s)  # Whisper escribe 1.820 o 1,820
     s = re.sub(r"\d+", lambda m: " " + num2words(int(m.group()), lang="es") + " ", s)
     s = unicodedata.normalize("NFD", s)
     s = "".join(c for c in s if unicodedata.category(c) != "Mn")

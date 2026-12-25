@@ -9,6 +9,7 @@ import { Cascadas, camaraCascada } from './Cascadas';
 import { Agaves, Chepe, DesdeElMar, IglesiaSanJuan, Ofrendas, Semaforo, Teleferico, camaraChepe, camaraMar } from './DetallesMexico';
 import { traeObjeto } from './Paisaje';
 import { CapaMexico, EscenaMexico, Hielo, camaraMexico } from './EscenasMexico';
+import { CAPAS_VOLCAN, CapaVolcan, EscenaVolcan, camaraVolcan, traeVolcanes } from './EscenasVolcanes';
 
 // Lugares reales de Chiapas en 3D: relieve de AWS Terrain Tiles con la foto de satélite Sentinel-2 encima
 // (voz_local/relieves.py y voz_local/satelite.py). Crédito: contiene datos modificados de Copernicus Sentinel.
@@ -80,7 +81,10 @@ const arma = (d: Dato, k: Lugar, tex: THREE.Texture): Sitio => {
   return { geo, tex, altura, punto, rio, cauce, km: d.km, detalle: conDetalle(k) };
 };
 
-const OBJETOS: Partial<Record<Lugar, string[]>> = { tequila: ['roca'], barrancas: ['roca', 'malaquita', 'cobre', 'vagoneta', 'farol'], nevado: ['tlaloc', 'velas'] };
+const OBJETOS: Partial<Record<Lugar, string[]>> = { tequila: ['roca'], barrancas: ['roca', 'malaquita', 'cobre', 'vagoneta', 'farol'], nevado: ['tlaloc', 'velas'], pinacate: ['roca'] };
+const VOLCANES: Lugar[] = ['paricutin', 'izta', 'colima', 'malinche', 'pinacate', 'luminarias'];
+// boca de cada volcán: de ahí sale la columna cuando la voz habla de una erupción
+const BOCA: Partial<Record<Lugar, [number, number]>> = { paricutin: [0.442, 0.55], colima: [0.49, 0.68], pinacate: [0.49, 0.53] };
 const listos: Partial<Record<Lugar, Sitio>> = {};
 const enCamino: Partial<Record<Lugar, Promise<Sitio>>> = {};
 let datos: Promise<Record<Lugar, Dato>> | null = null;
@@ -94,7 +98,9 @@ const trae = (k: Lugar) =>
     if (k === 'yaxchilan') await Promise.all([traePiedra(), traePieza('dintel24'), traePieza('jaguar'), traePieza('dintel25')]);
     if (k === 'tacana') await traePieza('quetzal');
     await Promise.all((OBJETOS[k] ?? []).map((o) => traeObjeto(`mexico/${o}`)));
-    if (k === 'nevado' || k === 'paricutin' || k === 'barrancas') await traePiedra();
+    if (k === 'pinacate') await Promise.all(['luna', 'saguaro'].map((o) => traeObjeto(`volcanes/${o}`)));
+    if (k === 'pinacate' || k === 'paricutin') await traeVolcanes();
+    if (k === 'nevado' || k === 'barrancas' || VOLCANES.includes(k)) await traePiedra();
     return (listos[k] = arma(d[k], k, tex));
   })());
 // piedra de los templos (solo Palenque la usa)
@@ -343,9 +349,9 @@ const Lancha: React.FC<{ cauce: THREE.CatmullRomCurve3; x: number; t: number }> 
   );
 };
 
-export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null; detalle?: boolean; gala?: boolean; capa?: CapaTacana | CapaMexico }> = ({ capa, gala, t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave, detalle = false }) => {
+export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza?: number; vapor?: number; mascara?: boolean; lancha?: number; cascada?: number; pieza?: Pieza; avance?: number; ave?: { pos: THREE.Vector3; mira: THREE.Vector3 } | null; detalle?: boolean; gala?: boolean; capa?: CapaTacana | CapaMexico | CapaVolcan }> = ({ capa, gala, t, lugar, nubes = 0.7, ceniza = 0, vapor = 0, mascara = false, lancha = -1, cascada = -1, pieza, avance = 0.5, ave, detalle = false }) => {
   const s = sitio(lugar);
-  if (capa === 'mirador' || capa === 'mina') nubes = 0; // de cerca, una nube tapa la escena
+  if (capa === 'mirador' || capa === 'mina' || capa === 'milpa' || capa === 'crece' || capa === 'tunel' || capa === 'astronautas') nubes = 0; // de cerca, una nube tapa la escena
   const bruma = useMemo(() => Array.from({ length: 26 }, (_, i) => ({ x: (rnd(i * 1.7) - 0.5) * LADO * 1.15, z: (rnd(i * 2.9 + 3) - 0.5) * LADO * 1.15, y: 3.4 + rnd(i * 4.1) * 1.2, s: 2 + rnd(i * 5.3) * 2.6 })), []);
   const plaza = useMemo(() => (s && lugar === 'palenque' ? s.punto(0.5, 0.5) : s && lugar === 'yaxchilan' ? s.punto(0.47, 0.56) : null), [s, lugar]);
   if (!s) return null;
@@ -371,7 +377,9 @@ export const Lugar3D: React.FC<{ t: number; lugar: Lugar; nubes?: number; ceniza
       {lugar === 'chichon' && vapor > 0 && <Ceniza t={t * 0.6} desde={s.punto(0.482, 0.495).add(new THREE.Vector3(0, 0.05, 0))} o={vapor * 0.22} />}
       {lugar === 'chichon' && <Ceniza t={t} desde={s.punto(0.482, 0.495)} o={ceniza} />}
       {capa && (lugar === 'tacana' || capa === 'pueblos') && <DetalleTacana capa={capa as CapaTacana} popo={lugar === 'popo'} s={s} t={t} x={avance} nube={nubeTex} />}
-      {capa && lugar !== 'tacana' && capa !== 'pueblos' && <EscenaMexico capa={capa as CapaMexico} s={s} t={t} x={avance} nube={nubeTex} piedra={piedra} />}
+      {capa && CAPAS_VOLCAN.includes(capa) && <EscenaVolcan capa={capa as CapaVolcan} lugar={lugar} s={s} t={t} x={avance} nube={nubeTex} />}
+      {ceniza > 0 && BOCA[lugar] && <Ceniza t={t} desde={s.punto(...BOCA[lugar]!)} o={ceniza} />}
+      {capa && lugar !== 'tacana' && capa !== 'pueblos' && !CAPAS_VOLCAN.includes(capa) && <EscenaMexico capa={capa as CapaMexico} s={s} t={t} x={avance} nube={nubeTex} piedra={piedra} />}
       {lugar === 'orizaba' && !detalle && <Hielo s={s} />}
       {detalle && lugar === 'silla' && <Teleferico s={s} t={t} x={avance} />}
       {detalle && lugar === 'tequila' && <Agaves s={s} />}
@@ -411,7 +419,7 @@ export const useSitios = (ks: Lugar[]) => {
 export const sitio = (k: Lugar) => listos[k] ?? null;
 
 // parada de cada línea: lugar, número de toma y extras de la escena
-export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; pieza?: Pieza; quetzal?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number]; detalle?: boolean; gala?: boolean; capa?: CapaTacana | CapaMexico };
+export type Parada = { k: Lugar; toma: number; ceniza?: number; vapor?: number; giro?: number; noche?: boolean; mascara?: boolean; pieza?: Pieza; quetzal?: boolean; lancha?: boolean; cascada?: number; agua?: [number, number]; detalle?: boolean; gala?: boolean; capa?: CapaTacana | CapaMexico | CapaVolcan };
 // dron: gira alrededor del punto y se acerca despacio mientras dura la línea (x va de 0 a 1)
 export const camaraLugar = (q: Parada, x: number) => {
   const s = sitio(q.k);
@@ -431,6 +439,8 @@ export const camaraLugar = (q: Parada, x: number) => {
     pos.y = Math.max(pos.y, s.altura(pos.x, pos.z) + 0.35);
     return { pos, mira: b.clone().add(new THREE.Vector3(d.x * 0.5, 0.25, d.z * 0.5)) };
   }
+  const propia = camaraVolcan(q.capa, s, x, q.giro);
+  if (propia) return propia;
   if (q.capa === 'mina' || q.capa === 'mirador') return camaraMexico(q.capa, s, x, q.giro);
   if (q.detalle && q.k === 'barrancas') return camaraChepe(s, x);
   if (q.detalle && q.k === 'orizaba') return camaraMar(x);
@@ -458,12 +468,12 @@ export const TOMAS_LUGAR: Record<Lugar, number[][]> = {
   tequila: [[0.5, 0.48, -0.8, -5, 4, 11], [0.5, 0.48, 0, 3, 3.2, 5], [0.75, 0.2, 0, 4, 4, -7], [0.78, 0.22, 0.75, 2.2, 0.12, -1.85], [0.498, 0.498, 0.42, 1.2, 0.75, 2.3], [0.6, 0.4, 0.2, 7.5, 2.2, -8.5]],
   barrancas: [[0.6, 0.6, 0, -2, 8, 11], [0.62, 0.45, 0, -3, 3.8, 6], [0.55, 0.72, 0, 4, 4, 6], [0.52, 0.5, 0, 0.5, 15, 5], [0.7, 0.4, 0, 6, 5, -6]],
   nevado: [[0.5, 0.49, -0.4, -4, 4.6, 11], [0.49, 0.485, 0, 1.5, 3.6, 4.6], [0.5, 0.49, -0.8, 9, 2.4, 6], [0.488, 0.515, 0.12, 0.4, 1.7, 2.3], [0.488, 0.508, 0.72, 0.2, 0.55, 2.7], [0.508, 0.519, 0.14, 0.55, 0.45, 1.15], [0.488, 0.521, 0.2, -0.35, 1.05, 1.35]],
-  paricutin: [[0.435, 0.565, -0.2, -3.5, 3.4, 8.5], [0.435, 0.565, 0, 2.2, 2.6, 3.6], [0.435, 0.565, -0.2, 7.5, 2.2, -4.5], [0.452, 0.167, 0.66, 1.1, 0.5, -3.5]],
-  izta: [[0.474, 0.235, -0.9, -10.5, 1.3, 0], [0.48, 0.24, 0, -4, 2.2, -3], [0.51, 0.55, 0.9, -1.6, 2.6, -12.5]],
-  colima: [[0.5, 0.6, -0.8, -10, 3, 8], [0.49, 0.68, 0, 2.6, 2.8, 4.2], [0.515, 0.55, 0.6, 3.4, 2.2, 11]],
+  paricutin: [[0.435, 0.565, -0.2, -3.5, 3.4, 8.5], [0.435, 0.565, 0, 2.2, 2.6, 3.6], [0.435, 0.565, -0.2, 7.5, 2.2, -4.5], [0.452, 0.167, 0.66, 1.1, 0.5, -3.5], [0.47, 0.4, 0, -2.6, 4.6, -8.2]],
+  izta: [[0.474, 0.235, -0.9, -10.5, 1.3, 0], [0.48, 0.24, 0, -4, 2.2, -3], [0.51, 0.55, 0.9, -1.6, 2.6, -12.5], [0.474, 0.24, 0.2, -6.4, 1.5, 3.4], [0.474, 0.26, -0.7, -16.2, 2.9, 0]],
+  colima: [[0.5, 0.6, -0.8, -10, 3, 8], [0.49, 0.68, 0, 2.6, 2.8, 4.2], [0.515, 0.55, 0.6, 3.4, 2.2, 11], [0.49, 0.67, -0.35, -5.2, 2.6, 7.2]],
   malinche: [[0.5, 0.5, -1.2, -5, 3, 11.5], [0.5, 0.5, 0, 3.4, 2.4, -5], [0.5, 0.5, -1.4, -11, 1.6, -5]],
-  pinacate: [[0.49, 0.53, 0, -1.6, 4.4, 6], [0.49, 0.53, -0.1, 1.6, 1.9, 3], [0.49, 0.53, 0, 5.2, 2.6, -3.6]],
-  luminarias: [[0.4, 0.62, 0, 0.5, 9, 8], [0.21, 0.27, 0, 1.8, 2.8, 3.8], [0.21, 0.22, 0, -3.6, 3, -4.6]],
+  pinacate: [[0.49, 0.53, 0, -1.6, 4.4, 6], [0.49, 0.53, -0.1, 1.6, 1.9, 3], [0.49, 0.53, 0, 5.2, 2.6, -3.6], [0.49, 0.5, 0.2, -5.5, 2.4, 9.5]],
+  luminarias: [[0.4, 0.7, 0, 0.4, 13.5, 9.5], [0.226, 0.28, 0, 1.8, 2.8, 3.8], [0.21, 0.22, 0, -3.6, 3, -4.6], [0.45, 0.78, 0, -2.4, 4.6, 6.2], [0.155, 0.65, 0, 2.6, 2.6, 4]],
   almolonga: [[0.55, 0.74, -2.2, -3.5, 2.6, -13]],
   // norte arriba: la cámara mira al sur, con San Pedro a la derecha y Tolimán y Atitlán al centro
   atitlan: [[0.45, 0.6, -0.4, 2.5, 7, -17], [0.5, 0.6, 0, -6, 3, -7]],
