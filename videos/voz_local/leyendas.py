@@ -33,7 +33,7 @@ PARTES = [
  (TISI, [
   "[mysterious] Escuchas un silbido en el río… [pause] [breath] pero no hay nadie.",
   "[whispers] Los abuelos de Chiapas le dicen la Tisigua.",
-  "[serious] Cuentan que aparece en los ríos y en los pozos, cuando ya es de noche.",
+  "[serious] Cuentan que sale de noche, cerca del río y cerca de los pozos.",
   "[mysterious] Tiene el cabello muy largo, y siempre está de espaldas.",
   "[curious] Llama a los que andan solos a deshoras. Y ellos la siguen… y la siguen…",
   "[amazed] ¡Hasta que se pierden entre el monte! Al otro día no saben ni cómo llegaron.",
@@ -42,9 +42,9 @@ PARTES = [
   "[curious] ¿En tu pueblo hay una leyenda así? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte dos de seis. Y mañana: la carreta que nadie debe mirar."],
   [310, 311, 312, 313, 314, 315, 316, 24, 311, 320],
-  [B(0, "silbido", "UN SILBIDO…"), S(0, "nadie", "Y NO HAY NADIE", ROJO), B(1, "tisigua", "LA TISIGUA"), S(1, "chiapas", "📍 CHIAPAS", VERDE), B(2, "ríos", "EN RÍOS Y POZOS"), B(3, "espaldas", "SIEMPRE DE ESPALDAS"), B(4, "siguen", "Y ELLOS LA SIGUEN…"), B(5, "pierden", "¡SE PIERDEN!"), B(6, "sabinal", "RÍO SABINAL"), S(6, "tuxtla", "TUXTLA GUTIÉRREZ"),
+  [B(0, "silbido", "UN SILBIDO…"), S(0, "nadie", "Y NO HAY NADIE", ROJO), B(1, "tisigua", "LA TISIGUA"), S(1, "chiapas", "📍 CHIAPAS", VERDE), B(2, "río", "EN RÍOS Y POZOS"), B(3, "espaldas", "SIEMPRE DE ESPALDAS"), B(4, "siguen", "Y ELLOS LA SIGUEN…"), B(5, "pierden", "¡SE PIERDEN!"), B(6, "sabinal", "RÍO SABINAL"), S(6, "tuxtla", "TUXTLA GUTIÉRREZ"),
    B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), B(8, "leyenda", "¿Y EN TU PUEBLO? 👇", fila=2), S(9, "mañana", "MAÑANA: LA CARRETA")],
-  ["silbido", ("tisigua", 1), ("ríos", 2), ("espaldas", 3), ("siguen", 4), ("pierden", 5), ("sabinal", 6)]),
+  ["silbido", ("tisigua", 1), ("río", 2), ("espaldas", 3), ("siguen", 4), ("pierden", 5), ("sabinal", 6)]),
  (CARR, [
   "[whispers] Si de noche oyes una carreta en Tuxtla… [pause] [breath] no te asomes.",
   "[mysterious] Cuentan que es la carreta de San Pascual.",
