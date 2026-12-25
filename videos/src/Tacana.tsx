@@ -1453,12 +1453,16 @@ const Sello: React.FC<{ t: number; desde: number; hasta: number; top: number; si
   );
 };
 
-const Subtitulos: React.FC<{ t: number; palabras: Tiempos['palabras']; hasta: number; top: number; size: number }> = ({ t, palabras, hasta, top, size }) => {
+// grupos de 3 palabras que no cruzan de una línea a otra: si no, la cuenta regresiva dejaba ver la respuesta
+const Subtitulos: React.FC<{ t: number; palabras: Tiempos['palabras']; inicios: number[]; hasta: number; top: number; size: number }> = ({ t, palabras, inicios, hasta, top, size }) => {
   if (t >= hasta || !palabras.length) return null;
   const i = palabras.findIndex((p, j) => t >= p.t && (j === palabras.length - 1 || t < palabras[j + 1].t));
   if (i < 0) return null;
-  const g = Math.floor(i / 3) * 3;
-  const grupo = palabras.slice(g, g + 3);
+  const linea = (p: { t: number }) => inicios.filter((x) => p.t >= x - 0.1).length;
+  const li = linea(palabras[i]);
+  const ini = palabras.findIndex((p) => linea(p) === li);
+  const g = ini + Math.floor((i - ini) / 3) * 3;
+  const grupo = palabras.slice(g, g + 3).filter((p) => linea(p) === li);
   return (
     <div style={{ position: 'absolute', left: 40, right: 40, top, display: 'flex', justifyContent: 'center', flexWrap: 'wrap', columnGap: size * 0.35 }}>
       {grupo.map((p, j) => {
@@ -3998,7 +4002,7 @@ const TacanaEscena: React.FC<Tiempos & { ep?: Episodio }> = ({ voz, inicios, pal
       <Regla valor={`${Math.round(100 * k(W('cien', s[3], s[3] + 3) - 0.6, W('cien', s[3], s[3] + 3) + 0.4))} KM`} sub="DE PROFUNDIDAD" o={esc === 3 ? k(W('cien', s[3], s[3] + 3) - 0.6, W('cien', s[3], s[3] + 3)) : 0} u={u} top={h * (vert ? 0.42 : 0.35)} />
       <Regla valor={`${metros.toLocaleString('en-US')} M`} sub="SOBRE EL NIVEL DEL MAR" o={esc === 6 ? k(s[6], s[6] + 0.4) : 0} u={u} top={tituloTop - 10 * u} />
 
-      <Subtitulos t={t} palabras={palabras} hasta={s[13]} top={subTop} size={(hor ? 62 : 74) * u} />
+      <Subtitulos t={t} palabras={palabras} inicios={inicios} hasta={s[13]} top={subTop} size={(hor ? 62 : 74) * u} />
       <CierreSerie t={t} desde={s[13]} velo={ep ? 1 : 0.86} fondo="radial-gradient(circle at 50% 40%, #4a1a0c, #0a0503 75%)" />
       {ep && <BotonesFinal t={t} desde={W('continuará', 0, tCard - 4) - 0.3} u={u} w={w} h={h} hor={hor} />}
       <div style={{ position: 'absolute', bottom: 0, height: 0, fontFamily: TEXTO }} />
