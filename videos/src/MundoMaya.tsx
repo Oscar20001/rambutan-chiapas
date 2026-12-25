@@ -1243,7 +1243,7 @@ const cabezaSerpiente = () => {
   }
   return mergeGeometries(g)!;
 };
-const Serpiente: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro = 0, e = 1 }) => (
+export const Serpiente: React.FC<{ p: P3; giro?: number; e?: number }> = ({ p, giro = 0, e = 1 }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
     <mesh geometry={una('cabeza', cabezaSerpiente)} material={monolito('#eadfc6')} castShadow receiveShadow />
     {[-1, 1].map((s) => (

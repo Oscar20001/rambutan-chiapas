@@ -1,0 +1,16 @@
+{
+  "id": "cortoTacana165",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "en.wikipedia.org/wiki/El_Tajín (365 nichos, Diego Ruiz 1785, tabaco, 20 canchas, voladores, más de 500 años bajo la selva)"
+  ],
+  "lineas": [
+    "[curious] Esta pirámide de Veracruz tiene un hueco por cada día del año. [pause] ¿Cómo se llama el lugar?",
+    "[whispers] Tres… dos… uno…",
+    "[excited] ¡El Tajín! [amazed] Tiene trescientos sesenta y cinco nichos.",
+    "[warm] La selva la tapó más de quinientos años. ¿Le atinaste?",
+    "[warm] De la selva también sale el rambután.",
+    "[excited] ¡Ixchel, Frutas del Soconusco! Rambután por tonelada, desde cinco toneladas: ¡trae tu tráiler! [warm] Venta desde abril. Teléfonos aquí en pantalla."
+  ]
+}

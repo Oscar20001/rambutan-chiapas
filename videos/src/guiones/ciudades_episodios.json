@@ -1,0 +1,1761 @@
+[
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   700,
+   701,
+   702,
+   703,
+   704,
+   705,
+   706,
+   31,
+   707,
+   710
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "toneladas",
+    "texto": "¡8 TONELADAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "ruedas",
+    "texto": "SIN RUEDAS, SIN CABALLOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "olmecas",
+    "texto": "LOS OLMECAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "diecisiete",
+    "texto": "17 CABEZAS GIGANTES",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "cien",
+    "texto": "MÁS DE 100 KILÓMETROS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "troncos",
+    "texto": "BALSAS Y TRONCOS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "casco",
+    "texto": "TODAS CON CASCO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "colores",
+    "texto": "¡ERAN DE COLORES!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "tapó",
+    "texto": "ENTERRADAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "mil",
+    "texto": "AÑO 1871",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "crees",
+    "texto": "¿CÓMO LO HICIERON? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: ¿QUIÉN LA CONSTRUYÓ?",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 1 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   710,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   24,
+   717,
+   720
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "nadie",
+    "texto": "¿QUIÉN LA HIZO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "cien",
+    "texto": "100,000 PERSONAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "sol",
+    "texto": "PIRÁMIDE DEL SOL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "teotihuacan",
+    "texto": "📍 TEOTIHUACAN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "vacía",
+    "texto": "¡YA ESTABA VACÍA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "abrió",
+    "texto": "LA TIERRA SE ABRIÓ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "dos",
+    "texto": "AÑO 2003",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "túnel",
+    "texto": "UN TÚNEL SECRETO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mercurio",
+    "texto": "¡MERCURIO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "lagos",
+    "texto": "LAGOS DEL OTRO MUNDO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "crees",
+    "texto": "¿QUIÉN CREES? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: EL CERRO SIN PUNTA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 2 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   720,
+   721,
+   722,
+   723,
+   724,
+   725,
+   726,
+   35,
+   727,
+   730
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "punta",
+    "texto": "¿Y LA PUNTA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "zapotecas",
+    "texto": "LOS ZAPOTECAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "HACE 2,500 AÑOS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "monte",
+    "texto": "MONTE ALBÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "cuatrocientos",
+    "texto": "400 METROS SOBRE EL VALLE",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "danzantes",
+    "texto": "LOS DANZANTES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "bailando",
+    "texto": "¡NO BAILAN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "tumba",
+    "texto": "LA TUMBA 7",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "mil",
+    "texto": "AÑO 1932",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 6,
+    "w": "quinientos",
+    "texto": "¡500 TESOROS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "entrado",
+    "texto": "¿TÚ ENTRABAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LOS GIGANTES DE PIEDRA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 3 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   730,
+   731,
+   732,
+   733,
+   734,
+   735,
+   736,
+   28,
+   737,
+   740
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "gigantes",
+    "texto": "GIGANTES DE PIEDRA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "atlantes",
+    "texto": "LOS ATLANTES DE TULA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "cuatro",
+    "texto": "MÁS DE 4 METROS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "mariposa",
+    "texto": "¡UNA MARIPOSA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "átlatl",
+    "texto": "EL ÁTLATL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "templo",
+    "texto": "CARGABAN EL TEMPLO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "sesenta",
+    "texto": "60,000 PERSONAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 5,
+    "w": "serpientes",
+    "texto": "MURO DE SERPIENTES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "ardió",
+    "texto": "LA CIUDAD ARDIÓ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "tráiler",
+    "texto": "🚛 TRAE TU TRÁILER",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "viste",
+    "texto": "¿YA LOS VISTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: LA PIRÁMIDE DE LOS DÍAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 4 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   740,
+   741,
+   742,
+   743,
+   744,
+   745,
+   746,
+   37,
+   747,
+   750
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "ventanitas",
+    "texto": "¿CUÁNTAS SON?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "trescientas",
+    "texto": "¡365!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "día",
+    "texto": "UNA POR CADA DÍA",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 2,
+    "w": "tajín",
+    "texto": "EL TAJÍN",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "veracruz",
+    "texto": "📍 VERACRUZ",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "encontró",
+    "texto": "¡LA ENCONTRÓ SIN QUERER!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "mil",
+    "texto": "AÑO 1785",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "veinte",
+    "texto": "¡20 CANCHAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "voladores",
+    "texto": "LOS VOLADORES",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "trueno",
+    "texto": "LA CIUDAD DEL TRUENO",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 VENTA DESDE ABRIL",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 8,
+    "w": "subirías",
+    "texto": "¿TE SUBIRÍAS? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "mañana",
+    "texto": "MAÑANA: GUACAMAYAS EN EL DESIERTO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 5 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   750,
+   751,
+   752,
+   753,
+   754,
+   755,
+   756,
+   35,
+   757,
+   717
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "guacamaya",
+    "texto": "¿EN EL DESIERTO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 0,
+    "w": "trescientas",
+    "texto": "322 GUACAMAYAS",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 1,
+    "w": "quinientos",
+    "texto": "A MÁS DE 500 KM",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "paquimé",
+    "texto": "PAQUIMÉ",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 2,
+    "w": "barro",
+    "texto": "UNA CIUDAD DE BARRO",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 3,
+    "w": "plumas",
+    "texto": "POR SUS PLUMAS ROJAS",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 4,
+    "w": "agua",
+    "texto": "¡AGUA Y DRENAJE!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 5,
+    "w": "puertas",
+    "texto": "¿PUERTAS EN T?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "sola",
+    "texto": "LA CIUDAD SOLA",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 6,
+    "w": "mil",
+    "texto": "HACIA 1450",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 7,
+    "w": "tráiler",
+    "texto": "🚛 TRAE TU TRÁILER",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 7,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "fondo": "#133621",
+    "fila": 2
+   },
+   {
+    "l": 8,
+    "w": "chihuahua",
+    "texto": "¿DE CHIHUAHUA? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "última",
+    "texto": "¿CUÁL TE GUSTÓ MÁS?",
+    "fondo": "#3a2a20",
+    "fila": 2
+   },
+   {
+    "l": 9,
+    "w": "parte",
+    "texto": "PARTE 6 DE 6",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   708,
+   708,
+   701,
+   700,
+   31
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cabezas",
+    "texto": "🤔 ¿CUÁNTAS HAY?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "diecisiete",
+    "texto": "¡17 CABEZAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "toneladas",
+    "texto": "8 TONELADAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   704,
+   704,
+   705,
+   707,
+   24
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "grises",
+    "texto": "🤔 ¿CÓMO ERAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "colores",
+    "texto": "¡DE COLORES!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "reyes",
+    "texto": "¿SUS REYES?",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   718,
+   718,
+   712,
+   710,
+   28
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "nombre",
+    "texto": "🤔 ¿QUIÉN LO PUSO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "mexicas",
+    "texto": "¡LOS MEXICAS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "nadie",
+    "texto": "NADIE LO SABE",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   719,
+   719,
+   715,
+   714,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "metal",
+    "texto": "🌑 ¿QUÉ METAL?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "mercurio",
+    "texto": "¡MERCURIO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "túnel",
+    "texto": "TÚNEL DE 100 METROS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   728,
+   728,
+   721,
+   722,
+   37
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "cerro",
+    "texto": "⛰️ ¿QUÉ LE QUITARON?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "punta",
+    "texto": "¡LA PUNTA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "monte",
+    "texto": "MONTE ALBÁN",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   723,
+   723,
+   724,
+   722,
+   39
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "danzantes",
+    "texto": "🪨 ¿ESTÁN BAILANDO?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "prisioneros",
+    "texto": "¡SON PRISIONEROS!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "trescientos",
+    "texto": "MÁS DE 300",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   730,
+   730,
+   732,
+   731,
+   23
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "animal",
+    "texto": "🤔 ¿QUÉ ANIMAL?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "mariposa",
+    "texto": "¡UNA MARIPOSA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "cuatro",
+    "texto": "MÁS DE 4 METROS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   737,
+   737,
+   734,
+   736,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "gigantes",
+    "texto": "🤔 ¿PARA QUÉ ERAN?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "techo",
+    "texto": "¡CARGABAN UN TECHO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "enterrados",
+    "texto": "ESTABAN ENTERRADOS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   741,
+   741,
+   740,
+   743,
+   30
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "pirámide",
+    "texto": "🤔 ¿CÓMO SE LLAMA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "tajín",
+    "texto": "¡EL TAJÍN!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "selva",
+    "texto": "500 AÑOS ESCONDIDA",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   748,
+   748,
+   743,
+   740,
+   21
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "encontró",
+    "texto": "🌿 ¿QUÉ BUSCABA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "tabaco",
+    "texto": "¡TABACO!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "diego",
+    "texto": "DIEGO RUIZ, 1785",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   756,
+   756,
+   750,
+   753,
+   31
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "ave",
+    "texto": "🏜️ ¿QUÉ AVE?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "guacamaya",
+    "texto": "¡LA GUACAMAYA!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "plumas",
+    "texto": "POR SUS PLUMAS",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ },
+ {
+  "orden": [
+   18,
+   18,
+   18,
+   18,
+   18,
+   11
+  ],
+  "tomas": [
+   758,
+   758,
+   755,
+   754,
+   35
+  ],
+  "rotulos": [
+   {
+    "l": 0,
+    "w": "puertas",
+    "texto": "🚪 ¿QUÉ LETRA?",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 1,
+    "w": "tres",
+    "texto": "3",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "dos",
+    "texto": "2",
+    "big": true,
+    "color": "#fff",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 1,
+    "w": "uno",
+    "texto": "1",
+    "big": true,
+    "color": "#ffb070",
+    "fila": 2,
+    "gigante": true
+   },
+   {
+    "l": 2,
+    "w": "letra",
+    "texto": "¡LA T!",
+    "big": true,
+    "color": "#ffd84d"
+   },
+   {
+    "l": 3,
+    "w": "agua",
+    "texto": "AGUA Y DRENAJE",
+    "fondo": "#133621",
+    "fila": 0
+   },
+   {
+    "l": 3,
+    "w": "atinaste",
+    "texto": "¿LE ATINASTE? 👇",
+    "big": true,
+    "color": "#ffd84d",
+    "fila": 2
+   },
+   {
+    "l": 4,
+    "w": "rambután",
+    "texto": "🔴 NUESTRO RAMBUTÁN",
+    "big": true,
+    "color": "#ffd84d"
+   }
+  ]
+ }
+]

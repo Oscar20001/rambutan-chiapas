@@ -1,0 +1,176 @@
+{
+ "ciudad1": [
+  "cabeza",
+  [
+   "diecisiete",
+   1
+  ],
+  [
+   "piedra",
+   2
+  ],
+  [
+   "balsas",
+   3
+  ],
+  [
+   "casco",
+   4
+  ],
+  [
+   "pintadas",
+   5
+  ],
+  [
+   "apareció",
+   6
+  ]
+ ],
+ "ciudad2": [
+  "ciudad",
+  [
+   "pirámide",
+   1
+  ],
+  [
+   "vacía",
+   2
+  ],
+  [
+   "abrió",
+   3
+  ],
+  [
+   "robot",
+   4
+  ],
+  [
+   "mercurio",
+   5
+  ],
+  [
+   "serpientes",
+   6
+  ]
+ ],
+ "ciudad3": [
+  "cerro",
+  [
+   "zapotecas",
+   1
+  ],
+  [
+   "plaza",
+   2
+  ],
+  [
+   "piedras",
+   3
+  ],
+  [
+   "prisioneros",
+   4
+  ],
+  [
+   "tumba",
+   5
+  ],
+  [
+   "tesoros",
+   6
+  ]
+ ],
+ "ciudad4": [
+  "gigantes",
+  [
+   "atlantes",
+   1
+  ],
+  [
+   "mariposa",
+   2
+  ],
+  [
+   "dardos",
+   3
+  ],
+  [
+   "templo",
+   4
+  ],
+  [
+   "serpientes",
+   5
+  ],
+  [
+   "ardió",
+   6
+  ]
+ ],
+ "ciudad5": [
+  "ventanitas",
+  [
+   "trescientas",
+   1
+  ],
+  [
+   "selva",
+   2
+  ],
+  [
+   "pirámide",
+   3
+  ],
+  [
+   "pelota",
+   4
+  ],
+  [
+   "girando",
+   5
+  ],
+  [
+   "trueno",
+   6
+  ]
+ ],
+ "ciudad6": [
+  "guacamaya",
+  [
+   "selva",
+   1
+  ],
+  [
+   "ciudad",
+   2
+  ],
+  [
+   "plumas",
+   3
+  ],
+  [
+   "agua",
+   4
+  ],
+  [
+   "puertas",
+   5
+  ],
+  [
+   "viento",
+   6
+  ]
+ ],
+ "cortoTacana157": "diecisiete",
+ "cortoTacana158": "colores",
+ "cortoTacana159": "mexicas",
+ "cortoTacana160": "mercurio",
+ "cortoTacana161": "punta",
+ "cortoTacana162": "prisioneros",
+ "cortoTacana163": "mariposa",
+ "cortoTacana164": "techo",
+ "cortoTacana165": "tajín",
+ "cortoTacana166": "tabaco",
+ "cortoTacana167": "guacamaya",
+ "cortoTacana168": "letra"
+}
