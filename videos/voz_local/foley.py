@@ -46,7 +46,7 @@ MAPA = {
     'volcan3': [('erupcion', 1, 'volcan', -13), ('cima', 1, 'volcan', -11), ('lava', 1, 'amb:lava', -14, 4), ('fruta', 1, 'hojas', -16)],
     'volcan4': [('mujer', 1, 'relincho', -21), ('falda', 1, 'manta', -12), ('lluvia', 1, 'amb:lluvia', -17, 4), ('lluvia', 2, 'amb:lluvia', -19, 4), ('crece', 1, 'hojas', -16)],
     'volcan5': [('magma', 1, 'amb:lava', -19, 3), ('desierto', 1, 'amb:viento', -17, 4), ('astronautas', 2, 'marcha', -19), ('estallo', 1, 'volcan', -11), ('llueve', 2, 'amb:lluvia', -19, 4)],
-    'volcan6': [('magma', 1, 'amb:lava', -19, 2.5), ('explosiones', 1, 'volcan', -13), ('tunel', 1, 'gota', -12), ('lago', 1, 'amb:olas', -20, 3), ('blanco', 1, 'amb:viento', -17, 3.5), ('crecer', 1, 'hojas', -16)],
+    'volcan6': [('magma', 1, 'amb:lava', -19, 2.5), ('agua', 1, 'volcan', -12), ('tunel', 1, 'gota', -12), ('lago', 1, 'amb:olas', -20, 3), ('blanco', 1, 'amb:viento', -17, 3.5), ('crecer', 1, 'hojas', -16)],
     'cortoTacana71': [('milpa', 1, 'pasto', -13)],
     'cortoTacana72': [('lava', 1, 'amb:lava', -14, 4), ('torre', 1, 'campana', -17)],
     'cortoTacana73': [('montana', 1, 'amb:viento', -17, 4)],

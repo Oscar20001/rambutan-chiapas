@@ -3680,12 +3680,16 @@
    },
    {
     "k": "izta",
-    "toma": 0,
+    "toma": 1,
+    "capa": "leyenda",
+    "tarde": true,
     "giro": -1
    },
    {
     "k": "izta",
-    "toma": 3
+    "toma": 4,
+    "capa": "mujer",
+    "giro": -1
    }
   ],
   "rotulos": [
@@ -3877,7 +3881,8 @@
   "lugares": [
    {
     "k": "colima",
-    "toma": 0
+    "toma": 1,
+    "capa": "lava"
    },
    {
     "k": "colima",
@@ -3889,9 +3894,9 @@
    },
    {
     "k": "colima",
-    "toma": 0,
-    "ceniza": 0.7,
-    "giro": -1
+    "toma": 3,
+    "capa": "lava",
+    "noche": true
    }
   ],
   "rotulos": [
@@ -4093,7 +4098,8 @@
    },
    {
     "k": "malinche",
-    "toma": 0
+    "toma": 1,
+    "capa": "interprete"
    },
    {
     "k": "malinche",
@@ -4185,7 +4191,8 @@
   "lugares": [
    {
     "k": "malinche",
-    "toma": 1
+    "toma": 2,
+    "capa": "falda"
    },
    {
     "k": "malinche",
@@ -4198,7 +4205,8 @@
    },
    {
     "k": "malinche",
-    "toma": 0,
+    "toma": 1,
+    "capa": "interprete",
     "giro": -1
    }
   ],
@@ -4296,7 +4304,9 @@
    },
    {
     "k": "pinacate",
-    "toma": 0
+    "toma": 0,
+    "capa": "astronautas",
+    "giro": -1
    },
    {
     "k": "pinacate",
@@ -4397,7 +4407,8 @@
    },
    {
     "k": "pinacate",
-    "toma": 1
+    "toma": 0,
+    "capa": "ancho"
    },
    {
     "k": "pinacate",
