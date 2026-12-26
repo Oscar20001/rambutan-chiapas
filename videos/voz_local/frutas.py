@@ -102,7 +102,7 @@ PARTES = [
   "[laughs] El rambután no se renta: se vende, ¡y por tonelada!",
   "[curious] ¿Tú qué fruta presumirías en tu mesa? Dime en los comentarios.",
   "[warm] Esta es la parte seis, la última de Frutas con historia. ¿Qué fruta quieres ver ahora?"],
-  [550, 551, 552, 553, 554, 555, 556, 39, 554, 556],
+  [550, 551, 552, 553, 554, 555, 556, 39, 554, 559],
   [B(0, "rentaba", "¡RENTABAN PIÑAS!"), B(1, "colón", "COLÓN LA VIO"), S(1, "mil", "AÑO 1493"), B(2, "pudrían", "SE PUDRÍAN"), B(3, "ocho", "¡8,000 DÓLARES!"), B(4, "presumir", "PARA PRESUMIR"), B(5, "rey", "EL REY Y SU PIÑA"), S(5, "carlos", "CARLOS II"), B(6, "mercado", "HOY, EN CUALQUIER MERCADO"),
    B(7, "tonelada", "POR TONELADA"), S(7, "rambután", "🔴 NUESTRO RAMBUTÁN", VERDE), B(8, "fruta", "¿QUÉ FRUTA? 👇", fila=2), B(9, "última", "¿QUÉ FRUTA SIGUE? 👇", fila=2)],
   ["fiesta", ("isla", 1), ("barco", 2), ("costar", 3), ("mesa", 4), ("rey", 5), ("mercado", 6)]),

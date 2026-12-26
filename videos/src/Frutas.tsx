@@ -755,6 +755,21 @@ const Pinas: React.FC<T> = ({ t, u, li, x }) => {
         <Uno mov="sola" ciclo={t / 5} p={[-0.35, 0, -1.8]} giro={0.1} tono={2} /><Uno mov="peonP" ciclo={t / 6} p={[0.75, 0, -1.8]} giro={-0.1} tono={0} />
       </>
     );
+  if (li === 559) // el puesto con todas las frutas de la serie, sin letrero: ahí va el título
+    return (
+      <>
+        <Plaza t={t} />
+        <Puesto p={[0, 0, -0.6]} a="#c98a1e" b="#f6eed6">
+          {Array.from({ length: 4 }, (_, i) => <Pina key={i} p={[-1.15 + i * 0.34, 0.76, -0.1]} e={0.3} k={0.6 + 0.4 * rnd(i)} r={[0, i, 0]} />)}
+          <Racimo p={[-0.95, 2.05, 0.5]} k="maduro" filas={4} flor={false} e={0.85} /><Racimo p={[0.95, 2.05, 0.5]} k="maduro" filas={4} flor={false} e={0.85} />
+          <group position={[-0.62, 0.62, 0.32]} rotation={[0.2, 0, 0]}><RejaMango p={[0, 0, 0]} e={0.95} rojo /></group>
+          <group position={[0.12, 0.62, 0.32]} rotation={[0.2, 0, 0]}><Reja p={[0, 0, 0]} e={0.95}>{capas(0.5, 0.26, 0.1, 0.23, 2, (q, i) => <Aguacate p={[q[0], q[1], q[2]]} r={[Math.PI / 2 + (rnd(i) - 0.5) * 0.3, rnd(i * 3) * 0.6 + Math.PI / 2, 0]} e={0.85} />)}</Reja></group>
+          <group position={[0.86, 0.62, 0.32]} rotation={[0.2, 0, 0]}><RejaZapote p={[0, 0, 0]} e={0.95} /></group>
+        </Puesto>
+        <RejaPina p={[-0.8, 0, 0.95]} giro={0.2} e={1.15} /><RejaMango p={[0.85, 0, 0.95]} giro={-0.2} e={1.2} />
+        <Uno mov="sola" ciclo={t / 5} p={[-0.35, 0, -1.8]} giro={0.1} tono={2} /><Uno mov="peonP" ciclo={t / 6} p={[0.6, 0, -1.8]} giro={-0.1} tono={0} />
+      </>
+    );
   // 558: campo de piñas
   return (
     <>
