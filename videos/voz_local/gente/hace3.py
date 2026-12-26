@@ -195,6 +195,23 @@ def brinda(u):
     for i in range(5):
         for j in range(14):q,e,g,h_=i*14+j,i*14+(j+1)%14,(i+1)*14+j,(i+1)*14+(j+1)%14;I+=[[q,e,g],[e,h_,g]]
     return P,junta([(np.array(X),np.broadcast_to((.40,.20,.08),(len(X),3)),I)])
+def pizca(u):
+    # corta café: la mano derecha va a la rama, toma granos y los echa al canasto que cuelga de la cintura
+    k=lambda K:interp(u,K);f=u*2*pi;m=k([(0,(-.40,1.30,.30)),(.12,(-.43,1.32,.30)),(.24,(-.37,1.27,.30)),(.34,(-.40,1.31,.31)),(.52,(-.07,1.08,.37)),(.62,(-.06,1.04,.36)),(.80,(-.30,1.22,.36))]);g=float(k([(0,(1,)),(.34,(1,)),(.55,(0,)),(.64,(0,)),(.85,(.8,))])[0])
+    P=Pose((-.015*g,-SUELO-.004,0),RY(-.10*g));P.columna(RY(-.12*g)@RX(.03+.05*(1-g)),None,RY(-.42*g)@RX(.02+.34*(1-g)));P.pierna('L',[.10,.073,.05],[.2,.2,1],RY(.2));P.pierna('R',[-.10,.073,-.02],[-.2,.2,1],RY(-.15))
+    P.brazo('R',m,(-1,-.7,-.3),(-.35*g+.5*(1-g),.75*g-.35,.7),.35+.4*(1-abs(2*g-1)));c=np.array([.0,.955,.265]);P.brazo('L',c+np.array([.150,.055,.02]),(1,-.4,-.4),(-.3,-.2,.9),.7)
+    # canasto tejido: aros y varas, con los granos rojos adentro
+    a=np.arange(28)*2*pi/28;L=[];PA=(.46,.28,.11)
+    for q,y in enumerate(np.linspace(-.085,.075,8)):
+        r=.100+.045*((y+.085)/.16)**.7;X,I=tubo([[c[0]+sin(t)*r*(1+.03*((j+q)%2)),c[1]+y,c[2]+cos(t)*r*.80*(1+.03*((j+q)%2))] for j,t in enumerate(a)],.0115,6,True);L.append((X,np.broadcast_to(np.array(PA)*(.8+.25*(q%2)),(len(X),3)),np.array(I)))
+    X,I=tubo([[c[0]+sin(t)*.150,c[1]+.085,c[2]+cos(t)*.120] for t in a],.013,7,True);L.append((X,np.broadcast_to(np.array(PA)*1.15,(len(X),3)),np.array(I)))
+    rs=np.random.RandomState(4)
+    for q in range(70):
+        t=rs.rand()*2*pi;r=rs.rand()**.5;o=c+np.array([sin(t)*r*.125,.050+.030*(1-r*r)+.006*rs.rand(),cos(t)*r*.098]);L.append(varilla(o-[0,.010,0],o+[0,.010,0],.0125,.0085,np.array((.42,.020,.022))*(.7+.6*rs.rand()),6))
+    # dos granos en la punta de los dedos cuando regresa de la rama
+    for d in((0,.0,.10),(.016,-.012,.095)):
+        o=m+np.array(d)*[1,1,.8] if .10<u<.60 else c+np.array([d[0],.03,0]);L.append(varilla(o-[0,.010,0],o+[0,.010,0],.0120,.0090,np.array((.48,.020,.022)),7))
+    return P,junta(L)
 CL=dict(charroJ=(monta,12,'charro'),peonF=(brinda,14,'campesino'),charroV=(espera,12,'charro'),charroM=(anda,28,'charro'),charroO=(ofrece,12,'charro'),peonM=(lambda u:anda(u,.8,True),28,'campesino'),peonP=(busca,24,'campesino'),guia=(guia,28,'calaca'),
-  sola=(quieta,16,'larga'),peina=(peina,28,'larga'),cura=(cura,14,'buena'),presume=(presume,20,'presumida'))
+  pizca=(pizca,30,'larga'),sola=(quieta,16,'larga'),peina=(peina,28,'larga'),cura=(cura,14,'buena'),presume=(presume,20,'presumida'))
 if __name__=='__main__':exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

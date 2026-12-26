@@ -306,6 +306,10 @@ export const Lluvia: React.FC<{ t: number; fuerza: number; centro?: THREE.Vector
   const { gotas, salp } = useMemo(() => {
     const gotas = new THREE.InstancedMesh(gotaGeo, new THREE.MeshBasicMaterial({ color: '#dfe8f5', transparent: true, opacity: 0.5, depthWrite: false }), n);
     const salp = new THREE.InstancedMesh(salpicaGeo, new THREE.MeshBasicMaterial({ color: '#e8f0ff', transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }), 400);
+    // una gota pegada a la cámara se vería como una columna: las que pasan demasiado cerca no se dibujan
+    (gotas.material as THREE.Material).onBeforeCompile = (sh) => {
+      sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nif (-mvPosition.z < 1.7 * length(modelMatrix[0].xyz)) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
+    };
     gotas.userData.sinSombra = true;
     salp.userData.sinSombra = true;
     gotas.frustumCulled = false;

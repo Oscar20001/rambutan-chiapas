@@ -242,9 +242,8 @@ const Cafe: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Campo t={t} color="#5f6a3c" pasto={6000} radio={8} selva={26} r0={12} /><Surcos z0={-1.7} filas={3} cols={7} />
         <Cafeto p={[-0.98, 0, 0.05]} s={1} e={1.05} /><Cafeto p={[1.0, 0, -0.35]} s={2} e={1.05} />
-        <Uno mov="sola" ciclo={t / 5} p={[0.08, 0, -0.55]} giro={0.1} tono={1} /><Uno mov="peonP" ciclo={t / 6} p={[-1.35, 0, -1.1]} giro={0.5} tono={2} />
+        <Uno mov="pizca" ciclo={t / 3.4} p={[0.08, 0, -0.45]} giro={0.1} tono={1} /><Uno mov="peonP" ciclo={t / 6} p={[-1.35, 0, -1.1]} giro={0.5} tono={2} />
         <Objeto k="canasta" p={[0.2, 0, 0.62]} e={2.2} /><Granos p={[0.2, 0.17, 0.62]} r={0.2} alto={0.09} n={420} e={1.15} />
-        {Array.from({ length: 5 }, (_, i) => { const f = (t * 0.55 + i / 5) % 1; return <mesh key={i} position={[0.05 + i * 0.05, 0.9 - 0.68 * f * f, 0.55 + 0.05 * Math.sin(i)]} material={liso('#b3161c', 0.3)}><sphereGeometry args={[0.016, 12, 10]} /></mesh>; })}
       </>
     );
   if (li === 614)

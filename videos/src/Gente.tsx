@@ -7,12 +7,12 @@ import { rnd } from './Naturaleza';
 // Gente maya animada. Cuerpo de MakeHuman (CC0) vestido y movido por voz_local/gente (hace.py + lod.cjs): el archivo trae
 // cada movimiento ya deformado, cuadro por cuadro, así que aquí solo se mezclan dos cuadros y se repiten las copias.
 
-export type Movimiento = 'enfermo' | 'general' | 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV' | 'catrin' | 'catrinP' | 'nino' | 'cano' | 'cueva' | 'cuevaO' | 'marimbero' | 'soldado' | 'viajero' | 'rielero' | 'padre' | 'africano';
+export type Movimiento = 'pizca' | 'enfermo' | 'general' | 'rema' | 'flecha' | 'marcha' | 'guardia' | 'nada' | 'carga' | 'pelota' | 'observa' | 'escriba' | 'vierte' | 'huye' | 'princesa' | 'interprete' | 'arrodilla' | 'aguilaV' | 'aguilaA' | 'aguilaM' | 'jaguarV' | 'jaguarA' | 'jaguarM' | 'heroeA' | 'heroeV' | 'toca' | 'sopla' | 'cautivo' | 'calma' | 'charroV' | 'charroM' | 'charroO' | 'charroJ' | 'peonF' | 'peonM' | 'peonP' | 'guia' | 'sola' | 'peina' | 'cura' | 'presume' | 'pirataV' | 'pirataA' | 'pirataM' | 'pirataC' | 'tala' | 'capitan' | 'galan' | 'dueloA' | 'dueloB' | 'dispara' | 'duerme' | 'rivalV' | 'catrin' | 'catrinP' | 'nino' | 'cano' | 'cueva' | 'cuevaO' | 'marimbero' | 'soldado' | 'viajero' | 'rielero' | 'padre' | 'africano';
 // el segundo archivo (gente2) solo se baja en los videos que lo usan
 const EN2: Movimiento[] = ['pelota', 'observa', 'escriba', 'vierte', 'huye'];
 const EN7: Movimiento[] = ['heroeV', 'toca', 'sopla', 'cautivo', 'calma'];
 const EN8: Movimiento[] = ['charroV', 'charroM', 'charroO', 'charroJ', 'peonF', 'peonM', 'peonP', 'guia']; // gente8 y 9 (hace3.py): personajes de leyenda
-const EN9: Movimiento[] = ['sola', 'peina', 'cura', 'presume'];
+const EN9: Movimiento[] = ['sola', 'peina', 'cura', 'presume', 'pizca'];
 const EN10: Movimiento[] = ['pirataV', 'pirataA', 'pirataM', 'pirataC', 'tala']; // gente10 y 11 (hace4.py): piratas y defensores
 const EN11: Movimiento[] = ['capitan', 'galan', 'dueloA', 'dueloB', 'dispara', 'duerme', 'rivalV'];
 const EN12: Movimiento[] = ['catrin', 'catrinP']; // gente12 y 13 (hace4.py): señores elegantes; el niño y el ingeniero
