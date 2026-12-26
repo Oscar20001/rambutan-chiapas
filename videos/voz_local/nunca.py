@@ -97,7 +97,7 @@ PARTES = [
   "[warm] Cada estación despertó a un pueblo: llegaban viajeros, comida, noticias y negocios.",
   "[amazed] Y sacaba el café: en un solo año, ¡más de cuatro mil toneladas!",
   "[sad] En dos mil cinco, el huracán Stan se llevó puentes y vías… y el tren se apagó.",
-  "[warm] Quedan los rieles, y los abuelos que todavía cuentan cómo sonaba.",
+  "[warm] Hoy todavía se ven los rieles, y hay abuelos que cuentan cómo sonaba.",
   "[excited] Hoy la fruta del Soconusco viaja por carretera: ¡trae tu tráiler, y llévate el rambután!",
   "[curious] ¿Te tocó viajar en tren? Cuéntame en los comentarios.",
   "[warm] Esta es la parte seis, la última de Chiapas nunca contado. ¿Qué historia quieres que cuente ahora?"],
