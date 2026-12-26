@@ -216,7 +216,7 @@ def main():
                     shutil.copy(glob + ".wav", cache + ".wav"); shutil.copy(glob + ".json", cache + ".json")
             if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
                 c = json.load(open(cache + ".json"))
-                if fon(c["oido"]) == fon(limpio):
+                if fon(c["oido"]).replace(" ", "") == fon(limpio).replace(" ", ""):
                     c["sim"] = 1.0
                 if c["sim"] >= umbral or a.intentos == 0:  # una frase dudosa se vuelve a grabar
                     mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"], 9.0)
@@ -253,6 +253,8 @@ def main():
                 comunes = [fon(p) for p in re.findall(r"\w+", limpio)[1:] if p.islower() and len(p) >= 5 and not re.match(NUMERO, norm(p))]
                 if any(p not in fon(oido).split() for p in comunes):
                     sim -= 0.06
+                if fon(oido).replace(" ", "") == fon(limpio).replace(" ", ""):  # "mascarchicle" y "mascar chicle"
+                    sim = 1.0
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;,]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
                 # nota: lo que se oye bien y no se cae ni se corta (la voz "que se va" sonaba mal al usuario)
