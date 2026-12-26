@@ -296,12 +296,15 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
 
 // ---------- 2: el mango Ataulfo ----------
 const Ataulfo: React.FC<T> = ({ t, u, li, x }) => {
-  const arbol = (p: P3, s: number, e = 1.25) => <React.Fragment key={s}><ArbolBajo position={p} semilla={s} escala={e} /><MangosColgados p={[p[0] + 0.1, 3.05 * e, p[2] + 0.5]} n={18} r={1.45 * e} alto={1.3} e={1.9} s={s} /></React.Fragment>;
+  const arbol = (p: P3, s: number, e = 1.25, m = 1.9) => <React.Fragment key={s}><ArbolBajo position={p} semilla={s} escala={e} /><MangosColgados p={[p[0] + 0.1, 3.05 * e, p[2] + 0.5]} n={18} r={1.45 * e} alto={1.3} e={m} s={s} /></React.Fragment>;
   if (li === 510)
     return (
       <>
         <Campo t={t} color="#8a7f50" alto={0.16} selva={30} r0={34} />
-        {Array.from({ length: 8 }, (_, i) => arbol([(i % 2 ? 1 : -1) * 4.4, 0, -4.5 - Math.floor(i / 2) * 7], i + 2))}
+        {Array.from({ length: 8 }, (_, i) => arbol([(i % 2 ? 1 : -1) * 3.7, 0, -4.8 - Math.floor(i / 2) * 6.5], i + 2, 1.25, 3.4))}
+        {/* mangos en primer plano: el gancho habla de árboles de mango y se tienen que ver desde el primer cuadro */}
+        <MangosColgados p={[-0.95, 2.55, 1.0]} n={7} r={0.5} alto={0.5} e={2.6} s={3} /><MangosColgados p={[1.25, 2.6, 0.7]} n={8} r={0.55} alto={0.55} e={2.6} s={8} />
+        <pointLight color="#ffe6b0" intensity={10} distance={7} decay={1.6} position={[0.4, 2.6, 3.2]} />
         <Uno mov="peonP" ciclo={t / 6} p={[0.0, 0, -1.0]} giro={0.15} tono={1} />
         {[[-1.7, 0.4], [1.9, -0.4]].map(([a, c], i) => <RejaMango key={i} p={[a, 0, c]} giro={0.3 - i * 0.7} e={1.25} />)}
         <Motas t={t} n={24} caja={[7, 4, 8]} p={[0, 0, -3]} color="#ffe9a8" e={0.06} />

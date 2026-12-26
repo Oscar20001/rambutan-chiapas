@@ -11,8 +11,9 @@ export const ambienteFruta = (li: number): ReturnType<typeof ambienteMundo> => {
   const tarde = { ...dia, cielo: cieloEntre('dia', 'atardecer', 0.7), niebla: niebla('#e0bf9a', 50, 300), sol: [-12, 9, 9] as P3, fuerza: 2.9 };
   const cerca = { ...dia, sol: [-3, 5, 5] as P3, caja: 4 };
   if (li === 500) return { ...alba, niebla: niebla('#cfc9b0', 10, 90) };
-  if (li === 501 || li === 510 || li === 530) return { ...tarde, caja: 16 };
+  if (li === 501 || li === 530) return { ...tarde, caja: 16 };
   if (li === 503) return alba;
+  if (li === 510) return { ...dia, sol: [6, 11, 13], fuerza: 3.6, caja: 16 };
   if (li === 504 || li === 534) return { ...tarde, niebla: niebla('#c9b08c', 18, 150), caja: 16 };
   if (li === 505 || li === 508) return { ...tarde, sol: [-5, 7, 8], fuerza: 1.5, caja: 9 };
   if (li === 545 || li === 552 || li === 550 || li === 553 || li === 554 || li === 555 || li === 557) return noche;
