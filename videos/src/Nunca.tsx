@@ -69,6 +69,44 @@ const Jacal: React.FC<{ p?: P3 }> = ({ p = [0, 0, 0] }) => (
     <Malla m={liso('#a98a52', 1)} g={una('jacalT', () => junta(Array.from({ length: 420 }, (_, i) => { const s = i % 2 ? 1 : -1; const f = Math.floor(i / 60); return new THREE.PlaneGeometry(0.16, 1.1, 1, 2).rotateX(-Math.PI / 2 + s * 0.62).rotateY((rnd(i) - 0.5) * 0.2).translate((rnd(i * 3) - 0.5) * 6, 4.0 - f * 0.21 + rnd(i * 5) * 0.04, -0.6 + s * (0.25 + f * 0.31)); })))} />
   </group>
 );
+/** un renglón de letra de pluma antigua: palabras inclinadas, con trazo grueso al bajar y delgado al subir */
+const letraVieja = (g: CanvasRenderingContext2D, x0: number, y: number, ancho: number, s: number) => {
+  let x = x0; let n = 0;
+  g.lineCap = 'round';
+  const traza = (pts: [number, number][]) => {
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = [pts[i - 1], pts[i]]; const baja = b[1] > a[1] ? 1 : 0;
+      g.strokeStyle = `rgba(${58 + 20 * rnd(s + n)},${30 + 8 * rnd(n)},14,${0.72 + 0.2 * rnd(s * 3 + n)})`; g.lineWidth = 1.3 + 2.3 * baja;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke();
+    }
+  };
+  while (x < x0 + ancho - 24) {
+    const letras = 2 + Math.floor(rnd(s + n * 7.3) * 7);
+    for (let l = 0; l < letras && x < x0 + ancho; l++) {
+      n++;
+      const k = rnd(s * 1.7 + n * 3.1); const w = 8 + 4 * rnd(n * 5 + s);
+      const sube = k > 0.8 ? 25 : k > 0.72 ? 19 : 11; const cae = k < 0.13 ? 15 : 0;
+      const pts: [number, number][] = [];
+      for (let i = 0; i <= 14; i++) {
+        const u = i / 14; const a = u * TAU;
+        // un lazo por letra; las altas suben, algunas bajan del renglón
+        const py = -sube * Math.max(0, Math.sin(a * 0.5)) ** 1.4 * (0.75 + 0.25 * Math.cos(a)) + cae * Math.max(0, Math.sin(a - 2.2)) ** 2;
+        const px = w * u + (k > 0.4 ? 3.4 : 1.4) * Math.sin(a);
+        pts.push([x + px - py * 0.32, y + py + 1.2 * Math.sin(x * 0.05 + s)]);
+      }
+      traza(pts); x += w;
+    }
+    x += 9 + 7 * rnd(n + s * 2);
+  }
+};
+/** sello de lacre rojo, con orilla irregular, brillo y una cruz marcada */
+const lacre = (g: CanvasRenderingContext2D, x: number, y: number, r: number) => {
+  const mancha = (k: number) => { g.beginPath(); for (let i = 0; i <= 60; i++) { const a = (i / 60) * TAU; const q = r * k * (1 + 0.05 * Math.sin(a * 5 + 1) + 0.04 * Math.sin(a * 9)); g.lineTo(x + Math.cos(a) * q, y + Math.sin(a) * q); } g.closePath(); };
+  g.fillStyle = 'rgba(50,20,8,.35)'; g.save(); g.translate(4, 6); mancha(1.03); g.fill(); g.restore();
+  const d = g.createRadialGradient(x - r * 0.35, y - r * 0.4, r * 0.1, x, y, r * 1.1); d.addColorStop(0, '#c0382c'); d.addColorStop(0.6, '#8f1a14'); d.addColorStop(1, '#5e0d0a'); g.fillStyle = d; mancha(1); g.fill();
+  g.strokeStyle = 'rgba(60,6,6,.7)'; g.lineWidth = r * 0.07; g.beginPath(); g.arc(x, y, r * 0.68, 0, TAU); g.stroke();
+  g.lineWidth = r * 0.13; g.beginPath(); g.moveTo(x, y - r * 0.42); g.lineTo(x, y + r * 0.42); g.moveTo(x - r * 0.3, y - r * 0.1); g.lineTo(x + r * 0.3, y - r * 0.1); g.stroke();
+};
 const Catre: React.FC<{ p: P3; giro?: number; color?: string; lleno?: boolean }> = ({ p, giro = 0, color = '#8f9a7e', lleno = false }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla m={madera('#8a6440')} g={una('catre', () => junta([caja(0.07, 0.07, 2, -0.42, 0.42, 0), caja(0.07, 0.07, 2, 0.42, 0.42, 0), ...[-0.42, 0.42].flatMap((x) => [-0.9, 0.9].map((z) => caja(0.07, 0.45, 0.07, x, 0.22, z)))]))} />
@@ -320,7 +358,7 @@ const Pais: React.FC<T> = ({ t, u, li, x }) => {
         <Salon t={t} muro="#3a4a5c" /><Mesa p={[0, 0, 0.1]} w={2.2} />
         <Uno mov="catrin" ciclo={t / 5} p={[-0.62, 0, -0.75]} giro={0.35} tono={1} /><Uno mov="catrin" ciclo={t / 5 + 0.45} p={[0.62, 0, -0.75]} giro={-0.35} tono={3} />
         <Bandera p={[-2.0, 0, -2.2]} t={t * 0.4} k="mexico" h={2.7} /><Bandera p={[1.15, 0, -2.3]} t={t * 0.4 + 1} k="centro" h={2.7} />
-        <mesh position={[0, 0.885, 0.2]} rotation={[-Math.PI / 2 + 0.12, 0, 0]} castShadow><planeGeometry args={[0.72, 0.5]} /><meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('trato', 720, 500, (g) => { g.fillStyle = '#efe2c0'; g.fillRect(0, 0, 720, 500); g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'bold 62px Georgia, serif'; g.fillText('ACUERDO', 360, 84); g.font = '30px Georgia, serif'; g.fillText('31 de agosto de 1825', 360, 130); g.fillStyle = '#2b1a10'; g.font = '38px Georgia, serif'; g.fillText('Sin soldados', 360, 220); g.fillText('Sin impuestos', 360, 280); g.strokeStyle = '#22304a'; g.lineWidth = 4; for (const x0 of [110, 430]) { g.beginPath(); for (let i = 0; i < 60; i++) g.lineTo(x0 + i * 3, 400 + Math.sin(i * 0.55) * 18 * Math.cos(i * 0.13)); g.stroke(); } g.fillStyle = '#a8201c'; g.beginPath(); g.arc(360, 420, 36, 0, TAU); g.fill(); })} /></mesh>
+        <mesh position={[0, 0.885, 0.2]} rotation={[-Math.PI / 2 + 0.12, 0, 0]} castShadow><planeGeometry args={[0.72, 0.5]} /><meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('trato', 720, 500, (g) => { g.fillStyle = '#efe2c0'; g.fillRect(0, 0, 720, 500); g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'bold 62px Georgia, serif'; g.fillText('ACUERDO', 360, 84); g.font = '30px Georgia, serif'; g.fillText('31 de agosto de 1825', 360, 130); g.fillStyle = '#2b1a10'; g.font = '38px Georgia, serif'; g.fillText('Sin soldados', 360, 220); g.fillText('Sin impuestos', 360, 280); g.strokeStyle = '#22304a'; g.lineWidth = 4; for (const x0 of [110, 430]) { g.beginPath(); for (let i = 0; i < 60; i++) g.lineTo(x0 + i * 3, 400 + Math.sin(i * 0.55) * 18 * Math.cos(i * 0.13)); g.stroke(); } lacre(g, 360, 414, 38); })} /></mesh>
         <Vela p={[-0.82, 0.86, 0.0]} t={t} /><Vela p={[0.82, 0.86, 0.0]} t={t + 3} />
       </>
     );
@@ -404,7 +442,7 @@ const Musica: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Salon t={t} muro="#4a3a2a" /><Mesa w={2.4} />
         <mesh position={[0, 1.02, 0.08]} rotation={[-Math.PI / 2 + 0.3, 0, 0.06]} castShadow geometry={una('papelV', () => { const g = new THREE.PlaneGeometry(0.72, 0.92, 24, 30); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const [q, w] = [a.getX(i), a.getY(i)]; a.setZ(i, 0.012 * Math.sin(q * 12) + 0.05 * Math.max(0, Math.abs(w) - 0.36) * 4); } g.computeVertexNormals(); return g; })}>
-          <meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('p1545', 720, 920, (g) => { g.fillStyle = '#e2cd9c'; g.fillRect(0, 0, 720, 920); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,34,${rnd(i) * 0.08})`; g.beginPath(); g.arc(rnd(i * 3) * 720, rnd(i * 5) * 920, 4 + rnd(i * 7) * 44, 0, TAU); g.fill(); } g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'italic bold 150px Georgia, serif'; g.fillText('1545', 360, 265); g.font = 'italic 56px Georgia, serif'; g.fillText('Jiquipilas, Chiapas', 360, 340); g.strokeStyle = 'rgba(58,30,14,.8)'; g.lineWidth = 4; for (let f = 0; f < 8; f++) { g.beginPath(); for (let i = 0; i < 180; i++) g.lineTo(80 + i * 3.1, 420 + f * 46 + Math.sin(i * 0.8 + f) * 8 * (0.5 + rnd(Math.floor(i / 9) + f * 20)) + (rnd(Math.floor(i / 11) * 7 + f) > 0.8 ? -12 : 0)); g.stroke(); } g.fillStyle = '#8a1c14'; g.beginPath(); g.arc(560, 815, 48, 0, TAU); g.fill(); })} />
+          <meshStandardMaterial side={THREE.DoubleSide} roughness={0.95} map={tex('p1545', 720, 920, (g) => { g.fillStyle = '#e2cd9c'; g.fillRect(0, 0, 720, 920); for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(120,80,34,${rnd(i) * 0.08})`; g.beginPath(); g.arc(rnd(i * 3) * 720, rnd(i * 5) * 920, 4 + rnd(i * 7) * 44, 0, TAU); g.fill(); } g.fillStyle = '#5a2416'; g.textAlign = 'center'; g.font = 'italic bold 150px Georgia, serif'; g.fillText('1545', 360, 265); g.font = 'italic 56px Georgia, serif'; g.fillText('Jiquipilas, Chiapas', 360, 340); for (let f = 0; f < 10; f++) letraVieja(g, 74, 414 + f * 40, f === 9 ? 330 : 572, f * 37 + 5); const o = g.createLinearGradient(0, 0, 720, 0); for (const [k, a] of [[0, 0.42], [0.07, 0], [0.93, 0], [1, 0.42]]) o.addColorStop(k, `rgba(96,58,22,${a})`); g.fillStyle = o; g.fillRect(0, 0, 720, 920); lacre(g, 566, 822, 50); })} />
         </mesh>
         <Vela p={[-0.72, 0.86, -0.25]} t={t} /><Frasco p={[0.68, 0.85, -0.2]} color="#16141c" e={0.9} lleno={0.6} />
         <pointLight color="#ffd9a0" intensity={5} distance={4} position={[-0.5, 1.8, 1]} />

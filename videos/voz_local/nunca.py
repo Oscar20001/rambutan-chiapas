@@ -72,7 +72,7 @@ PARTES = [
   "[curious] ¿Has bailado con marimba? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte cuatro de seis. Y mañana: la piedra que guarda animales."],
   [630, 631, 632, 633, 634, 635, 636, 28, 637, 640],
-  [B(0, "madera", "¿MADERA QUE CANTA?"), B(1, "marimba", "LA MARIMBA"), B(2, "jiquipilas", "¡YA EXISTÍA!"), S(2, "mil", "AÑO 1545"), B(3, "africanos", "UNA IDEA DE ÁFRICA"), B(4, "fila", "LE FALTABAN NOTAS"), B(5, "corazón", "CORAZÓN DE JESÚS BORRAS"), S(5, "mil", "AÑO 1892"), B(6, "doble", "TECLADO DOBLE"),
+  [B(0, "madera", "¿MADERA QUE CANTA?"), B(1, "marimba", "LA MARIMBA"), B(2, "jiquipilas", "¡YA EXISTÍA!"), B(3, "africanos", "UNA IDEA DE ÁFRICA"), B(4, "fila", "LE FALTABAN NOTAS"), B(5, "corazón", "CORAZÓN DE JESÚS BORRAS"), S(5, "mil", "AÑO 1892"), B(6, "doble", "TECLADO DOBLE"),
    B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), B(8, "marimba", "¿LA HAS BAILADO? 👇", fila=2), S(9, "mañana", "MAÑANA: LA PIEDRA CON ANIMALES")],
   ["madera", ("marimba", 1), ("papel", 2), ("africanos", 3), ("notas", 4), ("fila", 5), ("doble", 6)]),
  (AMBA, [
