@@ -47,8 +47,8 @@ PARTES = [
    B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), S(7, "chiapas", "📍 CHIAPAS", VERDE), B(8, "oro", "¿SEDA, ESPECIAS U ORO? 👇", fila=2), S(9, "mañana", "MAÑANA: MIL PIRATAS")],
   ["galeón", ("seda", 1), ("pacífico", 2), ("cañón", 3), ("mercancía", 4), ("fuego", 5), ("queman", 6)]),
  (CAMP, [
-  "[whispers] Es de noche en Campeche. Todos duermen… [pause] [breath] menos ellos.",
-  "[serious] Mil piratas bajan a la playa, sin hacer ruido.",
+  "[whispers] Campeche, de noche. Todos duermen… [pause] [breath] menos ellos.",
+  "[serious] Son mil piratas. Bajan a la playa sin hacer ruido.",
   "[mysterious] Afuera esperan más de veinte barcos. Es el año mil seiscientos sesenta y tres.",
   "[amazed] Amanece, ¡y los ven! En la ciudad solo hay ciento cincuenta defensores.",
   "[serious] Se suben a las azoteas de piedra y pelean desde arriba. Aguantan dos horas.",
