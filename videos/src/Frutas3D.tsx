@@ -244,22 +244,47 @@ export const MataPina: React.FC<{ p: P3; e?: number; fruto?: boolean; s?: number
 );
 
 // ---------- vainilla ----------
+/** pétalo de orquídea: lanceolado, acanalado, con nervaduras, el borde apenas ondulado y la punta hacia atrás; crece hacia +y y mira a +z */
+const petaloOrquidea = (largo: number, ancho: number, s: number) => {
+  const g = new THREE.PlaneGeometry(1, 1, 22, 64);
+  const a = g.attributes.position;
+  for (let i = 0; i < a.count; i++) {
+    const [q, v] = [a.getX(i) * 2, a.getY(i) + 0.5];
+    const w = ancho * (0.34 + 0.66 * Math.sin(Math.PI * Math.min(1, v * 0.92 + 0.08) ** 0.8)) * Math.sqrt(Math.max(0, 1 - v ** 7));
+    const onda = 0.09 * ancho * Math.abs(q) ** 3 * Math.sin(v * 15 + s * 2 + Math.sign(q));
+    const nervio = 0.018 * ancho * Math.cos(q * 15);
+    a.setXYZ(i, q * w + 0.05 * largo * Math.sin(v * 2.2 + s) * v, v * largo, 0.42 * w * q * q - 0.16 * largo * v ** 2.6 + onda + nervio);
+  }
+  g.computeVertexNormals();
+  return pinta(g, (_x, y) => { const v = y / largo; return C('#b9cf7c').lerp(C('#f1efc0'), suave(v, 0.0, 0.42)).lerp(C('#cddb92'), suave(v, 0.78, 1) * 0.7); });
+};
 /** flor de vainilla; abre de 0 a 1. Mira hacia +z */
 export const FlorVainilla: React.FC<{ p?: P3; r?: P3; e?: number; abre?: number }> = ({ p, r, e = 1, abre = 1 }) => {
-  const petalo = una('petV', () => hoja(0.062, 0.021, 0.55, { filo: 0.55, canal: 0.35, a: '#dfe2a0', b: '#f4f0c4' }));
-  const m = piel('petVm', { roughness: 0.55, sheen: 0.4, transmission: 0 });
+  const m = piel('petVm', { roughness: 0.5, sheen: 0.4, transmission: 0 });
   return (
     <group position={p} rotation={r} scale={e}>
-      {[0, 1, 2, 3, 4].map((i) => <group key={i} rotation={[0, 0, (i * TAU) / 5 + 0.1]}><Malla m={m} g={petalo} r={[Math.PI / 2 - 1.05 * abre - 0.18, 0, 0]} s={0.75 + 0.25 * abre} /></group>)}
-      <Malla m={m} s={[0.6 + 0.4 * abre, 0.6 + 0.4 * abre, 1]} g={una('labV', () => {
-        const g = new THREE.CylinderGeometry(1, 1, 1, 40, 18, true).rotateX(Math.PI / 2);
+      {/* tres sépalos atrás y dos pétalos un poco adelante, como en la vainilla de verdad */}
+      {[[0, 1, 0], [2.18, 0.98, 0], [-2.18, 0.98, 0], [1.05, 0.93, 0.0022], [-1.05, 0.93, 0.0022]].map(([giro, tam, z], i) => (
+        <group key={i} rotation={[0, 0, giro]} position={[0, 0, z]}><Malla m={m} g={una(`petOrq${i}`, () => petaloOrquidea(0.064, i > 2 ? 0.0105 : 0.0092, i * 1.7))} r={[Math.PI / 2 - 1.05 * abre - 0.12, 0, 0]} s={tam * (0.75 + 0.25 * abre)} /></group>
+      ))}
+      {/* labio: trompeta enrollada con el borde rizado y la garganta amarilla */}
+      <Malla m={m} s={[0.55 + 0.45 * abre, 0.55 + 0.45 * abre, 1]} g={una('labOrq', () => {
+        const g = new THREE.CylinderGeometry(1, 1, 1, 180, 60, true).rotateX(Math.PI / 2);
         const a = g.attributes.position;
-        for (let i = 0; i < a.count; i++) { const v = a.getZ(i) + 0.5; const an = Math.atan2(a.getY(i), a.getX(i)); const rr = 0.006 + 0.012 * v ** 1.6 + suave(v, 0.8, 1) * (0.007 + 0.0018 * Math.sin(an * 17)); a.setXYZ(i, Math.cos(an) * rr, Math.sin(an) * rr - 0.006 * v * v, v * 0.05); }
+        for (let i = 0; i < a.count; i++) {
+          const v = a.getZ(i) + 0.5; const an = Math.atan2(a.getY(i), a.getX(i));
+          const abajo = 0.5 - 0.5 * Math.sin(an);
+          const rizo = suave(v, 0.72, 1);
+          const rr = 0.0056 + 0.0105 * v ** 1.5 + rizo ** 1.5 * (0.0062 + 0.004 * abajo + 0.0013 * Math.sin(an * 13) + 0.0007 * Math.sin(an * 29 + 1));
+          a.setXYZ(i, Math.cos(an) * rr, Math.sin(an) * rr * 0.94 - 0.006 * v * v, v * 0.05 - rizo ** 2 * (0.004 + 0.004 * abajo) + rizo * 0.0014 * Math.cos(an * 13));
+        }
         g.computeVertexNormals();
-        return pinta(g, (_x, _y, z) => C('#e9a92c').lerp(C('#f3eaa8'), suave(z, 0.018, 0.044)));
+        return pinta(g, (_x, y, z) => C('#e2a01f').lerp(C('#f0dc7c'), suave(z, 0.014, 0.034)).lerp(C('#f5f1cf'), suave(z, 0.036, 0.047)).lerp(C('#f0c33c'), 0.45 * (1 - suave(y, -0.016, -0.006)) * (1 - suave(z, 0.04, 0.048))));
       })} />
-      <Malla m={m} g={una('colV', () => pinta(new THREE.CapsuleGeometry(0.0042, 0.026, 6, 12).rotateX(Math.PI / 2).translate(0, 0.002, 0.019), () => C('#f8f2cc')))} />
-      <Malla m={liso('#8fa850', 0.7)} g={una('pedV', () => new THREE.CylinderGeometry(0.0032, 0.0042, 0.05, 10).rotateX(Math.PI / 2 - 0.3).translate(0, -0.007, -0.024))} />
+      {/* cepillo de pelitos de la garganta y la columna con su tapita */}
+      <Malla m={liso('#eebb3a', 0.7)} g={una('cepV', () => junta(Array.from({ length: 34 }, (_, i) => new THREE.CapsuleGeometry(0.0005, 0.0042 + 0.0016 * rnd(i), 3, 6).rotateX(0.5 + rnd(i * 3) * 0.5).translate((rnd(i * 5) - 0.5) * 0.009, -0.0092 - 0.002 * rnd(i), 0.024 + (i / 34) * 0.014))))} />
+      <Malla m={m} g={una('colOrq', () => pinta(junta([new THREE.CapsuleGeometry(0.0036, 0.028, 8, 20).rotateX(Math.PI / 2).translate(0, 0.003, 0.019), new THREE.SphereGeometry(0.0046, 20, 14).scale(1, 0.85, 0.8).translate(0, 0.0026, 0.0355)]), (_x, _y, z) => C('#f6f0c6').lerp(C('#fffbe6'), suave(z, 0.03, 0.036))))} />
+      <Malla m={liso('#8fa850', 0.7)} g={una('pedOrq', () => new THREE.CylinderGeometry(0.0032, 0.0042, 0.05, 16).rotateX(Math.PI / 2 - 0.3).translate(0, -0.007, -0.024))} />
     </group>
   );
 };
