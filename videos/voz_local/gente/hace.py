@@ -118,6 +118,7 @@ def dama(z):
         if y>.385:return np.array(TURQ)
         return np.array(ROJO if abs(p[0])<.045 and int(y/.022)%2 else CLARO)
     recorte(z,'helper-tights',lambda p:.05<p[1]<.525 and abs(p[0])<.235 and not(p[1]>.49 and abs(p[0])<.055),.018,bor)
+CEJA=None  # color de las cejas; None = negras
 def ropa(tipo):
     z=Pieza();gu=tipo=='guerrero'
     if tipo=='dama':dama(z)
@@ -165,9 +166,9 @@ def ropa(tipo):
         recorte(z,f'helper-{s}-eye',lambda p:True,-.0004,lambda p:np.array((.60,.56,.50)))
         e=V[ids];fr=c*0+c;fr[2]=e[:,2].max()+.0004;disco(z,fr,[0,0,1],.0062,(.05,.02,.01));disco(z,fr+[0,0,.0003],[0,0,1],.0032,(.004,.003,.003))
         sg=1 if s=='l' else -1;cr=V[[i for i in set(src) if .70<V[i,1]<.78 and V[i,2]>.05]];pp=[]
-        for x,y in((.012,.7475),(.022,.7525),(.034,.754),(.045,.749)):
+        for x,y in((.012,c[1]+.0195),(.022,c[1]+.0245),(.034,c[1]+.0255),(.045,c[1]+.0200)):
             q=cr[np.argsort((cr[:,0]-sg*x)**2+(cr[:,1]-y)**2)[:4]];pp.append([sg*x,y,q[:,2].mean()+.0008])
-        P,I=tubo(pp,[.0016,.0026,.0024,.0008],5);z.mete(P,np.array(NEGRO),rig('head',len(P)),I)
+        P,I=tubo(pp,[.0016,.0026,.0024,.0008],5);z.mete(P,np.array(CEJA or NEGRO),rig('head',len(P)),I)
     orejas(z);tocado(z,gu)
     return z
 # ---------- esqueleto ----------

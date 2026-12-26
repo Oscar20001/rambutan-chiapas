@@ -20,7 +20,10 @@ def pelo(z,col,largo=None,sep=.009,alto=.812):
         X,I=tubo(P,np.interp(np.linspace(0,1,11),[0,.15,.8,1],[.005,.011,.010,.002]),5);w=np.zeros((len(X),len(B)));k=sm((X[:,1]-.46)/.16);w[:,ix['head']]=k;w[:,ix['spine01']]=1-k;z.mete(X,np.array(col)*(.75+.6*rs.rand()),w,I)
 def barba(z,col,lleno=True):
     if lleno:recorte(z,'body',lambda p:.592<p[1]<.668 and p[2]>.012 and not(p[1]>.652 and abs(p[0])<.030),.010,lambda p:np.array(col)*(.75+.5*np.random.rand()))
-    for s in(1,-1):loft(z,[((s*.004,.6835,.126),.006,.006,.006),((s*.018,.682,.124),.008,.007,.007),((s*.036,.676,.112),.007,.005,.006),((s*.050,.672+.010*(not lleno),.100),.002,.002,.002)],lambda p:np.array(col)*(.8+.4*np.random.rand()),8)
+    # el bigote va justo debajo de la nariz, pegado a la piel de cada cara (se mide desde los ojos)
+    ojo=V[sorted({c[0] for f in F['helper-l-eye'] for c in f})].mean(0)[1];cr=V[[i for i in set(src) if V[i,2]>.085 and abs(V[i,1]-ojo+.05)<.03]]
+    piel=lambda x,y:cr[np.argsort((cr[:,0]-x)**2+(cr[:,1]-y)**2)[:5],2].max()
+    for s in(1,-1):loft(z,[((s*x,ojo-d,piel(s*x,ojo-d)+.002),a,b,.006) for x,d,a,b in((.002,.0475,.005,.0050),(.013,.0485,.006,.0060),(.025,.0510,.006,.0055),(.034,.0560,.005,.0040),(.040,.0620,.002,.0020))],lambda p:np.array(col)*(.8+.4*np.random.rand()),10)
 def zapato(z,cb):
     # calzado liso: envolvente convexa del pie por rebanadas, para que no se marquen los dedos
     from scipy.spatial import ConvexHull
@@ -92,7 +95,7 @@ def capitan():
         t=V[[i for i in set(src) if abs(V[i,1]-y)<.014 and abs(V[i,0])<.02]];disco(z,[0,y,t[:,2].max()+.030],[0,0,1],.0095,ORO,'spine02' if y>.2 else 'root',9)
     faja(z,CAFE,.085,False);sombrero(z,NEG,.150,False,HUE,ORO,rot((0,0,1),.10));return z
 def lorencillo():
-    z=limpia(set(range(11,19)));pelo(z,RUBIO,.30);barba(z,RUBIO,False);cuerpo(z,LINO,(.10,.09,.08));casaca(z,GRANA,(.72,.62,.42));faja(z,(.55,.42,.20),.10,False);cuello(z,GRANA,.050,.080,.060)
+    h.CEJA=tuple(.55*x for x in RUBIO);z=limpia(set(range(11,19)));h.CEJA=None;pelo(z,RUBIO,.30);barba(z,RUBIO,False);cuerpo(z,LINO,(.10,.09,.08));casaca(z,GRANA,(.72,.62,.42));faja(z,(.55,.42,.20),.10,False);cuello(z,GRANA,.050,.080,.060)
     cono(z,[(0,.505,.118),(.004,.465,.150),(0,.410,.165)],[.030,.034,.040],HUE,12,'spine01');sombrero(z,(.022,.018,.018),.245,False,HUE,ORO);return z
 def rival():
     z=limpia(set(range(11,19)));pelo(z,NEG,.26);barba(z,NEG);cuerpo(z,LINO,(.06,.055,.05));casaca(z,AZULM,(.50,.50,.48));faja(z,CAFE2,.10,False);cuello(z,AZULM,.050,.080,.060);cono(z,[(0,.505,.118),(.004,.465,.150),(0,.410,.165)],[.030,.034,.040],HUE,12,'spine01');sombrero(z,NEG,.225,True);return z
