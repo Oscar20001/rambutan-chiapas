@@ -213,9 +213,9 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Campo t={t} color="#7f7850" selva={34} r0={13} />
         <ArbolBajo position={[3.2, 0, -4.6]} semilla={9} escala={1.5} />
-        <Perezoso act="idle" s={t * 0.8} p={[-1.0, 0, -0.6]} giro={1.0} e={2.1} />
-        {f < 0.99 && <Aguacate p={[1.75 - 0.33 * f, 2.35 - 0.5 * f, 0.92 - 0.18 * f]} r={[0.5 * f, 0, 1.2 * f]} e={2.0} />}
-        <AguacatesArbol p={[2.0, 3.2, 0.5]} n={9} r={0.8} e={1.8} s={3} />
+        <Perezoso act="idle" s={t * 0.8} p={[-1.0, 0, -0.6]} giro={1.4} e={2.1} />
+        {f < 0.99 && <Aguacate p={[2.08 - 0.33 * f, 2.35 - 0.5 * f, -0.13 - 0.18 * f]} r={[0.5 * f, 0, 1.2 * f]} e={2.0} />}
+        <AguacatesArbol p={[2.1, 3.3, -0.4]} n={9} r={0.8} e={1.8} s={3} />
         <Motas t={t} n={18} caja={[5, 3, 4]} color="#ffeab0" e={0.05} />
       </>
     );
