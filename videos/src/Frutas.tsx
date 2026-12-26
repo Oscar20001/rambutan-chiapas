@@ -693,7 +693,7 @@ const Pinas: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Playa t={t} orilla={-6.5} />
         {[[-1.45, 0.25, 1], [1.5, 0.3, 2], [-2.4, -1.3, 3], [2.6, -1.2, 4], [0.6, 1.15, 5]].map(([a, c, s]) => <MataPina key={s} p={[a, 0, c]} s={s} e={1.15} />)}
-        <Uno mov="galan" ciclo={t / 5} p={[0.55, 0, -0.9]} giro={-0.45} tono={0} /><Uno mov="observa" ciclo={t / 5} p={[-0.6, 0, -1.0]} giro={0.5} tono={1} />
+        <Uno mov="colon" ciclo={t / 5} p={[0.55, 0, -0.9]} giro={-0.45} tono={0} /><Uno mov="observa" ciclo={t / 5} p={[-0.6, 0, -1.0]} giro={0.5} tono={1} />
         <Barco k="galeon" p={[-9, 0, -54]} giro={0.6} t={t} bandera="borgoña" e={0.8} /><Barco k="mediano" p={[12, 0, -66]} giro={0.4} t={t} fase={2} />
         <Nubes t={t} n={8} altura={42} dist={160} ancho={260} opacidad={0.9} />
       </>
