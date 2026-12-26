@@ -623,7 +623,7 @@ const Chicle: React.FC<T> = ({ t, u, li, x }) => {
         <mesh position={[0, 0.15, -92]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[240, 20]} /><meshStandardMaterial color="#6f6a5e" roughness={1} /></mesh>
         <Barco k="mediano" p={[8.5, 0, -36]} giro={2.4} t={t} />
         <Modelo k="muelle" p={[2.6, -1.9, -7]} filtro={/section|planks/} />
-        <Uno mov="rivalV" ciclo={t / 5.5} p={[-0.35, 0, 0]} giro={0.2} tono={1} e={1.04} />
+        <Uno mov="general" ciclo={t / 5.5} p={[-0.35, 0, 0]} giro={0.2} tono={1} e={1.04} />
         <Huacal p={[0.95, 0, 0.1]} giro={-0.4} e={1.35}><Bolas p={[0, 0.5, 0]} n={20} r={0.2} e={1.3} /></Huacal>
         <Modelo k="barril" p={[-1.7, 0, -1.2]} />
         <Nubes t={t} n={9} altura={36} dist={150} ancho={260} opacidad={0.95} arriba="#e8e2d8" />
