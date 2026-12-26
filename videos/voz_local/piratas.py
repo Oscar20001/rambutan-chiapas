@@ -83,7 +83,7 @@ PARTES = [
   "[serious] Tardaron dieciocho años en terminarla.",
   "[amazed] Más de dos kilómetros de muro, ¡tan alto como una casa de tres pisos!",
   "[curious] Tenía ocho baluartes con cañones, y solo cuatro puertas para entrar.",
-  "[warm] Hoy quedan siete baluartes, y puedes caminar por arriba. Es Patrimonio de la Humanidad.",
+  "[warm] Hoy todavía hay siete, y puedes caminar por arriba. Es Patrimonio de la Humanidad.",
   "[warm] Nosotros no tenemos murallas: la puerta de la huerta se abre en abril, con rambután para todos.",
   "[curious] ¿Ya caminaste por la muralla de Campeche? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte cinco de seis. Y mañana: el árbol que volvió leñadores a los piratas."],
