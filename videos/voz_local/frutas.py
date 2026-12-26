@@ -43,7 +43,7 @@ PARTES = [
   "[curious] ¿Cuál te gusta más: el Ataulfo o el petacón? Dime en los comentarios.",
   "[mysterious] Esta es la parte dos de seis. Y mañana: el niño que descubrió el secreto de la vainilla."],
   [510, 511, 512, 513, 514, 515, 516, 41, 517, 520],
-  [B(0, "ocho", "8 ÁRBOLES"), S(0, "tapachula", "📍 TAPACHULA, CHIAPAS", VERDE), B(1, "filipinas", "VINO DE FILIPINAS"), B(2, "ataulfo", "¡DON ATAULFO!"), S(2, "joyero", "ERA JOYERO"), B(3, "madres", "LOS ÁRBOLES MADRE"), S(3, "mil", "AÑO 1963"), B(4, "injertos", "EL INJERTO"), B(5, "miel", "“MANGO MIEL”"), B(6, "trece", "SOLO 13 MUNICIPIOS"), S(6, "tuxtla", "📍 TUXTLA CHICO", VERDE),
+  [B(0, "ocho", "8 ÁRBOLES"), S(0, "tapachula", "📍 TAPACHULA, CHIAPAS", VERDE), B(1, "filipinas", "VINO DE FILIPINAS"), B(2, "ataulfo", "¡DON ATAULFO!"), B(3, "madres", "LOS ÁRBOLES MADRE"), S(3, "mil", "AÑO 1963"), B(4, "injertos", "EL INJERTO"), B(5, "miel", "“MANGO MIEL”"), B(6, "trece", "SOLO 13 MUNICIPIOS"), S(6, "tuxtla", "📍 TUXTLA CHICO", VERDE),
    B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), S(7, "tuxtla", "📍 TUXTLA CHICO, CHIAPAS", VERDE), B(8, "petacón", "🥭 ¿ATAULFO O PETACÓN? 👇", fila=2), S(9, "mañana", "MAÑANA: EL SECRETO DE LA VAINILLA")],
   ["ocho", ("mar", 1), ("ataulfo", 2), ("árboles", 3), ("ramita", 4), ("miel", 5), ("trece", 6)]),
  (VAIN, [
