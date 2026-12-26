@@ -1673,17 +1673,17 @@
    11
   ],
   "tomas": [
-   351,
-   351,
-   356,
    350,
+   350,
+   356,
+   351,
    21
   ],
   "rotulos": [
    {
     "l": 0,
     "w": "peina",
-    "texto": "🌵 ¿CON QUÉ SE PEINA?",
+    "texto": "🤔 ¿CON QUÉ SE PEINA?",
     "big": true,
     "color": "#ffd84d"
    },
