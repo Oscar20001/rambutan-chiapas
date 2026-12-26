@@ -14,7 +14,7 @@ export const ambienteNunca = (li: number): ReturnType<typeof ambienteMundo> => {
   const lluvia = { ...dia, cielo: nublar(dia.cielo, 0.7), niebla: niebla('#aebdbc', 10, 80), fuerza: 1.5 };
   if ([601, 611, 641].includes(li)) return { ...tarde, caja: 30 };
   if (li === 603) return lluvia;
-  if (li === 655) return { ...lluvia, cielo: nublar(dia.cielo, 0.95), niebla: niebla('#76858a', 14, 75), fuerza: 1.1, caja: 18 };
+  if (li === 655 || li === 659) return { ...lluvia, cielo: nublar(dia.cielo, 0.95), niebla: niebla('#76858a', 14, 75), fuerza: 1.1, caja: 18 };
   if (li === 612) return { ...dia, cielo: nublar(dia.cielo, 0.45), niebla: niebla('#c2cfcc', 20, 190), fuerza: 2.0 };
   if (li === 604 || li === 605 || li === 635) return { ...tarde, sol: [-4, 6, 8], fuerza: 1.5, caja: 8 };
   if ([606, 608, 620, 622, 632, 636, 638].includes(li)) return noche;
@@ -80,6 +80,7 @@ export const TOMAS_NUNCA: Record<number, [number[], number[], number[], number[]
   653: [[1.0, 1.8, 5.2], [0.3, 1.9, 4.5], [0.5, 1.9, -3], [0.4, 1.9, -3]],
   654: [[1.2, 1.9, 5.4], [-0.3, 2.2, 4.8], [0, 1.7, -3], [0.3, 1.8, -3]],
   655: [[1.0, 2.4, 4.6], [-0.4, 2.7, 3.8], [0, 1.6, -7], [0, 1.5, -7]],
+  659: [[-1.5, 1.9, 4.4], [0.3, 2.2, 3.4], [0, 1.9, -7], [0, 1.9, -7]],
   656: [[1.0, 1.4, 3.9], [-0.1, 1.6, 3.3], [0, 1.2, -2], [0, 1.3, -2]],
   657: [[0.8, 1.6, 4.2], [-0.2, 1.7, 3.6], [0, 1.6, -3], [0, 1.7, -3]],
 };

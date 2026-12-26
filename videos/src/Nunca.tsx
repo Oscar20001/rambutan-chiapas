@@ -666,13 +666,14 @@ const Tren: React.FC<T> = ({ t, u, li, x }) => {
       </>
     );
   }
-  if (li === 655) {
+  // 659: la creciente sacude el puente; 655: ya se lo llevó
+  if (li === 655 || li === 659) {
     const s = Math.sin(t * 2.2);
     return (
       <>
         <Rio t={t * 2.6} dia />
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.28 + 0.04 * s, -11]}><planeGeometry args={[60, 17]} /><meshStandardMaterial color="#6e5134" roughness={0.35} transparent opacity={0.86} /></mesh>
-        <Puente p={[0.2, 1.5, -7]} r={[0, 0.22, 0]} roto largo={26} />
+        {li === 655 ? <Puente p={[0.2, 1.5, -7]} r={[0, 0.22, 0]} roto largo={26} /> : <Puente p={[0.2 + 0.03 * Math.sin(t * 9), 1.5 + 0.03 * Math.sin(t * 13), -7]} r={[0.02 * Math.sin(t * 5), 0.22, 0.012 * Math.sin(t * 7)]} oxido largo={26} />}
         {Array.from({ length: 9 }, (_, i) => { const f = (t * 0.17 + rnd(i)) % 1; return <group key={i} position={[-14 + f * 28, -0.2 + 0.1 * Math.sin(t * 3 + i), -5.5 - rnd(i * 3) * 9]} rotation={[0.2, rnd(i * 5) * 3 + t * 0.3, 0.1]}><Malla m={madera('#5a4330')} g={una('troncoF', () => new THREE.CylinderGeometry(0.14, 0.2, 2.6, 14).rotateZ(Math.PI / 2))} /></group>; })}
         {Array.from({ length: 16 }, (_, i) => <Halo key={i} p={[((t * 3.4 + rnd(i) * 26) % 26) - 13, -0.1, -5 - rnd(i * 7) * 9]} e={0.9 + rnd(i) * 0.8} color="#d8c8b0" o={0.24} />)}
         <Lluvia t={t} fuerza={1} centro={V(0, 0, -3)} radio={11} alto={10} n={2200} suelo={0} />
