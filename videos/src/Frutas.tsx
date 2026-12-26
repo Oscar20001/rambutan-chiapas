@@ -328,7 +328,7 @@ const Ataulfo: React.FC<T> = ({ t, u, li, x }) => {
         <Monedas p={[-0.72, 0.85, 0.72]} r={[0.13, 0.05, 0.1]} n={90} m={plata()} /><Monedas p={[-0.42, 0.85, 0.82]} r={[0.1, 0.04, 0.08]} n={70} />
         {[[0.42, 0.62], [0.6, 0.78], [0.78, 0.6], [0.56, 0.5]].map(([a, c], i) => <Mango key={i} p={[a, 0.9, c]} r={[1.45, i * 1.4, 0]} e={1.65} />)}
         <Malla m={liso('#d9a83a', 0.28, 1)} g={una('anillos', () => junta([[-0.12, 0], [-0.02, 0.08], [0.08, -0.03]].map(([a, c]) => new THREE.TorusGeometry(0.032, 0.007, 12, 32).rotateX(Math.PI / 2 - 0.35).translate(a, 0.02, c))))} p={[-0.05, 0.86, 0.85]} />
-        <Letrero p={[0, 2.55, -0.9]} texto="JOYERÍA" w={1.6} h={0.42} patas={2.2} />
+        <Letrero p={[0, 2.27, -0.9]} texto="JOYERÍA" w={1.4} h={0.35} patas={2.1} />
       </>
     );
   if (li === 513)
