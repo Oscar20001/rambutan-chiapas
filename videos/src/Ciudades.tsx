@@ -402,13 +402,13 @@ const Alban: React.FC<T> = ({ t, u, li, x }) => {
         {[-1, 1].map((s) => <EstandarteMaya key={s} t={t + s} position={[s * 4.6, 0, -11]} v={s > 0 ? 1 : 0} escala={1.2} />)}
       </>
     );
-  if (li === 723 || li === 724) {
+  if (li === 723 || li === 724 || li === 729) { // 729: recorrido por la fila entera
     const k = li === 724 ? suave(x, 0.35, 0.5) : 0;
     return (
       <>
         <Piso radio={170} rep={70} color="#cdb48c" /><Cerros color="#3a5a42" z={-140} />
         <Malla m={piedraMat('#d8caae')} g={una('muroD', () => junta([B(30, 4.2, 4, 0, 0, -5.4, 0.7), B(30, 0.4, 4, 0, 4.2, -5.5, 0, 1.06)]))} />
-        {[-2, -1, 0, 1, 2].map((i) => <Danzante key={i} p={[i * 1.75, 0, -3.1]} e={1.45} s={i + 3} />)}
+        {(li === 729 ? [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6] : [-2, -1, 0, 1, 2]).map((i) => <Danzante key={i} p={[i * 1.75, 0, -3.1]} e={1.45} s={((i + 3) % 5 + 5) % 5 + 1} />)}
         {li === 724 && k > 0.02 && <><Tropa mov="cautivo" ciclo={t / 4.4} gente={[en([-0.75, 0, -1.2], 0.25, 1, 1), en([0.75, 0, -1.35], -0.2, 1, 2)]} /><Tropa mov="guardia" ciclo={t / 4} gente={[en([-2.2, 0, -1.9], 0.5, 1, 0), en([2.2, 0, -1.9], -0.5, 1, 3)]} /></>}
         {li === 723 && <Uno mov="cano" ciclo={t / 5} p={[1.7, 0, -1.7]} giro={-2.4} tono={1} />}
         <Pasto n={3000} radio={7} alto={0.14} centro={[0, 0, 1]} hueco={0} /><Nubes t={t} n={6} altura={48} dist={170} ancho={260} opacidad={0.88} />
@@ -478,6 +478,16 @@ const Tula: React.FC<T> = ({ t, u, li, x }) => {
         {[-1, 1].map((s) => <EstandarteMaya key={s} t={t + s} position={[s * 5.4, 0, -12]} v={s > 0 ? 1 : 0} escala={1.3} />)}
       </>
     );
+  if (li === 738) // los arqueólogos los sacan de la tierra
+    return (
+      <>
+        <Piso radio={120} rep={50} color="#a8845a" /><Cerros color="#5a6a42" z={-120} />
+        <group rotation={[0, 0.5, 0]} position={[1.0, 0.16, 0.1]}><Atlante r={[-1.5, 0, 0]} /></group>
+        {piedra('tierraA', 90, (i) => { const a = rnd(i) * TAU; const d = 2.9 + rnd(i * 3) * 2.4; return { p: [Math.cos(a) * d * 0.95 - 0.4, 0.02, Math.sin(a) * d * 0.8 - 2.3], e: [0.5 + rnd(i * 5) * 0.5, 0.22 + rnd(i * 7) * 0.4, 0.5 + rnd(i * 9) * 0.4] }; }, '#8a6844')}
+        <Uno mov="rielero" ciclo={t / 1.7} p={[-1.35, 0, -2.2]} giro={1.1} tono={1} /><Uno mov="rielero" ciclo={t / 1.7 + 0.5} p={[1.5, 0, -3.4]} giro={-1.2} tono={2} /><Uno mov="peonP" ciclo={t / 5} p={[-0.9, 0, -4.6]} giro={0.4} tono={3} />
+        <Motas t={t} n={40} caja={[5, 2.4, 5]} p={[0, 0, -2]} color="#e8cfa0" e={0.02} sube={0.05} /><Nubes t={t} n={6} altura={48} dist={170} ancho={260} opacidad={0.88} />
+      </>
+    );
   if (li === 735)
     return (
       <>
@@ -545,14 +555,15 @@ const Rayo: React.FC<{ u: number }> = ({ u }) => {
 };
 const Tajin: React.FC<T> = ({ t, u, li, x }) => {
   const campo = <><Campo t={t} color="#7f9a4c" pasto={14000} radio={18} alto={0.16} selva={34} r0={40} hueco={0.4} /></>;
-  if (li === 740 || li === 742) {
+  if (li === 740 || li === 742 || li === 749) { // 749: Diego Ruiz frente a la pirámide, 1785
     const tapada = li === 742;
     return (
       <>
         {tapada ? <><Campo t={t} color="#66793c" pasto={16000} alto={0.45} selva={0} /><Selva n={30} r0={9} r1={34} hueco={0.42} /><Bruma t={t} n={16} ancho={36} z0={-26} z1={-6} y={1.5} o={0.2} e={11} color="#dbe8dc" /></> : campo}
-        <Nichos p={[0, tapada ? -1.4 : 0, -36]} giro={tapada ? 0.3 : 0.22 - x * 0.12} verde={tapada ? 0.75 : 0.05} />
+        <Nichos p={[0, tapada ? -1.4 : 0, -36]} giro={tapada ? 0.3 : 0.22 - x * 0.12} verde={tapada ? 0.75 : li === 749 ? 0.45 : 0.05} />
         {tapada && [[-8, 6.8, -30, 0.7], [6, 9.4, -30, 0.6], [10, 4, -24, 0.9], [-12, 2.5, -24, 0.9], [1, 14, -34, 0.55]].map(([a, b, c, e], i) => <ArbolBajo key={i} position={[a, b, c]} semilla={i * 5 + 2} escala={e} />)}
-        {!tapada && <><Tropa mov="calma" lod={1} ciclo={t / 4} gente={filas(7, 3, 2.4, 3, [0, 0, -7], 0, 5)} /><Uno mov="observa" ciclo={t / 5} p={[-0.9, 0, -2.2]} giro={2.8} tono={1} /></>}
+        {li === 749 && <Uno mov="oficial" ciclo={t / 5} p={[0.1, 0, -1.7]} giro={0.45} tono={1} />}
+        {li === 740 && <><Tropa mov="calma" lod={1} ciclo={t / 4} gente={filas(7, 3, 2.4, 3, [0, 0, -7], 0, 5)} /><Uno mov="observa" ciclo={t / 5} p={[-0.9, 0, -2.2]} giro={2.8} tono={1} /></>}
       </>
     );
   }
