@@ -175,7 +175,10 @@ def general():
     for q,(x,y) in enumerate(((.115,.40),(.150,.385),(.128,.335))):
         t=V[[i for i in set(src) if abs(V[i,1]-y)<.02 and abs(V[i,0]-x)<.02]][:,2].max()+.050;cono(z,[(x,y+.036,t),(x,y+.012,t+.003)],[.010,.008],(RO,(.12,.34,.20),AZ)[q],6,'spine02');disco(z,[x,y,t+.006],[.25,0,1],.017,ORO,'spine02',10)
     cono(z,[(0,.525,.110),(.004,.500,.128),(0,.470,.136)],[.026,.028,.022],HUE,12,'spine01');return z
-TR=dict(general=general,padre=padre,soldado=soldado,catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
+def malito():
+    # trabajador enfermo: camisa de dormir abierta y sin sombrero
+    z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.58),(.55,.50,.40));cuello(z,(.70,.67,.58),.026);return z
+TR=dict(malito=malito,general=general,padre=padre,soldado=soldado,catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
 def puesta(t):return TR[t]()
 # ---------- utilería ----------
 def sable(a,d,filo,L=.74,curva=.10):
@@ -292,5 +295,9 @@ def marimba(u):
 def fusil(u):
     # marcha con el fusil al hombro
     P,_=anda(u,.9);f=u*2*pi;c=P.en('upperarm01.R');M=c+np.array([-.02,-.36+.006*cos(2*f),.24]);d=nrm(np.array([.02,1.,-.36]));P.brazo('R',M,(-1,-.6,-.4),(0,.4,1.),.9);return P,mosquete(M+d*.20+np.array([-.010,.02,-.045]),d,1.30)
-CL=dict(general=(baston,14,'general'),padre=(manos,16,'padre'),africano=(marimba,24,'nino'),soldado=(fusil,28,'soldado'),viajero=(lleva,28,'cano'),rielero=(tala,24,'cano'),marimbero=(marimba,24,'cano'),catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
+def enfermo(u):
+    # acostado con fiebre (la escena lo gira para acostarlo): una mano en la frente, la otra sobre el pecho, respira hondo y mueve la cabeza
+    f=u*2*pi;b=sin(f);P=Pose((0,-SUELO,0),RY(0));P.columna(RX(-.03+.012*b),None,RY(.16*sin(f))@RX(.10+.03*b));P.pierna('L',[.11,.078,.0],[.2,.4,1],RY(.12));P.pierna('R',[-.11,.078,.0],[-.2,.4,1],RY(-.12))
+    c=P.en('head');P.brazo("R",c+np.array([-.030,.070,.118]),(-1,-.5,.3),(.75,.65,-.1),.35);m=P.en('spine01');P.brazo('L',m+np.array([-.01,.02,.165+.010*b]),(1,-.7,.0),(-.95,.25,.05),.35);return P,None
+CL=dict(enfermo=(enfermo,24,'malito'),general=(baston,14,'general'),padre=(manos,16,'padre'),africano=(marimba,24,'nino'),soldado=(fusil,28,'soldado'),viajero=(lleva,28,'cano'),rielero=(tala,24,'cano'),marimbero=(marimba,24,'cano'),catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
 if __name__=='__main__':exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

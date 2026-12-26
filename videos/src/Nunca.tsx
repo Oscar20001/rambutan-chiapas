@@ -69,11 +69,25 @@ const Jacal: React.FC<{ p?: P3 }> = ({ p = [0, 0, 0] }) => (
     <Malla m={liso('#a98a52', 1)} g={una('jacalT', () => junta(Array.from({ length: 420 }, (_, i) => { const s = i % 2 ? 1 : -1; const f = Math.floor(i / 60); return new THREE.PlaneGeometry(0.16, 1.1, 1, 2).rotateX(-Math.PI / 2 + s * 0.62).rotateY((rnd(i) - 0.5) * 0.2).translate((rnd(i * 3) - 0.5) * 6, 4.0 - f * 0.21 + rnd(i * 5) * 0.04, -0.6 + s * (0.25 + f * 0.31)); })))} />
   </group>
 );
-const Catre: React.FC<{ p: P3; giro?: number; color?: string }> = ({ p, giro = 0, color = '#8f9a7e' }) => (
+const Catre: React.FC<{ p: P3; giro?: number; color?: string; lleno?: boolean }> = ({ p, giro = 0, color = '#8f9a7e', lleno = false }) => (
   <group position={p} rotation={[0, giro, 0]}>
     <Malla m={madera('#8a6440')} g={una('catre', () => junta([caja(0.07, 0.07, 2, -0.42, 0.42, 0), caja(0.07, 0.07, 2, 0.42, 0.42, 0), ...[-0.42, 0.42].flatMap((x) => [-0.9, 0.9].map((z) => caja(0.07, 0.45, 0.07, x, 0.22, z)))]))} />
     <Malla m={liso('#d8ccb0', 0.95)} g={una('catreT', () => junta([caja(0.86, 0.09, 1.95, 0, 0.48, 0), caja(0.6, 0.12, 0.32, 0, 0.57, -0.78)]))} />
-    <Malla m={liso(color, 0.95)} g={una(`cobija${color}`, () => { const g = new THREE.BoxGeometry(0.92, 0.14, 1.35, 18, 3, 26); const a = g.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) { const [x, z] = [a.getX(i), a.getZ(i)]; a.setY(i, 0.09 + 0.08 * Math.max(0, 1 - (x / 0.34) ** 2) * (0.8 + 0.3 * Math.sin(z * 4)) + 0.012 * Math.sin(x * 26 + z * 14)); } g.computeVertexNormals(); return g; })} p={[0, 0.55, 0.28]} />
+    {lleno ? (
+      // cobija que cubre a alguien de la cintura a los pies y cae por los lados, con pliegues
+      <Malla m={liso(color, 0.95)} g={una(`cobijaL${color}`, () => {
+        const g = new THREE.PlaneGeometry(1.3, 1.12, 70, 60).rotateX(-Math.PI / 2); const a = g.attributes.position;
+        for (let i = 0; i < a.count; i++) {
+          const [q, z] = [a.getX(i), a.getZ(i)]; const v = (z + 0.56) / 1.12; const x = Math.sign(q) * Math.min(Math.abs(q), 0.47);
+          const cuerpo = 0.31 * Math.exp(-((q / (0.31 - 0.04 * v)) ** 4)) * (1 - 0.08 * v) + 0.05 * Math.exp(-(((z - 0.44) / 0.09) ** 2)) * Math.exp(-((q / 0.2) ** 4));
+          const cae = Math.max(0, Math.abs(q) - 0.45);
+          a.setXYZ(i, x + Math.sign(q) * cae * 0.06, 0.535 + cuerpo - cae * 0.95 + 0.010 * Math.sin(q * 17 + z * 9) + 0.008 * Math.sin(z * 23 - q * 8) + 0.02 * Math.exp(-(((z + 0.54) / 0.03) ** 2)), z + 0.012 * Math.sin(q * 11));
+        }
+        g.computeVertexNormals(); return g;
+      })} p={[0, 0, 0.42]} />
+    ) : (
+      <Malla m={liso(color, 0.95)} g={una(`cobija${color}`, () => { const g = new THREE.BoxGeometry(0.92, 0.14, 1.35, 18, 3, 26); const a = g.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) { const [x, z] = [a.getX(i), a.getZ(i)]; a.setY(i, 0.09 + 0.08 * Math.max(0, 1 - (x / 0.34) ** 2) * (0.8 + 0.3 * Math.sin(z * 4)) + 0.012 * Math.sin(x * 26 + z * 14)); } g.computeVertexNormals(); return g; })} p={[0, 0.55, 0.28]} />
+    )}
   </group>
 );
 /** palmera costeña */
@@ -135,9 +149,9 @@ const Japoneses: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Piso radio={40} rep={20} color="#8a6d4c" /><Jacal /><Selva n={18} r0={14} r1={28} />
-        <Catre p={[-1.0, 0, -0.75]} giro={-0.5} /><Catre p={[1.0, 0, -0.75]} giro={0.5} color="#7a6e8c" />
+        <Catre p={[-1.0, 0, -0.75]} giro={-0.5} lleno /><Catre p={[1.0, 0, -0.75]} giro={0.5} color="#7a6e8c" lleno />
         <Uno mov="cano" ciclo={t / 6} p={[0.0, 0, -2.05]} giro={0.2} tono={7} />
-        {[[-1.0 + 0.78 * Math.sin(0.5), -0.75 - 0.78 * Math.cos(0.5), -0.5], [1.0 - 0.78 * Math.sin(0.5), -0.75 - 0.78 * Math.cos(0.5), 0.5]].map(([a, c, g], i) => <group key={i} position={[a, 0.71 + 0.004 * Math.sin(t * 1.6 + i), c]} rotation={[0, g, 0]}><Malla m={liso(i ? '#dda880' : '#e2b48c', 0.62)} g={una('cabE', () => junta([new THREE.SphereGeometry(0.105, 30, 24).scale(0.86, 0.95, 1.1), new THREE.SphereGeometry(0.02, 12, 10).scale(1, 1.0, 1.4).translate(0, 0.1, 0.02), new THREE.CylinderGeometry(0.05, 0.06, 0.12, 18).rotateX(Math.PI / 2).translate(0, -0.02, 0.13)]))} /><Malla m={liso('#1b1512', 0.8)} g={una('cabP', () => new THREE.SphereGeometry(0.112, 28, 20, 0, TAU, 0, 1.45).scale(0.9, 0.8, 1.05).rotateX(-1.35).translate(0, 0.0, -0.02))} /><Malla m={liso('#f0ebe0', 0.95)} g={una('cabT', () => caja(0.15, 0.03, 0.07, 0, 0.09, -0.045))} /></group>)}
+        {[[-1.0, -0.5, 0], [1.0, 0.5, 0.45]].map(([a, g, f], i) => <group key={i} position={[a, 0, -0.75]} rotation={[0, g, 0]}><group position={[0, 0.665, 0.72]} rotation={[-Math.PI / 2, 0, 0]}><Uno mov="enfermo" ciclo={t / 4.5 + f} p={[0, 0, 0]} giro={0} tono={i} e={0.96} /></group></group>)}
         <Baul p={[0, 0, -0.35]} e={0.75} /><Objeto k="tazon" p={[0, 0.33, -0.35]} e={0.9} />
         <Linterna p={[0.02, 2.05, 0.1]} t={t} luz={9} e={1.1} /><pointLight color="#ffc07a" intensity={8} distance={7} position={[0.4, 2.2, 1.8]} />
         <Lluvia t={t} fuerza={0.55} centro={V(0, 0, -8)} radio={7} alto={7} n={500} suelo={0.05} />
