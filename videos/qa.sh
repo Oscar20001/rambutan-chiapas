@@ -11,11 +11,13 @@ trap 'rm -rf "$TMP"' EXIT
 dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
 res=$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,r_frame_rate -of csv=p=0 "$V")
 aud=$(ffprobe -v error -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$V")
-lufs=$(ffmpeg -i "$V" -af ebur128 -f null - 2>&1 | grep -E "^\s+I:" | tail -1 | awk '{print $2}')
-pico=$(ffmpeg -i "$V" -af volumedetect -f null - 2>&1 | grep max_volume | awk '{print $5}')
-sil=$(ffmpeg -i "$V" -af silencedetect=noise=-45dB:d=1.5 -f null - 2>&1 | grep -c silence_start || true)
-neg=$(ffmpeg -i "$V" -vf blackdetect=d=0.5:pix_th=0.08 -an -f null - 2>&1 | grep -c black_start || true)
-cong=$(ffmpeg -i "$V" -vf freezedetect=n=0.001:d=2 -an -f null - 2>&1 | grep -c freeze_start || true)
+# una sola pasada con todas las medidas; el volumen usa ebur128 sin imprimir cada cuadro
+ffmpeg -hide_banner -nostats -i "$V" -vf "blackdetect=d=0.5:pix_th=0.08,freezedetect=n=0.001:d=2" -af "ebur128=framelog=quiet,volumedetect,silencedetect=noise=-45dB:d=1.5" -f null - 2> "$TMP/m.log"
+lufs=$(grep -E "^\s+I:" "$TMP/m.log" | tail -1 | awk '{print $2}')
+pico=$(grep max_volume "$TMP/m.log" | awk '{print $5}')
+sil=$(grep -c silence_start "$TMP/m.log" || true)
+neg=$(grep -c black_start "$TMP/m.log" || true)
+cong=$(grep -c freeze_start "$TMP/m.log" || true)
 echo "duración ${dur}s · ${res} · audio ${aud:-NINGUNO}"
 echo "volumen ${lufs} LUFS (ideal -20 a -14) · pico ${pico} dB"
 echo "silencios >1.5 s: ${sil} · cuadros negros: ${neg} · congelados >2 s: ${cong}"
