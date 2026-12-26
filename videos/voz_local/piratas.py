@@ -88,7 +88,7 @@ PARTES = [
   "[curious] ¿Ya caminaste por la muralla de Campeche? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte cinco de seis. Y mañana: el árbol que volvió leñadores a los piratas."],
   [440, 441, 442, 443, 444, 445, 446, 30, 446, 450],
-  [B(0, "muralla", "UNA CIUDAD ENCERRADA"), B(1, "campeche", "📍 CAMPECHE"), S(1, "lorencillo", "LORENCILLO, 1685", ROJO), B(2, "basta", "¡YA BASTA!"), B(3, "dieciocho", "18 AÑOS DE OBRA"), B(4, "kilómetros", "MÁS DE 2 KM DE MURO"), B(5, "ocho", "8 BALUARTES"), S(5, "puertas", "4 PUERTAS"), B(6, "siete", "HOY QUEDAN 7"),
+  [B(0, "muralla", "UNA CIUDAD ENCERRADA"), B(1, "campeche", "📍 CAMPECHE"), S(1, "lorencillo", "LORENCILLO, 1685", ROJO), B(2, "basta", "¡YA BASTA!"), B(3, "dieciocho", "18 AÑOS DE OBRA"), B(4, "kilómetros", "MÁS DE 2 KM DE MURO"), B(5, "ocho", "8 BALUARTES"), S(5, "puertas", "4 PUERTAS"), B(6, "siete", "QUEDAN 7 BALUARTES"),
    B(7, "abril", "ABRIMOS EN ABRIL"), S(7, "rambután", "🔴 NUESTRO RAMBUTÁN", VERDE), B(8, "caminaste", "¿YA FUISTE? 👇", fila=2), S(9, "mañana", "MAÑANA: EL ÁRBOL DE LOS PIRATAS")],
   ["muralla", ("campeche", 1), ("piedra", 2), ("dieciocho", 3), ("muro", 4), ("cañones", 5), ("siete", 6)]),
  (TINT, [
