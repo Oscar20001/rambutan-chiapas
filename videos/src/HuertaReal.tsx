@@ -1265,7 +1265,7 @@ export const HuertaReal: React.FC<{ t: number; li: number; t0: number; t1: numbe
           <Entera p={[0.5, 0, 0.45]} e={0.16} s={63} />
         </>
       )}
-      {li === 41 && <Arbol tupido position={[0, 0, -4]} escala={1.05} racimos={0} />}
+      {li === 41 && <Arbol tupido position={[0, 0, -4]} escala={1.05} racimos={30} frente />}
       {li === 42 && (
         <>
           <Arbol tupido position={[-2.9, 0, -6]} escala={0.8} racimos={0} />
