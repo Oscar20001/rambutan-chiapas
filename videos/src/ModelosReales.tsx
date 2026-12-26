@@ -105,15 +105,27 @@ export const Tronco: React.FC<{ alto: number; arriba: number; abajo: number }> =
 export const useCarga = (lista: () => boolean, trae: () => Promise<unknown>) => {
   const avanza = useThree((st) => st.advance);
   const [ok, pon] = useState(lista);
-  const [espera] = useState(() => (ok ? null : delayRender('modelos extra')));
+  // React puede descartar un primer dibujo sin montarlo nunca: esa espera huérfana se suelta sola cuando la carga termina
+  const [espera] = useState(() => {
+    if (ok) return null;
+    const h = delayRender('modelos extra');
+    const e = { montada: false, suelta: false, soltar: () => { if (!e.suelta) { e.suelta = true; continueRender(h); } } };
+    const reloj = setInterval(() => {
+      if (e.montada || e.suelta) clearInterval(reloj);
+      else if (lista()) { clearInterval(reloj); setTimeout(() => { if (!e.montada) e.soltar(); }, 4000); }
+    }, 300);
+    return e;
+  });
   useEffect(() => {
+    if (espera) espera.montada = true;
     if (!ok) trae().then(() => pon(true));
+    return () => espera?.soltar();
   }, []);
   useEffect(() => {
     if (!ok || espera === null) return;
     requestAnimationFrame(() => {
       avanza(performance.now());
-      requestAnimationFrame(() => continueRender(espera));
+      requestAnimationFrame(() => espera.soltar());
     });
   }, [ok, espera, avanza]);
   return ok;

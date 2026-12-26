@@ -98,7 +98,7 @@ PARTES = [
   "[mysterious] La otra presumía de ser perfecta, y no ayudaba a nadie.",
   "[amazed] Cuando murió la buena, ¡en su tumba nacieron flores que olían riquísimo!",
   "[mysterious] Y de la otra nació un cactus con espinas. Con ellas se peina la Xtabay.",
-  "[warm] Lo bueno se conoce por el fruto. Y el de nuestra tierra es el rambután.",
+  "[warm] Lo bueno se conoce por el fruto. ¡Y nuestro fruto es rambután!",
   "[curious] ¿Cuál leyenda te dio más miedo? Cuéntame en los comentarios.",
   "[warm] Esta es la parte seis, la última de Leyendas de Chiapas y México. ¿Cuál quieres que cuente ahora?"],
   [350, 351, 352, 353, 354, 355, 356, 30, 351, 302],
@@ -117,7 +117,7 @@ CORTOS = [
  (CUEV, "Esta cueva de Chiapas solo se abre un día al año. [pause] ¿Qué día es?", ("cueva", "🤔 ¿QUÉ DÍA ES?"), "¡El Jueves Santo! [amazed] Y adentro hay fiesta.", ("jueves", "¡JUEVES SANTO!"), "Cuentan que está en el cerro Mactumatzá.", ("mactumatzá", "📍 CERRO MACTUMATZÁ"), "Nuestra venta de rambután abre desde abril.", [332, 332, 333, 331, 37]),
  (CUEV, "En una cueva encantada puedes comer de todo, pero hay algo prohibido. [pause] ¿Qué es?", ("cueva", "🚫 ¿QUÉ NO PUEDES?"), "¡Llevarte algo! [amazed] Todo se queda adentro.", ("llevarte", "¡LLEVARTE ALGO!"), "Y hay que salir antes de la medianoche.", ("medianoche", "ANTES DE LAS 12"), "Con nosotros es al revés: ven y llévate el rambután por toneladas.", [334, 334, 335, 336, 23]),
  (CADE, "Un perro blanco te sigue de noche por el camino. [pause] ¿Es bueno o es malo?", ("perro", "🐕 ¿BUENO O MALO?"), "¡Es bueno! [amazed] Te cuida hasta llegar a tu casa.", ("bueno", "¡ES BUENO!"), "Es el Cadejo blanco. El malo es el negro.", ("cadejo", "EL CADEJO"), "Y lo que cuidamos nosotros es el rambután.", [347, 347, 345, 344, 39]),
- (CADE, "De noche se oye que algo arrastra unas cadenas. [pause] ¿Qué animal es?", ("cadenas", "⛓️ ¿QUÉ ANIMAL ES?"), "¡Un perro! [amazed] Es el Cadejo negro, con ojos de brasa.", ("perro", "¡UN PERRO!"), "Lo cuentan en México y en Centroamérica.", ("centroamérica", "MÉXICO Y CENTROAMÉRICA"), "Tranquilo: en nuestra huerta solo asusta lo rico del rambután.", [348, 348, 341, 342, 28]),
+ (CADE, "De noche se oye que algo arrastra unas cadenas. [pause] ¿Qué animal es?", ("cadenas", "⛓️ ¿QUÉ ANIMAL ES?"), "¡Un perro! [amazed] Es el Cadejo. El negro, con ojos de brasa.", ("perro", "¡UN PERRO!"), "Lo cuentan en México y en Centroamérica.", ("centroamérica", "MÉXICO Y CENTROAMÉRICA"), "Tranquilo: en nuestra huerta solo asusta lo rico del rambután.", [348, 348, 341, 342, 28]),
  (XTAB, "La Xtabay siempre espera junto al mismo árbol. [pause] ¿Cuál es?", ("árbol", "🌳 ¿CUÁL ÁRBOL ES?"), "¡La ceiba! [amazed] El árbol sagrado de los mayas.", ("ceiba", "¡LA CEIBA!"), "Es una leyenda de Yucatán.", ("yucatán", "📍 YUCATÁN"), "Nuestro árbol favorito es otro: ¡el de rambután!", [351, 351, 350, 357, 22]),
  (XTAB, "Cuentan que la Xtabay se peina de noche. [pause] ¿Con qué?", ("peina", "🌵 ¿CON QUÉ SE PEINA?"), "¡Con espinas de cactus! [amazed] De uno que se llama tzacam.", ("espinas", "¡CON ESPINAS!"), "Por eso dicen que nunca te le acerques.", ("acerques", "NO TE ACERQUES"), "El rambután parece que pica… ¡pero sus pelitos son suaves!", [351, 351, 356, 350, 21]),
 ]
