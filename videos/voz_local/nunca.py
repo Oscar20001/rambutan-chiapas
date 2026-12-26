@@ -101,7 +101,7 @@ PARTES = [
   "[excited] Hoy la fruta del Soconusco viaja por carretera: ¡trae tu tráiler, y llévate el rambután!",
   "[curious] ¿Te tocó viajar en tren? Cuéntame en los comentarios.",
   "[warm] Esta es la parte seis, la última de Chiapas nunca contado. ¿Qué historia quieres que cuente ahora?"],
-  [650, 651, 652, 653, 654, 655, 656, 31, 657, 653],
+  [650, 651, 652, 653, 654, 655, 656, 26, 657, 653],
   [B(0, "aventura", "¿CÓMO SALÍAN?"), S(0, "mil", "ANTES DE 1908"), B(1, "tren", "¡EL TREN!"), S(1, "panamericano", "FERROCARRIL PANAMERICANO"), B(2, "seis", "6 AÑOS DE OBRA"), B(3, "estación", "LA ESTACIÓN"), B(4, "cuatro", "4,000 TONELADAS DE CAFÉ"), B(5, "huracán", "EL HURACÁN STAN"), S(5, "dos", "AÑO 2005"), B(6, "rieles", "QUEDAN LOS RIELES"),
    B(7, "tráiler", "🚛 TRAE TU TRÁILER"), S(7, "rambután", "🔴 NUESTRO RAMBUTÁN", VERDE), B(8, "tren", "🚂 ¿TE TOCÓ? 👇", fila=2), S(9, "última", "¿QUÉ HISTORIA SIGUE?")],
   ["aventura", ("tren", 1), ("selva", 2), ("estación", 3), ("café", 4), ("huracán", 5), ("rieles", 6)]),
