@@ -112,7 +112,7 @@ def nino():
     z=limpia(set(range(11,19)));pelo(z,NEG,.0);traje(z,lambda p:np.array((.66,.61,.50) if p[1]>.03 else (.30,.24,.17))*(1+.06*sin(p[1]*70+p[0]*30)),.028,0,-.50,.60);cuello(z,(.66,.61,.50),.022);return z
 def cano():
     # ingeniero de campo de los años sesenta: camisa clara, pantalón caqui y sombrero de palma
-    z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.62,.66,.70),(.36,.28,.17));faja(z,(.10,.055,.03),.085,False);cuello(z,(.62,.66,.70),.034);sombrero(z,(.62,.48,.26),.215,False,None,(.12,.07,.04));return z
+    z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.62,.66,.70),(.36,.28,.17));recorte(z,'body',lambda p:.42<p[1]<.632 and abs(p[0])<.21 and p[2]<.03,.014,lambda p:np.array((.62,.66,.70)));faja(z,(.10,.055,.03),.085,False);cuello(z,(.62,.66,.70),.034);sombrero(z,(.62,.48,.26),.215,False,None,(.12,.07,.04));return z
 def soldado():
     # soldado de 1842: casaca azul de vueltas rojas, pantalón blanco, correas cruzadas y chacó negro
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.60),(.66,.64,.58));AZ=(.035,.060,.150);RO=(.42,.045,.040)

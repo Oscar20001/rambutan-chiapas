@@ -351,7 +351,7 @@ const Pais: React.FC<T> = ({ t, u, li, x }) => {
           <Malla m={madera('#8d6a44')} g={una('balsa', () => junta([...Array.from({ length: 11 }, (_, i) => new THREE.CylinderGeometry(0.12, 0.12, 3.4, 14).rotateZ(Math.PI / 2).translate(0, 0.08, (i - 5) * 0.23)), ...[-1.2, 0, 1.2].map((a) => caja(0.1, 0.07, 2.6, a, 0.23, 0))]))} />
           <Uno mov="peonP" ciclo={t / 5} p={[-0.7, 0.24, 0.2]} giro={0.2} tono={1} /><Saco p={[0.5, 0.25, 0]} giro={0.2} /><Saco p={[1.05, 0.25, 0.2]} giro={-0.3} />
         </group>
-        {li === 626 && <><Letrero p={[0.75, 0.93, 0.5]} giro={-0.2} texto="MÉXICO" w={1.1} h={0.36} patas={0.75} color="#e9f0d8" tinta="#1d5a3c" /><Letrero p={[-0.4, 4.2, -17.5]} giro={-0.1} texto="GUATEMALA" w={6.4} h={1.6} patas={3.0} color="#dfeaf4" tinta="#2a5f96" /></>}
+        {li === 626 && <><Letrero p={[0.55, 1.5, 0.5]} giro={-0.1} texto="MÉXICO" w={0.8} h={0.27} patas={1.35} color="#e9f0d8" tinta="#1d5a3c" /><Letrero p={[0.8, 2.6, -11.5]} giro={-0.05} texto="GUATEMALA" w={3.2} h={0.8} patas={2.4} color="#dfeaf4" tinta="#2a5f96" /></>}
       </>
     );
   // 627: gente que saluda desde todos lados
