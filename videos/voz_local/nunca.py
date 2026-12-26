@@ -31,7 +31,7 @@ PARTES = [
    B(7, "rambután", "🔴 NUESTRO RAMBUTÁN"), B(8, "apellidos", "¿CONOCES A ALGUIEN? 👇", fila=2), S(9, "mañana", "MAÑANA: LOS ALEMANES DEL CAFÉ")],
   ["japoneses", ("yokohama", 1), ("café", 2), ("selva", 3), ("malaria", 4), ("farmacia", 5), ("diccionario", 6)]),
  (ALE, [
-  "[mysterious] Hamburgo, Bremen, Prusia… [pause] [breath] no están en Alemania. ¡Están en las montañas de Chiapas!",
+  "[mysterious] Hamburgo, Prusia y Bremen… [pause] [breath] no están en Alemania. ¡Están en las montañas de Chiapas!",
   "[serious] Eran fincas de café. Desde mil ochocientos ochenta y ocho, familias alemanas llegaron a Tapachula.",
   "[curious] ¿Y por qué tan lejos? Por la sierra: aire fresco, mucha lluvia, y tierra de volcán.",
   "[warm] Miles de manos cortaban el café, granito por granito, solo los rojos.",
