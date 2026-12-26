@@ -402,13 +402,48 @@ export const Soga: React.FC<{ a: P3; b: P3; cae?: number; r?: number }> = ({ a, 
   return <Malla g={g} m={liso('#b99a66', 1)} />;
 };
 /** robot chico con orugas, cámara y luces */
+/** boca de un hoyo visto desde un lado: orilla irregular, pared de tierra al fondo y negro hacia abajo */
+export const BocaHoyo: React.FC<{ p: P3; e: number }> = ({ p, e }) => (
+  <mesh position={p} scale={[e, 1, e]} geometry={una('bocaHoyo', () => {
+    const [R, N] = [30, 120];
+    const [q, c, ix] = [[] as number[], [] as number[], [] as number[]];
+    for (let i = 0; i <= R; i++) for (let j = 0; j <= N; j++) {
+      const a = (j / N) * TAU; const borde = 1 + 0.07 * Math.sin(a * 3 + 1) + 0.045 * Math.sin(a * 7) + 0.025 * Math.sin(a * 13 + 2);
+      const [x, z] = [Math.cos(a) * borde * (i / R), Math.sin(a) * borde * (i / R)];
+      const h = Math.hypot(x, z - 0.42); const capa = 0.85 + 0.15 * Math.sin(h * 34 + Math.sin(a * 9) * 1.4) + 0.12 * Math.sin(a * 41 + h * 5);
+      const l = suave(h, 0.5, 1.42) ** 1.5 * capa;
+      q.push(x, 0, z); c.push(0.34 * l + 0.003, 0.2 * l + 0.002, 0.11 * l + 0.001);
+      if (i < R && j < N) { const k = i * (N + 1) + j; ix.push(k, k + 1, k + N + 1, k + 1, k + N + 2, k + N + 1); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(ix); return g;
+  })}><meshBasicMaterial vertexColors side={THREE.DoubleSide} /></mesh>
+);
 export const Robot: React.FC<{ p: P3; giro?: number; t: number; e?: number }> = ({ p, giro = 0, t, e = 1 }) => (
   <group position={p} rotation={[0, giro, 0]} scale={e}>
-    <Malla m={liso('#d9a417', 0.4, 0.3)} g={una('robA', () => junta([caja(0.34, 0.12, 0.5, 0, 0.2, 0), caja(0.2, 0.07, 0.2, 0, 0.29, -0.1)]))} />
-    <Malla m={liso('#1d1e20', 0.85)} g={una('robB', () => junta([-1, 1].flatMap((s) => [caja(0.1, 0.17, 0.44, s * 0.22, 0.115, 0), ...[-0.22, 0.22].map((z) => new THREE.CylinderGeometry(0.085, 0.085, 0.1, 24).rotateZ(Math.PI / 2).translate(s * 0.22, 0.115, z)), ...Array.from({ length: 9 }, (_, i) => caja(0.11, 0.02, 0.025, s * 0.22, 0.208, -0.2 + i * 0.05))])))} />
+    <Malla m={liso('#d9a417', 0.38, 0.35)} g={una('robA2', () => suma([redonda(0.32, 0.11, 0.52, 0, 0.14, 0, 0.05), redonda(0.22, 0.07, 0.24, 0, 0.25, -0.1, 0.05), ...[-1, 1].map((s) => redonda(0.13, 0.02, 0.5, s * 0.225, 0.232, 0, 0.03))]))} />
+    <Malla m={liso('#1b1c1e', 0.8)} g={una('robB2', () => {
+      const S = new THREE.Shape(); S.absarc(0.21, 0, 0.1, -Math.PI / 2, Math.PI / 2, false); S.absarc(-0.21, 0, 0.1, Math.PI / 2, 1.5 * Math.PI, false);
+      const H = new THREE.Path(); H.absarc(0.21, 0, 0.082, -Math.PI / 2, Math.PI / 2, false); H.absarc(-0.21, 0, 0.082, Math.PI / 2, 1.5 * Math.PI, false); S.holes.push(H);
+      const L = 2 * 0.42 + TAU * 0.1; const n = 38;
+      return suma([-1, 1].flatMap((s) => [
+        new THREE.ExtrudeGeometry(S, { depth: 0.1, bevelEnabled: false, curveSegments: 24 }).rotateY(-Math.PI / 2).translate(s * 0.225 + 0.05, 0.11, 0),
+        ...Array.from({ length: n }, (_, i) => { let d = (i / n) * L; const c = caja(0.108, 0.014, 0.018, 0, 0, 0); const [r, a] = [0.105, Math.PI * 0.1];
+          if (d < 0.42) c.translate(0, r, -0.21 + d); else if ((d -= 0.42) < a) c.translate(0, r, 0).rotateX(d / 0.1).translate(0, 0, 0.21); else if ((d -= a) < 0.42) c.translate(0, -r, 0.21 - d); else { d -= 0.42; c.translate(0, -r, 0).rotateX(d / 0.1).translate(0, 0, -0.21); }
+          return c.translate(s * 0.225, 0.11, 0); }),
+      ]));
+    })} />
+    <Malla m={liso('#8b8f94', 0.4, 0.6)} g={una('robR', () => suma([-1, 1].flatMap((s) => [-0.21, -0.07, 0.07, 0.21].flatMap((z, i) => { const r = i % 3 ? 0.055 : 0.078; return [new THREE.CylinderGeometry(r, r, 0.09, 28).rotateZ(Math.PI / 2).translate(s * 0.225, i % 3 ? 0.085 : 0.11, z), new THREE.CylinderGeometry(0.02, 0.02, 0.112, 14).rotateZ(Math.PI / 2).translate(s * 0.225, i % 3 ? 0.085 : 0.11, z)]; }))))} />
+    <Malla m={liso('#26282b', 0.5, 0.3)} g={una('robD', () => suma([
+      ...[-0.05, 0, 0.05].map((x) => redonda(0.018, 0.004, 0.16, x, 0.342, -0.1, 0.008)),
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0.07, 0.31, -0.02), V(0.1, 0.4, 0.03), V(0.06, 0.45, 0.09), V(0.015, 0.43, 0.12)]), 24, 0.007, 10),
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(0, 0.27, -0.21), V(0.02, 0.24, -0.32), V(0.06, 0.06, -0.42), V(0.1, 0.02, -0.7), V(-0.1, 0.02, -1.2), V(0.1, 0.02, -2)]), 60, 0.01, 10),
+      ...[-1, 1].map((s) => new THREE.CylinderGeometry(0.034, 0.03, 0.05, 24).rotateX(Math.PI / 2).translate(s * 0.1, 0.2, 0.27)),
+    ]))} />
+    {[-1, 1].map((s) => <mesh key={s} position={[s * 0.1, 0.2, 0.297]}><circleGeometry args={[0.026, 24]} /><meshBasicMaterial color={[4, 3.7, 3]} toneMapped={false} /></mesh>)}
     <group position={[0, 0.33, 0.12]} rotation={[0, Math.sin(t * 1.4) * 0.45, 0]}>
-      <Malla m={liso('#5b6066', 0.35, 0.7)} g={una('robC', () => junta([new THREE.CylinderGeometry(0.018, 0.018, 0.22, 12).translate(0, 0.06, 0), caja(0.17, 0.09, 0.1, 0, 0.2, 0.02)]))} />
-      {[-1, 1].map((s) => <mesh key={s} position={[s * 0.05, 0.2, 0.073]}><circleGeometry args={[0.027, 20]} /><meshBasicMaterial color={[4, 3.7, 3]} toneMapped={false} /></mesh>)}
+      <Malla m={liso('#5b6066', 0.35, 0.7)} g={una('robC2', () => suma([new THREE.CylinderGeometry(0.014, 0.018, 0.2, 16).translate(0, 0.03, 0), new THREE.CylinderGeometry(0.03, 0.035, 0.03, 20).translate(0, -0.05, 0), redonda(0.18, 0.085, 0.1, 0, 0.13, 0.01, 0.035), ...[-1, 1].map((s) => new THREE.CylinderGeometry(0.036, 0.034, 0.05, 28).rotateX(Math.PI / 2).translate(s * 0.045, 0.175, 0.07))]))} />
+      {[-1, 1].map((s) => <group key={s} position={[s * 0.045, 0.175, 0.096]}><mesh><circleGeometry args={[0.029, 28]} /><meshPhysicalMaterial color="#0b1a2c" roughness={0.05} clearcoat={1} metalness={0.4} /></mesh><mesh position={[-0.009, 0.01, 0.002]}><circleGeometry args={[0.007, 16]} /><meshBasicMaterial color={[2, 2.2, 2.6]} toneMapped={false} /></mesh></group>)}
+      <mesh position={[0.075, 0.225, 0.02]}><sphereGeometry args={[0.009, 14, 10]} /><meshBasicMaterial color={Math.sin(t * 6) > 0 ? [4, 0.3, 0.2] : [0.5, 0.04, 0.03]} toneMapped={false} /></mesh>
     </group>
   </group>
 );

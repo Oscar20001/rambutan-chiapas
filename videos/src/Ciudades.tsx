@@ -1,7 +1,7 @@
 import React from 'react';
 import * as THREE from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { Atlante, Atlatl, adobe, Cacto, CabezaOlmeca, Collar, CopaOro, Danzante, Guacamaya, Jaula, JaulaVaras, LosaVibora, Muro, Nichos, oro, Orejera, P3, Pectoral, Penasco, Robot, Soga, Troncos } from './Ciudades3D';
+import { Atlante, Atlatl, adobe, BocaHoyo, Cacto, CabezaOlmeca, Collar, CopaOro, Danzante, Guacamaya, Jaula, JaulaVaras, LosaVibora, Muro, Nichos, oro, Orejera, P3, Pectoral, Penasco, Robot, Soga, Troncos } from './Ciudades3D';
 import { EstandarteMaya } from './EquipoMaya';
 import { Campo, Piso, piedra } from './Frutas';
 import { Tropa } from './Gente';
@@ -210,8 +210,8 @@ const Teoti: React.FC<T> = ({ t, u, li, x }) => {
         <SueloReal radio={170} rep={60} color="#a79a72" /><Pasto n={9000} radio={11} alto={0.2} centro={[0, 0, -2]} hueco={1.6} />
         <group position={[0, 0, -9]}><FachadaSerpientes t={t} /></group>
         <Cerros color="#4c5f60" z={-140} />
-        <mesh position={[0, 0.03, -2.2]} rotation={[-Math.PI / 2, 0, 0]} scale={Math.max(0.001, k)}><circleGeometry args={[1.0, 60]} /><meshBasicMaterial color="#050302" /></mesh>
-        {Array.from({ length: 30 }, (_, i) => { const a = (i / 30) * TAU; return <Malla key={i} m={monolito('#6d543c')} g={una(`terron${i % 4}`, () => { const g = new THREE.IcosahedronGeometry(1, 4); const q = g.attributes.position; for (let j = 0; j < q.count; j++) { const v = V(q.getX(j), q.getY(j), q.getZ(j)); v.multiplyScalar(1 + 0.2 * Math.sin(v.x * 4 + i) * Math.sin(v.y * 5 + v.z * 3)); q.setXYZ(j, v.x, v.y * 0.5, v.z); } g.computeVertexNormals(); return g; })} p={[Math.cos(a) * (1.02 + rnd(i) * 0.2) * k, -0.2 + 0.2 * k, -2.2 + Math.sin(a) * (1.02 + rnd(i * 3) * 0.2) * k]} s={0.12 + rnd(i * 5) * 0.17} r={[0, i, 0]} />; })}
+        <BocaHoyo p={[0, 0.03, -2.2]} e={Math.max(0.001, k * 1.12)} />
+        {Array.from({ length: 54 }, (_, i) => { const a = (i / 54) * TAU; return <Malla key={i} m={monolito('#6d543c')} g={una(`terron${i % 4}`, () => { const g = new THREE.IcosahedronGeometry(1, 4); const q = g.attributes.position; for (let j = 0; j < q.count; j++) { const v = V(q.getX(j), q.getY(j), q.getZ(j)); v.multiplyScalar(1 + 0.2 * Math.sin(v.x * 4 + i) * Math.sin(v.y * 5 + v.z * 3)); q.setXYZ(j, v.x, v.y * 0.5, v.z); } g.computeVertexNormals(); return g; })} p={[Math.cos(a) * (1.02 + rnd(i) * 0.2) * k, -0.2 + 0.2 * k, -2.2 + Math.sin(a) * (1.02 + rnd(i * 3) * 0.2) * k]} s={0.12 + rnd(i * 5) * 0.17} r={[0, i, 0]} />; })}
         <Lluvia t={t} fuerza={1} radio={9} n={900} suelo={0} centro={V(0, 0, -2)} />
       </>
     );
