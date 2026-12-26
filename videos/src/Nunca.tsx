@@ -351,7 +351,7 @@ const Pais: React.FC<T> = ({ t, u, li, x }) => {
           <Malla m={madera('#8d6a44')} g={una('balsa', () => junta([...Array.from({ length: 11 }, (_, i) => new THREE.CylinderGeometry(0.12, 0.12, 3.4, 14).rotateZ(Math.PI / 2).translate(0, 0.08, (i - 5) * 0.23)), ...[-1.2, 0, 1.2].map((a) => caja(0.1, 0.07, 2.6, a, 0.23, 0))]))} />
           <Uno mov="peonP" ciclo={t / 5} p={[-0.7, 0.24, 0.2]} giro={0.2} tono={1} /><Saco p={[0.5, 0.25, 0]} giro={0.2} /><Saco p={[1.05, 0.25, 0.2]} giro={-0.3} />
         </group>
-        {li === 626 && <><Letrero p={[0.55, 1.5, 0.5]} giro={-0.1} texto="MÉXICO" w={0.8} h={0.27} patas={1.35} color="#e9f0d8" tinta="#1d5a3c" /><Letrero p={[0.8, 2.6, -11.5]} giro={-0.05} texto="GUATEMALA" w={3.2} h={0.8} patas={2.4} color="#dfeaf4" tinta="#2a5f96" /></>}
+        {li === 626 && <><Letrero p={[0.42, 1.55, 0.5]} giro={-0.1} texto="MÉXICO" w={0.8} h={0.27} patas={1.35} color="#e9f0d8" tinta="#1d5a3c" /><Letrero p={[0.8, 2.7, -12.6]} giro={-0.05} texto="GUATEMALA" w={3.2} h={0.8} patas={2.4} color="#dfeaf4" tinta="#2a5f96" /></>}
       </>
     );
   // 627: gente que saluda desde todos lados
@@ -512,7 +512,7 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
         <mesh position={[0, 1, -2]} material={liso('#1d150f', 1)}><sphereGeometry args={[7.5, 40, 24]} /></mesh>
         {piedra('fondoT', 12, (i) => ({ p: [((i % 4) - 1.5) * 0.8, Math.floor(i / 4) * 0.85 + 0.2, -5.4], e: [0.7, 0.62, 0.5] }), '#4a3e36')}
         <Malla m={madera('#6e4e32')} g={una('ademe', () => junta([0.7, -1.9, -4.2].flatMap((z) => [caja(0.15, 2.05, 0.15, -1.08, 1.02, z), caja(0.15, 2.05, 0.15, 1.08, 1.02, z), caja(2.5, 0.16, 0.17, 0, 2.08, z)])))} />
-        <Uno mov="rielero" ciclo={t / 1.7} p={[-0.3, 0, -1.9]} giro={0.75} tono={1} e={0.94} /><Uno mov="peonP" ciclo={t / 5} p={[0.55, 0, -2.45]} giro={-0.3} tono={2} e={0.92} />
+        <Uno mov="rielero" ciclo={t / 1.7} p={[0.2, 0, -1.9]} giro={-0.9} tono={1} e={0.94} /><Uno mov="peonP" ciclo={t / 5} p={[0.66, 0, -3.1]} giro={-0.3} tono={2} e={0.92} />
         {[[0.98, 0.95, -0.35], [-0.98, 0.7, -0.5], [1.0, 1.4, -1.0], [0.92, 0.45, 0.1]].map(([a, b, c], i) => <Ambar key={i} p={[a, b, c]} r={[i, i * 2, 0]} e={0.07 + 0.02 * (i % 2)} s={i + 1} claro={i < 2} />)}
         <Linterna p={[0.55, 0.0, -0.9]} t={t} luz={7} e={0.95} /><Vela p={[-0.75, 0.0, -0.7]} t={t} />
         <pointLight color="#ffb868" intensity={14} distance={7} position={[0.2, 1.7, 0.6]} /><pointLight color="#ff9a48" intensity={9} distance={6} position={[0.1, 1.5, -3.4]} />
