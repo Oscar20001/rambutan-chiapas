@@ -119,7 +119,17 @@ def cano():
 def soldado():
     # soldado de 1842: casaca azul de vueltas rojas, pantalón blanco, correas cruzadas y chacó negro
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.60),(.66,.64,.58));AZ=(.035,.060,.150);RO=(.42,.045,.040)
-    corte(z,'helper-tights',lambda p:.03<p[1]<.585 and abs(p[0])<.60 and not(p[1]>.55 and abs(p[0])<.062),.042,lambda p:np.array(RO if abs(p[0])>.52 or p[1]<.052 or(p[2]>0 and abs(p[0])<.060 and p[1]>.16) else (.72,.69,.62) if p[2]>0 and abs(abs(p[0])-(.02+.26*abs(p[1]-.30)))<.018 else AZ))
+    corte(z,'helper-tights',lambda p:.03<p[1]<.585 and abs(p[0])<.60 and not(p[1]>.55 and abs(p[0])<.062),.042,lambda p:np.array(RO if abs(p[0])>.52 or p[1]<.052 or(p[2]>0 and abs(p[0])<.060 and p[1]>.16) else AZ))
+    # correas cruzadas: tiras de cuero blanco por encima de la casaca, pegadas al pecho
+    fr=lambda x,y:V[[i for i in set(src) if abs(V[i,1]-y)<.03 and abs(V[i,0]-x)<.03]][:,2].max()
+    for s in(1,-1):
+        L=[(s*(.150-.30*u),.525-.40*u) for u in np.linspace(0,1,15)];Z=np.convolve(np.pad([fr(x,y) for x,y in L],2,'edge'),np.ones(5)/5,'valid');Q=[];I=[]
+        for k,((x,y),z0) in enumerate(zip(L,Z)):
+            n=np.array([.80,s*.60,0])*.027;c=np.array([x,y,z0+.064+(.004 if s>0 else 0)]);Q+=[c-n-[0,0,.012],c-n,c+n,c+n-[0,0,.012]]
+            if k:
+                for q in range(3):a=(k-1)*4+q;I+=[[a,a+1,a+4],[a+1,a+5,a+4]]
+        Q=np.array(Q);w=np.zeros((len(Q),len(B)));k=np.clip((Q[:,1]-.10)/.18,0,1);w[:,ix['spine02']]=k;w[:,ix['root']]=1-k;z.mete(Q,np.array((.74,.71,.64)),w,I)
+    disco(z,[0,.325,fr(0,.325)+.076],[0,0,1],.024,ORO,'spine02',14)
     for y in np.linspace(.19,.49,7):
         for s in(1,-1):
             t=V[[i for i in set(src) if abs(V[i,1]-y)<.014 and abs(V[i,0]-.05*s)<.02]];disco(z,[.050*s,y,t[:,2].max()+.050],[.1*s,0,1],.0095,ORO,'spine02',9)
