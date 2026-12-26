@@ -307,7 +307,7 @@ const Establo: React.FC<T> = ({ t, li }) => (
 // ---------- 1 · el Sombrerón ----------
 const Sombreron: React.FC<T> = (q) => {
   const { t, u, li, x } = q;
-  if (li === 306 && x > 0.47) return <Establo {...q} li={308} />; // «al otro día, los caballos amanecen con trenzas»
+  if (li === 306 && x > 0.47) return <Establo key="trenzas" {...q} li={308} />; // «al otro día, los caballos amanecen con trenzas»
   if (li === 307 || li === 308) return <Establo {...q} />;
   if (li === 305) return (
     <>

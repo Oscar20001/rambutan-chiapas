@@ -2443,14 +2443,14 @@ export const Tributo3D: React.FC<{ t: number; li: number; t0: number; t1: number
   // en las tomas del rambután (7 y 9) solo se dibuja lo que la cámara puede ver
   const enRambutan = !ruta && !leyenda && !capital && !lago && !pipil && !final && (li === 7 || li >= 9);
   const W0 = (a: number) => a + 1.2; // el galope empieza cuando la voz lo dice (aprox.)
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 700) return <Ciudades t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 600) return <Nunca t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 500) return <Frutas t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 400) return <Piratas t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 300) return <Leyendas t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 200) return <Guerreros t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 100) return <MundoMaya t={t} li={li} t0={t0} t1={t1} />;
-  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 20) return <HuertaReal t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 700) return <Ciudades key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 600) return <Nunca key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 500) return <Frutas key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 400) return <Piratas key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 300) return <Leyendas key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 200) return <Guerreros key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 100) return <MundoMaya key={li} t={t} li={li} t0={t0} t1={t1} />;
+  if (!ruta && !leyenda && !capital && !lago && !pipil && !final && li >= 20) return <HuertaReal key={li} t={t} li={li} t0={t0} t1={t1} />;
   // el lago trae su propio paisaje: nada de lo demás queda a la vista
   if (lago)
     return (
