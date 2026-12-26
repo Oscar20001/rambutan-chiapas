@@ -142,7 +142,25 @@ export const Cerca: React.FC<{ t: number; fondo?: 'campo' | 'noche'; children?: 
     {children}
   </>
 );
-export const piedra = (k: string, n: number, f: (i: number) => { p: P3; e: P3 }, color = '#8d8172') => <Malla m={monolito(color)} g={una(k, () => junta(Array.from({ length: n }, (_, i) => { const { p, e } = f(i); const g = new THREE.IcosahedronGeometry(1, 3); const a = g.attributes.position; for (let j = 0; j < a.count; j++) { const v = V(a.getX(j), a.getY(j), a.getZ(j)); const k2 = 1 + 0.12 * Math.sin(v.x * 5 + i) * Math.sin(v.y * 4 + i * 2) + 0.07 * Math.sin(v.z * 9 + i * 3); a.setXYZ(j, v.x * k2 * e[0], v.y * k2 * e[1], v.z * k2 * e[2]); } g.computeVertexNormals(); return g.rotateY(i * 1.7).translate(...p); })))} />;
+/** roca natural: bulto irregular con grietas y aristas gastadas; las normales se promedian por punto para que no se vea en facetas */
+const rocaGeo = (i: number, e: P3) => {
+  const g = new THREE.IcosahedronGeometry(1, 9);
+  const a = g.attributes.position;
+  for (let j = 0; j < a.count; j++) {
+    const [x, y, z] = [a.getX(j), a.getY(j), a.getZ(j)];
+    const grieta = Math.abs(Math.sin(x * 3.1 + y * 2.3 + z * 1.7 + i * 1.3 + 0.6 * Math.sin(z * 5 + i)));
+    const k = 1 + 0.12 * Math.sin(x * 5 + i) * Math.sin(y * 4 + i * 2) + 0.07 * Math.sin(z * 9 + i * 3) + 0.03 * Math.sin(x * 13 + i * 5) * Math.sin(y * 15 + z * 11) - 0.09 * Math.exp(-grieta * 9);
+    a.setXYZ(j, x * k * e[0], y * k * e[1], z * k * e[2]);
+  }
+  g.computeVertexNormals();
+  const n = g.attributes.normal;
+  const suma = new Map<string, THREE.Vector3>();
+  const clave = (j: number) => `${a.getX(j).toFixed(4)},${a.getY(j).toFixed(4)},${a.getZ(j).toFixed(4)}`;
+  for (let j = 0; j < a.count; j++) { const c = clave(j); const v = suma.get(c) ?? new THREE.Vector3(); v.x += n.getX(j); v.y += n.getY(j); v.z += n.getZ(j); suma.set(c, v); }
+  for (let j = 0; j < a.count; j++) { const v = suma.get(clave(j))!; const l = v.length() || 1; n.setXYZ(j, v.x / l, v.y / l, v.z / l); }
+  return g;
+};
+export const piedra = (k: string, n: number, f: (i: number) => { p: P3; e: P3 }, color = '#8d8172') => <Malla m={monolito(color)} g={una(k, () => junta(Array.from({ length: n }, (_, i) => { const { p, e } = f(i); return rocaGeo(i, e).rotateY(i * 1.7).translate(...p); })))} />;
 /** hoguera con piedras de río, leños y llama viva */
 export const Hoguera: React.FC<{ p: P3; t: number; e?: number }> = ({ p, t, e = 1 }) => (
   <group position={p} scale={e}>
@@ -231,7 +249,16 @@ const Gigantes: React.FC<T> = ({ t, u, li, x }) => {
           {Array.from({ length: 11 }, (_, i) => <Hueso key={i} p={[Math.cos(i * AUREO) * 0.13 * Math.sqrt(i), 0.09 + 0.014 * Math.sqrt(i), Math.sin(i * AUREO) * 0.1 * Math.sqrt(i)]} r={[i, i * 2, i]} e={1.7 + rnd(i) * 0.7} />)}
           <Malla m={madera('#b98a54')} g={una('brochaM', () => new THREE.CylinderGeometry(0.018, 0.014, 0.3, 14).rotateZ(Math.PI / 2))} p={[0.62 + 0.05 * Math.sin(t * 5), 0.13, 0.3]} r={[0, 0.5, 0.25]} />
           <Malla m={liso('#e2cf9e', 0.95)} g={una('brochaC', () => new THREE.CylinderGeometry(0.02, 0.045, 0.12, 20).rotateZ(-Math.PI / 2))} p={[0.44 + 0.05 * Math.sin(t * 5), 0.085, 0.39]} r={[0, 0.5, 0.25]} />
-          <Linterna p={[-0.72, 0.03, -0.25]} t={t} luz={9} e={0.9} />
+          <Linterna p={[-0.62, 0.1, -0.5]} t={t} luz={9} e={0.9} />
+          {/* fondo y techo de roca: la excavación está dentro de la cueva, sin cielo a la vista */}
+          {piedra('cueva508', 46, (i) => { const f = Math.floor(i / 8); const q = i % 8; return { p: [(q - 3.5) * 0.95 + (rnd(i) - 0.5) * 0.5, 0.25 + f * 0.72, -2.5 + f * f * 0.09 + rnd(i * 3) * 0.35], e: [0.95 + rnd(i * 5) * 0.4, 0.75 + rnd(i * 7) * 0.3, 0.8] }; }, '#6f5c46')}
+          {piedra('suelta508', 16, (i) => { const l = i % 2 ? 1 : -1; return { p: [l * (1.0 + rnd(i) * 0.9), 0.06, -1.5 + rnd(i * 3) * 1.6], e: [0.12 + rnd(i * 5) * 0.16, 0.1 + rnd(i * 7) * 0.1, 0.14] }; }, '#8a7762')}
+          {/* cuadrícula de excavación: estacas, cordel y regla de medir */}
+          {[[-0.85, -0.75], [0.85, -0.75], [0.85, 0.62], [-0.85, 0.62]].map(([q, w], i) => <Malla key={i} m={madera('#a9793f')} g={una('estaca508', () => new THREE.CylinderGeometry(0.016, 0.01, 0.34, 10))} p={[q, 0.2, w]} />)}
+          <Malla m={liso('#f2ead6', 0.8)} g={una('cordel508', () => junta([[-0.85, -0.75, 0.85, -0.75], [0.85, -0.75, 0.85, 0.62], [-0.85, 0.62, 0.85, 0.62], [-0.85, -0.75, -0.85, 0.62], [0, -0.75, 0, 0.62]].map(([q, w, e, r]) => new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(q, 0.3, w), new THREE.Vector3(e, 0.3, r)), 1, 0.004, 6))))} />
+          {Array.from({ length: 6 }, (_, i) => <Malla key={i} m={liso(i % 2 ? '#f4f1e8' : '#1d1b19', 0.6)} g={una('regla508', () => new THREE.BoxGeometry(0.1, 0.014, 0.04))} p={[-0.32 + i * 0.1, 0.15, 0.5]} />)}
+          <Objeto k="canasta" p={[0.62, 0.1, -0.5]} e={1.0} />
+          <pointLight color="#ffb060" intensity={2.2} distance={6} decay={1.6} position={[-0.5, 1.1, -0.7]} />
         </>
       );
     return (
