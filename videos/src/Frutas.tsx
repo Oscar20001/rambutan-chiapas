@@ -579,7 +579,7 @@ const Chicle: React.FC<T> = ({ t, u, li, x }) => {
           </>
         ) : (
           <>
-            <Uno mov="interprete" ciclo={t / 4.5} p={[-0.78, 0, -0.2]} giro={0.3} tono={2} e={0.94} /><Uno mov="observa" ciclo={t / 5} p={[0.02, 0, -0.9]} giro={0} tono={1} /><Uno mov="interprete" ciclo={t / 5 + 0.3} p={[0.72, 0, -0.1]} giro={-0.3} tono={3} e={0.94} />
+            <Uno mov="interprete" ciclo={t / 4.5} p={[-0.78, 0, -0.2]} giro={0.3} tono={2} e={0.94} /><Uno mov="calma" ciclo={t / 4} p={[0.02, 0, -0.9]} giro={0} tono={1} /><Uno mov="aguilaV" ciclo={t / 5 + 0.3} p={[0.78, 0, -0.2]} giro={-0.3} tono={3} />
             <group position={[0, 0, 1.0]}><Malla m={monolito('#b9a98a')} g={una('bancoP2', () => caja(0.9, 0.42, 0.5, 0, 0.21, 0))} /><Objeto k="tazon" p={[0, 0.42, 0]} e={1.9} /><Bolas p={[0, 0.5, 0]} n={18} r={0.16} e={1.4} /></group>
           </>
         )}
