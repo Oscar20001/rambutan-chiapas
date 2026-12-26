@@ -200,12 +200,12 @@ export const LosaVibora: React.FC<{ p: P3; voltea?: boolean }> = ({ p, voltea })
   return <mesh position={p} scale={[voltea ? -1 : 1, 1, 1]} receiveShadow><planeGeometry args={[2.6, 1.08]} /><meshStandardMaterial map={map} bumpMap={bump} bumpScale={14} roughness={0.95} side={THREE.DoubleSide} /></mesh>;
 };
 /** átlatl (lanzadardos) con su dardo puesto, acostado sobre dos horquetas; mide 1.5 m con todo y dardo */
-export const Atlatl: React.FC<{ p: P3; r?: P3; e?: number }> = ({ p, r, e = 1 }) => (
+export const Atlatl: React.FC<{ p: P3; r?: P3; e?: number; suelto?: boolean }> = ({ p, r, e = 1, suelto = false }) => (
   <group position={p} rotation={r} scale={e}>
-    <Malla m={madera('#8a5a34')} g={una('atl1', () => junta([
+    <Malla m={madera('#8a5a34')} g={una(`atl1${suelto}`, () => junta([
       ...Array.from({ length: 12 }, (_, i) => redonda(0.062 - 0.018 * Math.abs(i - 8) / 8, 0.024, 0.055, 0, 0, -0.29 + i * 0.052, 0.012)),
       new THREE.CapsuleGeometry(0.017, 0.62, 8, 18).rotateX(Math.PI / 2).translate(0, 0.012, 0.0), new THREE.ConeGeometry(0.017, 0.06, 16).rotateX(-0.9).translate(0, 0.045, -0.3), // gancho
-      ...[-0.42, 0.62].flatMap((z) => [new THREE.CylinderGeometry(0.017, 0.022, 0.4, 14).translate(0, -0.21, z), ...[-1, 1].map((s) => new THREE.CylinderGeometry(0.01, 0.014, 0.13, 12).rotateZ(-s * 0.6).translate(s * 0.036, 0.03, z))]),
+      ...(suelto ? [] : [-0.42, 0.62]).flatMap((z) => [new THREE.CylinderGeometry(0.017, 0.022, 0.4, 14).translate(0, -0.21, z), ...[-1, 1].map((s) => new THREE.CylinderGeometry(0.01, 0.014, 0.13, 12).rotateZ(-s * 0.6).translate(s * 0.036, 0.03, z))]),
     ]))} />
     <Malla m={madera('#d8b47c')} p={[0, 0.062, 0.36]} g={una('atl2', () => new THREE.CylinderGeometry(0.0105, 0.0125, 1.3, 16).rotateX(Math.PI / 2))} />
     <Malla m={liso('#16191c', 0.15)} p={[0, 0.062, 1.06]} g={una('atl3', () => new THREE.ConeGeometry(0.034, 0.13, 4).rotateX(Math.PI / 2).scale(1, 0.35, 1))} />

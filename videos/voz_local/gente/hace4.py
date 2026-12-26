@@ -99,6 +99,10 @@ def lorencillo():
     cono(z,[(0,.505,.118),(.004,.465,.150),(0,.410,.165)],[.030,.034,.040],HUE,12,'spine01');sombrero(z,(.022,.018,.018),.245,False,HUE,ORO);return z
 def rival():
     z=limpia(set(range(11,19)));pelo(z,NEG,.26);barba(z,NEG);cuerpo(z,LINO,(.06,.055,.05));casaca(z,AZULM,(.50,.50,.48));faja(z,CAFE2,.10,False);cuello(z,AZULM,.050,.080,.060);cono(z,[(0,.505,.118),(.004,.465,.150),(0,.410,.165)],[.030,.034,.040],HUE,12,'spine01');sombrero(z,NEG,.225,True);return z
+def oficial():
+    # funcionario del rey en 1785: casaca azul de vueltas rojas, calzón claro, corbata blanca y tricornio
+    z=limpia(set(range(11,19)));pelo(z,CAFE2,.16);cuerpo(z,LINO,(.60,.56,.46));casaca(z,(.035,.060,.130),(.42,.07,.06),True);cuello(z,(.42,.07,.06),.050,.080,.058)
+    cono(z,[(0,.520,.112),(.004,.480,.146),(0,.420,.158)],[.030,.036,.034],HUE,12,'spine01');sombrero(z,(.022,.020,.024),.225,True);return z
 def vecino():
     # defensor de Campeche: camisa, coleto de cuero y sombrero de ala
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);cuerpo(z,(.66,.60,.50),(.13,.075,.045));chaleco(z,(.42,.25,.10),.0);faja(z,(.09,.055,.03),.08,False);cuello(z,(.66,.60,.50));sombrero(z,(.16,.10,.055),.225);return z
@@ -178,7 +182,7 @@ def general():
 def malito():
     # trabajador enfermo: camisa de dormir abierta y sin sombrero
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.58),(.55,.50,.40));cuello(z,(.70,.67,.58),.026);return z
-TR=dict(malito=malito,general=general,padre=padre,soldado=soldado,catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
+TR=dict(oficial=oficial,malito=malito,general=general,padre=padre,soldado=soldado,catrin=catrin,nino=nino,cano=cano,pirata=pirata,marinero=marinero,capitan=capitan,lorencillo=lorencillo,rival=rival,vecino=vecino)
 def puesta(t):return TR[t]()
 # ---------- utilería ----------
 def sable(a,d,filo,L=.74,curva=.10):
@@ -299,5 +303,5 @@ def enfermo(u):
     # acostado con fiebre (la escena lo gira para acostarlo): una mano en la frente, la otra sobre el pecho, respira hondo y mueve la cabeza
     f=u*2*pi;b=sin(f);P=Pose((0,-SUELO,0),RY(0));P.columna(RX(-.03+.012*b),None,RY(.16*sin(f))@RX(.10+.03*b));P.pierna('L',[.11,.078,.0],[.2,.4,1],RY(.12));P.pierna('R',[-.11,.078,.0],[-.2,.4,1],RY(-.12))
     c=P.en('head');P.brazo("R",c+np.array([-.030,.070,.118]),(-1,-.5,.3),(.75,.65,-.1),.35);m=P.en('spine01');P.brazo('L',m+np.array([-.01,.02,.165+.010*b]),(1,-.7,.0),(-.95,.25,.05),.35);return P,None
-CL=dict(enfermo=(enfermo,24,'malito'),general=(baston,14,'general'),padre=(manos,16,'padre'),africano=(marimba,24,'nino'),soldado=(fusil,28,'soldado'),viajero=(lleva,28,'cano'),rielero=(tala,24,'cano'),marimbero=(marimba,24,'cano'),catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
+CL=dict(oficial=(mira,12,'oficial'),enfermo=(enfermo,24,'malito'),general=(baston,14,'general'),padre=(manos,16,'padre'),africano=(marimba,24,'nino'),soldado=(fusil,28,'soldado'),viajero=(lleva,28,'cano'),rielero=(tala,24,'cano'),marimbero=(marimba,24,'cano'),catrin=(baston,14,'catrin'),catrinP=(presumeP,16,'catrin'),nino=(manos,16,'nino'),cano=(manos,16,'cano'),duerme=(duerme,12,'vecino'),rivalV=(galan,14,'rival'),pirataV=(acecha,12,'pirata'),pirataA=(tajo,25,'marinero'),pirataM=(antor,28,'pirata'),pirataC=(lleva,28,'marinero'),capitan=(mira,12,'capitan'),galan=(galan,14,'lorencillo'),dueloA=(esgrima,24,'lorencillo'),dueloB=(esgrima,24,'rival'),dispara=(dispara,20,'vecino'),tala=(tala,24,'marinero'))
 if __name__=='__main__':exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'hace.py')).read().split("if __name__=='__main__':\n")[1].replace('\n    ','\n').lstrip().replace('ropa(k) for k','puesta(k) for k').replace('CLIPS[','CL['))

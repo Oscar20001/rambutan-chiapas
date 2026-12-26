@@ -460,9 +460,10 @@ const Tula: React.FC<T> = ({ t, u, li, x }) => {
         {suelo}
         <PiramideBLejos />
         <Malla p={[0, 0, -0.55]} m={piedraMat('#d8c3a0')} g={una('mesaA', () => junta([B(1.5, 0.84, 0.5, 0, 0, 0), B(1.64, 0.1, 0.62, 0, 0.84, 0, 0, 1.08)]))} />
-        <Atlatl p={[-0.3, 1.34, -0.5]} r={[0, Math.PI / 2 - 0.16 + x * 0.2, 0]} />
-        <Tropa mov="guardia" ciclo={t / 4} gente={[en([-1.5, 0, -2.6], 0.4, 1, 1), en([1.6, 0, -2.8], -0.4, 1, 2)]} />
-        <Uno mov="heroeV" ciclo={t / 3.6} p={[0.1, 0, -1.9]} giro={0.1} tono={1} />
+        <Malla p={[0, 0.94, -0.72]} m={monolito("#8a7f70")} g={una('respaldoA', () => junta([B(0.84, 1.18, 0.1, 0, 0.06, 0), B(0.96, 0.09, 0.24, 0, 0, 0.02), B(0.92, 0.06, 0.15, 0, 1.22, 0)]))} />
+        <group position={[-0.2, 1.32, -0.62]} rotation={[0, 0, 0.94]}><Atlatl suelto p={[0, 0, 0]} r={[Math.PI / 2, Math.PI / 2, 0]} e={0.98} /></group>
+        <Tropa mov="guardia" ciclo={t / 4} gente={[en([-1.0, 0, -2.3], 0.3, 1, 1)]} />
+        <Uno mov="heroeV" ciclo={t / 3.6} p={[0.95, 0, -2.0]} giro={-0.15} tono={1} />
         {[-1, 1].map((s) => <group key={s} position={[s * 2.9, 0, -3.4]}><EstandarteMaya t={t + s} position={[0, 0, 0]} v={s > 0 ? 1 : 0} escala={1} /></group>)}
       </>
     );
@@ -562,7 +563,7 @@ const Tajin: React.FC<T> = ({ t, u, li, x }) => {
         <Campo t={t} color="#66793c" pasto={12000} alto={0.42} selva={0} /><Selva n={30} r0={9} r1={34} hueco={0.42} />
         {li === 743 && <Nichos p={[2, -1.4, -34]} giro={0.3} verde={0.6} />}
         <Bruma t={t} n={12} ancho={30} z0={-22} z1={-6} y={1.4} o={0.16} e={10} color="#dbe8dc" />
-        <Uno mov="capitan" ciclo={t / 5} p={[li === 743 ? -0.42 : 0, 0, -2.0]} giro={li === 743 ? 0.9 : 0.2} tono={1} />
+        <Uno mov="oficial" ciclo={t / 5} p={[li === 743 ? -0.42 : 0, 0, -2.0]} giro={li === 743 ? 0.9 : 0.2} tono={1} />
         {li === 743 && Array.from({ length: 9 }, (_, i) => <group key={i} position={[0.55 + (i % 3) * 0.62, 0, -1.4 - Math.floor(i / 3) * 0.75]} rotation={[0, i * 1.3, 0]}><Malla m={liso('#6f9440', 0.7)} g={una('tabaco', () => junta([new THREE.CylinderGeometry(0.018, 0.026, 1.0, 10).translate(0, 0.5, 0), ...Array.from({ length: 15 }, (_, j) => { const l = 0.5 - j * 0.019; const g = new THREE.PlaneGeometry(l * 0.42, l, 6, 14).translate(0, l / 2, 0); const a = g.attributes.position; for (let k = 0; k < a.count; k++) { const v = a.getY(k) / l; a.setX(k, a.getX(k) * Math.sin(Math.PI * (0.06 + v * 0.93)) ** 0.7); a.setZ(k, Math.abs(a.getX(k)) * 0.3 - v * v * l * 0.42); } g.computeVertexNormals(); return g.rotateX(1.0).rotateY(j * 2.4).translate(0, 0.08 + j * 0.062, 0); })]))} /></group>)}
       </>
     );
