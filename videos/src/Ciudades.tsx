@@ -453,7 +453,7 @@ const Tula: React.FC<T> = ({ t, u, li, x }) => {
       </>
     );
   if (li === 731) return <>{cima}<Atlante p={[0.45, 0, -2.6]} r={[0, -0.2, 0]} /><Atlante p={[3.7, 0, -4.2]} r={[0, -0.2, 0]} /><Uno mov="observa" ciclo={t / 5} p={[-0.95, 0, -2.0]} giro={1.6} tono={1} /></>;
-  if (li === 732) return <>{cima}<Atlante p={[0, 0, -1.6]} r={[0, 0.3 - x * 0.35, 0]} /></>;
+  if (li === 732 || li === 739) return <>{cima}<Atlante p={[0, 0, -1.6]} r={[0, 0.3 - x * 0.35, 0]} /></>;
   if (li === 733)
     return x < 0.36 ? <>{cima}<Atlante p={[0, 0, -2.4]} r={[0, 0.32 - x * 0.3, 0]} /></> : (
       <>
