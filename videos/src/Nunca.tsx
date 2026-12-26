@@ -511,7 +511,7 @@ const Resina = (): THREE.Material => liso('#e08a1c', 0.1);
 const vitrina = (t: number, hijos: React.ReactNode) => (
   <>
     <Campo t={t} pasto={9000} radio={11} alto={0.35} selva={30} r0={9} /><Mesa w={2.6} />
-    <Malla m={monolito('#5f5648')} g={una('bancoA', () => { const g = new THREE.IcosahedronGeometry(1, 5); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const v = V(a.getX(i), a.getY(i), a.getZ(i)); const k = 1 + 0.12 * Math.sin(v.x * 4 + v.z * 3) + 0.05 * Math.sin(v.z * 11 + v.y * 7); a.setXYZ(i, v.x * k * 0.5, Math.min(0.05, v.y * k * 0.14), v.z * k * 0.3); } g.computeVertexNormals(); return g; })} p={[0, 0.9, 0]} />
+    <Malla m={monolito('#5f5648')} g={una('bancoA2', () => { const g = new THREE.SphereGeometry(1, 110, 60); const a = g.attributes.position; for (let i = 0; i < a.count; i++) { const v = V(a.getX(i), a.getY(i), a.getZ(i)); const k = 1 + 0.12 * Math.sin(v.x * 4 + v.z * 3) + 0.05 * Math.sin(v.z * 11 + v.y * 7); a.setXYZ(i, v.x * k * 0.5, Math.min(0.05, v.y * k * 0.14), v.z * k * 0.3); } g.computeVertexNormals(); return g; })} p={[0, 0.9, 0]} />
     {hijos}
     <pointLight color="#ffb860" intensity={3.2} distance={3} position={[0, 1.25, -0.6]} /><pointLight color="#fff0d8" intensity={3} distance={4} position={[0.7, 1.9, 1.1]} />
     <Motas t={t} n={14} caja={[1.6, 0.8, 1]} p={[0, 0.95, 0]} color="#ffd890" e={0.018} sube={0.02} />
@@ -529,9 +529,23 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Campo t={t} color="#4e5a34" pasto={8000} radio={8} alto={0.3} selva={34} r0={9} hueco={0.1} />
         <Malla m={madera('#7f6a54')} g={una('algarrobo', () => { const q = new THREE.CylinderGeometry(0.62, 0.86, 9, 90, 120); const a = q.attributes.position; for (let i = 0; i < a.count; i++) { const [X, Y, Z] = [a.getX(i), a.getY(i), a.getZ(i)]; const h = Math.atan2(X, Z); const k = 1 + 0.03 * Math.sin(h * 9 + Y * 1.5) + 0.018 * Math.sin(h * 27 + Y * 5); a.setXYZ(i, X * k, Y, Z * k); } q.computeVertexNormals(); return q.translate(0, 4, 0); })} p={[0, 0, -0.75]} />
-        <Malla m={Resina()} g={una('resinaT', () => junta([-0.22, 0.02, 0.27].map((a, i) => { const L = [1.1, 0.86, 0.9][i]; const c = new THREE.CatmullRomCurve3(Array.from({ length: 14 }, (_, j) => { const Y = 2.35 - (j / 13) * L; return V(Math.sin(a) * 0.79 + 0.015 * Math.sin(Y * 9 + i), Y, Math.cos(a) * 0.79 - 0.75); })); const q = new THREE.TubeGeometry(c, 70, 1, 16); const s = q.attributes.position; for (let j = 0; j <= 70; j++) { const v = j / 70; const o = c.getPointAt(v); const k = (0.035 + 0.02 * Math.sin(v * 9 + i)) * (0.7 + 0.8 * v) * Math.sqrt(Math.max(0, 1 - Math.max(0, v - 0.93) * 14)) + 0.004; for (let w = 0; w <= 16; w++) { const n = j * 17 + w; s.setXYZ(n, o.x + (s.getX(n) - o.x) * k, o.y + (s.getY(n) - o.y) * k, o.z + (s.getZ(n) - o.z) * k * 0.75); } } q.computeVertexNormals(); return q; })))} />
+        <Malla m={Resina()} g={una('resinaT3', () => {
+          // hilos de resina que nacen en una grieta y escurren pegados a la corteza, con la gota gorda en la punta
+          const piel = (h: number, Y: number) => (0.86 - (0.24 * (Y + 0.5)) / 9) * (1 + 0.03 * Math.sin(h * 9 + (Y - 4) * 1.5) + 0.018 * Math.sin(h * 27 + (Y - 4) * 5));
+          return junta([[-0.30, 0.62, 0.030], [-0.17, 1.02, 0.042], [0.035, 0.80, 0.024], [0.17, 0.70, 0.034], [0.31, 0.95, 0.044]].map(([h0, L, G], i) => {
+            const alto = 2.3 - 0.05 * i; const M = 110; const q = new THREE.TubeGeometry(new THREE.LineCurve3(V(0, 0, 0), V(0, 1, 0)), M, 1, 22); const s = q.attributes.position;
+            for (let j = 0; j <= M; j++) {
+              const v = j < 60 ? (j / 60) * 0.9 : 0.9 + 0.1 * Math.sin(((j - 60) / (M - 60)) * Math.PI / 2); const Y = alto - L * v; const h = h0 + 0.022 * Math.sin(v * 7 + i * 2) + 0.010 * Math.sin(v * 17 + i);
+              const gota = Math.exp(-(((v - 0.93) / (v < 0.93 ? 0.2 : 9)) ** 2)); const nudo = 0.35 * Math.exp(-(((v - 0.42 - 0.05 * i) / 0.06) ** 2));
+              const k = G * (0.30 + 0.05 * Math.sin(v * 23 + i) + 0.78 * gota + nudo) * Math.sqrt(Math.max(0, 1 - ((v - 0.93) / 0.07) ** 2 * (v > 0.93 ? 1 : 0))) * suave(v, -0.01, 0.05);
+              const R = piel(h, Y) + k * 0.42; const [ox, oz] = [Math.sin(h) * R, Math.cos(h) * R - 0.75];
+              for (let w = 0; w <= 22; w++) { const a = (w / 22) * TAU; const [d, f] = [Math.cos(a) * k * 1.15, Math.sin(a) * k * 0.85]; s.setXYZ(j * 23 + w, ox + Math.cos(h) * d + Math.sin(h) * f, Y, oz - Math.sin(h) * d + Math.cos(h) * f); }
+            }
+            q.computeVertexNormals(); return q;
+          }));
+        })} />
         <mesh position={[0.03, 1.42 - 0.42 * cae, 0.09]} scale={[0.09 + 0.05 * cae, 0.13 + 0.05 * cae, 0.07 + 0.03 * cae]} renderOrder={3}><sphereGeometry args={[1, 36, 26]} /><meshPhysicalMaterial color="#e88a18" emissive="#8a3a04" emissiveIntensity={0.4} transparent opacity={0.6} roughness={0.08} clearcoat={1} depthWrite={false} /></mesh>
-        <Hormiga p={[0.03, 1.02 - 0.02 * Math.sin(t * 9) * (1 - cae), 0.115]} r={[Math.PI / 2 - 0.1, 0, Math.PI / 2 + 0.08 * Math.sin(t * 11) * (1 - cae)]} e={0.17} />
+        <group position={[0.03, 1.03 - 0.02 * Math.sin(t * 9) * (1 - cae), 0.13]} rotation={[0, 0, 0.5 + 0.08 * Math.sin(t * 11) * (1 - cae)]}><Hormiga p={[0, 0, 0]} r={[Math.PI / 2, Math.PI / 2, 0]} e={0.17} /></group>
         <pointLight color="#ffca80" intensity={4} distance={4} position={[0.8, 2, 1.4]} />
       </>
     );
@@ -574,7 +588,7 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
   return vitrina(t, (
     <>
       <Malla m={liso('#c9ccd0', 0.25, 0.95)} g={una('cadenaA', () => { const c = new THREE.CatmullRomCurve3([V(-0.14, 1.62, -0.22), V(-0.17, 1.4, 0.02), V(-0.08, 1.27, 0.1), V(0, 1.245, 0.115), V(0.08, 1.27, 0.1), V(0.17, 1.4, 0.02), V(0.14, 1.62, -0.22)]); return junta(Array.from({ length: 90 }, (_, i) => { const q = c.getPointAt(i / 89); return new THREE.TorusGeometry(0.007, 0.0022, 6, 12).rotateY(i % 2 ? Math.PI / 2 : 0).translate(q.x, q.y, q.z); })); })} />
-      <Malla m={liso('#3a2c40', 0.95)} g={una('bustoA', () => new THREE.LatheGeometry([[0.2, 0], [0.22, 0.05], [0.24, 0.2], [0.2, 0.42], [0.1, 0.52], [0.07, 0.62], [0.072, 0.74], [0, 0.76]].map(([a, b]) => new THREE.Vector2(a, b)), 60).scale(1, 1, 0.62))} p={[0, 0.94, -0.12]} />
+      <Malla m={liso('#3a2c40', 0.95)} g={una('bustoA2', () => new THREE.LatheGeometry([...new THREE.SplineCurve([[0.2, 0], [0.222, 0.05], [0.238, 0.2], [0.205, 0.4], [0.115, 0.5], [0.074, 0.6], [0.07, 0.72]].map(([a, b]) => new THREE.Vector2(a, b))).getPoints(70), ...Array.from({ length: 12 }, (_, i) => new THREE.Vector2(0.07 * Math.cos(((i + 1) / 12) * Math.PI / 2), 0.72 + 0.02 * Math.sin(((i + 1) / 12) * Math.PI / 2)))], 90).scale(1, 1, 0.62))} p={[0, 0.94, -0.12]} />
       <Ambar p={[0, 1.13, 0.12]} r={[0, g, 0]} e={0.1} s={1} />
       <Malla m={liso('#c9ccd0', 0.25, 0.95)} g={una('engarA', () => new THREE.TorusGeometry(0.02, 0.005, 8, 24))} p={[0, 1.232, 0.115]} />
       <Ambar p={[-0.42, 1.01, 0.18]} e={0.075} s={3} claro={false} /><Ambar p={[0.42, 1.01, 0.16]} e={0.08} s={5} claro={false} /><Ambar p={[0.3, 0.98, 0.32]} e={0.05} s={7} claro={false} />
