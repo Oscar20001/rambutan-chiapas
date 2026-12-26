@@ -116,6 +116,14 @@ def nino():
 def cano():
     # ingeniero de campo de los años sesenta: camisa clara, pantalón caqui y sombrero de palma
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.62,.66,.70),(.36,.28,.17));recorte(z,'body',lambda p:.42<p[1]<.632 and abs(p[0])<.21 and p[2]<.03,.014,lambda p:np.array((.62,.66,.70)));faja(z,(.10,.055,.03),.085,False);cuello(z,(.62,.66,.70),.034);sombrero(z,(.62,.48,.26),.215,False,None,(.12,.07,.04));return z
+def cinturon(z,col,y=.100,alto=.024,sep=.056):
+    # cinturón ancho que sigue el contorno del cuerpo por encima de la casaca
+    T=V[[i for i in set(src) if abs(V[i,1]-y)<.03 and abs(V[i,0])<.24]];c=np.array([0,T[:,2].mean()]);a=np.arange(60)*2*pi/60;D=np.stack([np.sin(a),np.cos(a)],1);R=((T[:,[0,2]]-c)@D.T).max(0)+sep
+    # contorno: envolvente de las rectas de apoyo, suavizada
+    r=np.array([min(R[k]/max(1e-6,D[k]@d) for k in range(60) if D[k]@d>.3) for d in D]);r=np.convolve(np.pad(r,3,'wrap'),np.ones(7)/7,'valid');Q=[];I=[]
+    for k in range(60):
+        for q,(e,h2) in enumerate(((-.014,-alto),(0,-alto),(0,alto),(-.014,alto))):Q.append([c[0]+D[k,0]*(r[k]+e),y+h2,c[1]+D[k,1]*(r[k]+e)]);I+=[[k*4+q,((k+1)%60)*4+q,k*4+q+1],[k*4+q+1,((k+1)%60)*4+q,((k+1)%60)*4+q+1]] if q<3 else []
+    z.mete(np.array(Q),np.array(col),rig('root',len(Q)),I);disco(z,[0,y,c[1]+r[0]+.004],[0,0,1],.026,ORO,'root',4)
 def soldado():
     # soldado de 1842: casaca azul de vueltas rojas, pantalón blanco, correas cruzadas y chacó negro
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);pantalon(z,(.70,.67,.60),(.66,.64,.58));AZ=(.035,.060,.150);RO=(.42,.045,.040)
@@ -133,7 +141,7 @@ def soldado():
     for y in np.linspace(.19,.49,7):
         for s in(1,-1):
             t=V[[i for i in set(src) if abs(V[i,1]-y)<.014 and abs(V[i,0]-.05*s)<.02]];disco(z,[.050*s,y,t[:,2].max()+.050],[.1*s,0,1],.0095,ORO,'spine02',9)
-    faja(z,(.70,.67,.60),.085,False);cuello(z,RO,.050,.076,.020);c=(0,.798,.006);R=rot((1,0,0),-.04)
+    cinturon(z,(.74,.71,.64));cuello(z,RO,.050,.076,.020);c=(0,.798,.006);R=rot((1,0,0),-.04)
     revol(z,[(.112,-.020),(.119,-.018),(.117,.030),(.116,.100),(.128,.170),(.130,.178),(.001,.182)],(.022,.020,.022),48,R=R,c=c);revol(z,[(.1205,-.012),(.1225,.004),(.1185,.020)],RO,40,R=R,c=c);revol(z,[(.128,.156),(.1325,.170),(.129,.180)],ORO,40,R=R,c=c)
     cono(z,[(0,.785,.110),(0,.782,.150),(0,.774,.176)],[.060,.052,.020],(.020,.018,.020),10);disco(z,[0,.880,.128],[0,0,1],.030,ORO,'head',16);cono(z,[(0,.955,.126),(0,1.02,.128),(0,1.055,.122)],[.016,.026,.006],RO,10);return z
 def padre():
