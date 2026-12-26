@@ -281,7 +281,8 @@ const cerroG = (corta: boolean) => {
     const [x, z] = [a.getX(i), a.getZ(i)]; const y = altCerro(x, z, corta); a.setY(i, y);
     const an = Math.atan2(z, x); const m = 0.5 + 0.5 * Math.sin(an * 7 + 1 + Math.hypot(x / 1.35, z) * 0.012);
     const pen = Math.abs(altCerro(x + 1.5, z, corta) - y) + Math.abs(altCerro(x, z + 1.5, corta) - y);
-    k.set('#3f5428').lerp(new THREE.Color('#8a7a48'), 0.15 + 0.5 * m).lerp(new THREE.Color('#7d6a4c'), 0.6 * suave(pen, 2.2, 3.6)).multiplyScalar(0.72 + 0.3 * rnd(i));
+    const mancha = 0.5 + 0.22 * Math.sin(x * 0.31 + z * 0.17) * Math.sin(z * 0.27 - x * 0.12) + 0.5 * (rnd(i * 3) - 0.5); // pasto a manchones
+    k.set('#3b5226').lerp(new THREE.Color('#857a45'), suave(0.1 + 0.4 * m + 0.4 * mancha, 0.2, 0.95) * 0.75).lerp(new THREE.Color('#7d6a4c'), 0.6 * suave(pen, 2.2, 3.6)).multiplyScalar(0.72 + 0.3 * rnd(i));
     if (corta && y >= 51.9) k.set('#d9ceb4');
     c.set([k.r, k.g, k.b], i * 3);
   }
@@ -290,19 +291,32 @@ const cerroG = (corta: boolean) => {
 /** monte bajo: miles de copas chicas, cada una con su verde, más tupidas en las cañadas */
 const Monte: React.FC<{ corta: boolean }> = ({ corta }) => {
   const m = React.useMemo(() => {
-    const g0 = new THREE.IcosahedronGeometry(1, 3); g0.deleteAttribute('normal'); g0.deleteAttribute('uv');
-    const g = mergeVertices(g0, 1e-3); const q = g.attributes.position; const c = new Float32Array(q.count * 3);
-    for (let j = 0; j < q.count; j++) { const [x, y, z] = [q.getX(j), q.getY(j), q.getZ(j)]; const f = 0.86 + 0.13 * Math.sin(x * 7 + y * 3) * Math.sin(y * 8 + z * 2) + 0.1 * Math.sin(z * 9 + x * 4) + 0.1 * (rnd(j) - 0.5); q.setXYZ(j, x * f, y * f * 0.82, z * f); const v = 0.42 + 0.58 * suave(y, -0.7, 0.75) + 0.16 * (rnd(j * 3) - 0.5); c.set([v, v, v], j * 3); }
-    g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals();
+    // copa de hojas sueltas alrededor de un centro oscuro, con tronco corto: de lejos se lee como árbol, no como bola
+    const pos: number[] = []; const nor: number[] = []; const col: number[] = [];
+    const tri = (q: THREE.Vector3[], n: THREE.Vector3[], v: number[]) => q.forEach((a, h) => { pos.push(a.x, a.y, a.z); nor.push(n[h].x, n[h].y, n[h].z); col.push(v[0], v[1], v[2]); });
+    const nucleo = new THREE.IcosahedronGeometry(0.62, 1).attributes.position;
+    for (let h = 0; h < nucleo.count; h += 3) { const q = [0, 1, 2].map((d) => V(nucleo.getX(h + d), nucleo.getY(h + d) * 0.75, nucleo.getZ(h + d))); tri(q, q.map((a) => a.clone().normalize()), [0.3, 0.32, 0.26]); }
+    for (let h = 0; h < 84; h++) {
+      const y = 1 - ((h + 0.5) / 84) * 1.75; const w = Math.sqrt(1 - Math.min(1, y * y)); const an = h * 2.39996;
+      const gajo = 0.72 + 0.34 * rnd(h * 7) + 0.14 * Math.sin(an * 3 + y * 4);
+      const n = V(Math.cos(an) * w, y, Math.sin(an) * w); const c = n.clone().multiplyScalar(gajo); c.y *= 0.8;
+      const lado = V(rnd(h) - 0.5, rnd(h * 3) - 0.5, rnd(h * 5) - 0.5).cross(n).normalize(); const alto = lado.clone().cross(n).normalize().multiplyScalar(0.27); lado.multiplyScalar(0.2);
+      const borde = n.clone().multiplyScalar((rnd(h * 11) - 0.5) * 0.34); const v = (0.5 + 0.55 * suave(y, -0.6, 0.8)) * (0.78 + 0.44 * rnd(h * 13));
+      const [a, b, d, f] = [c.clone().sub(alto).sub(borde), c.clone().add(lado), c.clone().add(alto).add(borde), c.clone().sub(lado)];
+      tri([a, b, d], [n, n, n], [v, v, v]); tri([a, d, f], [n, n, n], [v * 0.92, v * 0.92, v * 0.92]);
+    }
+    for (let h = 0; h < 5; h++) { const [a, b] = [(h / 5) * TAU, ((h + 1) / 5) * TAU]; const q = [V(Math.cos(a) * 0.09, -1.15, Math.sin(a) * 0.09), V(Math.cos(b) * 0.09, -1.15, Math.sin(b) * 0.09), V(0, -0.2, 0)]; tri(q, [V(Math.cos(a), 0, Math.sin(a)), V(Math.cos(b), 0, Math.sin(b)), V(0, 1, 0)], [0.62, 0.42, 0.34]); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
     const pts: [number, number, number, number][] = [];
-    for (let i = 0; i < 16000 && pts.length < 4200; i++) {
+    for (let i = 0; i < 26000 && pts.length < 11000; i++) {
       const [x, z] = [(rnd(i * 3 + 1) - 0.5) * 220, -8 + rnd(i * 5 + 2) * 100]; const y = altCerro(x, z, corta);
       const ralo = 0.42 + 0.4 * Math.sin(Math.atan2(z, x) * 7 + 1 + Math.hypot(x / 1.35, z) * 0.012);
-      if ((corta && y > 51.4) || rnd(i * 7) < ralo) continue;
-      pts.push([x, y, z, 0.55 + 0.95 * rnd(i * 11) ** 2]);
+      const mata = i % 2 === 1; // una de cada dos es mata baja, que llena los claros
+      if ((corta && y > 51.4) || (!mata && rnd(i * 7) < ralo)) continue;
+      pts.push([x, y, z, mata ? 0.22 + 0.3 * rnd(i * 11) : 0.6 + 0.85 * rnd(i * 11) ** 2]);
     }
-    const im = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }), pts.length); const k = new THREE.Color();
-    pts.forEach(([x, y, z, e], i) => { im.setMatrixAt(i, new THREE.Matrix4().compose(V(x, y + e * 0.4, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, i, 0)), V(e * (0.85 + rnd(i) * 0.4), e, e))); im.setColorAt(i, k.set(['#5d7a38', '#6f8a40', '#4a6630', '#7f9148'][i % 4]).multiplyScalar(0.8 + 0.4 * rnd(i * 13))); });
+    const im = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, side: THREE.DoubleSide }), pts.length); const k = new THREE.Color();
+    pts.forEach(([x, y, z, e], i) => { im.setMatrixAt(i, new THREE.Matrix4().compose(V(x, y + e * 0.95, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, i, 0)), V(e * (0.85 + rnd(i) * 0.4), e, e))); im.setColorAt(i, k.set(['#5d7a38', '#6f8a40', '#4a6630', '#7f9148'][i % 4]).multiplyScalar(0.8 + 0.4 * rnd(i * 13))); });
     im.castShadow = im.receiveShadow = true; im.frustumCulled = false; return im;
   }, [corta]);
   return <primitive object={m} />;
@@ -429,7 +443,7 @@ const PiramideB: React.FC<{ templo?: boolean }> = ({ templo }) => (
 );
 const Tula: React.FC<T> = ({ t, u, li, x }) => {
   const suelo = <><Piso radio={210} rep={90} color="#c9ad84" /><Cerros color="#6d8478" z={-170} /><Nubes t={t} n={8} altura={46} dist={180} ancho={280} opacidad={0.9} /></>;
-  const cima = <><Malla m={piedraMat('#d6bd99')} g={una('cimaT', () => B(26, 1, 22, 0, -1, -4))} /><mesh position={[0, -11, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[240, 64]} /><meshStandardMaterial color="#a9a56c" roughness={1} /></mesh><group position={[0, -11, 0]}><Cerros color="#6d8478" z={-170} /><Selva n={26} r0={42} r1={70} hueco={0} /></group><Nubes t={t} n={9} altura={34} dist={180} ancho={280} opacidad={0.92} /></>;
+  const cima = <><Malla m={piedraMat('#d6bd99')} g={una('cimaT', () => B(26, 1, 22, 0, -1, -4))} /><Piso cuadro={[26, 22]} rep={7} color="#d2ba95" losa y={0.012} z={-4} /><mesh position={[0, -11, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[240, 64]} /><meshStandardMaterial color="#a9a56c" roughness={1} /></mesh><group position={[0, -11, 0]}><Cerros color="#6d8478" z={-170} /><Selva n={26} r0={42} r1={70} hueco={0} /></group><Nubes t={t} n={9} altura={34} dist={180} ancho={280} opacidad={0.92} /></>;
   if (li === 730 || li === 737)
     return (
       <>

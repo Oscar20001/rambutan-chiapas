@@ -15,14 +15,14 @@ const ANDA = 0.96;
 
 // ---------- piezas que se repiten ----------
 /** suelo sin pasto: tierra apisonada o empedrado */
-export const Piso: React.FC<{ radio?: number; rep?: number; color?: string; losa?: boolean; y?: number }> = ({ radio = 170, rep = 60, color = '#c9ad82', losa = false, y = 0 }) => {
+export const Piso: React.FC<{ radio?: number; rep?: number; color?: string; losa?: boolean; y?: number; z?: number; cuadro?: [number, number] }> = ({ radio = 170, rep = 60, color = '#c9ad82', losa = false, y = 0, z = 0, cuadro }) => {
   const dibuja = (alto: boolean) => (g: CanvasRenderingContext2D) => {
     g.fillStyle = alto ? '#8a8a8a' : '#d8d8d8'; g.fillRect(0, 0, 512, 512);
     if (losa) for (let f = 0; f < 8; f++) for (let c = 0; c < 6; c++) { const k = rnd(f * 7 + c); const v = Math.round((alto ? 170 : 205) + k * 45); g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.roundRect(c * 85.3 + (f % 2) * 42 - 40 + 3, f * 64 + 3, 79, 58, 12); g.fill(); if (f % 2 && c === 5) { g.beginPath(); g.roundRect(c * 85.3 + 88, f * 64 + 3, 79, 58, 12); g.fill(); } }
     for (let i = 0; i < 5200; i++) { const v = rnd(i) > 0.5 ? 255 : 40; g.fillStyle = `rgba(${v},${v},${v},${0.03 + rnd(i * 3) * 0.12})`; const r = 0.6 + rnd(i * 5) ** 6 * 5; g.beginPath(); g.arc(rnd(i * 7) * 512, rnd(i * 11) * 512, r, 0, TAU); g.fill(); }
   };
   const [map, bump] = [false, true].map((a) => { const x = tex(`piso${losa}${a}${rep}`, 512, 512, dibuja(a)); x.wrapS = x.wrapT = THREE.RepeatWrapping; x.repeat.set(rep, rep); return x; });
-  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, 0]} receiveShadow><circleGeometry args={[radio, 80]} /><meshStandardMaterial map={map} bumpMap={bump} bumpScale={losa ? 2.2 : 1.1} roughness={0.95} color={color} /></mesh>;
+  return <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, y, z]} receiveShadow>{cuadro ? <planeGeometry args={cuadro} /> : <circleGeometry args={[radio, 80]} />}<meshStandardMaterial map={map} bumpMap={bump} bumpScale={losa ? 2.2 : 1.1} roughness={0.95} color={color} /></mesh>;
 };
 /** lomas verdes que tapan la línea recta del horizonte */
 export const Lomas: React.FC = () => (
