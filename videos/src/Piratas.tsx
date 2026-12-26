@@ -12,7 +12,7 @@ import { Mar } from './Paisaje';
 import { Nubes, Pasto, SueloReal } from './Realismo';
 import { Fuego } from './Tributo';
 
-// "Piratas en México": Huatulco, el galeón Santa Ana, Campeche, Lorencillo, la muralla y el palo de tinte. En metros; tomas 400 a 457
+// "Piratas en México": Huatulco, el galeón Santa Ana, Campeche, Lorencillo, la muralla y el palo de tinte. En metros; tomas 400 a 458
 type P3 = [number, number, number];
 type T = { t: number; u: number; li: number; x: number };
 const ANDA = 0.96;
@@ -742,8 +742,9 @@ const Muralla: React.FC<T> = ({ t, u, li, x }) => {
 // ---------- 6: el palo de tinte ----------
 const Tinte: React.FC<T> = ({ t, u, li, x }) => {
   const arbol = (p: P3, s: number, e = 1.15) => <ArbolBajo position={p} semilla={s} escala={e} />;
-  if (li === 451 || li === 457) {
-    const k = li === 451 ? suave(u, 0.8, 5) : 0;
+  // 451: el agua se pinta poco a poco; 457: agua clara; 458: se pinta en cuanto la voz dice el color
+  if (li === 451 || li === 457 || li === 458) {
+    const k = li === 451 ? suave(u, 0.8, 5) : li === 458 ? suave(u, 0, 1.1) : 0;
     return (
       <>
         <SueloReal radio={90} rep={36} color="#8a7a54" />

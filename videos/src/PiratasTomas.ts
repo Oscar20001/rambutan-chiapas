@@ -1,7 +1,7 @@
 import type { ambienteMundo } from './MundoTomas';
 import { cieloEntre } from './Naturaleza';
 
-// Cámaras y cielo de "Piratas en México"; tomas 400 a 457
+// Cámaras y cielo de "Piratas en México"; tomas 400 a 458
 type P3 = [number, number, number];
 export const ambientePirata = (li: number): ReturnType<typeof ambienteMundo> => {
   const niebla = (c: string, a: number, b: number) => [c, a, b] as [string, number, number];
@@ -29,7 +29,7 @@ export const ambientePirata = (li: number): ReturnType<typeof ambienteMundo> => 
   if (li === 432 || li === 436 || li === 437) return { ...tarde, caja: 8 };
   if (li === 440 || li === 444) return { ...dia, sol: [-20, 30, 26], caja: 60, niebla: niebla('#cfdadc', 90, 460) };
   if (li === 445 || li === 446 || li === 447) return { ...dia, sol: [-16, 22, 24], caja: 30, niebla: niebla('#cfdadc', 90, 460) };
-  if (li === 451 || li === 457 || li === 455 || li === 456) return { ...dia, sol: [-3, 5, 5], caja: 5 };
+  if (li === 451 || li === 457 || li === 458 || li === 455 || li === 456) return { ...dia, sol: [-3, 5, 5], caja: 5 };
   if (li === 454) return { ...alba, niebla: niebla('#b8bf9c', 8, 60), fuerza: 2.1 };
   return dia;
 };
@@ -81,4 +81,5 @@ export const TOMAS_PIRATAS: Record<number, [number[], number[], number[], number
   455: [[0.9, 1.75, 3.1], [-0.4, 1.7, 2.6], [0, 1.45, 0], [0, 1.55, 0]],
   456: [[0.9, 1.6, 3.2], [-0.5, 1.5, 2.6], [0, 1.2, 0], [0, 1.2, 0]],
   457: [[-0.6, 1.7, 2.9], [0.1, 1.5, 2.3], [-0.12, 1.08, 0], [-0.1, 1.08, 0]],
+  458: [[0.55, 1.65, 2.9], [-0.2, 1.5, 2.2], [0, 1.1, 0], [0.04, 1.12, 0]],
 };
