@@ -383,7 +383,7 @@ export const Rio: React.FC<{ t: number; dia?: boolean }> = ({ t, dia }) => (
     {!dia && Array.from({ length: 16 }, (_, i) => <mesh key={i} position={[0.9 + Math.sin(t * 1.3 + i * 2) * 0.35, -0.33, -7 - i * 1.5]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[0.6 + i * 0.09 + 0.4 * Math.sin(t * 2 + i), 0.16]} /><meshBasicMaterial color="#e8edff" transparent opacity={0.34} blending={THREE.AdditiveBlending} depthWrite={false} /></mesh>)}
     {!dia && <Bruma t={t} n={16} ancho={26} z0={-14} z1={-3} y={0.1} o={0.16} e={8} />}
     {!dia && <Motas t={t} n={22} caja={[14, 2.6, 9]} p={[0, 0.3, 1]} />}
-    <Cerros color={dia ? '#7c8c80' : undefined} />
+    <Cerros color={dia ? '#3b5a44' : undefined} />
   </>
 );
 const Pozo: React.FC<{ p: P3 }> = ({ p }) => (

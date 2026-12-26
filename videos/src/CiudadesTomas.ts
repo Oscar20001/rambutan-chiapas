@@ -6,7 +6,7 @@ import { nublar } from './Realismo';
 type P3 = [number, number, number];
 export const ambienteCiudad = (li: number): ReturnType<typeof ambienteMundo> => {
   const niebla = (c: string, a: number, b: number) => [c, a, b] as [string, number, number];
-  const dia = { cielo: cieloEntre('dia', 'dia', 0), estrellas: 0, niebla: niebla('#cfdadc', 60, 330), sol: [-9, 13, 10] as P3, fuerza: 3.2, caja: 14 };
+  const dia = { cielo: cieloEntre('dia', 'dia', 0), estrellas: 0, niebla: niebla('#bfd0d4', 80, 620), sol: [-9, 13, 10] as P3, fuerza: 3.2, caja: 14 };
   const alba = { ...dia, cielo: cieloEntre('amanecer', 'dia', 0.45), niebla: niebla('#e2cdb4', 40, 260), sol: [-10, 9, 9] as P3, fuerza: 2.9 };
   const tarde = { ...dia, cielo: cieloEntre('dia', 'atardecer', 0.7), niebla: niebla('#e0bf9a', 50, 300), sol: [-12, 9, 9] as P3, fuerza: 2.9 };
   const cueva = { ...dia, cielo: cieloEntre('noche', 'noche', 0), niebla: niebla('#0d0906', 6, 18), sol: [1, 5, 6] as P3, fuerza: 0.25, caja: 6 };

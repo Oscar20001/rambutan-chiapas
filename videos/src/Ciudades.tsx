@@ -137,7 +137,7 @@ const Tablero: React.FC<{ p: P3; w?: number; d?: number; n?: number; giro?: numb
 const Calzada: React.FC<{ t: number; viva?: boolean; gente?: boolean }> = ({ t, viva = true }) => (
   <>
     {viva ? <Piso radio={230} rep={90} color="#cdb796" losa /> : <SueloReal radio={230} rep={80} color="#c9c08e" />}
-    <Cerros color="#5e7a74" z={-190} />
+    <Cerros color="#33523f" z={-190} />
     {[-1, 1].flatMap((s) => [0, 1, 2, 3].map((i) => <Tablero key={`${s}${i}`} p={[s * 15.5, 0, -6 - i * 17]} giro={-s * Math.PI / 2} n={i % 2 ? 2 : 3} viva={viva} />))}
     <Nubes t={t} n={9} altura={52} dist={190} ancho={300} opacidad={0.9} />
   </>
@@ -184,7 +184,7 @@ const Teoti: React.FC<T> = ({ t, u, li, x }) => {
   if (li === 711)
     return (
       <>
-        <Piso radio={230} rep={90} color="#cdb796" losa /><Cerros color="#5e7a74" z={-190} />
+        <Piso radio={230} rep={90} color="#cdb796" losa /><Cerros color="#33523f" z={-190} />
         <Sol p={[0, 0, -92]} />
         {[-1, 1].map((s) => <Tablero key={s} p={[s * 19, 0, -20]} n={2} w={16} giro={-s * 0.5} />)}
         <Tropa mov="calma" lod={2} ciclo={t / 4} gente={filas(18, 9, 1.8, 2.6, [0, 0, -9], Math.PI, 3)} />
@@ -252,7 +252,7 @@ const Teoti: React.FC<T> = ({ t, u, li, x }) => {
   if (li === 716)
     return (
       <>
-        <Piso radio={170} rep={70} color="#cdb796" losa /><Cerros color="#5e7a74" z={-140} />
+        <Piso radio={170} rep={70} color="#cdb796" losa /><Cerros color="#33523f" z={-140} />
         <group position={[-4.8, 0, -4.4]}><FachadaSerpientes t={t} /></group>
         <Uno mov="observa" ciclo={t / 5} p={[1.7, 0, -1.6]} giro={2.7} tono={1} />
         <Nubes t={t} n={7} altura={52} dist={170} ancho={260} opacidad={0.9} />
@@ -330,7 +330,7 @@ const Cerro: React.FC<{ p: P3; corta?: boolean; e?: number }> = ({ p, corta = tr
 /** valle de Oaxaca visto desde arriba, para que se note la altura */
 const Valle: React.FC<{ t: number; y?: number }> = ({ t, y = -46 }) => (
   <group position={[0, y, 0]}>
-    <mesh receiveShadow geometry={una('valleO', () => { const g = new THREE.PlaneGeometry(700, 420, 200, 120).rotateX(-Math.PI / 2).translate(0, 0, -230); const a = g.attributes.position; const c = new Float32Array(a.count * 3); const k = new THREE.Color(); for (let i = 0; i < a.count; i++) { const [x, z] = [a.getX(i), a.getZ(i)]; const m = suave(-z, 250, 420); a.setY(i, m * (62 + 30 * Math.sin(x * 0.021 + 1) + 14 * Math.sin(x * 0.053))); const q = rnd(Math.floor(x / 16) * 13 + Math.floor(z / 11) * 7); k.set(q > 0.66 ? '#8c9a50' : q > 0.33 ? '#b59d62' : '#6d8446').lerp(new THREE.Color('#7d93a0'), m * 0.6 + suave(-z, 80, 380) * 0.25); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g; })}><meshStandardMaterial vertexColors roughness={1} /></mesh>
+    <mesh receiveShadow geometry={una('valleO', () => { const g = new THREE.PlaneGeometry(700, 420, 200, 120).rotateX(-Math.PI / 2).translate(0, 0, -230); const a = g.attributes.position; const c = new Float32Array(a.count * 3); const k = new THREE.Color(); for (let i = 0; i < a.count; i++) { const [x, z] = [a.getX(i), a.getZ(i)]; const m = suave(-z, 250, 420); a.setY(i, m * (62 + 30 * Math.sin(x * 0.021 + 1) + 14 * Math.sin(x * 0.053) + 7 * Math.sin(x * 0.13 + z * 0.05) + 4 * Math.abs(Math.sin(x * 0.19 - z * 0.07)))); const q = rnd(Math.floor(x / 16) * 13 + Math.floor(z / 11) * 7); k.set(q > 0.66 ? '#8c9a50' : q > 0.33 ? '#b59d62' : '#6d8446').lerp(new THREE.Color('#2c4a38'), m * 0.8 + suave(-z, 80, 380) * 0.15); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.computeVertexNormals(); return g; })}><meshStandardMaterial vertexColors roughness={1} /></mesh>
     <Bruma t={t} n={14} ancho={260} z0={-230} z1={-90} y={14} o={0.28} e={52} color="#eef2f2" />
   </group>
 );
@@ -406,7 +406,7 @@ const Alban: React.FC<T> = ({ t, u, li, x }) => {
     const k = li === 724 ? suave(x, 0.35, 0.5) : 0;
     return (
       <>
-        <Piso radio={170} rep={70} color="#cdb48c" /><Cerros color="#6f8a7c" z={-140} />
+        <Piso radio={170} rep={70} color="#cdb48c" /><Cerros color="#3a5a42" z={-140} />
         <Malla m={piedraMat('#d8caae')} g={una('muroD', () => junta([B(30, 4.2, 4, 0, 0, -5.4, 0.7), B(30, 0.4, 4, 0, 4.2, -5.5, 0, 1.06)]))} />
         {[-2, -1, 0, 1, 2].map((i) => <Danzante key={i} p={[i * 1.75, 0, -3.1]} e={1.45} s={i + 3} />)}
         {li === 724 && k > 0.02 && <><Tropa mov="cautivo" ciclo={t / 4.4} gente={[en([-0.75, 0, -1.2], 0.25, 1, 1), en([0.75, 0, -1.35], -0.2, 1, 2)]} /><Tropa mov="guardia" ciclo={t / 4} gente={[en([-2.2, 0, -1.9], 0.5, 1, 0), en([2.2, 0, -1.9], -0.5, 1, 3)]} /></>}
@@ -442,8 +442,8 @@ const PiramideB: React.FC<{ templo?: boolean }> = ({ templo }) => (
   </>
 );
 const Tula: React.FC<T> = ({ t, u, li, x }) => {
-  const suelo = <><Piso radio={210} rep={90} color="#c9ad84" /><Cerros color="#6d8478" z={-170} /><Nubes t={t} n={8} altura={46} dist={180} ancho={280} opacidad={0.9} /></>;
-  const cima = <><Malla m={piedraMat('#d6bd99')} g={una('cimaT', () => B(26, 1, 22, 0, -1, -4))} /><Piso cuadro={[26, 22]} rep={7} color="#d2ba95" losa y={0.012} z={-4} /><mesh position={[0, -11, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[240, 64]} /><meshStandardMaterial color="#a9a56c" roughness={1} /></mesh><group position={[0, -11, 0]}><Cerros color="#6d8478" z={-170} /><Selva n={26} r0={42} r1={70} hueco={0} /></group><Nubes t={t} n={9} altura={34} dist={180} ancho={280} opacidad={0.92} /></>;
+  const suelo = <><Piso radio={210} rep={90} color="#c9ad84" /><Cerros color="#5b5a3c" z={-170} /><Nubes t={t} n={8} altura={46} dist={180} ancho={280} opacidad={0.9} /></>;
+  const cima = <><Malla m={piedraMat('#d6bd99')} g={una('cimaT', () => B(26, 1, 22, 0, -1, -4))} /><Piso cuadro={[26, 22]} rep={7} color="#d2ba95" losa y={0.012} z={-4} /><mesh position={[0, -11, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[240, 64]} /><meshStandardMaterial color="#a9a56c" roughness={1} /></mesh><group position={[0, -11, 0]}><Cerros color="#5b5a3c" z={-170} /><Selva n={26} r0={42} r1={70} hueco={0} /></group><Nubes t={t} n={9} altura={34} dist={180} ancho={280} opacidad={0.92} /></>;
   if (li === 730 || li === 737)
     return (
       <>
