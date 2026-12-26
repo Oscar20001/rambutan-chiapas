@@ -632,7 +632,7 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
       <>
         <Desierto t={t} />
         <Tropa mov="carga" ciclo={(u * 0.75) / ANDA} gente={[en([-0.8 + u * 0.05, 0, -4.4 + u * 0.75], 0.06, 1, 1), en([0.4 + u * 0.05, 0, -6.6 + u * 0.75], 0.06, 1, 2), en([-0.6 + u * 0.05, 0, -8.9 + u * 0.75], 0.06, 1, 0)]} />
-{[[-0.8, -4.62, 0.9, 0], [0.4, -6.82, -0.9, 2]].map(([x0, z0, g0, q], i) => <group key={i} position={[x0 + u * 0.05, 1.78, z0 + u * 0.75]}><Guacamaya p={[0, 0.16, 0]} giro={g0} e={0.72} t={t} s={q} /><JaulaVaras p={[0, 0.0, 0]} e={1.05} /></group>)}
+{[[-0.8, -4.62, 0.9, 0], [0.4, -6.82, -0.9, 2], [-0.6, -9.12, 0.6, 1]].map(([x0, z0, g0, q], i) => <group key={i} position={[x0 + u * 0.05, 1.78, z0 + u * 0.75]}><Guacamaya p={[0, 0.16, 0]} giro={g0} e={0.72} t={t} s={q} /><JaulaVaras p={[0, 0.0, 0]} e={1.05} /></group>)}
         <Humo p={[0, 0, -6 + u * 0.75]} t={t} n={7} e={1.8} alto={0.9} o={0.14} color="#dbbd92" />
       </>
     );
@@ -644,7 +644,7 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
         <Casas p={[-6.4, 0, -13]} giro={0.4} s={0} puertas={li !== 758} /><Casas p={[6.6, 0, -14]} giro={-0.45} s={1} puertas={li !== 758} /><Casas p={[-0.6, 0, -23]} s={2} puertas={li !== 758} /><Casas p={[-16, 0, -25]} giro={0.5} s={1} puertas={li !== 758} /><Casas p={[15, 0, -27]} giro={-0.5} s={0} puertas={li !== 758} />
         {!sola && <><Escalera p={[-3.4, 0, -8.3]} giro={0.4} /><Tropa mov="calma" lod={1} ciclo={t / 4} gente={filas(6, 3, 2.0, 2.4, [0, 0, -5], 0, 4)} /><Uno mov="interprete" ciclo={t / 5} p={[-0.9, 0, -1.8]} giro={0.4} tono={1} /></>}
         {!sola && [[1.2, -2.2], [1.7, -2.5]].map(([a, c], i) => <Vasija key={i} p={[a, 0, c]} e={0.7} v={i} />)}
-        {sola && <><Humo p={[-6, 0, -5]} t={t * 1.5} n={12} e={4} alto={2} o={0.22} color="#dfc096" viento={3} /><Humo p={[-9, 0, -9]} t={t * 1.4 + 3} n={12} e={5} alto={2.4} o={0.2} color="#dfc096" viento={3} /><Vasija p={[0.7, -0.08, -2.2]} e={0.8} v={0} /></>}
+        {sola && <><Humo p={[-6, 0, -5]} t={t * 1.5} n={12} e={4} alto={2} o={0.22} color="#dfc096" viento={3} /><Humo p={[-9, 0, -9]} t={t * 1.4 + 3} n={12} e={5} alto={2.4} o={0.2} color="#dfc096" viento={3} /><Vasija p={[-0.9, -0.08, -3.6]} e={0.8} v={0} /></>}
       </>
     );
   }
@@ -654,7 +654,7 @@ const Paquime: React.FC<T> = ({ t, u, li }) => {
         <Desierto t={t} cactos={false} />
         <Muro p={[0, 0, -4.1]} w={14} h={3.6} /><Casas p={[8.5, 0, -11]} giro={-0.3} s={0} />
         {[-2, -1, 0, 1, 2].flatMap((i) => [0, 1].map((f) => <Jaula key={`${i}${f}`} p={[i * 1.36, f * 1.2, -2.9]} e={1.0}>{(i + f * 2 + 6) % 3 !== 1 && <><Malla m={madera('#8b6540')} g={una('percha', () => new THREE.CylinderGeometry(0.03, 0.03, 1.1, 12).rotateZ(Math.PI / 2))} p={[0, 0.27, 0.42]} /><Guacamaya p={[0.05 * i, 0.3, 0.44]} giro={0.5 * Math.sin(i * 3 + f)} e={0.72} t={t} s={i + f * 3} /></>}</Jaula>))}
-        {li === 753 ? <><Uno mov="interprete" ciclo={t / 5} p={[-1.35, 0, -1.35]} giro={2.3} tono={1} /><Vasija p={[-0.55, 0, -1.7]} e={0.6} v={0} /></> : <Uno mov="calma" ciclo={t / 4} p={[1.4, 0, -1.4]} giro={-0.5} tono={2} />}
+        {li === 753 ? <><Uno mov="interprete" ciclo={t / 5} p={[-0.74, 0, -1.75]} giro={2.45} tono={1} /><Vasija p={[-0.2, 0, -2.1]} e={0.6} v={0} /></> : <Uno mov="calma" ciclo={t / 4} p={[1.4, 0, -1.4]} giro={-0.5} tono={2} />}
         {li === 753 && Array.from({ length: 22 }, (_, i) => <Malla key={i} m={liso('#d8201a', 0.6)} g={una('plumaS', () => { const g = new THREE.PlaneGeometry(0.05, 0.36, 4, 10); const a = g.attributes.position; for (let j = 0; j < a.count; j++) { const k = a.getY(j) / 0.36 + 0.5; a.setX(j, a.getX(j) * Math.sin(Math.PI * (0.05 + k * 0.92))); a.setZ(j, 0.05 * k * k); } g.computeVertexNormals(); return g.rotateX(-Math.PI / 2); })} p={[(rnd(i) - 0.3) * 3, 0.02, -1.9 + rnd(i * 3) * 1.6]} r={[0, i * 1.9, 0]} />)}
       </>
     );
