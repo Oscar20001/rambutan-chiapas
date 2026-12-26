@@ -27,6 +27,13 @@ def norm(s: str) -> str:
     return " ".join(re.sub(r"[^a-z ]", " ", s).split())
 
 
+def fon(s: str) -> str:
+    """Como suena en México: savia y sabia, maya y malla, cocían y cosían son lo mismo; así no se repite una frase bien dicha."""
+    s = norm(s).replace("chico zapote", "chicozapote")
+    s = re.sub(r"(?<!c)h", "", s).replace("v", "b").replace("ll", "y").replace("z", "s")
+    return re.sub(r"c(?=[ei])", "s", s)
+
+
 def frases(linea: str) -> list[str]:
     # corta en . ? ! (deja los "…" dentro de la frase: dan la pausa dramática)
     partes = re.findall(r"[^.?!¡¿]*?(?:[¡¿][^?!]*[?!]|[^.?!]+[.?!]+|[^.?!]+$)", linea)
@@ -209,6 +216,8 @@ def main():
                     shutil.copy(glob + ".wav", cache + ".wav"); shutil.copy(glob + ".json", cache + ".json")
             if os.path.exists(cache + ".wav"):  # frase ya hecha en una corrida anterior
                 c = json.load(open(cache + ".json"))
+                if fon(c["oido"]) == fon(limpio):
+                    c["sim"] = 1.0
                 if c["sim"] >= umbral or a.intentos == 0:  # una frase dudosa se vuelve a grabar
                     mejor = (c["sim"], sf.read(cache + ".wav", dtype="float32")[0], c["oido"], 9.0)
             for intento in range(0 if mejor else a.intentos):
@@ -229,9 +238,9 @@ def main():
                 else:
                     x = recorta(m.generate(**kw)[0])
                 oido = stt({"raw": x, "sampling_rate": SR}, generate_kwargs={"language": "es", "task": "transcribe"})["text"]
-                sim = difflib.SequenceMatcher(None, norm(limpio), norm(oido)).ratio()
+                sim = difflib.SequenceMatcher(None, fon(limpio), fon(oido)).ratio()
                 if a.motor == "chatter" and re.search(r"\bis+h?chel\b", norm(oido)):
-                    sim = difflib.SequenceMatcher(None, norm(limpio), re.sub(r"\bis+h?chel\b", "ixchel", norm(oido))).ratio()
+                    sim = difflib.SequenceMatcher(None, fon(limpio), fon(re.sub(r"\bis+h?chel\b", "ixchel", norm(oido)))).ratio()
                 # el producto y el pueblo se tienen que oír perfectos ("Cambután" pasaba con 0.98)
                 for clave in ("rambut", "tuxtla", "soconusc"):
                     if len(re.findall(r"\b" + clave, norm(limpio))) > len(re.findall(r"\b" + clave, norm(oido).replace("soconuzc", "soconusc"))):
@@ -241,8 +250,8 @@ def main():
                     sim -= 0.15
                 # una palabra común mal dicha ("mipa" por "milpa", "curió" por "cubrió") pasaba con 0.99: se repite.
                 # Los nombres propios y los números no cuentan, porque Whisper los escribe de otra forma
-                comunes = [norm(p) for p in re.findall(r"\w+", limpio)[1:] if p.islower() and len(p) >= 5 and not re.match(NUMERO, norm(p))]
-                if any(p.lstrip("h") not in [q.lstrip("h") for q in norm(oido).split()] for p in comunes):
+                comunes = [fon(p) for p in re.findall(r"\w+", limpio)[1:] if p.islower() and len(p) >= 5 and not re.match(NUMERO, norm(p))]
+                if any(p not in fon(oido).split() for p in comunes):
                     sim -= 0.06
                 caida, huecos = estabilidad(x)
                 huecos = max(0, huecos - len(re.findall(r"[.?!…:;,]", limpio.rstrip(".?!… "))))  # pausas de puntuación sí van
