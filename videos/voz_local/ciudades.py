@@ -71,7 +71,7 @@ PARTES = [
   "[laughs] Ellos cargaban un templo; tu tráiler puede cargar rambután, ¡y por toneladas!",
   "[curious] ¿Ya los viste en persona? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte cuatro de seis. Y mañana: la pirámide que cuenta los días."],
-  [730, 731, 732, 733, 734, 735, 736, 28, 737, 740],
+  [730, 731, 732, 733, 734, 735, 736, 26, 737, 740],
   [B(0, "gigantes", "GIGANTES DE PIEDRA"), B(1, "atlantes", "LOS ATLANTES DE TULA"), S(1, "cuatro", "MÁS DE 4 METROS"), B(2, "mariposa", "¡UNA MARIPOSA!"), B(3, "átlatl", "EL ÁTLATL"), B(4, "templo", "CARGABAN EL TEMPLO"), S(4, "sesenta", "60,000 PERSONAS"), B(5, "serpientes", "MURO DE SERPIENTES"), B(6, "ardió", "LA CIUDAD ARDIÓ"),
    B(7, "tráiler", "🚛 TRAE TU TRÁILER"), S(7, "rambután", "🔴 NUESTRO RAMBUTÁN", VERDE), B(8, "viste", "¿YA LOS VISTE? 👇", fila=2), S(9, "mañana", "MAÑANA: LA PIRÁMIDE DE LOS DÍAS")],
   ["gigantes", ("atlantes", 1), ("mariposa", 2), ("dardos", 3), ("templo", 4), ("serpientes", 5), ("ardió", 6)]),
