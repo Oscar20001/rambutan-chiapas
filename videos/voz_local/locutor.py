@@ -259,7 +259,7 @@ def main():
             # la voz va limpia: sin cambio de tono ni ganancia (el pitch_shift sonaba "a alien"; el usuario pidió efectos solo en el video)
             sf.write(cache + ".wav", x, SR)
             json.dump({"sim": sim, "oido": oido}, open(cache + ".json", "w"), ensure_ascii=False)
-            if glob and sim >= 0.97 and not os.path.exists(glob + ".wav"):
+            if glob and sim >= 0.97 and mejor[3] != 9.0 and not os.path.exists(glob + ".wav"):
                 sf.write(glob + ".wav", x, SR)
                 json.dump({"sim": sim, "oido": oido}, open(glob + ".json", "w"), ensure_ascii=False)
             if clon is None:  # la primera frase buena define la voz de todo el guion
