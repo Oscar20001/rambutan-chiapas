@@ -253,7 +253,7 @@ const Cafe: React.FC<T> = ({ t, u, li, x }) => {
         <Campo t={t} cerros={false} color="#6a6c42" pasto={9000} radio={11} selva={20} r0={20} hueco={0.8} /><Sierra t={t} niebla={0.22} />
         <Surcos z0={-3.4} filas={5} cols={10} hueco={0.9} />
         <Letrero p={[0, 1.72, -1.4]} giro={0.05} texto="HAMBURGO" w={2.4} h={0.62} patas={1.35} color="#efe0b4" tinta="#3a2416" />
-        {li === 610 && <><Letrero p={[-0.6, 0.5, -1.25]} giro={0.05} texto="BREMEN" w={1.08} h={0.34} patas={0.33} /><Letrero p={[0.6, 0.5, -1.25]} giro={0.05} texto="PRUSIA" w={1.08} h={0.34} patas={0.33} /></>}
+        {li === 610 && <><Letrero p={[-0.6, 0.42, -1.2]} giro={0.05} texto="BREMEN" w={1.08} h={0.34} patas={0.25} /><Letrero p={[0.6, 0.42, -1.2]} giro={0.05} texto="PRUSIA" w={1.08} h={0.34} patas={0.25} /></>}
         <Bruma t={t} n={9} ancho={18} z0={-10} z1={-4} y={0.8} o={0.14} color="#f2f6f2" />
       </>
     );
