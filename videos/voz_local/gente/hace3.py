@@ -19,14 +19,14 @@ def revol(z,perfil,col,k=40,b='head',R=np.eye(3),c=(0,0,0),onda=None):
     for i in range(len(perfil)-1):
         for j in range(k):q,e,f,g=i*k+j,i*k+(j+1)%k,(i+1)*k+j,(i+1)*k+(j+1)%k;I+=[[q,e,f],[e,g,f]]
     C=np.repeat(np.array([col(i) if callable(col) else col for i in range(len(perfil))]),k,0);z.mete(P@np.array(R).T+np.array(c),C,rig(b,len(P)),I)
-def botas(z,col,alto=-.50,sep=.012):
+def botas(z,col,alto=-.50,sep=.012,borde=True):
     for s in(1,-1):recorte(z,'body',lambda p:SUELO+.05<p[1]<alto and p[0]*s>0,sep,lambda p:np.array(col))
     for l in 'LR':
         q=1 if l=='L' else -1;T=V[[i for i in set(src) if V[i,1]<SUELO+.11 and V[i,0]*q>0]];z0,z1=T[:,2].min(),T[:,2].max();S=[]
         for u in np.linspace(0,1,9):
             zz=z0+(z1-z0)*u;t=T[abs(T[:,2]-zz)<.022];x0,x1=t[:,0].min(),t[:,0].max();y1=min(t[:,1].max(),SUELO+.095);S.append((((x0+x1)/2,(SUELO+y1)/2+.004,zz),max((x1-x0)/2+.013,.038),(y1-SUELO)/2+.012,.02))
         c0,c1=S[0],S[-1];S=[((c0[0][0],c0[0][1],z0-.020),c0[1]*.6,c0[2]*.7,.02)]+S+[((c1[0][0]*.97,SUELO+.026,z1+.022),.034,.022,.02),((c1[0][0]*.95,SUELO+.022,z1+.040),.012,.012,.01)];loft(z,S,lambda p:np.array(col),20,'foot.'+l)
-        revol(z,[(.080,0),(.083,.03),(.080,.05)],col,20,'lowerleg01.'+l,c=(J('lowerleg01.'+l)[0]*.98,alto-.02,J('lowerleg01.'+l)[2]-.012))
+        if borde:revol(z,[(.080,0),(.083,.03),(.080,.05)],col,20,'lowerleg01.'+l,c=(J('lowerleg01.'+l)[0]*.98,alto-.02,J('lowerleg01.'+l)[2]-.012))
 def sombrero_charro(z):
     R=rot((1,0,0),.27);c=(0,.772,.012);o=lambda a,r:.055*max(0,(r-.20)/.22)**2+.012*cos(2*a)*max(0,r-.12)/.3
     revol(z,[(.114,-.022),(.150,-.014),(.24,-.012),(.33,.004),(.395,.032),(.402,.044),(.392,.046),(.33,.016),(.24,.002),(.142,.004),(.128,.03),(.122,.10),(.108,.19),(.082,.255),(.045,.285),(.001,.292)],lambda i:PLATA if i==5 else (.035,.034,.036) if i>9 else NOCHE,56,R=R,c=c,onda=o)

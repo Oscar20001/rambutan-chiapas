@@ -1,3 +1,4 @@
+if(!process.argv[2])throw Error('falta el nombre: gente<N> (sin nombre borraba gente.bin)');
 const fs=require('fs'),N='/home/user/rambutan-chiapas/videos/node_modules/';const S=require(N+'meshoptimizer/meshopt_simplifier.js');
 S.ready.then(()=>{const M=JSON.parse(fs.readFileSync('g.json')),b=fs.readFileSync('g.bin'),B=b.buffer.slice(b.byteOffset,b.byteOffset+b.length);const ex=[];let off=b.length;
 const pon=a=>{const u=Buffer.from(a.buffer,a.byteOffset,a.byteLength),p=(4-u.length%4)%4;ex.push(u,Buffer.alloc(p));const o=off;off+=u.length+p;return[o,a.length]};

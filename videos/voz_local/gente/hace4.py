@@ -101,7 +101,7 @@ def vecino():
     z=limpia(set(range(11,19)));pelo(z,NEG);barba(z,NEG,False);cuerpo(z,(.66,.60,.50),(.13,.075,.045));chaleco(z,(.42,.25,.10),.0);faja(z,(.09,.055,.03),.08,False);cuello(z,(.66,.60,.50));sombrero(z,(.16,.10,.055),.225);return z
 def pantalon(z,camisa,calzon,cb=BOTA):
     # camisa y pantalón largo con zapato bajo
-    traje(z,lambda p:np.array(camisa) if p[1]>.075 else np.array(calzon)*(1+.10*sin(p[1]*50+p[0]*18)),.026,0,-.735,.70);botas(z,cb,-.70,.016);zapato(z,cb)
+    traje(z,lambda p:np.array(camisa) if p[1]>.075 else np.array(calzon)*(1+.10*sin(p[1]*50+p[0]*18)),.026,0,-.735,.70);botas(z,cb,-.70,.016,False);zapato(z,cb)
 def catrin():
     # señor elegante: levita oscura, corbatín blanco y sombrero de copa
     z=limpia(set(range(11,19)));pelo(z,CAFE2,.06);barba(z,CAFE2,False);pantalon(z,LINO,(.20,.19,.18));casaca(z,(.030,.032,.045),(.055,.055,.07),True);cuello(z,(.030,.032,.045),.050,.080,.058)
