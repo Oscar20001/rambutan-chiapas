@@ -565,9 +565,10 @@ const Ambares: React.FC<T> = ({ t, u, li, x }) => {
       </>
     );
   }
-  if (li === 644) {
-    const k = suave(x, 0.42, 0.56);
-    return vitrina(t, <><group position={[-1.6 * k, 0, 0]}><Ambar p={[-0.3, 1.12, 0.1]} r={[0, g, 0]} e={0.17} s={2} claro={false}><Hormiga r={[0.9, 0.4, 0.2]} e={0.9} p={[0, 0, 0.1]} /></Ambar><Ambar p={[0.06, 1.17, 0.0]} r={[0, g, 0]} e={0.19} s={4} claro={false}><Arana r={[1.15, 0.3, 0]} e={1.05} p={[0.05, 0, 0.05]} /></Ambar><Ambar p={[0.4, 1.11, 0.12]} r={[0, g, 0]} e={0.17} s={6} claro={false}><Alacran r={[1.0, 0.35, 0]} e={0.8} p={[0, -0.05, 0.1]} /></Ambar></group><group position={[1.6 * (1 - k), 0, 0]}><Ambar p={[0, 1.2, 0.02]} r={[0, g * 0.7, 0]} e={0.29} s={1}><Lagartija r={[1.05, 0.25, 0.12]} e={1.3} p={[-0.02, 0.02, 0.12]} /></Ambar></group></>);
+  if (li === 644 || li === 648 || li === 649) {
+    // 648: solo la lagartija; 649: solo hormiga, araña y alacrán (acertijo)
+    const k = li === 648 ? 1 : li === 649 ? 0 : suave(x, 0.42, 0.56);
+    return vitrina(t, <><group position={li === 649 ? [0, 0.352, 0] : [-1.6 * k, 0, 0]} scale={li === 649 ? 0.63 : 1}><Ambar p={[-0.3, 1.12, 0.1]} r={[0, g, 0]} e={0.17} s={2} claro={false}><Hormiga r={[0.9, 0.4, 0.2]} e={0.9} p={[0, 0, 0.1]} /></Ambar><Ambar p={[0.06, 1.17, 0.0]} r={[0, g, 0]} e={0.19} s={4} claro={false}><Arana r={[1.15, 0.3, 0]} e={1.05} p={[0.05, 0, 0.05]} /></Ambar><Ambar p={[0.4, 1.11, 0.12]} r={[0, g, 0]} e={0.17} s={6} claro={false}><Alacran r={[1.0, 0.35, 0]} e={0.8} p={[0, -0.05, 0.1]} /></Ambar></group><group position={[1.6 * (1 - k), 0, 0]}><Ambar p={[0, 1.2, 0.02]} r={[0, g * 0.7, 0]} e={0.29} s={1}><Lagartija r={[1.05, 0.25, 0.12]} e={1.3} p={[-0.02, 0.02, 0.12]} /></Ambar></group></>);
   }
   if (li === 645)
     return (
