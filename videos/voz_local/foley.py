@@ -155,7 +155,7 @@ MAPA = {
     'cortoTacana154': [('lagartija', 1, 'hojas', -13)],
     'cortoTacana155': [('mil', 1, 'tren', -13)],
     'cortoTacana156': [('huracan', 1, 'amb:tormenta', -11, 4)],
-    'ciudad1': [('cabeza', 1, 'piedra', -13), ('olmecas', 1, 'amb:selva', -17, 5), ('balsas', 1, 'amb:rio', -13, 4), ('troncos', 1, 'amb:cruje', -13, 3), ('pintadas', 1, 'tela', -15), ('tapo', 1, 'tierra', -13), ('rambutan', 1, 'hojas', -16)],
+    'ciudad1': [('cabeza', 1, 'piedra', -13), ('olmecas', 1, 'amb:selva', -17, 5), ('balsas', 1, 'amb:rio', -13, 4), ('troncos', 1, 'amb:cruje', -13, 3), ('pintadas', 1, 'tela', -15), ('enterradas', 1, 'tierra', -13), ('rambutan', 1, 'hojas', -16)],
     'ciudad2': [('vivieron', 1, 'caracol', -15), ('lluvia', 1, 'amb:tormenta', -13, 4), ('abrio', 1, 'tierra', -10), ('robot', 1, 'gota', -14), ('mercurio', 1, 'gota', -12), ('rambutan', 1, 'hojas', -16)],
     'ciudad3': [('cerro', 1, 'amb:viento', -16, 4), ('piedra', 1, 'piedra', -12), ('plaza', 1, 'caracol', -16), ('prisioneros', 1, 'cadera', -16), ('tumba', 1, 'piedra', -12), ('oro', 1, 'monedas', -13), ('rambutan', 1, 'hojas', -16)],
     'ciudad4': [('gigantes', 1, 'amb:viento', -16, 4), ('guerreros', 1, 'caracol', -15), ('dardos', 1, 'corte', -13), ('templo', 1, 'amb:tambores', -17, 4), ('serpientes', 1, 'amb:grillos', -18, 4), ('ardio', 1, 'amb:fuego', -11, 6), ('trailer', 1, 'trailer', -15)],
