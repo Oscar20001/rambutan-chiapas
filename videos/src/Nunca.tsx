@@ -226,7 +226,7 @@ const Japoneses: React.FC<T> = ({ t, u, li, x }) => {
       <>
         <Plaza t={t} />
         <Uno mov="cano" ciclo={t / 5} p={[-0.75, 0, -0.9]} giro={0.3} tono={2} /><Uno mov="sola" ciclo={t / 5 + 0.3} p={[0.05, 0, -1.25]} giro={0.02} tono={2} /><Uno mov="nino" ciclo={t / 4} p={[0.72, 0, -0.6]} giro={-0.25} tono={0} e={0.74} /><Uno mov="peonP" ciclo={t / 6} p={[1.35, 0, -1.6]} giro={-0.35} tono={3} />
-        <Letrero p={[-1.9, 1.25, -2.0]} giro={0.3} texto="ACACOYAGUA" w={2.0} h={0.5} patas={1.0} />
+        <Letrero p={[0.0, 0.56, -0.3]} giro={0.05} texto="ACACOYAGUA" w={1.1} h={0.27} patas={0.46} />
       </>
     );
   // 608: un libro viejo cerrado, sin decir cuál es
