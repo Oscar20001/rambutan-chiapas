@@ -15,13 +15,13 @@ const escalon = (v: number, a: number, w = 0.025) => suave(v, a - w, a + w);
 const cabeza = (s: number, pintada: boolean) => {
   const q = (n: number, a: number, b: number) => a + rnd(s * 17 + n * 5) * (b - a);
   const [nar, lab, cach, alto] = [q(1, 0.17, 0.22), q(2, 0.34, 0.44), q(3, 0.05, 0.11), q(4, 1.1, 1.26)];
-  const g = new THREE.SphereGeometry(1, 320, 260);
+  const g = new THREE.SphereGeometry(1, 440, 340);
   const p = g.attributes.position;
   const uv = g.attributes.uv;
   const col = new Float32Array(p.count * 3);
   const c = new THREE.Color();
   // almendra: 1 en el centro del ojo, 0 en la orilla, negativo afuera
-  const almendra = (a: number, b: number) => { const q = (a - 0.37) / 0.215; const h = (0.085 + 0.02 * rnd(s * 3)) * Math.max(0.05, 1 - q * q); return 1 - Math.abs(b - 0.075 + 0.05 * q) / h - (Math.abs(q) > 1 ? (Math.abs(q) - 1) * 8 : 0); };
+  const almendra = (a: number, b: number) => { const q = (a - 0.37) / 0.215; const h = 0.085 + 0.02 * rnd(s * 3); return 1 - q * q - Math.abs(b - 0.075 + 0.05 * q) / h; };
   for (let i = 0; i < p.count; i++) {
     // más puntos al frente, donde está la cara
     const te = Math.atan2(p.getX(i), p.getZ(i));

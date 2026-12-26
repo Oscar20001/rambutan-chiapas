@@ -60,18 +60,18 @@ const Olmecas: React.FC<T> = ({ t, u, li, x }) => {
     );
   }
   if (li === 703) {
-    const z = -3.4 + Math.min(u, 9) * 0.16;
+    const z = -7.2 + Math.min(u, 9) * 0.16;
     return (
       <>
         <Claro t={t} tierra="#b08c62" />
-        <Troncos p={[0, 0, 0.4]} n={13} w={3.6} giro={-z * 5.5} />
+        <Troncos p={[0, 0, -3.4]} n={13} w={3.6} giro={-z * 5.5} />
         <group position={[0, 0.34, z]}>
           <Malla m={madera('#9c754c')} g={una('trineo', () => junta([-0.9, -0.3, 0.3, 0.9].map((q) => caja(0.3, 0.2, 3.4, q, 0.1, 0))))} />
           <Penasco p={[0, 0.16, 0]} e={1.05} s={2} r={[0, 0.9, 0]} />
-          {[-1, 1].map((s) => <Soga key={s} a={[s * 0.8, 0.3, 1.6]} b={[s * 2.25, 0.85, 4.4]} cae={0.07} r={0.026} />)}
+          {[-1, 1].map((s) => <Soga key={s} a={[s * 0.8, 0.3, 1.6]} b={[s * 1.25, 0.95, 4.3]} cae={0.07} r={0.026} />)}
         </group>
-        <Tropa mov="carga" ciclo={(u * 0.16) / ANDA * 2} gente={[-1, 1].flatMap((s) => [0, 1].map((i) => en([s * (1.95 + i * 0.32), 0, z + 2.9 + i * 1.35], -s * 0.05, 1, i + (s > 0 ? 1 : 0))))} />
-        <Tropa mov="calma" ciclo={t / 4} gente={[en([-2.7, 0, z - 0.6], 1.2, 1, 3), en([2.8, 0, z - 1.0], -1.3, 1, 1)]} />
+        <Tropa mov="carga" ciclo={(u * 0.16) / ANDA * 2} gente={[-1, 1].flatMap((s) => [0, 1].map((i) => en([s * (0.95 + i * 0.3), 0, z + 2.7 + i * 1.35], -s * 0.05, 1, i + (s > 0 ? 1 : 0))))} />
+        <Tropa mov="calma" ciclo={t / 4} gente={[en([-1.95, 0, z + 0.6], 1.2, 1, 3), en([2.0, 0, z + 0.3], -1.3, 1, 1)]} />
         <Humo p={[0, 0.1, z - 1.2]} t={t} n={7} e={1.6} alto={1.4} o={0.16} color="#c9ab84" />
       </>
     );
@@ -89,11 +89,11 @@ const Olmecas: React.FC<T> = ({ t, u, li, x }) => {
     return (
       <>
         <Claro t={t} tierra="#b99568" />
-        <CabezaOlmeca p={[0, 0, -2.3]} r={[0, 0.1, 0]} e={1.12} s={0} pintada />
+        <CabezaOlmeca p={[0, 0, -3.4]} r={[0, 0.1, 0]} e={1.12} s={0} pintada />
         <CabezaOlmeca p={[-3.4, 0, -5]} r={[0, 0.4, 0]} e={1.05} s={1} pintada /><CabezaOlmeca p={[3.5, 0, -5.2]} r={[0, -0.4, 0]} e={1.05} s={3} pintada />
-        <Uno mov="observa" ciclo={t / 5} p={[-1.65, 0, -1.4]} giro={2.2} tono={1} /><Uno mov="princesa" ciclo={0} p={[0, -50, 0]} />
-        <Uno mov="interprete" ciclo={t / 5} p={[1.75, 0, -1.6]} giro={-1.4} tono={2} />
-        {[['#a82a1e', 1.0], ['#e0b23a', 1.35], ['#1f6f7a', 1.68]].map(([c, a], i) => <group key={i} position={[a as number, 0, -0.55 + i * 0.12]}><Vasija p={[0, 0, 0]} e={0.24} v={0} azul={false} /><mesh position={[0, 0.2, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.07, 24]} /><meshStandardMaterial color={c as string} roughness={0.3} /></mesh></group>)}
+        <Uno mov="observa" ciclo={t / 5} p={[-1.12, 0, -1.7]} giro={2.5} tono={1} /><Uno mov="princesa" ciclo={0} p={[0, -50, 0]} />
+        <Uno mov="interprete" ciclo={t / 5} p={[1.2, 0, -1.8]} giro={-1.9} tono={2} />
+        {[['#a82a1e', 0.35], ['#e0b23a', 0.7], ['#1f6f7a', 1.03]].map(([c, a], i) => <group key={i} position={[a as number, 0, -0.55 + i * 0.12]}><Vasija p={[0, 0, 0]} e={0.24} v={0} azul={false} /><mesh position={[0, 0.145, 0]} rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[0.055, 24]} /><meshStandardMaterial color={c as string} roughness={0.3} /></mesh></group>)}
       </>
     );
   }
