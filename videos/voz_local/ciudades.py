@@ -68,7 +68,7 @@ PARTES = [
   "[warm] Allá arriba sostenían el templo. Abajo vivían unas sesenta mil personas.",
   "[whispers] Alrededor había un muro lleno de serpientes, para cuidar lo sagrado.",
   "[serious] Pero la ciudad ardió. Y los gigantes terminaron enterrados… [whispers] dentro de su propia pirámide.",
-  "[laughs] Ellos cargaban un templo; tu tráiler puede cargar rambután, ¡y por toneladas!",
+  "[laughs] Ellos cargaban un templo; tu tráiler se puede llevar nuestro rambután, ¡y por toneladas!",
   "[curious] ¿Ya los viste en persona? Cuéntame en los comentarios.",
   "[mysterious] Esta es la parte cuatro de seis. Y mañana: la pirámide que cuenta los días."],
   [730, 731, 732, 733, 734, 735, 736, 26, 737, 740],
