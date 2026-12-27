@@ -12,8 +12,12 @@ c=$(python3 -c "import json;print(round(json.load(open('$P/public/voz/ab_$id/tie
 if [ "$2" = foto ]; then
   for f in 1 $((c/3)) $((c*2/3)) $((c-8)) $((c+14)); do echo $f; done | xargs -P2 -I{} npx remotion still $P Apertura $T/f_{}.jpg --frame={} --props=$T/props.json --image-format=jpeg --scale=0.4 $O
   ffmpeg -y -v error -pattern_type glob -i "$T/f_*.jpg" -vf "tile=5x1" -frames:v 1 $T/hoja.jpg; ls $T; exit; fi
-M=${3:-$S/maestros/$id.mp4}; CRF=$(python3 $S/pps.py $M)
+M=${3:-$S/maestros/$id.mp4}
+# cuatro maestros van en rango limitado (yuv420p): su apertura se saca igual, si no la unión cambia de color
+[ "$(ffprobe -v error -select_streams v -show_entries stream=pix_fmt -of csv=p=0 $M | tr -d ,)" = yuv420p ] && O="$O --image-format=png --pixel-format=yuv420p"
+CRF=$(python3 $S/pps.py $M)
 [ -s $T/ap.mp4 ] || npx remotion render $P Apertura $T/ap.mp4 --props=$T/props.json --muted --concurrency=2 --crf=$CRF $O || { echo "FALLO $id render"; exit 1; }
+case "$O" in *yuv420p*) ffmpeg -y -v error -i $T/ap.mp4 -c copy -bsf:v h264_metadata=sample_aspect_ratio=1/1:video_full_range_flag=0:video_format=5:colour_primaries=2:transfer_characteristics=2:matrix_coefficients=5:chroma_sample_loc_type=1:tick_rate=60:fixed_frame_rate_flag=0 $T/ap_m.mp4 && mv $T/ap_m.mp4 $T/ap.mp4;; esac
 [ $(python3 $S/pps.py $T/ap.mp4 $M) = iguales ] || { echo "FALLO $id: formato distinto"; exit 1; }
 d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $T/ap.mp4 | tr -d ,)
 # sonido de la apertura: voz limpia + efectos solo de la escena y del rebobinado

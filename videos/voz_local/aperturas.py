@@ -45,7 +45,7 @@ LISTA = [
     ("maya2", 132, 6, "[excited] Al final, todo un ejército salió huyendo… [pause] ¡cuesta abajo!", C, "¡TODOS HUYERON!", "huyendo", None, None),
     ("maya3", 133, 5, "[amazed] Más de mil años después… [pause] ¡las piedras siguen pegadas a sus dientes!", D, "¡SIGUEN PEGADAS!", "pegadas", "MÁS DE MIL AÑOS DESPUÉS", "mil"),
     ("maya4", 134, 6, "[mysterious] Al final, las ofrendas quedaban pintadas de azul… [pause] para el dios de la lluvia.", A, "OFRENDAS DE AZUL", "azul", "PARA EL DIOS DE LA LLUVIA", "lluvia"),
-    ("maya5", 135, 6, "[amazed] Al final, con tres dibujos escribieron una fecha… [pause] ¡que sigue en la piedra dos mil años después!", A, "UNA FECHA EN PIEDRA", "fecha", "2,000 AÑOS DESPUÉS", "dos"),
+    ("maya5", 135, 6, "[amazed] Al final, con tres dibujos escribieron una fecha… [pause] ¡que sigue en la piedra dos mil años después!", A, "UNA FECHA EN PIEDRA", "fecha", "", ""),
     ("maya6", 136, 6, "[mysterious] Al final, una serpiente de luz… [pause] [amazed] ¡baja por la pirámide!", C, "SERPIENTE DE LUZ", "serpiente", None, None),
     ("guerra1", 151, 6, "[amazed] Al final, su templo sigue ahí… [pause] ¡tallado en la montaña!", A, "TALLADO EN LA MONTAÑA", "tallado", None, None),
     ("guerra2", 152, 5, "[warm] El guerrero más temido terminaba… [pause] [amazed] ¡comiendo en el palacio!", C, "¡EN EL PALACIO!", "palacio", None, None),
