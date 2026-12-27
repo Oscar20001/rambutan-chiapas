@@ -1,0 +1,12 @@
+{
+  "id": "ab_ciudad1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que ciudad1"
+  ],
+  "lineas": [
+    "[mysterious] Terminaron enterradas durante siglos… [pause] [amazed] ¡y un día apareció la primera!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

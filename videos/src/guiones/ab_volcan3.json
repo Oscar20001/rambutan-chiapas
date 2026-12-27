@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan3"
+  ],
+  "lineas": [
+    "[amazed] Una explosión tan fuerte… [pause] ¡que le voló la cima!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

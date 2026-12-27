@@ -1,0 +1,12 @@
+{
+  "id": "ab_chiapas3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que chiapas3"
+  ],
+  "lineas": [
+    "[serious] Al final, llegaron las tropas… [pause] [mysterious] y se acabó la tierra de nadie.",
+    "[curious] Pero volvamos al principio."
+  ]
+}

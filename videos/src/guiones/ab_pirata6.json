@@ -1,0 +1,12 @@
+{
+  "id": "ab_pirata6",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que pirata6"
+  ],
+  "lineas": [
+    "[amazed] El tesoro de los piratas… [pause] ¡terminó en un microscopio!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

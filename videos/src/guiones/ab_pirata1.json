@@ -1,0 +1,12 @@
+{
+  "id": "ab_pirata1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que pirata1"
+  ],
+  "lineas": [
+    "[mysterious] De todo el pueblo… [pause] solo quedó de pie una cruz.",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

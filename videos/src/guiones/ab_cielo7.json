@@ -1,0 +1,12 @@
+{
+  "id": "ab_cielo7",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que cielo7"
+  ],
+  "lineas": [
+    "[mysterious] Este gigante parecía dormido… [pause] [amazed] ¡y terminó despertando!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

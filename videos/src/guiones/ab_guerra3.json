@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra3"
+  ],
+  "lineas": [
+    "[excited] Venció a ocho, uno por uno… [pause] [serious] y el noveno lo derrotó.",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

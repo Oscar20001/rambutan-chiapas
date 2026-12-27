@@ -1,0 +1,12 @@
+{
+  "id": "ab_fruta2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que fruta2"
+  ],
+  "lineas": [
+    "[amazed] Este mango de Chiapas terminó en Estados Unidos… [pause] ¡con otro nombre!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

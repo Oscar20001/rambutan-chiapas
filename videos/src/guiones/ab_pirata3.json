@@ -1,0 +1,12 @@
+{
+  "id": "ab_pirata3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que pirata3"
+  ],
+  "lineas": [
+    "[serious] Al final se llevaron la plata… [pause] [amazed] ¡y catorce barcos!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

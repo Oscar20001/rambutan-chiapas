@@ -1,0 +1,12 @@
+{
+  "id": "ab_leyenda1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que leyenda1"
+  ],
+  "lineas": [
+    "[mysterious] Despiertas perdido… [pause] [amazed] ¡muy lejos de tu casa!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

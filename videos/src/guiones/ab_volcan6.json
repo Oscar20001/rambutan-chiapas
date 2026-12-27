@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan6",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan6"
+  ],
+  "lineas": [
+    "[mysterious] Aquí había un lago entero… [pause] [amazed] ¡y hoy parece otro planeta!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

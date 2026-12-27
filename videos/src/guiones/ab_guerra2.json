@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra2"
+  ],
+  "lineas": [
+    "[warm] El guerrero más temido terminaba… [pause] [amazed] ¡comiendo en el palacio!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

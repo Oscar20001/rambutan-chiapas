@@ -1,0 +1,12 @@
+{
+  "id": "ab_fruta3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que fruta3"
+  ],
+  "lineas": [
+    "[amazed] El misterio que nadie podía resolver… [pause] ¡lo resolvió un niño!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

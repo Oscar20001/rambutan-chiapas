@@ -1,0 +1,12 @@
+{
+  "id": "ab_pirata5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que pirata5"
+  ],
+  "lineas": [
+    "[warm] Al final, la ciudad ganó… [pause] [amazed] ¡y su muralla sigue de pie!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan1"
+  ],
+  "lineas": [
+    "[mysterious] De todo un pueblo… [pause] [amazed] ¡quedó en pie la torre de su iglesia!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

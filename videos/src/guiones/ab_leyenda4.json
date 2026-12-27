@@ -1,0 +1,12 @@
+{
+  "id": "ab_leyenda4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que leyenda4"
+  ],
+  "lineas": [
+    "[mysterious] Dieron las doce… [pause] [amazed] ¡y se quedó encerrado un año!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

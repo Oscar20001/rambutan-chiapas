@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan5"
+  ],
+  "lineas": [
+    "[excited] El agua tocó el magma… [pause] [amazed] ¡y todo estalló!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

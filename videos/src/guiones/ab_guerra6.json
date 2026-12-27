@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra6",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra6"
+  ],
+  "lineas": [
+    "[mysterious] Alguien los guió por la selva… [pause] [amazed] ¡y apareció el secreto!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_chiapas2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que chiapas2"
+  ],
+  "lineas": [
+    "[amazed] Terminaron sacando de Chiapas… [pause] ¡once millones de kilos de café!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

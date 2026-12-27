@@ -1,0 +1,12 @@
+{
+  "id": "ab_pirata2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que pirata2"
+  ],
+  "lineas": [
+    "[serious] El galeón cargado de tesoros… [pause] [amazed] ¡terminó en llamas!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

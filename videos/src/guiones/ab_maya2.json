@@ -1,0 +1,12 @@
+{
+  "id": "ab_maya2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que maya2"
+  ],
+  "lineas": [
+    "[excited] Al final, todo un ejército salió huyendo… [pause] ¡cuesta abajo!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

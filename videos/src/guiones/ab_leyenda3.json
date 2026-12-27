@@ -1,0 +1,12 @@
+{
+  "id": "ab_leyenda3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que leyenda3"
+  ],
+  "lineas": [
+    "[mysterious] La carreta se detiene… [pause] [whispers] justo en una casa.",
+    "[curious] Pero volvamos al principio."
+  ]
+}

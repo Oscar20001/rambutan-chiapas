@@ -1,0 +1,12 @@
+{
+  "id": "ab_leyenda5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que leyenda5"
+  ],
+  "lineas": [
+    "[warm] Al final, el perro te deja en la puerta de tu casa… [pause] [mysterious] si te tocó el bueno.",
+    "[curious] Pero volvamos al principio."
+  ]
+}

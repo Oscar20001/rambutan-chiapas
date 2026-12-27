@@ -1,0 +1,12 @@
+{
+  "id": "ab_ciudad2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que ciudad2"
+  ],
+  "lineas": [
+    "[amazed] Al final del túnel encontraron mercurio… [pause] ¡un metal que parece agua!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

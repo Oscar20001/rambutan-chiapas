@@ -1,0 +1,12 @@
+{
+  "id": "ab_cielo5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que cielo5"
+  ],
+  "lineas": [
+    "[mysterious] Esta ciudad terminó abandonada… [pause] [amazed] ¡y se la tragó la selva!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

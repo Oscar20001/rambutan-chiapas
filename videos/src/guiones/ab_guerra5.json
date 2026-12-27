@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra5"
+  ],
+  "lineas": [
+    "[excited] Al final, el premio fue una joya… [pause] [amazed] ¡en la nariz!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

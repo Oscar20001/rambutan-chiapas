@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra4"
+  ],
+  "lineas": [
+    "[amazed] El ejército más temido de México… [pause] ¡salió derrotado!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

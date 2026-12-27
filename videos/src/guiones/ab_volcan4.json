@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan4"
+  ],
+  "lineas": [
+    "[amazed] Al final, esta montaña era la casa… [pause] ¡de una diosa!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_leyenda2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que leyenda2"
+  ],
+  "lineas": [
+    "[amazed] Todos los que la siguieron… [pause] ¡se perdieron en el monte!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

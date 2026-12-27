@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico6",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico6"
+  ],
+  "lineas": [
+    "[amazed] Los buzos bajaron… [pause] ¡y encontraron trece cetros de madera!",
+    "[warm] Pero antes, volvamos al principio."
+  ]
+}

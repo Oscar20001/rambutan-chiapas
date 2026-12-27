@@ -1,0 +1,12 @@
+{
+  "id": "ab_cielo2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que cielo2"
+  ],
+  "lineas": [
+    "[amazed] Esta historia termina con fósiles del mar… [pause] ¡metidos dentro de una montaña!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

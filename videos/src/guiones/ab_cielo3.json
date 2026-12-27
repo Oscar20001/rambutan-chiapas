@@ -1,0 +1,12 @@
+{
+  "id": "ab_cielo3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que cielo3"
+  ],
+  "lineas": [
+    "[amazed] Al final, este río vuelve a la vida… [pause] ¡después de quedarse casi sin agua!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

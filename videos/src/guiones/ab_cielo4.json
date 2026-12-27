@@ -1,0 +1,12 @@
+{
+  "id": "ab_cielo4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que cielo4"
+  ],
+  "lineas": [
+    "[sad] Al final, estos lagos de colores… [pause] [amazed] ¡están perdiendo su color!",
+    "[warm] Pero antes, volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_fruta5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que fruta5"
+  ],
+  "lineas": [
+    "[excited] Quiso hacer hule y le salió mal… [pause] [amazed] ¡y así nació el chicle!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

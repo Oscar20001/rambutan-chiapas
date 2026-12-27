@@ -1,0 +1,12 @@
+{
+  "id": "ab_guerra1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que guerra1"
+  ],
+  "lineas": [
+    "[amazed] Al final, su templo sigue ahí… [pause] ¡tallado en la montaña!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

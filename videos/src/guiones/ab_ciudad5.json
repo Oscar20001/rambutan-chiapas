@@ -1,0 +1,12 @@
+{
+  "id": "ab_ciudad5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que ciudad5"
+  ],
+  "lineas": [
+    "[mysterious] Al final, cuando truena… [pause] entiendes por qué se llama así.",
+    "[mysterious] Volvamos al principio."
+  ]
+}

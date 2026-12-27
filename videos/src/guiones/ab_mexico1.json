@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico1"
+  ],
+  "lineas": [
+    "[serious] Todo terminó en un accidente… [pause] [mysterious] y la estación se quedó sola, allá arriba.",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

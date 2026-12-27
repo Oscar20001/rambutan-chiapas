@@ -1,0 +1,12 @@
+{
+  "id": "ab_chiapas5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que chiapas5"
+  ],
+  "lineas": [
+    "[amazed] Adentro apareció… [pause] ¡una lagartija completa!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

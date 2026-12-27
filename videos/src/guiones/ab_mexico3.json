@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico3"
+  ],
+  "lineas": [
+    "[mysterious] Lleva dormido desde mil ochocientos cuarenta y seis… [pause] [amazed] ¡pero es un volcán!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

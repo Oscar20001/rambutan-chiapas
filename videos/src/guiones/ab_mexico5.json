@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico5",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico5"
+  ],
+  "lineas": [
+    "[amazed] Este viaje termina aquí… [pause] ¡asomados al abismo!",
+    "[mysterious] Volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico4",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico4"
+  ],
+  "lineas": [
+    "[amazed] Al final, un volcán dormido… [pause] ¡nos regaló un Patrimonio Mundial!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

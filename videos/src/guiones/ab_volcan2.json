@@ -1,0 +1,12 @@
+{
+  "id": "ab_volcan2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que volcan2"
+  ],
+  "lineas": [
+    "[warm] Al final, los dioses los convirtieron… [pause] [amazed] ¡en montañas!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

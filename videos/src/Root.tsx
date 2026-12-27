@@ -1,6 +1,7 @@
 import React from 'react';
 import { CalculateMetadataFunction, Composition, staticFile } from 'remotion';
 import { Tiempos } from './comun';
+import { Apertura, metaApertura } from './Apertura';
 import { ComoSeCome } from './ComoSeCome';
 import { Compradores } from './Compradores';
 import { Huerta } from './Huerta';
@@ -388,6 +389,7 @@ export const Root: React.FC = () => (
         <Composition id={`CortoTacana${i + 1}H`} component={CORTO_COMP[i]} {...vertical} width={1920} height={1080} calculateMetadata={tiemposDe(g, 2.5)} />
       </React.Fragment>
     ))}
+    <Composition id="Apertura" component={Apertura} fps={FPS} width={1080} height={1920} durationInFrames={200} defaultProps={{ id: 'cielo2', datos: null, inicios: [], palabras: [] }} calculateMetadata={metaApertura} />
     <Composition id="TacanaV" component={Tacana} {...vertical} calculateMetadata={tiemposDe(tacana, 5)} />
     <Composition id="TacanaC" component={Tacana} {...vertical} width={1080} height={1080} calculateMetadata={tiemposDe(tacana, 5)} />
     <Composition id="TacanaH" component={Tacana} {...vertical} width={1920} height={1080} calculateMetadata={tiemposDe(tacana, 5)} />

@@ -1,0 +1,12 @@
+{
+  "id": "ab_chiapas6",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que chiapas6"
+  ],
+  "lineas": [
+    "[sad] Llegó el huracán, se llevó los puentes… [pause] [serious] y el tren se apagó.",
+    "[curious] Pero volvamos al principio."
+  ]
+}

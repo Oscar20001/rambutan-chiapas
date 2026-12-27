@@ -1,0 +1,12 @@
+{
+  "id": "ab_mexico2",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que mexico2"
+  ],
+  "lineas": [
+    "[serious] Hoy lo vigilan de día y de noche… [pause] [amazed] ¡porque el gigante despertó!",
+    "[curious] ¿Cómo pasó? Volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_ciudad3",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que ciudad3"
+  ],
+  "lineas": [
+    "[amazed] Al final, abrieron la tumba… [pause] ¡y había más de quinientos tesoros!",
+    "[curious] Pero volvamos al principio."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "ab_maya1",
+  "voz": "",
+  "modelo": "chatterbox",
+  "fuentes": [
+    "mismos datos que maya1"
+  ],
+  "lineas": [
+    "[excited] La pelota cruza el aro de piedra… [pause] ¡y se acaba el juego!",
+    "[curious] Pero volvamos al principio."
+  ]
+}
