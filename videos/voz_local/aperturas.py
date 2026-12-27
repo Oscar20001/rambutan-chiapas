@@ -86,7 +86,7 @@ LISTA = [
 ]
 raiz = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 for id, ep, l, final, regreso, grande, wg, chico, wc in LISTA:
-    rot = [{"l": 0, "w": wg, "texto": grande, "big": True, "color": "#ffd84d"}]
+    rot = [{"l": 0, "w": wg, "texto": grande, "big": True, "color": "#ffffff" if id == "ciudad3" else "#ffd84d"}]  # ciudad3: el oro de la máscara tapaba el amarillo
     if chico:
         rot.append({"l": 0, "w": wc, "texto": chico, "fondo": "#3a2a20", "fila": 2})
     json.dump({"id": id, "ep": ep, "l": l, "rotulos": rot}, open(f"{raiz}/public/apertura/{id}.json", "w"), ensure_ascii=False)
