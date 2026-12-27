@@ -6,6 +6,7 @@ B=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/ch
 SX=/home/user/.venvs/earshot/bin/python; O="--gl=swangle --browser-executable=$B --timeout=240000 --log=error"
 python3 $S/suaviza.py $V/public/apertura/$id
 cp $V/public/apertura/$id.json $P/public/apertura/; cp $V/public/apertura/$id/*.jpg $P/public/apertura/$id/; python3 $S/apfino.py $id $T/voz.wav $P/public/voz/ab_$id/tiempos.json
+python3 $S/rotulo.py $P/public/apertura/$id.json $P/public/voz/ab_$id/tiempos.json
 cd $V; echo "{\"id\":\"$id\"}" > $T/props.json
 c=$(python3 -c "import json;print(round(json.load(open('$P/public/voz/ab_$id/tiempos.json'))['inicios'][1]*30))")
 if [ "$2" = foto ]; then

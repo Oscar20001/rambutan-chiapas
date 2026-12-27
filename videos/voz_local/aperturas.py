@@ -49,7 +49,7 @@ LISTA = [
     ("maya6", 136, 6, "[mysterious] Al final, una serpiente de luz… [pause] [amazed] ¡baja por la pirámide!", C, "SERPIENTE DE LUZ", "serpiente", None, None),
     ("guerra1", 151, 6, "[amazed] Al final, su templo sigue ahí… [pause] ¡tallado en la montaña!", A, "TALLADO EN LA MONTAÑA", "tallado", None, None),
     ("guerra2", 152, 5, "[warm] El guerrero más temido terminaba… [pause] [amazed] ¡comiendo en el palacio!", C, "¡EN EL PALACIO!", "palacio", None, None),
-    ("guerra3", 153, 6, "[excited] Venció a ocho, uno por uno… [pause] [serious] y el noveno lo derrotó.", C, "EL NOVENO LO DERROTÓ", "noveno", "VENCIÓ A OCHO", "ocho"),
+    ("guerra3", 153, 6, "[excited] Venció a ocho, uno por uno… [pause] [serious] pero el último rival lo derrotó.", C, "EL ÚLTIMO LO DERROTÓ", "último", "VENCIÓ A OCHO", "ocho"),
     ("guerra4", 154, 4, "[amazed] El ejército más temido de México… [pause] ¡salió derrotado!", C, "¡DERROTADO!", "derrotado", None, None),
     ("guerra5", 155, 6, "[excited] Al final, el premio fue una joya… [pause] [amazed] ¡en la nariz!", C, "¡EN LA NARIZ!", "nariz", "UNA JOYA DE PREMIO", "joya"),
     ("guerra6", 156, 6, "[mysterious] Alguien los guió por la selva… [pause] [amazed] ¡y apareció el secreto!", C, "APARECIÓ EL SECRETO", "secreto", None, None),
