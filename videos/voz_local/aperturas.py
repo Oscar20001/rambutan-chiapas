@@ -14,7 +14,7 @@ LISTA = [
     ("cielo2", 75, 4, "[amazed] Esta historia termina con fósiles del mar… [pause] ¡metidos dentro de una montaña!", A, "🐚 FÓSILES DEL MAR", "fósiles", "DENTRO DE UNA MONTAÑA", "montaña"),
     ("rambutan4", 40, 5, "[excited] Al final, este gigante verde… [pause] ¡se llena de racimos rojos!", B, "🔴 RACIMOS ROJOS", "racimos", None, None),
     ("cielo3", 76, 6, "[amazed] Al final, este río vuelve a la vida… [pause] ¡después de quedarse casi sin agua!", C, "💧 ¡EL AGUA VOLVIÓ!", "vida", "CASI SE QUEDA SECO", "casi"),
-    ("rambutan5", 41, 6, "[excited] Esta fruta termina viajando hasta Estados Unidos… [pause] ¡y todo empezó en Tuxtla Chico!", A, "HASTA ESTADOS UNIDOS", "estados", "EMPEZÓ EN TUXTLA CHICO", "tuxtla"),
+    ("rambutan5", 41, 6, "[excited] Esta fruta termina viajando hasta Estados Unidos… [pause] ¡y todo empezó en el Soconusco!", A, "HASTA ESTADOS UNIDOS", "estados", "EMPEZÓ EN EL SOCONUSCO", "soconusco"),
     ("cielo4", 83, 6, "[sad] Al final, estos lagos de colores… [pause] [amazed] ¡están perdiendo su color!", D, "PIERDEN SU COLOR", "perdiendo", None, None),
     ("rambutan6", 48, 6, "[excited] Esta fruta puede terminar convertida… [pause] ¡en mermelada con clavo!", B, "🍯 ¡MERMELADA!", "mermelada", "DE RAMBUTÁN, CON CLAVO", "clavo"),
     ("cielo5", 84, 6, "[mysterious] Esta ciudad terminó abandonada… [pause] [amazed] ¡y se la tragó la selva!", C, "ABANDONADA", "abandonada", "LA CUBRIÓ LA SELVA", "selva"),

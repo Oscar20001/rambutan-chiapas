@@ -4,6 +4,7 @@
 S=/home/user/sc; V=/home/user/rambutan-chiapas/videos; id=$1; P=$S/aper/paquete; T=$S/aper/$id; mkdir -p $T $P/public/apertura/$id $P/public/voz/ab_$id
 B=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 SX=/home/user/.venvs/earshot/bin/python; O="--gl=swangle --browser-executable=$B --timeout=240000 --log=error"
+python3 $S/suaviza.py $V/public/apertura/$id
 cp $V/public/apertura/$id.json $P/public/apertura/; cp $V/public/apertura/$id/*.jpg $P/public/apertura/$id/; python3 $S/apfino.py $id $T/voz.wav $P/public/voz/ab_$id/tiempos.json
 cd $V; echo "{\"id\":\"$id\"}" > $T/props.json
 c=$(python3 -c "import json;print(round(json.load(open('$P/public/voz/ab_$id/tiempos.json'))['inicios'][1]*30))")
@@ -11,7 +12,7 @@ if [ "$2" = foto ]; then
   for f in 1 $((c/3)) $((c*2/3)) $((c-8)) $((c+14)); do echo $f; done | xargs -P2 -I{} npx remotion still $P Apertura $T/f_{}.jpg --frame={} --props=$T/props.json --image-format=jpeg --scale=0.4 $O
   ffmpeg -y -v error -pattern_type glob -i "$T/f_*.jpg" -vf "tile=5x1" -frames:v 1 $T/hoja.jpg; ls $T; exit; fi
 M=${3:-$S/maestros/$id.mp4}; CRF=$(python3 $S/pps.py $M)
-[ -s $T/ap.mp4 ] || npx remotion render $P Apertura $T/ap.mp4 --props=$T/props.json --muted --concurrency=3 --crf=$CRF $O || { echo "FALLO $id render"; exit 1; }
+[ -s $T/ap.mp4 ] || npx remotion render $P Apertura $T/ap.mp4 --props=$T/props.json --muted --concurrency=2 --crf=$CRF $O || { echo "FALLO $id render"; exit 1; }
 [ $(python3 $S/pps.py $T/ap.mp4 $M) = iguales ] || { echo "FALLO $id: formato distinto"; exit 1; }
 d=$(ffprobe -v error -select_streams v -show_entries stream=duration -of csv=p=0 $T/ap.mp4 | tr -d ,)
 # sonido de la apertura: voz limpia + efectos solo de la escena y del rebobinado
