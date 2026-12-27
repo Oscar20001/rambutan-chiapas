@@ -101,7 +101,7 @@ PARTES = [
   "[excited] Hoy algo rojo del sur puede llegar otra vez al norte: ¡trae tu tráiler, y llévate el rambután!",
   "[curious] ¿Hay alguien de Chihuahua por aquí? Saluda en los comentarios.",
   "[warm] Esta es la parte seis, la última de Ciudades perdidas. ¿Cuál te gustó más?"],
-  [750, 751, 752, 753, 754, 755, 756, 35, 757, 717],
+  [750, 751, 752, 753, 754, 755, 756, 26, 757, 717],
   [B(0, "guacamaya", "¿EN EL DESIERTO?"), S(0, "trescientas", "322 GUACAMAYAS"), B(1, "quinientos", "A MÁS DE 500 KM"), B(2, "paquimé", "PAQUIMÉ"), S(2, "barro", "UNA CIUDAD DE BARRO"), B(3, "plumas", "POR SUS PLUMAS ROJAS"), B(4, "agua", "¡AGUA Y DRENAJE!"), B(5, "puertas", "¿PUERTAS EN T?"), B(6, "sola", "LA CIUDAD SOLA"), S(6, "mil", "HACIA 1450"),
    B(7, "tráiler", "🚛 TRAE TU TRÁILER"), S(7, "rambután", "🔴 NUESTRO RAMBUTÁN", VERDE), B(8, "chihuahua", "¿DE CHIHUAHUA? 👇", fila=2), S(9, "última", "¿CUÁL TE GUSTÓ MÁS?")],
   ["guacamaya", ("selva", 1), ("ciudad", 2), ("plumas", 3), ("agua", 4), ("puertas", 5), ("viento", 6)]),
